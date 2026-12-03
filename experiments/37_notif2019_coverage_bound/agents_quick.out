@@ -1,0 +1,189 @@
+=== sets
+Set 0 (real, draw 218234): drift over the frozen start's last 20 years 2.7e-03; share flagged 0.7867; 15+ prevalence 1995 886 per 100,000 (2 s)
+Set 1 (real_seed2, draw 231079): drift over the frozen start's last 20 years 1.3e-02; share flagged 0.7410; 15+ prevalence 1995 501 per 100,000 (3 s)
+Exp 37: 2 sets, 1 from each of exp 37's IMIS seeds (weighted resampling without replacement, seed 37, leaving out points with log-likelihood more than 20 below the best)
+
+Drawn sets:
+ set     seed32    beta  trans_asymp    pi  inf_cle  inf_non  inf_asy  k_latent    phi  non_rec  non_asy  asy_non  asy_sym  sym_asy  sym_dead_1995  sym_dead_frac  tx_covg_2024  tx_covg_2010_frac  efficacy_1995  efficacy_frac  p_relapse  over_detection  prev15_1995  drift
+   0       real 12.6066       0.8429 0.312   0.6096   0.2187   0.4427    9.4223 0.0475   0.1761   0.2506   1.0947   0.6983   0.6926         0.3318         0.6073        0.5312             0.9727         0.5788         0.4613     0.0732          0.0001     886.4068 0.0027
+   1 real_seed2 15.6093       0.6611 0.532   0.7577   0.1529   0.2028    4.0134 0.0665   0.1853   0.2558   1.5700   0.7610   0.7611         0.3986         0.6616        0.5070             0.6364         0.4075         0.2056     0.0309          0.3471     501.2403 0.0130
+
+real: drawn range against the posterior's 95% interval
+                   min drawn  max drawn  post 2.5%  post 97.5%  drawn inside
+beta                 12.6066    12.6066     8.9443     20.2785             1
+trans_asymp           0.8429     0.8429     0.6178      0.9591             1
+pi                    0.3120     0.3120     0.2472      0.6910             1
+inf_cle               0.6096     0.6096     0.5786      1.3078             1
+inf_non               0.2187     0.2187     0.1711      0.3913             1
+inf_asy               0.4427     0.4427     0.1852      0.4546             1
+k_latent              9.4223     9.4223     3.4510     11.1340             1
+phi                   0.0475     0.0475     0.0221      0.0908             1
+non_rec               0.1761     0.1761     0.1492      0.2122             1
+non_asy               0.2506     0.2506     0.2360      0.2733             1
+asy_non               1.0947     1.0947     1.0023      1.7248             1
+asy_sym               0.6983     0.6983     0.5698      0.7859             1
+sym_asy               0.6926     0.6926     0.5992      0.8381             1
+sym_dead_1995         0.3318     0.3318     0.2834      0.4657             1
+sym_dead_frac         0.6073     0.6073     0.3281      0.7148             1
+tx_covg_2024          0.5312     0.5312     0.5022      0.5863             1
+tx_covg_2010_frac     0.9727     0.9727     0.2686      0.9727             0
+efficacy_1995         0.5788     0.5788     0.3608      0.8784             1
+efficacy_frac         0.4613     0.4613     0.0097      0.5324             1
+p_relapse             0.0732     0.0732     0.0372      0.0958             1
+over_detection        0.0001     0.0001     0.0397      0.4016             0
+
+real_seed2: drawn range against the posterior's 95% interval
+                   min drawn  max drawn  post 2.5%  post 97.5%  drawn inside
+beta                 15.6093    15.6093     9.2012     21.7861             1
+trans_asymp           0.6611     0.6611     0.5529      0.9130             1
+pi                    0.5320     0.5320     0.2493      0.6439             1
+inf_cle               0.7577     0.7577     0.5285      0.9442             1
+inf_non               0.1529     0.1529     0.0734      0.3091             1
+inf_asy               0.2028     0.2028     0.1741      0.4266             1
+k_latent              4.0134     4.0134     2.9718     10.2782             1
+phi                   0.0665     0.0665     0.0255      0.0853             1
+non_rec               0.1853     0.1853     0.1444      0.2007             1
+non_asy               0.2558     0.2558     0.2329      0.2775             1
+asy_non               1.5700     1.5700     1.0132      1.9083             1
+asy_sym               0.7610     0.7610     0.5742      0.8251             1
+sym_asy               0.7611     0.7611     0.6183      0.8307             1
+sym_dead_1995         0.3986     0.3986     0.2649      0.4768             1
+sym_dead_frac         0.6616     0.6616     0.3870      0.7627             1
+tx_covg_2024          0.5070     0.5070     0.5024      0.5900             1
+tx_covg_2010_frac     0.6364     0.6364     0.2064      0.9233             1
+efficacy_1995         0.4075     0.4075     0.3225      0.6594             1
+efficacy_frac         0.2056     0.2056     0.0189      0.4963             1
+p_relapse             0.0309     0.0309     0.0225      0.0761             1
+over_detection        0.3471     0.3471     0.1133      0.4748             1
+
+fastode_age (the calibration's model) target values by set:
+ set     seed32  prevalence  prop_asymptomatic  prev_to_inc  mort_to_inc  prev_to_notif  inc_ratio  mort_ratio  prev_2040_ratio
+   0       real      0.0036             0.6577       1.8429       0.1132         3.6454     0.7721      0.5622           0.6580
+   1 real_seed2      0.0040             0.6238       1.6538       0.1155         3.3928     0.8700      0.6294           0.7289
+=== check
+Mapping check: v4's ODE (monthly, exact aging = 2 × eighth − quarter) ÷ fastode_age.run_cohort() (monthly, the calibration's model), from the same settled table. Largest |ratio − 1| over yearly means, 1951–1994 (pre) and 1995–2040 (notifications and on treatment 1996–2040); 'targets max': the largest |ratio − 1| of the eight targets
+    prevalence pre prevalence 1995+ prev_15+ pre prev_15+ 1995+ incidence pre incidence 1995+ mortality pre mortality 1995+ notifications pre notifications 1995+ on_treatment pre on_treatment 1995+ prop_asymptomatic pre prop_asymptomatic 1995+ alive pre alive 1995+ prev_0-14 pre prev_0-14 1995+ prev_15-29 pre prev_15-29 1995+ prev_30-49 pre prev_30-49 1995+ prev_50-64 pre prev_50-64 1995+ prev_65+ pre prev_65+ 1995+ targets max
+set                                                                                                                                                                                                                                                                                                                                                                                                                                            
+0          6.4e-05          1.4e-04      6.8e-04        1.7e-04       1.4e-03         4.8e-04       7.4e-05         3.2e-04               nan             2.2e-04              nan            2.2e-04               6.3e-06                 4.1e-05   1.1e-04     9.2e-05       6.7e-04         5.4e-04        8.9e-04          1.5e-04        5.7e-04          1.9e-04        7.5e-05          2.6e-04      2.5e-05        4.4e-04     2.4e-04
+1          9.2e-05          3.0e-04      3.1e-04        4.6e-04       1.0e-03         4.9e-04       9.7e-05         2.6e-04               nan             2.6e-04              nan            2.4e-04               3.4e-06                 9.6e-05   1.1e-04     9.4e-05       9.9e-04         5.9e-04        3.4e-04          2.7e-04        3.9e-04          4.1e-04        1.2e-04          5.8e-04      5.3e-05        9.5e-04     2.9e-04
+
+Largest over sets:
+prevalence pre             9.2e-05
+prevalence 1995+           3.0e-04
+prev_15+ pre               6.8e-04
+prev_15+ 1995+             4.6e-04
+incidence pre              1.4e-03
+incidence 1995+            4.9e-04
+mortality pre              9.7e-05
+mortality 1995+            3.2e-04
+notifications pre              nan
+notifications 1995+        2.6e-04
+on_treatment pre               nan
+on_treatment 1995+         2.4e-04
+prop_asymptomatic pre      6.3e-06
+prop_asymptomatic 1995+    9.6e-05
+alive pre                  1.1e-04
+alive 1995+                9.4e-05
+prev_0-14 pre              9.9e-04
+prev_0-14 1995+            5.9e-04
+prev_15-29 pre             8.9e-04
+prev_15-29 1995+           2.7e-04
+prev_30-49 pre             5.7e-04
+prev_30-49 1995+           4.1e-04
+prev_50-64 pre             1.2e-04
+prev_50-64 1995+           5.8e-04
+prev_65+ pre               5.3e-05
+prev_65+ 1995+             9.5e-04
+targets max                2.9e-04
+
+ODE run times: set 0 quarter 7 s, set 0 eighth 9 s, set 1 quarter 7 s, set 1 eighth 9 s; total 9 s
+=== ode
+8 ODE runs (47 s); run times month quarter 7 s, month eighth 9 s, week quarter 32 s, week eighth 47 s
+=== agents
+4 agent runs on 4 workers
+4 agent runs done (30 s); week 30 s each; groups sum to alive within 0.0e+00
+=== summary
+/Users/tessryckman/Developer/tbsim-ode-testing/experiments/37_notif2019_coverage_bound/agents.py:453: RuntimeWarning: invalid value encountered in scalar divide
+  d = {k: aw[k]/ow[k] for k in outputs}
+/Users/tessryckman/Developer/tbsim-ode-testing/experiments/37_notif2019_coverage_bound/agents.py:454: RuntimeWarning: invalid value encountered in scalar divide
+  d.update({f'{k}_per_case': (aw[k]/aw.prevalence)/(ow[k]/ow.prevalence) for k in per_case})
+Exp 37: agents ÷ the ODE with exact aging (2 × eighth − quarter) at the same step. 2 sets, [2] reps each, 10,000 agents at the start. Window means of yearly means; per_case = each ÷ all-ages prevalence. Windows: pre 1950–1994, early 1995–2009, late 2010–2024, const 2025–2040
+
+Main outputs: mean over sets ± SE between sets (min–max of set means; largest |z| of a set against 1; sets beyond 2 SE):
+week:
+window                                                      pre                                    early                                      late                                     const
+output                                                                                                                                                                                      
+prevalence              0.9975 ± 0.0431 (0.954–1.041; z 3.6; 1)  0.9674 ± 0.0601 (0.907–1.027; z 1.8; 0)   0.9708 ± 0.0472 (0.924–1.018; z 1.1; 0)   1.0063 ± 0.0432 (0.963–1.050; z 4.2; 1)
+prev_15+                0.9823 ± 0.0545 (0.928–1.037; z 2.7; 1)  0.9573 ± 0.0493 (0.908–1.007; z 2.4; 1)   0.9653 ± 0.0521 (0.913–1.017; z 1.2; 0)   0.9996 ± 0.0453 (0.954–1.045; z 0.9; 0)
+prop_asymptomatic       0.9955 ± 0.0048 (0.991–1.000; z 1.5; 0)  0.9879 ± 0.0093 (0.979–0.997; z 1.3; 0)   1.0051 ± 0.0082 (0.997–1.013; z 3.2; 1)   1.0123 ± 0.0019 (1.010–1.014; z 4.0; 2)
+prop_asymptomatic_15+   1.0034 ± 0.0002 (1.003–1.004; z 0.3; 0)  0.9924 ± 0.0100 (0.982–1.002; z 2.6; 1)   1.0020 ± 0.0045 (0.998–1.007; z 0.6; 0)   1.0158 ± 0.0024 (1.013–1.018; z 1.0; 0)
+incidence_per_case      1.0025 ± 0.0041 (0.998–1.007; z 0.8; 0)  0.9938 ± 0.0192 (0.975–1.013; z 4.5; 1)   1.0044 ± 0.0110 (0.993–1.015; z 7.5; 1)   1.0180 ± 0.0171 (1.001–1.035; z 5.4; 1)
+notifications_per_case            nan ± nan (nan–nan; z nan; 0)  0.9553 ± 0.0225 (0.933–0.978; z 7.0; 1)  0.9910 ± 0.0271 (0.964–1.018; z 32.7; 1)  0.9561 ± 0.0032 (0.953–0.959; z 16.3; 1)
+on_treatment_per_case             nan ± nan (nan–nan; z nan; 0)  0.9550 ± 0.0220 (0.933–0.977; z 5.6; 1)   0.9929 ± 0.0255 (0.967–1.018; z 2.2; 1)  0.9561 ± 0.0036 (0.953–0.960; z 53.7; 1)
+mortality_per_case      1.0306 ± 0.0196 (1.011–1.050; z 1.9; 0)  1.0170 ± 0.0398 (0.977–1.057; z 1.9; 0)   1.0121 ± 0.0851 (0.927–1.097; z 2.2; 1)  1.0221 ± 0.0486 (0.974–1.071; z 16.6; 1)
+
+By age and population: mean over sets ± SE between sets (min–max of set means; largest |z| of a set against 1; sets beyond 2 SE):
+week:
+window                                            pre                                    early                                      late                                    const
+output                                                                                                                                                                           
+prev_0-14     1.0199 ± 0.0281 (0.992–1.048; z 1.3; 0)  0.9897 ± 0.0830 (0.907–1.073; z 1.6; 0)   0.9860 ± 0.0316 (0.954–1.018; z 1.1; 0)  1.0321 ± 0.0332 (0.999–1.065; z 0.8; 0)
+prev_15-29   0.9923 ± 0.0568 (0.935–1.049; z 17.7; 2)  0.9673 ± 0.0466 (0.921–1.014; z 4.2; 1)   0.9722 ± 0.0717 (0.901–1.044; z 1.6; 0)  1.0090 ± 0.0557 (0.953–1.065; z 3.2; 1)
+prev_30-49    1.0033 ± 0.0862 (0.917–1.089; z 1.3; 0)  0.9673 ± 0.0448 (0.922–1.012; z 1.1; 0)  0.9459 ± 0.0291 (0.917–0.975; z 13.8; 1)  0.9694 ± 0.0639 (0.905–1.033; z 1.2; 0)
+prev_50-64   0.8738 ± 0.0275 (0.846–0.901; z 26.8; 1)  0.9807 ± 0.0863 (0.894–1.067; z 9.5; 1)   0.9727 ± 0.0179 (0.955–0.991; z 0.2; 0)  0.9861 ± 0.0357 (0.950–1.022; z 1.1; 0)
+prev_65+      1.0166 ± 0.0203 (0.996–1.037; z 0.6; 0)  0.7858 ± 0.0160 (0.770–0.802; z 7.5; 2)   1.0105 ± 0.1334 (0.877–1.144; z 1.5; 0)  1.1048 ± 0.0828 (1.022–1.188; z 0.8; 0)
+alive         0.9975 ± 0.0084 (0.989–1.006; z 2.4; 1)  0.9935 ± 0.0136 (0.980–1.007; z 1.7; 0)   0.9909 ± 0.0159 (0.975–1.007; z 5.1; 1)  0.9911 ± 0.0187 (0.972–1.010; z 3.4; 1)
+share_0-14    0.9973 ± 0.0059 (0.991–1.003; z 1.4; 0)  0.9966 ± 0.0058 (0.991–1.002; z 2.1; 1)   0.9974 ± 0.0044 (0.993–1.002; z 1.8; 0)  1.0062 ± 0.0059 (1.000–1.012; z 1.3; 0)
+share_15-29   1.0042 ± 0.0011 (1.003–1.005; z 1.7; 0)  0.9964 ± 0.0005 (0.996–0.997; z 1.0; 0)   0.9977 ± 0.0036 (0.994–1.001; z 1.5; 0)  0.9962 ± 0.0018 (0.994–0.998; z 3.0; 1)
+share_30-49  1.0008 ± 0.0073 (0.993–1.008; z 14.9; 1)  1.0027 ± 0.0006 (1.002–1.003; z 1.4; 0)   0.9996 ± 0.0029 (0.997–1.003; z 0.6; 0)  0.9968 ± 0.0005 (0.996–0.997; z 3.3; 1)
+share_50-64   0.9974 ± 0.0064 (0.991–1.004; z 0.6; 0)  1.0086 ± 0.0132 (0.995–1.022; z 1.1; 0)   1.0065 ± 0.0037 (1.003–1.010; z 3.3; 1)  0.9980 ± 0.0072 (0.991–1.005; z 1.2; 0)
+share_65+     1.0006 ± 0.0135 (0.987–1.014; z 1.1; 0)  1.0158 ± 0.0109 (1.005–1.027; z 1.9; 0)   1.0115 ± 0.0162 (0.995–1.028; z 1.6; 0)  1.0087 ± 0.0090 (1.000–1.018; z 1.9; 0)
+
+Latent states and deaths on treatment: mean over sets ± SE between sets (min–max of set means; largest |z| of a set against 1; sets beyond 2 SE):
+week:
+window                                                      pre                                    early                                     late                                     const
+output                                                                                                                                                                                     
+recent                 1.0761 ± 0.0019 (1.074–1.078; z 10.6; 2)  1.0521 ± 0.0228 (1.029–1.075; z 3.2; 1)  1.0442 ± 0.0806 (0.964–1.125; z 3.7; 1)   1.0920 ± 0.0777 (1.014–1.170; z 6.7; 1)
+remote                  1.0043 ± 0.0289 (0.975–1.033; z 2.5; 1)  0.9832 ± 0.0465 (0.937–1.030; z 2.2; 1)  0.9727 ± 0.0417 (0.931–1.014; z 1.0; 0)  0.9989 ± 0.0395 (0.959–1.038; z 51.9; 2)
+cleared                1.0038 ± 0.0071 (0.997–1.011; z 17.0; 1)  1.0018 ± 0.0110 (0.991–1.013; z 3.3; 2)  0.9952 ± 0.0049 (0.990–1.000; z 2.9; 1)   0.9919 ± 0.0080 (0.984–1.000; z 2.6; 1)
+mortality_tx_per_case             nan ± nan (nan–nan; z nan; 0)  0.9266 ± 0.1376 (0.789–1.064; z 1.6; 0)  1.1880 ± 0.0423 (1.146–1.230; z 1.1; 0)   0.8690 ± 0.1220 (0.747–0.991; z 1.5; 0)
+
+Targets: agents ÷ ODE, mean over sets ± SE between sets (min–max), and sets inside the target's 95% interval:
+  dt                 target  ratio  se_between     lo     hi  ode_in  agents_in
+week             prevalence 0.8736      0.1182 0.7554 0.9918       1          2
+week      prop_asymptomatic 1.0401      0.0305 1.0096 1.0706       2          2
+week            prev_to_inc 0.8818      0.0219 0.8600 0.9037       2          1
+week            mort_to_inc 1.0482      0.0476 1.0006 1.0957       2          2
+week          prev_to_notif 1.0199      0.0485 0.9715 1.0684       0          0
+week              inc_ratio 1.0980      0.0118 1.0862 1.1097       2          2
+week             mort_ratio 1.2702      0.1376 1.1326 1.4078       1          2
+week        prev_2040_ratio 1.2299      0.1232 1.1067 1.3530       2          2
+week    prevalence_all_2020 0.9430      0.1171 0.8258 1.0601       0          0
+week prevalence_15plus_1995 1.0257      0.1121 0.9136 1.1378       0          0
+
+The ODE's widths ÷ exact aging (window means; the range over sets):
+                     prevalence         prev_15+           alive         prev_65+        
+                            min     max      min     max     min     max      min     max
+dt    width   window                                                                     
+month quarter pre        0.9982  1.0001   0.9995  1.0029  1.0036  1.0037   0.9990  1.0001
+      eighth  pre        0.9991  1.0001   0.9998  1.0015  1.0018  1.0018   0.9995  1.0001
+      quarter early      0.9998  1.0015   1.0006  1.0041  1.0055  1.0056   1.0005  1.0019
+      eighth  early      0.9999  1.0008   1.0003  1.0021  1.0028  1.0028   1.0002  1.0009
+      quarter late       1.0008  1.0014   1.0011  1.0032  1.0048  1.0048   1.0019  1.0021
+      eighth  late       1.0004  1.0007   1.0006  1.0016  1.0024  1.0024   1.0009  1.0011
+      quarter const      1.0008  1.0010   1.0011  1.0015  1.0035  1.0035   1.0022  1.0023
+      eighth  const      1.0004  1.0005   1.0006  1.0008  1.0018  1.0018   1.0011  1.0012
+week  quarter pre        0.9982  1.0001   0.9995  1.0029  1.0036  1.0037   0.9990  1.0001
+      eighth  pre        0.9991  1.0001   0.9998  1.0015  1.0018  1.0018   0.9995  1.0001
+      quarter early      0.9998  1.0015   1.0006  1.0041  1.0055  1.0056   1.0005  1.0019
+      eighth  early      0.9999  1.0008   1.0003  1.0021  1.0028  1.0028   1.0002  1.0009
+      quarter late       1.0008  1.0014   1.0011  1.0032  1.0048  1.0048   1.0019  1.0021
+      eighth  late       1.0004  1.0007   1.0006  1.0016  1.0024  1.0024   1.0009  1.0011
+      quarter const      1.0008  1.0010   1.0011  1.0015  1.0035  1.0035   1.0022  1.0023
+      eighth  const      1.0004  1.0005   1.0006  1.0008  1.0018  1.0018   1.0011  1.0012
+
+Pitfall checks (pooled over sets and reps):
+  dt  starts  start_while_on_tx  start_not_symptomatic  relapse_not_from_success  tb_death_from_success  course_years_mean  share_courses_at_mode  mode_years
+week    5056                  0                      0                         0                      0             0.4999                 0.9312      0.4986
+
+Agent run times: week 30 s; ODE run times: month quarter 7 s, month eighth 9 s, week quarter 32 s, week eighth 47 s
+Agents alive: 9,998 to 46,329; groups sum to alive within 0.0e+00 (agents), 1.0e-15 (ODE)

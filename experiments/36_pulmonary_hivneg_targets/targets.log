@@ -1,0 +1,10 @@
+Pulmonary share of notifications p = 0.7499 (mean of 2021–2024; SD 0.0066); by year: 2014 0.829, 2015 0.821, 2016 0.841, 2017 0.830, 2018 0.797, 2019 0.778, 2020 0.708, 2021 0.755, 2022 0.752, 2023 0.753, 2024 0.740
+Clinically diagnosed share of pulmonary notifications, 2020: 0.456
+Targets (new against exp 32's):
+                  new   exp32
+target                       
+prev_to_notif  3.7706  2.6597
+prev_to_inc    2.0951  1.5713
+mort_to_inc    0.1122  0.1125
+inc_ratio      0.8115  0.7897
+mort_ratio     0.7322  0.6579

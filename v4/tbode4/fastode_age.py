@@ -302,7 +302,8 @@ def yearly(out, dt):
 def calendar(out):
     """
     By calendar year: stocks on 1 January, and flows as totals over the year per 100,000 of the population on its 1 January (shares unscaled).
-    Unlike yearly(), these don't depend on the step, on grids that put a step's start on each 1 January (quarter-year, monthly, 1/52 year)
+    Unlike yearly(), these don't depend on the step. A year's flow is the rate over the steps from its 1 January to the next, × 1 year: on grids
+    that tile years (quarter-year, monthly, 1/52 year) that is their sum, and on Starsim's 7-day weeks it allows for years of 52 or 53 steps (exp 37)
     """
     year = out.year
     first = [int(np.argmin(np.abs(year - y))) for y in range(int(np.ceil(year[0] - 1e-9)), int(np.floor(year[-1] + 1e-9)) + 1)]
@@ -312,7 +313,7 @@ def calendar(out):
     pop = out.population
     for k in flow_keys:
         counts = out[k]*pop*dt # People per step (shares of the starting population)
-        df[k] = [counts[a:b].sum()/pop[a]*1e5 if b > a else np.nan for a, b in zip(first[:-1], first[1:])] + [np.nan]
+        df[k] = [counts[a:b].sum()/((b - a)*dt)/pop[a]*1e5 if b > a else np.nan for a, b in zip(first[:-1], first[1:])] + [np.nan]
     return df
 
 
@@ -321,7 +322,10 @@ def targets(out, over_detection):
     with prevalence also at 15+ (the survey's ages) """
     year = out.year
     at = lambda y: int(np.argmin(np.abs(year - y)))
-    total = lambda k, y: out[k][(year >= y - 1e-9) & (year < y + 1 - 1e-9)].sum()
+    dt = year[1] - year[0]
+    def total(k, y): # The rate over the steps starting in year y, × 1 year: their sum on grids that tile years (calendar())
+        inside = (year >= y - 1e-9) & (year < y + 1 - 1e-9)
+        return out[k][inside].sum()/(inside.sum()*dt)
     prev = lambda y: out.prevalence[at(y)]
     inc = {y: total('first', y) for y in [2015, 2020, 2024]}
     deaths = {y: total('deaths', y) for y in [2015, 2024]}

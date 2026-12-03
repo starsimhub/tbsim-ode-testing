@@ -1,0 +1,15 @@
+=== coverage (4 workers) ===
+5000 prior draws in 907 s on 4 workers (0.73 s per draw per worker); no endemic state in 45.7%; errors 0
+           target  target_mean  target_lo  target_hi  prior_p05  prior_p50  prior_p95  share_in_interval  share_below
+       prevalence       0.0031     0.0025     0.0039     0.0001     0.0318     0.1676             0.0424       0.2365
+prop_asymptomatic       0.6543     0.5843     0.7195     0.5645     0.6641     0.7619             0.7153       0.0998
+      prev_to_inc       2.0951     1.6062     2.7330     1.1613     1.6761     2.4890             0.5587       0.4273
+      mort_to_inc       0.1122     0.0875     0.1440     0.0300     0.0901     0.2084             0.3101       0.4818
+    prev_to_notif       3.7706     2.9530     4.8146     1.5815     2.6228     4.2706             0.3492       0.6357
+        inc_ratio       0.8115     0.6517     1.0105     0.4282     0.7856     1.0164             0.6291       0.3076
+       mort_ratio       0.7322     0.5783     0.9271     0.1987     0.4396     0.7604             0.2401       0.7569
+  prev_2040_ratio       0.8064     0.5556     1.1705     0.1155     0.5336     0.9552             0.4766       0.5227
+    ProgressionY1       0.0523     0.0435     0.0629     0.0056     0.0224     0.1068             0.1100       0.7340
+ ProgressionRatio       0.6630     0.5769     0.7620     0.2769     0.4963     0.8124             0.2714       0.6314
+Prior draws inside every target interval at once: 0 of 5000
+=== coverage done in 15.1 min ===

@@ -1,0 +1,59 @@
+Exp 37: 2 sets, 1 from each of exp 37's IMIS seeds (weighted resampling without replacement, seed 37, leaving out points with log-likelihood more than 20 below the best)
+
+Drawn sets:
+ set     seed32    beta  trans_asymp    pi  inf_cle  inf_non  inf_asy  k_latent    phi  non_rec  non_asy  asy_non  asy_sym  sym_asy  sym_dead_1995  sym_dead_frac  tx_covg_2024  tx_covg_2010_frac  efficacy_1995  efficacy_frac  p_relapse  over_detection  prev15_1995  drift
+   0       real 12.6066       0.8429 0.312   0.6096   0.2187   0.4427    9.4223 0.0475   0.1761   0.2506   1.0947   0.6983   0.6926         0.3318         0.6073        0.5312             0.9727         0.5788         0.4613     0.0732          0.0001     886.4068 0.0027
+   1 real_seed2 15.6093       0.6611 0.532   0.7577   0.1529   0.2028    4.0134 0.0665   0.1853   0.2558   1.5700   0.7610   0.7611         0.3986         0.6616        0.5070             0.6364         0.4075         0.2056     0.0309          0.3471     501.2403 0.0130
+
+real: drawn range against the posterior's 95% interval
+                   min drawn  max drawn  post 2.5%  post 97.5%  drawn inside
+beta                 12.6066    12.6066     8.9443     20.2785             1
+trans_asymp           0.8429     0.8429     0.6178      0.9591             1
+pi                    0.3120     0.3120     0.2472      0.6910             1
+inf_cle               0.6096     0.6096     0.5786      1.3078             1
+inf_non               0.2187     0.2187     0.1711      0.3913             1
+inf_asy               0.4427     0.4427     0.1852      0.4546             1
+k_latent              9.4223     9.4223     3.4510     11.1340             1
+phi                   0.0475     0.0475     0.0221      0.0908             1
+non_rec               0.1761     0.1761     0.1492      0.2122             1
+non_asy               0.2506     0.2506     0.2360      0.2733             1
+asy_non               1.0947     1.0947     1.0023      1.7248             1
+asy_sym               0.6983     0.6983     0.5698      0.7859             1
+sym_asy               0.6926     0.6926     0.5992      0.8381             1
+sym_dead_1995         0.3318     0.3318     0.2834      0.4657             1
+sym_dead_frac         0.6073     0.6073     0.3281      0.7148             1
+tx_covg_2024          0.5312     0.5312     0.5022      0.5863             1
+tx_covg_2010_frac     0.9727     0.9727     0.2686      0.9727             0
+efficacy_1995         0.5788     0.5788     0.3608      0.8784             1
+efficacy_frac         0.4613     0.4613     0.0097      0.5324             1
+p_relapse             0.0732     0.0732     0.0372      0.0958             1
+over_detection        0.0001     0.0001     0.0397      0.4016             0
+
+real_seed2: drawn range against the posterior's 95% interval
+                   min drawn  max drawn  post 2.5%  post 97.5%  drawn inside
+beta                 15.6093    15.6093     9.2012     21.7861             1
+trans_asymp           0.6611     0.6611     0.5529      0.9130             1
+pi                    0.5320     0.5320     0.2493      0.6439             1
+inf_cle               0.7577     0.7577     0.5285      0.9442             1
+inf_non               0.1529     0.1529     0.0734      0.3091             1
+inf_asy               0.2028     0.2028     0.1741      0.4266             1
+k_latent              4.0134     4.0134     2.9718     10.2782             1
+phi                   0.0665     0.0665     0.0255      0.0853             1
+non_rec               0.1853     0.1853     0.1444      0.2007             1
+non_asy               0.2558     0.2558     0.2329      0.2775             1
+asy_non               1.5700     1.5700     1.0132      1.9083             1
+asy_sym               0.7610     0.7610     0.5742      0.8251             1
+sym_asy               0.7611     0.7611     0.6183      0.8307             1
+sym_dead_1995         0.3986     0.3986     0.2649      0.4768             1
+sym_dead_frac         0.6616     0.6616     0.3870      0.7627             1
+tx_covg_2024          0.5070     0.5070     0.5024      0.5900             1
+tx_covg_2010_frac     0.6364     0.6364     0.2064      0.9233             1
+efficacy_1995         0.4075     0.4075     0.3225      0.6594             1
+efficacy_frac         0.2056     0.2056     0.0189      0.4963             1
+p_relapse             0.0309     0.0309     0.0225      0.0761             1
+over_detection        0.3471     0.3471     0.1133      0.4748             1
+
+fastode_age (the calibration's model) target values by set:
+ set     seed32  prevalence  prop_asymptomatic  prev_to_inc  mort_to_inc  prev_to_notif  inc_ratio  mort_ratio  prev_2040_ratio
+   0       real      0.0036             0.6577       1.8429       0.1132         3.6454     0.7721      0.5622           0.6580
+   1 real_seed2      0.0040             0.6238       1.6538       0.1155         3.3928     0.8700      0.6294           0.7289

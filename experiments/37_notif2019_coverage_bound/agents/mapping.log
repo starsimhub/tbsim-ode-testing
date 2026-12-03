@@ -1,0 +1,40 @@
+Mapping check: v4's ODE (monthly, exact aging = 2 × eighth − quarter) ÷ fastode_age.run_cohort() (monthly, the calibration's model), from the same settled table. Largest |ratio − 1| over yearly means, 1951–1994 (pre) and 1995–2040 (notifications and on treatment 1996–2040); 'targets max': the largest |ratio − 1| of the eight targets
+    prevalence pre prevalence 1995+ prev_15+ pre prev_15+ 1995+ incidence pre incidence 1995+ mortality pre mortality 1995+ notifications pre notifications 1995+ on_treatment pre on_treatment 1995+ prop_asymptomatic pre prop_asymptomatic 1995+ alive pre alive 1995+ prev_0-14 pre prev_0-14 1995+ prev_15-29 pre prev_15-29 1995+ prev_30-49 pre prev_30-49 1995+ prev_50-64 pre prev_50-64 1995+ prev_65+ pre prev_65+ 1995+ targets max
+set                                                                                                                                                                                                                                                                                                                                                                                                                                            
+0          6.7e-05          6.5e-05      7.1e-04        1.6e-04       2.1e-03         5.7e-04       7.7e-05         1.7e-04               nan             1.0e-04              nan            1.0e-04               6.8e-06                 2.8e-05   1.1e-04     9.3e-05       8.1e-04         3.4e-04        8.1e-04          1.4e-04        7.5e-04          3.3e-04        1.7e-04          3.4e-04      3.8e-05        3.8e-04     3.5e-04
+1          6.7e-05          1.4e-04      8.4e-04        4.4e-04       2.0e-03         7.1e-04       6.8e-05         1.8e-04               nan             1.3e-04              nan            1.4e-04               1.0e-05                 8.0e-05   1.1e-04     9.2e-05       3.7e-04         7.9e-04        1.2e-03          3.5e-04        5.7e-04          4.3e-04        6.0e-05          5.5e-04      3.9e-05        9.3e-04     4.3e-04
+2          8.7e-05          2.4e-04      4.1e-04        4.1e-04       1.3e-03         4.7e-04       9.3e-05         2.0e-04               nan             2.1e-04              nan            2.0e-04               4.7e-06                 6.5e-05   1.1e-04     9.5e-05       1.0e-03         5.7e-04        4.2e-04          2.3e-04        5.5e-04          4.1e-04        2.0e-04          5.4e-04      6.3e-05        9.0e-04     3.0e-04
+3          8.5e-05          2.0e-04      5.9e-04        5.0e-04       1.1e-03         4.7e-04       9.2e-05         1.7e-04               nan             1.5e-04              nan            1.3e-04               4.9e-06                 1.4e-04   1.1e-04     9.3e-05       1.0e-03         1.1e-03        5.0e-04          1.6e-04        9.5e-04          5.8e-04        5.0e-04          8.3e-04      1.6e-04        1.4e-03     4.3e-04
+4          9.4e-05          4.3e-04      4.5e-04        6.4e-04       1.4e-03         7.7e-04       1.0e-04         3.8e-04               nan             3.8e-04              nan            3.6e-04               3.9e-06                 9.7e-05   1.1e-04     9.6e-05       1.2e-03         6.3e-04        3.9e-04          3.5e-04        7.5e-04          6.7e-04        4.1e-04          8.8e-04      1.2e-04        1.4e-03     4.6e-04
+5          7.7e-05          2.8e-04      6.9e-04        5.4e-04       1.3e-03         4.1e-04       8.5e-05         2.4e-04               nan             2.5e-04              nan            2.3e-04               6.5e-06                 1.0e-04   1.1e-04     9.4e-05       8.2e-04         6.2e-04        8.3e-04          3.8e-04        6.9e-04          5.6e-04        1.3e-04          7.2e-04      3.9e-05        1.1e-03     4.6e-04
+
+Largest over sets:
+prevalence pre             9.4e-05
+prevalence 1995+           4.3e-04
+prev_15+ pre               8.4e-04
+prev_15+ 1995+             6.4e-04
+incidence pre              2.1e-03
+incidence 1995+            7.7e-04
+mortality pre              1.0e-04
+mortality 1995+            3.8e-04
+notifications pre              nan
+notifications 1995+        3.8e-04
+on_treatment pre               nan
+on_treatment 1995+         3.6e-04
+prop_asymptomatic pre      1.0e-05
+prop_asymptomatic 1995+    1.4e-04
+alive pre                  1.1e-04
+alive 1995+                9.6e-05
+prev_0-14 pre              1.2e-03
+prev_0-14 1995+            1.1e-03
+prev_15-29 pre             1.2e-03
+prev_15-29 1995+           3.8e-04
+prev_30-49 pre             9.5e-04
+prev_30-49 1995+           6.7e-04
+prev_50-64 pre             5.0e-04
+prev_50-64 1995+           8.8e-04
+prev_65+ pre               1.6e-04
+prev_65+ 1995+             1.4e-03
+targets max                4.6e-04
+
+ODE run times: set 0 quarter 7 s, set 0 eighth 9 s, set 1 quarter 7 s, set 1 eighth 9 s, set 2 quarter 6 s, set 2 eighth 9 s, set 3 quarter 6 s, set 3 eighth 9 s, set 4 quarter 6 s, set 4 eighth 9 s, set 5 quarter 6 s, set 5 eighth 9 s; total 26 s

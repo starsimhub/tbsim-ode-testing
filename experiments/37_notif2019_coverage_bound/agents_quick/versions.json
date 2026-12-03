@@ -1,0 +1,19 @@
+{
+  "track": "v4",
+  "date": "2026-12-02T08:47:01",
+  "python": "3.13.12",
+  "tbsim": {
+    "version": "0.10.3",
+    "source": "https://github.com/starsimhub/tbsim",
+    "commit": "a2ae583fe152da893d2e96c4f9c7a3bf1cd36a9d"
+  },
+  "starsim": {
+    "version": "4.0.0rc5",
+    "source": "https://github.com/starsimhub/starsim",
+    "commit": "0089ac0f14da63dcdcbebd84db86c2d4cd4f3f44"
+  },
+  "repo": {
+    "commit": "d2e485ec2bd75322864dd7455ecf685abc26ecbd",
+    "dirty": true
+  }
+}

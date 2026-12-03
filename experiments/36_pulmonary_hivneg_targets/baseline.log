@@ -1,0 +1,14 @@
+Exp 32's 400 draws at the current pins in 124 s on 4 workers; errors 0; no endemic state 0
+Median over the draws now (current pins) against the mean of exp 32's two seeds' posterior medians as run, and the share inside each target's 95% interval:
+           target  median_now  exp32_as_run_q50  old_mean  old_share_in_95  new_mean  new_share_in_95  now_vs_as_run
+       prevalence      0.0031            0.0031    0.0031           0.8800    0.0031           0.8800         1.0129
+prop_asymptomatic      0.6442            0.6458    0.6543           0.9875    0.6543           0.9875         0.9976
+      prev_to_inc      1.4232            1.4318    1.5713           0.9300    2.0951           0.1250         0.9940
+      mort_to_inc      0.1182            0.1172    0.1125           0.9525    0.1122           0.9500         1.0082
+    prev_to_notif      2.8455            2.8522    2.6597           0.9600    3.7706           0.3575         0.9977
+        inc_ratio      0.7832            0.7849    0.7897           0.9975    0.8115           0.9950         0.9978
+       mort_ratio      0.5928            0.5876    0.6579           0.9600    0.7322           0.6375         1.0090
+  prev_2040_ratio      0.6511            0.6576    0.8064           0.9025    0.8064           0.9025         0.9901
+    ProgressionY1      0.0527            0.0528    0.0523           0.9525    0.0523           0.9525         0.9972
+ ProgressionRatio      0.6520            0.6533    0.6630           0.9750    0.6630           0.9750         0.9981
+Log-likelihood, median over draws: old targets -0.53, new targets -8.21

@@ -16,6 +16,7 @@ The modelling conventions decided in this repo, written so they can be adopted i
 | 8 | [Calibrating the ODE: a standalone copy at equilibrium, with IMIS](#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-imis) | Practice in this repo (2026-11-07; with ages and demography, exp 31) |
 | 9 | [Treatment](#9-treatment) | Decided and implemented (2026-11-09; exp 23): fixed 6-month course. Death and loss to follow-up on treatment added (2026-11-23; exp 35); reparameterisation to clinical efficacy next |
 | 10 | [Demography: births, ages and the starting population](#10-demography-births-ages-and-the-starting-population) | Practice in this repo (2026-11-19; exps 28–30); tested with TB and treatment (exp 30), and across the calibrated posterior (exp 34) |
+| 11 | [Calibration targets: the disease the model represents](#11-calibration-targets-the-disease-the-model-represents) | Practice in this repo (2026-12-02; exps 36–37) |
 
 ## 1. Contact networks: homogeneous mixing by default; on a random network, calibrate on Starsim's ODE of the network
 
@@ -187,6 +188,7 @@ Sample the posterior with IMIS.
   - **The step's births** belong in the predicted end-of-step population, the force of infection's denominator.
   - **Steps that put WPP's age edges on the grid:** quarter-year, monthly, 1/52 year.
 - **Comparing runs at different steps:** use stocks on 1 January and flows over calendar years (`calendar()`), not yearly means of end-of-step values. Those shift by half a step, up to 0.4% when prevalence falls fast.
+  - **A year's flow is the rate over its steps × 1 year, not their sum.** Starsim's weekly step is 7/365 of a year, so some years (2013, 2020) hold 53 steps and the rest 52: a sum is up to 1.6% off (exp 37). Monthly steps, and fastode_age's grids above, tile years exactly. `calendar()` and `fastode_age.targets()` take the rate.
 - **Check identifiability:** compare each marginal with its prior. With few targets, many parameters stay near their priors (exp 20: `beta` and π constrained; φ and the non-infectious cascade not).
 
 ## 9. Treatment
@@ -271,3 +273,28 @@ Sample the posterior with IMIS.
 **Upstream:** [proposal 06](proposals/06_pregnancy/proposal.md)'s changes (the fertility age, the start's share pregnant, the compartmental solver's sex split and births' sex, losses at the mother's death, the warning, 64-bit ages) are in starsim `0089ac0f` (PR #1625). [Proposal 07](proposals/07_starting_states/proposal.md) (draft) asks for drawn starting counts and for shares read per agent to be drawn from all states at once; until then, keep `tbode4.use_drawn_start()` and the single-year table.
 
 **Evidence:** [exp 28](experiments/28_age_demography/SUMMARY.md) (the gap, and single years against 5-year groups); [exp 29](experiments/29_pregnancy_timing/SUMMARY.md) (its parts, and workarounds at earlier pins); [exp 30](experiments/30_tb_corrected_demography/SUMMARY.md) (with TB and treatment, the ODE's widths with TB, and the starting states); [exp 33](experiments/33_starsim_rc5_demography/SUMMARY.md) (Starsim's defaults without workarounds, demography alone and with TB); [exp 34](experiments/34_calibrated_demography_agents/SUMMARY.md) (agents across the calibrated posterior).
+
+## 11. Calibration targets: the disease the model represents
+
+**What:** the model's active TB is infectious pulmonary TB in people without HIV, with no extrapulmonary TB and no HIV. So restrict every target from WHO's estimates to that disease (India; WHO's files of 2026-03-26; rates per 100,000 of the whole population):
+
+| Target | Definition |
+|---|---|
+| Prevalence, 15+, 2020 | National survey (2019–2021), pulmonary TB confirmed by sputum: 310.3 per 100,000 aged 15+. Binomial |
+| Prev_to_Notif | That prevalence ÷ pulmonary notifications, new and relapse, bacteriologically confirmed or clinically diagnosed, in **2019** (121.1): 2.56 years. Model: 15+ prevalence on 1 January 2020 ÷ (treatment starts at all ages over calendar 2019 × (1 + `over_detection`)) |
+| Prev_to_Inc | That prevalence ÷ (WHO's incidence, every form, × p), 2020: 2.10 years. HIV-positive TB stays in the incidence |
+| Mort_to_Inc | HIV-negative TB deaths ÷ HIV-negative incidence, 2024: 0.112 |
+| Inc_Ratio, Mort_Ratio | HIV-negative incidence and TB deaths, 2024 ÷ 2015: 0.811 and 0.732 |
+
+- **p = 0.750,** the pulmonary share of new and relapse notifications, 2021–2024 mean. It scales levels and cancels in the ratios of incidence and deaths, so it assumes WHO's incidence trend holds for pulmonary TB, and that extrapulmonary TB is as fatal as pulmonary.
+- **Ages:** a 15+ numerator over an all-ages denominator per person of the whole population, the same in the data and the model.
+- **The notification year is 2019,** the survey's first year and the last before COVID's disruption (2020: 82.3 per 100,000). The model has no disruption, so matching 2020 forces coverage low in every year.
+- **`over_detection`** (reported notifications ÷ true treatment starts − 1) has prior U(0, 0.5). If a share f of clinically diagnosed pulmonary cases were false positives, over-detection would be x·f/(1 − x·f), where x is the clinically diagnosed share of pulmonary notifications (0.46 in 2020). The bound then corresponds to f ≈ 0.73.
+- **2024 treatment coverage** has prior U(0.30, 0.95); at 0.50 it bound the posterior.
+- **The other targets** (share asymptomatic, prevalence 2040 ÷ 2020, the progression targets of convention 4) are unchanged from exp 24.
+
+**Pitfall:** the model's treatment starts include restarts after a failed course, which WHO's new-and-relapse notifications leave out.
+
+**Open:** mortality falls too fast over 2015–2024 (posterior 0.61–0.63 against 0.73), and the model's notifications fall while the data's rise.
+
+**Evidence:** [exp 36](experiments/36_pulmonary_hivneg_targets/SUMMARY.md) (pulmonary, HIV-negative targets); [exp 37](experiments/37_notif2019_coverage_bound/SUMMARY.md) (2019 notifications, the coverage prior, agents at the posterior).

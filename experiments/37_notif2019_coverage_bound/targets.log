@@ -1,0 +1,10 @@
+Pulmonary notifications (new and relapse) per 100,000, 2017–2022: 2017 100.7, 2018 110.7, 2019 121.1, 2020 82.3, 2021 104.9, 2022 118.9
+Prev_to_Notif = 310.296 ÷ 121.12 (2019) = 2.5619 years
+Targets (here against exp 36's):
+                  new   exp36
+target                       
+prev_to_notif  2.5619  3.7706
+prev_to_inc    2.0951  2.0951
+mort_to_inc    0.1122  0.1122
+inc_ratio      0.8115  0.8115
+mort_ratio     0.7322  0.7322

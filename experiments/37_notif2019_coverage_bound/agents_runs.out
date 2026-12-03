@@ -1,0 +1,4 @@
+24 ODE runs (47 s); run times month quarter 6 s, month eighth 9 s, week quarter 29 s, week eighth 45 s
+120 agent runs on 120 workers
+120 agent runs done (744 s); week 681 s each; groups sum to alive within 0.0e+00
+EXIT 0
