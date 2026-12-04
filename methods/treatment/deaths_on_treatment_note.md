@@ -2,7 +2,7 @@
 
 ## The rule and the structure
 
-In the treatment model ([treatment_parameters_v9.docx](treatment_parameters_v9.docx)), a course of 6 months is drawn at its start onto one of two tracks:
+In the treatment model ([treatment_parameters_v10.docx](treatment_parameters_v10.docx)), a course of 6 months is drawn at its start onto one of two tracks:
 
 - **The cure track** holds a share c (the cure-track share: those durably cured if they complete, c = α × e on the daily regimen). TB deaths happen only in the first 2 months, at a hazard μ_0.
 - **The fail track** holds the rest (1 − c). TB deaths happen throughout, at μ_0 + μ_f in months 0–2 and μ_f after.

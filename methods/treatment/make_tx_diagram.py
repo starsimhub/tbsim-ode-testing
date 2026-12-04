@@ -13,6 +13,7 @@ ax.axis('off')
 
 colours = dict(state='#DCE6F2', cure='#E2EFDA', fail='#F8E0DC', lost='#FFF2CC', sink='#E7E6E6', node='#FFFFFF')
 who = '#7F7F7F'
+target = '#7F7F7F' # Proposed new targets, in the same grey
 
 def box(x, y, text, kind='state', w=1.9, h=0.8, ls='-', size=10.5):
     ax.add_patch(FancyBboxPatch((x - w/2, y - h/2), w, h, boxstyle='round,pad=0.04,rounding_size=0.12', fc=colours[kind], ec='#404040', lw=1.3, ls=ls))
@@ -30,15 +31,16 @@ def arrow(p, q, label=None, lx=0, ly=0.18, size=9.5, rad=0.0, colour='#262626', 
         ax.text((p[0] + q[0])/2 + lx, (p[1] + q[1])/2 + ly, label, ha=ha, va='center', fontsize=size, color=colour,
                 bbox=dict(fc='white', ec='none', pad=0.5, alpha=0.85))
 
-def tag(x, y, text, ha='center'):
-    """ How WHO's outcome data record this exit """
-    ax.text(x, y, text, ha=ha, va='center', fontsize=8.5, color=who, style='italic')
+def tag(x, y, text, ha='center', colour=who):
+    """ How WHO's outcome data record this exit, or a proposed target """
+    ax.text(x, y, text, ha=ha, va='center', fontsize=8.5, color=colour, style='italic')
 
 # Starting treatment and the draw of a track
 sym = box(1.15, 5.0, 'Symptomatic\nTB', h=1.0)
 start = box(3.25, 5.0, 'Starts\ntreatment', kind='node', w=1.35, h=0.9, size=10)
 arrow(edge(sym, 'r'), edge(start, 'l'), 'cov(t): rate\n−ln(1 − cov)', ly=0.85, size=8.5)
 tag(1.15, 3.95, 'notified (× (1 + over_detection)\nin reported notifications)')
+tag(1.15, 3.3, 'proposed target: share\npreviously treated', colour=target)
 
 # The two tracks, each 3 phases of w = 2 months (T = 6 months)
 xs = [5.6, 7.85, 10.1]
@@ -60,17 +62,17 @@ for i, b in enumerate(cure):
     arrow(edge(b, 't'), (b['x'], dcure['y'] - dcure['h']/2), 'μ_0 + b' if i == 0 else 'b', ly=0)
 for i, b in enumerate(fail):
     arrow(edge(b, 'b'), (b['x'], dfail['y'] + dfail['h']/2), 'μ_0 + μ_f(t) + b' if i == 0 else 'μ_f(t) + b', ly=0)
-tag(11.5, 9.55, 'WHO: died, d(t)', ha='left')
-tag(11.5, 0.45, 'WHO: died, d(t)', ha='left')
+tag(11.5, 9.55, 'WHO: died', ha='left')
+tag(11.5, 0.45, 'WHO: died', ha='left')
 
 # Loss to follow-up
-lcure = box(7.85, 5.75, 'Lost to follow-up in phase k\n(fraction completed f_k = 1/6, 1/2, 5/6)', kind='lost', w=4.4, h=0.75, size=9.5)
+lcure = box(7.85, 5.75, 'Lost to follow-up in phase k\n(cure depends on the phase)', kind='lost', w=4.4, h=0.75, size=9.5)
 lfail = box(7.85, 4.15, 'Lost to follow-up', kind='lost', w=4.4, h=0.6, size=9.5)
 for b in cure:
     arrow(edge(b, 'b'), (b['x'], lcure['y'] + lcure['h']/2), 'h(t)', ly=0)
 for b in fail:
     arrow(edge(b, 't'), (b['x'], lfail['y'] - lfail['h']/2), 'h(t)', ly=0)
-tag(5.4, 5.0, 'WHO: lost, ℓ(t)', ha='left')
+tag(5.4, 5.0, 'WHO: lost', ha='left')
 
 # End of the course
 ccomp = box(12.3, 7.4, 'Completes\n(cure track)', kind='cure', w=1.6)
@@ -84,12 +86,13 @@ treated = box(15.2, 8.75, 'Treated\n(previously treated)', w=1.8)
 relapsing = box(15.2, 6.4, 'Relapsing', w=1.8)
 sym2 = box(15.2, 4.4, 'Symptomatic TB\n(starting state)', w=1.8, h=1.0, ls='--')
 arrow(edge(ccomp, 't'), edge(treated, 'l'), 'durably cured', lx=-0.3, ly=0.3, rad=-0.15, size=9)
-arrow(edge(relapsing, 'b'), edge(sym2, 't'), 'rate 1 / dur_relapse_tx\n(mean 1.5 years)', ly=0.1, size=9)
+tag(15.2, 7.25, 'proposed target: relapse by 12 months')
+tag(15.2, 3.55, 'proposed target: share previously\ntreated, of prevalent TB')
+arrow(edge(relapsing, 'b'), edge(sym2, 't'), 'rate ln 2 / half-life\n(half-life 2.5–4.5 months)', ly=0.1, size=9)
 
 # Losses: cured (cure track, share q_k) or back to symptomatic TB, retreated at the coverage rate
-arrow(edge(lcure, 'r', dy=0.2), edge(ccomp, 'l', dy=-0.3), 'cured: q_k = q(f_k)', lx=0.25, ly=-0.12, size=9, ha='left')
-tag(11.1, 6.12, '(WHO: lost)', ha='left')
-arrow(edge(lcure, 'r', dy=-0.2), edge(sym2, 'l', dy=0.3), 'not cured: 1 − q_k', lx=-0.9, ly=-0.25, size=9)
+arrow(edge(lcure, 'r', dy=0.2), edge(ccomp, 'l', dy=-0.3), 'cured', lx=0.25, ly=-0.12, size=9, ha='left')
+arrow(edge(lcure, 'r', dy=-0.2), edge(sym2, 'l', dy=0.3), 'not cured', lx=-0.9, ly=-0.25, size=9)
 arrow(edge(lfail, 'r'), edge(sym2, 'l', dy=0.0))
 
 # The fail track's completers: relapse (σ), or fail, recorded as failure (1 − κ) or as success (κ)
@@ -100,7 +103,7 @@ arrow((2.95, 3.6), (2.95, start['y'] - start['h']/2))
 ax.text(12.45, 1.4, 'fails, recorded as failed:\n(1 − σ)(1 − κ), restarts at once', ha='left', va='center', fontsize=9)
 ax.plot([13.1, 17.0, 17.0], [2.3, 2.3, 6.4], color='#262626', lw=1.2)
 arrow((17.0, 6.4), edge(relapsing, 'r'))
-ax.text(16.9, 3.3, 'relapses: σ', fontsize=9.5, va='center', ha='right')
+ax.text(16.9, 2.75, 'relapses: σ', fontsize=9.5, va='center', ha='right')
 tag(12.45, 1.95, 'WHO: success, except recorded failures', ha='left')
 
 reinf = (15.2, 10.15)
@@ -109,11 +112,11 @@ ax.text(15.2, 10.3, 'Reinfection at π × force of infection → latent infectio
 
 # Key
 key = ['c: cure-track share, durably cured if they complete: c = α × e in every year (the daily regimen; the 2017 switch is not modelled).',
-       'Completers: durably cured c, relapse (1 − c) σ, fail (1 − c)(1 − σ).  h(t) solved from ℓ(t); μ_f(t) from d(t), given μ_0 and the rest.',
+       'Completers: durably cured c, relapse (1 − c) σ, fail (1 − c)(1 − σ).  h(t) solved from WHO\'s lost share, μ_f(t) from its died share, κ from η.',
        'No TB death hazard on treatment above sym_dead: μ_0 ≤ sym_dead, μ_0 + μ_f ≤ sym_dead. Cure track: no TB death after month 2.',
        'b: background death (WPP, by age and sex). On treatment: natural history paused; no transmission; no reinfection (nor while relapsing).',
        'Back to symptomatic TB (dashed box, the same state as on the left): treatment starts again at the coverage rate. Recorded failures start a new course at once.',
-       'Grey italics: how WHO\'s outcome data record each exit. A relapse is a new episode (counted in incidence); a failure is not.']
+       'Grey italics: how WHO\'s outcome data record each exit, and the proposed new targets. A relapse is a new episode (counted in incidence); a failure is not.']
 ax.text(0.1, -0.95, '\n'.join(key), ha='left', va='center', fontsize=9.5, linespacing=1.55)
 ax.set_title('Treatment: transitions and outcomes from the start of a course (draft)', fontsize=13, loc='left', color='#1F3A5F')
 

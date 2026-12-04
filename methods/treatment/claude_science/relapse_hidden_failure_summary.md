@@ -1,18 +1,23 @@
-# Relapse and hidden treatment failure after TB treatment in India: evidence summary for model priors
+# Relapse and hidden treatment failure after TB treatment in India: evidence summary for model priors and calibration
 
 *December 2026. Scope: HIV-negative adults, drug-susceptible pulmonary TB, patients recorded as treatment successes under programme conditions. Per-study counts and definitions are in [recurrence_timing_extraction.csv]({{artifact:6e031b4f-56e7-4faa-8f04-3490bdcf7f50}}); WHO-recorded failure by year is in [india_who_recorded_failure_adjustment.csv]({{artifact:24bc8c78-d0a6-4f72-9854-f53af776331b}}).*
 
-## Structure and suggested priors
+## Structure, priors and calibration target
 
 Hidden failures are modelled explicitly, separate from relapse. The hidden-failure share is an adjustment for fitting to WHO outcome data: true cures = reported successes × (1 − hidden share). True failure arises in the model from regimen efficacy, adherence and competing risks. The best relapse cohorts required a negative culture at the end of treatment, so they exclude hidden failures by design.
 
 | Parameter | Definition | Prior range (uniform) |
 |---|---|---|
 | Hidden failure | Share of WHO-reported treatment successes who are still culture-positive when treatment ends; these return directly to untreated disease | 0–10% |
-| Eventual relapse | Share of true (culture-negative) cures who ever relapse, excluding reinfection | 3–15% |
 | Relapse timing | Half-life of time from end of treatment to relapse, among those who relapse | 2.5–4.5 months |
 
-All priors are uniform over the stated range. The ranges are judgement-based and informed by the sources below; they are not pooled estimates.
+All priors are uniform over the stated range.
+
+| Calibration target | Definition | Likelihood |
+|---|---|---|
+| Relapse by 12 months | Share of true (culture-negative) cures who relapse within 12 months of ending treatment, excluding reinfection and hidden failures | Beta(6, 78): mode 6.1%, median 6.8%, interquartile range 5.1–8.8%, central 95% interval 2.7–13.5% |
+
+The ranges and the target are judgement-based and informed by the sources below; they are not pooled estimates.
 
 ## 1. Share of reported successes that are hidden failures
 
@@ -55,7 +60,7 @@ No Indian study measures this share directly. Each source measures total bacteri
 
 ## 3. Relapse after 12 months and the eventual total
 
-The model needs the eventual share who relapse; 12 months is only where most data sit.
+The calibration target is at 12 months. Evidence on later relapse shows how much relapse the model should add after that.
 
 | Source | Follow-up | Relapses after month 12, relative to the first 12 months |
 |---|---|---|
@@ -71,14 +76,14 @@ The model needs the eventual share who relapse; 12 months is only where most dat
 - Marx is the only source beyond 2 years and the only genotyped one. It overstates the tail for this purpose: detection was passive, and the setting had high HIV prevalence.
 - **Multiplier from 12-month to eventual relapse:** about 1.2 (range 1.1–1.5).
 
-### How the eventual-relapse range (3–15%) is derived
+### How the 12-month relapse target is derived
 
 1. **Observed 12-month relapse after true cure (section 2):** 3.0–13.1% in Indian cohorts and trial arms, mostly under thrice-weekly dosing, and 2.4% in trials of daily dosing.
-2. **Lower bound for 12-month relapse, 2.5%:** the trial figure for daily dosing, which is a floor for programme conditions.
-3. **Upper bound for 12-month relapse, 10%:** this allows for no benefit of daily over thrice-weekly dosing under programme conditions. The highest estimate (13.1%) is discounted because it counted single positive cultures.
-4. **Centre near 5%:** dividing the thrice-weekly estimates (4–13%) by the trial rate ratio of about 1.9 gives roughly 2–7%.
-5. **Scaling to eventual relapse (section 3):** relapses after month 12 add 9–25% in cohorts with active follow-up, and more in the one long-term cohort. The multiplier from 12-month to eventual relapse is therefore 1.1–1.5.
-6. **Result:** the lower bound is 2.5% × 1.1 = 2.75%, rounded to 3%. The upper bound is 10% × 1.5 = 15%.
+2. **Evidence range for 12-month relapse, 2.5–10%, centred near 5%.** The lower bound is the trial figure for daily dosing, a floor for programme conditions. The upper bound allows for no benefit of daily over thrice-weekly dosing under programme conditions. Dividing the thrice-weekly estimates (4–13%) by the trial rate ratio of about 1.9 gives roughly 2–7%.
+3. **Allowance for later relapse (section 3):** relapses after month 12 add 9–25% in cohorts with active follow-up, and more in the one long-term cohort. With a multiplier of 1.1–1.5, eventual relapse is 3–15%.
+4. **Conversion to the model's 12-month output (section 4):** with exponential timing and a half-life of 2.5–4.5 months, 84–96% of eventual relapse falls within 12 months (91% at 3.5 months). Applying 0.91 to 3–15% gives 2.7–13.6%.
+5. **Likelihood:** Beta(6, 78), whose central 95% interval is 2.7–13.5%. The likelihood is proportional to p^5 × (1 − p)^77, the same shape as a binomial with 5 relapses among 82 true cures.
+6. **Breadth:** the target is deliberately wider than the evidence range in step 2. Its upper end sits just above the highest Indian programme estimate (13.1%).
 
 ## 4. Timing of relapse in the first 12 months (hidden failures excluded)
 

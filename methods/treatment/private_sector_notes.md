@@ -1,6 +1,6 @@
 # Private-sector treatment: notes for a later experiment
 
-The treatment recalibration ([treatment_parameters_v9.docx](treatment_parameters_v9.docx)) leaves private-sector treatment out: every course in the model is notified and follows the outcomes in that document. These notes keep the thinking so far for an experiment that adds unnotified private treatment. Symbols are those of the treatment parameters document (c the cure-track share, μ_f the fail track's death hazard, over_detection, cov(t) coverage).
+The treatment recalibration ([treatment_parameters_v10.docx](treatment_parameters_v10.docx)) leaves private-sector treatment out: every course in the model is notified and follows the outcomes in that document. These notes keep the thinking so far for an experiment that adds unnotified private treatment. Symbols are those of the treatment parameters document (c the cure-track share, μ_f the fail track's death hazard, over_detection, cov(t) coverage).
 
 ## Structure
 
