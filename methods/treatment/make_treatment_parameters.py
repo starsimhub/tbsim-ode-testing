@@ -10,8 +10,8 @@ from docx.shared import Inches, Pt, RGBColor
 out = sys.argv[1]
 fig_qf = sys.argv[2]
 fig_diagram = sys.argv[3]
-version = 'v10'
-prev = 'v9'
+version = 'v12'
+prev = 'v11'
 na = '—'
 body = 9.5 # Usable page width, inches
 
@@ -170,34 +170,32 @@ targets.append(('C. Unchanged', None, [
      'Progression (ProgressionY1, ProgressionRatio) is computed exactly from the ODE (tbode4.progression_targets), as in exp 32; it doesn\'t involve treatment.',
      'Your choice on v6: as currently done.'],
 ]))
-targets.append(('D. Proposed targets: previous treatment', 'both need the model to track who has been treated before (decision 6). Retreatment outcomes need the same split (retreatment_notes.md).', [
-    ['Previously treated share of notifications', 'Share of notified cases with a previous course of TB treatment.', 'Suggested: 2019', '13.1% (2019). Other years: 18.3% (2015), 15.0% (2018), 14.1% (2020), 10.1% (2023), 8.4% (2024)',
-     'WHO notifications file (downloaded 3 December 2026): relapses (ret_rel, or from 2013 ret_rel_labconf + ret_rel_clindx + ret_rel_ep) plus other previously treated (ret_nrel: after failure, after loss to follow-up, unknown history), ÷ (c_newinc + ret_nrel)', 'Likelihood (form to set)',
-     ['Model counterpart: treatment starts by people with a previous course ÷ all starts (recorded failures restarting at once included).',
+targets.append(('D. Targets for previous treatment', 'both need the model to track who has been treated before (decision 6). Retreatment outcomes need the same split (retreatment_notes.md).', [
+    ['Previously treated share of notifications', 'Share of notified pulmonary cases with a previous course of TB treatment.', '2019', '15.5% (2019, pulmonary; range 13.6–16.1% by the form of ret_nrel). All forms: 13.1%. Pulmonary in other years: 17.7% (2018), 18.1% (2020), 15.0% (2021), 12.5% (2023), 10.4% (2024)',
+     'WHO notifications file (2026-03-26 release; ../data): pulmonary relapses plus ret_nrel scaled to pulmonary, ÷ pulmonary new and relapse cases plus the same scaled ret_nrel (formula in "Previously treated share of notifications", below)', 'Likelihood: the Beta(84, 460) density at the model\'s value (mean 15.5%, CV 0.10; 95% interval 12.6–18.7%)',
+     ['Model counterpart: treatment starts by people with a previous course ÷ all starts (recorded failures restarting at once included), over calendar 2019.',
       'Constrains relapse and the return of hidden failures and people lost to follow-up, which the other targets barely inform; helps separate α, σ and η.',
-      'Use the total previously treated share, not relapses alone: relapses fell from 14.1% of notifications (2015) to 5.8% (2018) while other previously treated more than doubled (4.2% to 9.2%), which looks like a change in classification.',
-      '2019 suggested: the year of Prev_to_Notif\'s notifications (exp 37), before COVID. The series jumps between years (21.9% in 2016, 11.9% in 2017), so a single year carries reporting noise; a mean over 2021–2024 (10.3%) is the alternative, but the share is still falling then.',
-      'Before 2013, other previously treated weren\'t reported (ret_nrel blank), so earlier years aren\'t comparable.',
-      'Caveats: "unknown history" is counted as previously treated; WHO doesn\'t split ret_nrel by form, so the share can\'t be restricted to pulmonary TB as Prev_to_Notif is; the share falls from 18% to 8% over 2015–2024, so its year matters.'],
-     todo('Your request on v9: add it. To choose: the year (suggested 2019) and the likelihood\'s form.')],
-    ['Previously treated share of prevalent TB', 'Share of people with TB in the national prevalence survey who report previous TB treatment.', '2019–2021 (survey)', '27.1% crude (381 of 1,402 cases, ages 15+), including people on treatment; survey-weighted value to check',
-     'India\'s national TB prevalence survey, 2019–2021; Giridharan et al. 2023 (PLoS One, doi:10.1371/journal.pone.0294254)', 'Likelihood: Binomial (survey counts)',
-     ['Model counterpart: prevalent TB (15+, asymptomatic and symptomatic) among people with a previous course ÷ all prevalent TB, 1 January 2020.',
+      'WHO\'s categories: c_newinc = new + relapse cases; cases with unknown treatment history are counted as new (in new_labconf, new_clindx, new_ep). Relapse (ret_rel_*) = a recurrence (relapse or reinfection) after a course recorded as cured or completed. ret_nrel = all other previously treated: after failure, after loss to follow-up, and previous outcome unknown or undocumented. It is outside c_newinc and isn\'t split by form.',
+      'In 2019 ret_nrel was 10.1% of c_newinc + ret_nrel (all forms), or 12.0% of the pulmonary total here; relapses were 3.5%. Relapses alone aren\'t usable: they fell from 17.8% of pulmonary new + relapse (2015) to 4.0% (2019) while ret_nrel tripled, which looks like a change in classification.',
+      'Pulmonary only, as Prev_to_Notif and the model: extrapulmonary TB is 22.8% of new cases but 5.4% of relapses (2019), so the all-forms share understates the pulmonary one. ret_nrel\'s form is unknown; scaled by the relapses\' EP share (5.4%): 15.5%; if all pulmonary: 16.1%; if EP as often as among new cases (22.8%): 13.6%.',
+      '2019: the year of Prev_to_Notif\'s notifications (exp 37), before COVID. The series jumps between years (25.6% in 2016, 13.9% in 2017) and falls after 2020, so a single year carries reporting noise, which the likelihood\'s width allows for.',
+      'Unknown history is counted as new by WHO but would be previously treated in the model if it was: a small understatement in the data, not quantifiable from the file.'],
+     'Your choices on v10 and v11: 2019; pulmonary with ret_nrel scaled by the relapses\' EP share, and Beta(84, 460) (decision 7).'],
+    ['Previously treated share of prevalent TB', 'Share of survey TB cases not on treatment who report previous TB treatment.', '2019–2021 (survey)', '26.5% crude: 229 of the 863 cases not on treatment (ages 15+; binomial 95% interval 23.7–29.6%)',
+     'India\'s national TB prevalence survey, 2019–2021, report (ICMR-NIRT 2022), section 5.22 and Figure 30. Giridharan et al. 2023 (PLoS One, doi:10.1371/journal.pone.0294254) analyses the same survey with a different case definition (below)', 'Likelihood: Binomial with a design effect of 2 (effectively 114.5 of 431.5; 95% interval 22.5–30.8%)',
+     ['Model counterpart: prevalent TB (15+, asymptomatic and symptomatic) among people with a previous course ÷ all prevalent TB, 1 January 2020. People on treatment are outside both.',
       'Complements the notifications share: it counts people not yet treated again, so it informs relapse and the return to TB after failure or loss to follow-up without depending on who is notified.',
-      'Survey definitions: "past TB" = reported treatment for TB in the past (7,056 of 322,480 screened); "recurrent TB" = microbiologically confirmed in the survey and/or on TB treatment at the time, among past TB.',
-      'Definitions to match: the 381 include 151 on treatment when surveyed, and the model\'s prevalence excludes people on treatment. Matched form: survey-diagnosed recurrent TB not on treatment ÷ all survey-diagnosed TB not on treatment. The paper doesn\'t give that denominator, and its counts don\'t add up (160 + 70 + 151 = 381, but 191 "not on any treatment"): both to check in the survey report.',
-      'Crude, not weighted for the survey design. Self-reported history may miss short or private-sector courses.'],
-     todo('Your request on v9: add it. To check: the survey report\'s split of cases by treatment status, and a survey-weighted share.')],
+      'Survey cases: the 981 microbiologically confirmed pulmonary TB cases (crude 304, weighted 316 per 100,000, 15+). 118 (12%) were already on treatment and still bacteriologically positive; of the 863 not on treatment, 634 were new and 229 had a past course. Everyone reporting past or current treatment was tested, whatever their symptoms or X-ray.',
+      'Past treatment is self-reported ("history of anti-TB treatment (previous/current)"). Among the 863 not on treatment, a past course can only be an earlier one, so the current-course ambiguity doesn\'t arise.',
+      'Not used: Giridharan et al.\'s 27.1% (381 of 1,402). Their "recurrent TB" counts people with a past course who were confirmed in the survey and/or on treatment, so it includes 151 on treatment whether or not they were positive, and their 1,402 isn\'t the survey\'s 981 confirmed cases. Their own counts don\'t reconcile (160 + 70 + 151 = 381, but 191 "not on any treatment").',
+      'Crude, not weighted for the survey design: the report gives no weighted share. Self-reported history may miss short or private-sector courses.'],
+     'Your choice on v11: 229 of 863, the cases not on treatment, as the prevalence target excludes them (decision 8).'],
 ]))
 
 changes = [
-    'κ\'s prior is replaced by one on the hidden failure share η (U(0, 0.1), your prior), from which κ is solved in each draw.',
-    'The relapse target is relapse by 12 months among true cures, Beta(6, 78) (your target), with hidden failures and reinfection excluded.',
-    'dur_relapse_tx is calibrated, with a half-life of 2.5–4.5 months (your reopening), not fixed at 1.5 years.',
-    'q(f) follows the revised Ryckman et al. 2024 curve, with slope ψ ~ Normal(2.5, 0.3), applied as its average over each phase.',
-    'Two proposed targets: the previously treated share of notifications (values checked against WHO\'s current file) and of prevalent TB (from the survey paper; targets, section D).',
-    'Decisions 2–6 recorded from your comments on v10, with the rationale you asked for on 3 and 4.',
-    'Diagram: relapse timing updated; the proposed targets added in grey; the cure-after-loss labels simplified.',
+    'Decisions 7–9 recorded from your answers on v11: section D\'s two targets and Prev_to_Notif\'s notifications.',
+    'The formula for the previously treated share of notifications, in WHO\'s variable names (new section, after the outcome equations).',
+    'Diagram: the targets are labelled as targets, no longer as proposed.',
 ]
 
 decisions = [
@@ -233,6 +231,25 @@ decisions = [
       '(b) Flag only people returning to TB straight from treatment: relapses, hidden and recorded failures, and losses not cured. Misses people treated, reinfected and progressing again.'],
      ['(a), if the targets are added: (b) undercounts by an unknown share. Check its cost in fastode_age first.'],
      'Your choice on v10: (a). Cost in fastode_age: about +35% per draw (1.1 s to about 1.5 s), estimated from the matrix operations\' timings, not a full run. (b) would save only the 4 latent and cleared copies. In tbsim v4 it would be a stratification (ss.Strat), with move= on starting treatment, read by agents as a level each agent holds and by Starsim\'s ODE as groups of compartments.'],
+    ['7', 'Previously treated share of notifications: definition and likelihood',
+     ['Definition: (a) pulmonary only, ret_nrel scaled by the relapses\' EP share: 15.5% (13.6–16.1% by ret_nrel\'s form). (b) All forms (c_newinc + ret_nrel): 13.1%.',
+      'Likelihood, as for notifications: tb_LAI_TPT gives notifications a fixed relative error, CV = 1/19.6 = 0.051 (a 95% interval of ±10%), not a sampling one, since counts of millions would imply almost none; exps 24–37 carry it into Prev_to_Notif\'s log-Normal σ (0.125, combined with the prevalence survey\'s). The same here, as a Beta with that mean and CV:',
+      '(i) CV 0.051, as notifications: Beta(324, 1769), 95% interval 14.0–17.1%.',
+      '(ii) CV 0.10: Beta(84, 460), 12.6–18.7%.'],
+     ['(a) with (ii). The form of ret_nrel alone spans 13.6–16.1%, and the share moves 2–3 points between adjacent years (17.7%, 15.5%, 18.1%, 15.0% over 2018–2021), so a ±10% interval would be tighter than the data\'s own noise. A Beta, not a log-Normal, since it is a share.'],
+     'Your choice on v11: (a) with (ii). Formula in "Previously treated share of notifications", below.'],
+    ['8', 'Previously treated share of prevalent TB: which form',
+     ['(a) Cases not on treatment: 229 of 863 (26.5%) against the model\'s prevalence, which excludes people on treatment. Exactly matched.',
+      '(b) All cases, on treatment included: (229 + those of the 118 on treatment with a past course) ÷ 981. The report doesn\'t split the 118 by history, and the model would need the share of people on treatment still bacteriologically positive, by course number (12% of cases at the survey; it depends on time on treatment and on failure).',
+      '(c) Giridharan et al.\'s 381 of 1,402 (27.1%): its case definition differs from the survey\'s and its counts don\'t reconcile.',
+      'Likelihood for (a): Binomial(863, model share), 95% interval 23.7–29.6%; or with a design effect of 2 for the cluster sampling (effectively 114.5 of 431.5), 22.5–30.8%. The report gives no weighted share or design effect for it; the prevalence target is Binomial without one.'],
+     ['(a), Binomial with a design effect of 2: cases cluster within the survey\'s clusters, and self-reported history adds error that the crude count doesn\'t show. (b) needs a model of positivity on treatment that nothing else here constrains.'],
+     'Your choice on v11: (a), Binomial with a design effect of 2.'],
+    ['9', 'Prev_to_Notif\'s notifications and ret_nrel (found in checking section D)',
+     ['Prev_to_Notif: its notifications are pulmonary new + relapse cases, so they leave out ret_nrel, but the model\'s counterpart counts all treatment starts, restarts after failure or loss included. ret_nrel (pulmonary-scaled) adds 13.6% to 2019\'s notifications. (a) Add it to the data: Prev_to_Notif 2.56 → 2.25 years. (b) Count only starts WHO would record as new or relapse in the model (needs decision 6\'s tracking, and WHO\'s recording of outcomes, which is noisy). (c) Leave it: over_detection absorbs the level, biased by about 14%.',
+      'Prevalence needs no change: the target (310.3 per 100,000, 15+) already excludes the 118 cases on treatment. tb_LAI_TPT builds it from the 863 cases not on treatment ÷ 313,112 participants screened by both methods (utils.make_components_full), inflated for the cases the survey misses.'],
+     ['(a): a simple change on the data side that makes the target match what the model counts. It shortens Prev_to_Notif by 12%, so recalibrate rather than carry over exp 37\'s posterior.'],
+     'Your choice on v11: (a). For the treatment recalibration (README, Plan).'],
 ]
 
 # Document
@@ -385,6 +402,14 @@ equation('κ = η (1 − d − ℓ − F) ÷ ((1 − η) F)')
 para('Since d and ℓ are matched exactly, the failure target and η together give F ≈ recorded failure + η × success: all failures among completers. The relapse target, relapse within 12 months among true cures, then gives the relapses:')
 equation('relapse_12 = σ (1 − c) S_fail,M+1 × (1 − 2^(−12 / half-life)) ÷ (c S_cure,M+1 + σ (1 − c) S_fail,M+1)')
 para('Together they pin 1 − c (relapses plus failures, so α) and σ (the relapse share), given η. Background deaths in the 12 months after treatment are left out of relapse_12 (under 1%).')
+
+doc.add_heading('Previously treated share of notifications', level=1)
+para('In WHO\'s variable names (India, one year). WHO doesn\'t split other previously treated cases (ret_nrel: after failure, after loss to follow-up, previous outcome unknown) by form, so they are scaled to pulmonary by the extrapulmonary share of relapses, e:')
+equation('e = ret_rel_ep ÷ (ret_rel_labconf + ret_rel_clindx + ret_rel_ep)')
+equation('ret_nrel_pulm = ret_nrel × (1 − e)')
+equation('share = (ret_rel_labconf + ret_rel_clindx + ret_nrel_pulm) ÷ (new_labconf + new_clindx + ret_rel_labconf + ret_rel_clindx + ret_nrel_pulm)')
+para('In 2019: e = 3,862 ÷ 71,540 = 0.054; ret_nrel_pulm = 242,492 × 0.946 = 229,402; share = 297,080 ÷ 1,911,812 = 15.5%. '
+     'The denominator is Prev_to_Notif\'s pulmonary notifications (new_labconf + new_clindx + ret_rel_labconf + ret_rel_clindx) plus ret_nrel_pulm, which is also Prev_to_Notif\'s denominator under decision 9: 1,911,812 in 2019, 13.6% above the 1,682,410 new and relapse cases alone.')
 
 doc.add_heading('Partial benefit after loss to follow-up', level=1)
 doc.add_picture(fig_qf, width=Inches(6.5))
