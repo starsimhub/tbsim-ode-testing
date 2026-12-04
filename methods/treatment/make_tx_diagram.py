@@ -13,7 +13,7 @@ ax.axis('off')
 
 colours = dict(state='#DCE6F2', cure='#E2EFDA', fail='#F8E0DC', lost='#FFF2CC', sink='#E7E6E6', node='#FFFFFF')
 who = '#7F7F7F'
-target = '#7F7F7F' # Proposed new targets, in the same grey
+target = '#7F7F7F' # Calibration targets that treatment informs, in the same grey
 
 def box(x, y, text, kind='state', w=1.9, h=0.8, ls='-', size=10.5):
     ax.add_patch(FancyBboxPatch((x - w/2, y - h/2), w, h, boxstyle='round,pad=0.04,rounding_size=0.12', fc=colours[kind], ec='#404040', lw=1.3, ls=ls))
@@ -32,7 +32,7 @@ def arrow(p, q, label=None, lx=0, ly=0.18, size=9.5, rad=0.0, colour='#262626', 
                 bbox=dict(fc='white', ec='none', pad=0.5, alpha=0.85))
 
 def tag(x, y, text, ha='center', colour=who):
-    """ How WHO's outcome data record this exit, or a proposed target """
+    """ How WHO's outcome data record this exit, or a calibration target """
     ax.text(x, y, text, ha=ha, va='center', fontsize=8.5, color=colour, style='italic')
 
 # Starting treatment and the draw of a track
@@ -40,7 +40,7 @@ sym = box(1.15, 5.0, 'Symptomatic\nTB', h=1.0)
 start = box(3.25, 5.0, 'Starts\ntreatment', kind='node', w=1.35, h=0.9, size=10)
 arrow(edge(sym, 'r'), edge(start, 'l'), 'cov(t): rate\n−ln(1 − cov)', ly=0.85, size=8.5)
 tag(1.15, 3.95, 'notified (× (1 + over_detection)\nin reported notifications)')
-tag(1.15, 3.3, 'proposed target: share\npreviously treated', colour=target)
+tag(1.15, 3.3, 'target: share\npreviously treated', colour=target)
 
 # The two tracks, each 3 phases of w = 2 months (T = 6 months)
 xs = [5.6, 7.85, 10.1]
@@ -86,8 +86,8 @@ treated = box(15.2, 8.75, 'Treated\n(previously treated)', w=1.8)
 relapsing = box(15.2, 6.4, 'Relapsing', w=1.8)
 sym2 = box(15.2, 4.4, 'Symptomatic TB\n(starting state)', w=1.8, h=1.0, ls='--')
 arrow(edge(ccomp, 't'), edge(treated, 'l'), 'durably cured', lx=-0.3, ly=0.3, rad=-0.15, size=9)
-tag(15.2, 7.25, 'proposed target: relapse by 12 months')
-tag(15.2, 3.55, 'proposed target: share previously\ntreated, of prevalent TB')
+tag(15.2, 7.25, 'target: relapse by 12 months')
+tag(15.2, 3.55, 'target: share previously\ntreated, of prevalent TB')
 arrow(edge(relapsing, 'b'), edge(sym2, 't'), 'rate ln 2 / half-life\n(half-life 2.5–4.5 months)', ly=0.1, size=9)
 
 # Losses: cured (cure track, share q_k) or back to symptomatic TB, retreated at the coverage rate
@@ -116,7 +116,7 @@ key = ['c: cure-track share, durably cured if they complete: c = α × e in ever
        'No TB death hazard on treatment above sym_dead: μ_0 ≤ sym_dead, μ_0 + μ_f ≤ sym_dead. Cure track: no TB death after month 2.',
        'b: background death (WPP, by age and sex). On treatment: natural history paused; no transmission; no reinfection (nor while relapsing).',
        'Back to symptomatic TB (dashed box, the same state as on the left): treatment starts again at the coverage rate. Recorded failures start a new course at once.',
-       'Grey italics: how WHO\'s outcome data record each exit, and the proposed new targets. A relapse is a new episode (counted in incidence); a failure is not.']
+       'Grey italics: how WHO\'s outcome data record each exit, and the calibration targets that treatment informs. A relapse is a new episode (counted in incidence); a failure is not.']
 ax.text(0.1, -0.95, '\n'.join(key), ha='left', va='center', fontsize=9.5, linespacing=1.55)
 ax.set_title('Treatment: transitions and outcomes from the start of a course (draft)', fontsize=13, loc='left', color='#1F3A5F')
 
