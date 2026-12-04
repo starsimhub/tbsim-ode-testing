@@ -1,0 +1,4 @@
+  IMIS optimization 0: from ll -12.15 to log-posterior -29.25, runs 16,914
+  IMIS optimization 1: from ll -16.68 to log-posterior -29.25, runs 23,871
+  IMIS optimization 2: from ll -17.95 to log-posterior -29.25, runs 30,570
+  IMIS   0: runs   30,570, ESS    38.2, unique    456/1896

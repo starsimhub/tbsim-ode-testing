@@ -1,0 +1,10 @@
+  SMC   0: beta 0.00257, runs   13,000, moves 12, acceptance 0.229, unique   994, max ll -9.84, 433 s
+  SMC   1: beta 0.01308, runs   25,000, moves 12, acceptance 0.225, unique   990, max ll -3.60, 899 s
+  SMC   2: beta 0.03419, runs   37,000, moves 12, acceptance 0.228, unique   991, max ll -6.57, 1339 s
+  SMC   3: beta 0.07620, runs   49,000, moves 12, acceptance 0.227, unique   992, max ll 0.06, 1783 s
+  SMC   4: beta 0.15022, runs   61,000, moves 12, acceptance 0.227, unique   994, max ll 1.28, 2185 s
+  SMC   5: beta 0.27522, runs   73,000, moves 12, acceptance 0.227, unique   987, max ll 1.28, 2577 s
+  SMC   6: beta 0.47082, runs   85,000, moves 12, acceptance 0.225, unique   989, max ll 3.03, 2916 s
+  SMC   7: beta 0.79256, runs   97,000, moves 12, acceptance 0.224, unique   992, max ll 2.64, 3254 s
+  SMC   8: beta 1.00000, runs  109,000, moves 12, acceptance 0.231, unique   998, max ll 3.12, 3593 s
+smc seed 1: 109,000 runs, 60 min, ESS 1000, k-hat nan, max ll 3.12

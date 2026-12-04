@@ -1,0 +1,35 @@
+Kernels compiled or loaded in 0 s (untimed)
+quarter_rate_monthly: frozen start 2.58 s, 1950–2041 2.68 s, whole draw 5.26 s; prevalence 2020 286.1 per 100,000
+  1950–2041 run whole and compiled: True
+year_cohort_monthly: frozen start 0.63 s, 1950–2041 0.76 s, whole draw 1.39 s; prevalence 2020 285.9 per 100,000
+  1950–2041 run whole and compiled: True
+year_cohort_quarter: frozen start 0.25 s, 1950–2041 0.29 s, whole draw 0.54 s; prevalence 2020 285.8 per 100,000
+  1950–2041 run whole and compiled: True
+year_cohort_quarter1: frozen start 0.09 s, 1950–2041 0.15 s, whole draw 0.24 s; prevalence 2020 285.8 per 100,000
+  1950–2041 run whole and compiled: True
+eighth_rate_monthly: frozen start 6.94 s, 1950–2041 7.22 s, whole draw 14.16 s; prevalence 2020 286.0 per 100,000
+  1950–2041 run whole and compiled: True
+fastode_age: whole draw 1.88 s; prevalence 2020 285.9 per 100,000
+
+Exp 38: a whole draw (exp 34's set 1), median of 5 rep(s), seconds (init + run), on one core (NUMBA_NUM_THREADS=1)
+                      frozen_start  run_1950_2041  whole_draw
+setup                                                        
+quarter_rate_monthly         2.576          2.683       5.259
+year_cohort_monthly          0.634          0.757       1.391
+year_cohort_quarter          0.249          0.291       0.540
+year_cohort_quarter1         0.091          0.147       0.238
+eighth_rate_monthly          6.939          7.222      14.161
+fastode_age_monthly            NaN            NaN       1.879
+
+Targets ÷ exact aging (2 × eighth − quarter, aged at a rate, monthly):
+                        quarter_rate_monthly  year_cohort_monthly  year_cohort_quarter  year_cohort_quarter1
+prevalence_2020                      1.00118              1.00019              1.00017               1.00018
+prevalence_15plus_2020               1.00268              1.00038              1.00038               1.00038
+notifications_2020                   1.00118              1.00015              1.00093               1.00093
+mortality_2020                       1.00118              1.00015              1.00094               1.00094
+mort_ratio                           0.99976              1.00024              1.00003               1.00003
+prev_2040_ratio                      0.99934              1.00022              1.00024               1.00024
+population_2040                      1.00285              1.00178              1.00176               1.00176
+
+Largest difference from exact aging: quarter_rate_monthly 0.29%, year_cohort_monthly 0.18%, year_cohort_quarter 0.18%, year_cohort_quarter1 0.18%
+Machine: 20 cores; starsim 4.0.0rc7 (/home/cliffk/idm/ssv4/.claude/worktrees/aging); backend auto
