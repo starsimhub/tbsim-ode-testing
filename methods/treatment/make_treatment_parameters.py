@@ -78,10 +78,10 @@ params.append(('A. Calibrated', 'a prior, sampled in each draw. All to be recali
     ['cov(t)', 'Annual treatment coverage', 'Share of people with symptomatic TB starting treatment within a year (rate −ln(1 − cov)). Every course in the model is notified.',
      '2010', 'Calibrated', f'Prior on the fraction of the 2024 value U(0, 1). {posterior}: 0.87 (0.54–0.99) / 0.80 (0.46–0.98); coverage ≈ 0.50 / 0.49.', na,
      'Linear between knots, constant after 2024. Other shapes over time: a later experiment.', 'Accepted in v1 (to recalibrate).'],
-    ['cov(t)', 'Annual treatment coverage', 'As above.', '2024', 'Calibrated', f'U(0.50, 0.95). {posterior}: 0.57 (0.51–0.65) / 0.61 (0.53–0.71).', na, 'As above.', 'Accepted in v1 (to recalibrate).'],
+    ['cov(t)', 'Annual treatment coverage', 'As above.', '2024', 'Calibrated', f'U(0.30, 0.95): exp 37\'s prior (user, 2026-12-02), widened from exp 32\'s U(0.50, 0.95), at whose bound exp 36\'s posterior sat. {posterior}: 0.57 (0.51–0.65) / 0.61 (0.53–0.71).', na, 'As above.', 'Accepted in v1 (to recalibrate). Prior widened in exp 37.'],
     ['over_detection', 'Over-detection of notifications', 'Clinically diagnosed notifications without TB: reported notifications = (1 + over_detection) × treatment starts.',
-     '1995 on', 'Calibrated', f'U(0, 0.20). {posterior}: 0.12 (0.05–0.18) / 0.14 (0.06–0.19).', na,
-     'The upper bound is the share of notifications clinically diagnosed.', 'Accepted in v1 (kept as is).'],
+     '1995 on', 'Calibrated', f'U(0, 0.5): exp 36\'s and 37\'s prior (user, 2026-12-01), widened from exp 32\'s U(0, 0.20). {posterior}: 0.12 (0.05–0.18) / 0.14 (0.06–0.19).', na,
+     'The upper bound: if a share f of clinically diagnosed pulmonary cases (45.6% of pulmonary notifications in 2020) were false positives, over-detection would be 0.456 f ÷ (1 − 0.456 f); 0.5 corresponds to f = 0.73 (exp 36).', 'Accepted in v1. Prior widened in exp 36.'],
 ]))
 
 params.append(('B. Solved in each draw', 'no prior: solved from the draw\'s other parameters so that the model gives WHO\'s died and lost shares exactly (targets, section A), and the hidden failure share η.', [
@@ -151,11 +151,11 @@ targets.append(('A. Matched exactly in each draw', 'WHO\'s treatment outcomes fo
     ['ℓ(t): lost share', 'As above.', '2023 on', '1.9%', 'As above', 'As above', 'Constant after 2023. Residual SD of the fit 0.4 points.', 'Accepted in v1.'],
 ]))
 targets.append(('B. Calibration targets', 'with a likelihood, added to exp 32\'s.', [
-    ['Recorded failure', 'Share of evaluated starts recorded by WHO as treatment failed.', '2019–2023 (one target: the mean)', '0.54%', 'WHO outcome data (exp 35)', 'Likelihood (form to set)',
+    ['Recorded failure', 'Share of evaluated starts recorded by WHO as treatment failed.', '2019–2023 (one target: the mean)', '0.54%', 'WHO outcome data (exp 35)', 'Likelihood: the Beta(11, 2034) density at the model\'s value (mean 0.54%, CV 0.30; 95% interval 0.27–0.90%), decision 1\'s overdispersed form',
      ['Model counterpart: (1 − κ) × (1 − σ) × (1 − c) × the fail track\'s share still on treatment at the end (equations), in courses started over 2019–2023.',
       'Takes the place of a success target. Success, died, lost and failed add up to 1, and died and lost are matched exactly, so success and failure carry the same information. Failure is the quantity it constrains.',
       'One value, not a series: the treatment parameters are constant (the daily regimen), so the model\'s recorded failure changes over time only through loss to follow-up. The daily-regimen years only (0.63%, 0.55%, 0.52%, 0.50%, 0.51%). Earlier recorded failure was higher (1.4% in 2005, 1.1% in 2014), probably through recording and programme practice, since trials show no difference in failure between the regimens.'],
-     'Your choice on v9: one daily-era value (2019–2023 mean), not a time series.'],
+     'Your choice on v9: one daily-era value (2019–2023 mean), not a time series. Your choice on v12: CV 0.30, three times the year-to-year CV (0.10), for recording error.'],
     ['Relapse by 12 months', 'Share of true (culture-negative) cures who relapse within 12 months of ending treatment, on the daily regimen; reinfections and hidden failures excluded.', 'Daily regimen (2017 on)', 'Beta(6, 78): median 6.8%, 95% interval 2.7–13.5%',
      'relapse_hidden_failure_summary.md, sections 2–4: Indian cohorts and trial arms (Velayutham 2018, 2020; RePORT India; Jawahar 2013; Johnston 2017)',
      'Likelihood: the Beta(6, 78) density at the model\'s value (∝ p⁵(1 − p)⁷⁷, a binomial with 5 relapses among 82 cures)',
@@ -196,6 +196,8 @@ changes = [
     'Decisions 7–9 recorded from your answers on v11: section D\'s two targets and Prev_to_Notif\'s notifications.',
     'The formula for the previously treated share of notifications, in WHO\'s variable names (new section, after the outcome equations).',
     'Diagram: the targets are labelled as targets, no longer as proposed.',
+    'Recorded failure\'s likelihood: Beta(11, 2034), CV 0.30 (your choice).',
+    'Priors for 2024 coverage and over-detection: exp 37\'s, U(0.30, 0.95) and U(0, 0.5), in place of exp 32\'s.',
 ]
 
 decisions = [
