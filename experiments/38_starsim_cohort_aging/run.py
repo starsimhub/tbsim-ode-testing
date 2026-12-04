@@ -6,7 +6,7 @@ age and sex, then 1950–2041 with treatment. It is timed (init + run, the media
 compared with exact aging, taken as 2 × eighth-year groups − quarter-year groups aged at a rate at monthly steps (exp 37's mapping check).
 fastode_age's draw is timed too, on the same parameters.
 
-Needs the Starsim worktree with aging by cohort (see README.md). From the repo root:
+Needs Starsim v4 @ d4589a19 or later (aging by cohort). From the repo root:
 
     PYTHONPATH=<starsim> python experiments/38_starsim_cohort_aging/run.py
 """

@@ -3,7 +3,8 @@ Experiment 39: prototype samplers for Starsim's sim.fit() (IMIS with fixes, like
 Run from the repo root:
 
     python experiments/39_imis_smc/run.py synthetic                   # the samplers on a known 21-parameter posterior, deterministic and noisy
-    PYTHONPATH=v4 python experiments/39_imis_smc/run.py tb smc 1      # exp 24's calibration, one method and seed (classic, imis, smc)
+    python experiments/39_imis_smc/run.py synthetic starsim           # only Starsim's SMC, to synthetic_starsim.csv
+    PYTHONPATH=v4 python experiments/39_imis_smc/run.py tb smc 1      # exp 24's calibration, one method and seed (classic, imis, smc, starsim)
     PYTHONPATH=v4 python experiments/39_imis_smc/run.py summary       # tables from the saved runs
 
 EXP39_NCPUS sets the workers for the TB model (8 by default); EXP39_BUDGET the model runs per TB run (150,000 by default).
@@ -32,19 +33,21 @@ def run_method(method, target, seed, n_final=20_000):
         return sm.imis(target, n_final=n_final, seed=seed, verbose=True)
     elif method == 'smc':
         return sm.smc(target, n=1000, seed=seed, verbose=True)
+    elif method == 'starsim': # Starsim's ss.fitting.smc(), as shipped
+        return sm.starsim(target, n=1000, seed=seed, verbose=True)
     raise ValueError(method)
 
 
 #%% Synthetic
 
-def synthetic():
+def synthetic(methods=('classic', 'imis_plain', 'imis', 'smc')):
     """ Each method at 100k and 400k runs, deterministic and with noise, 2 seeds: the largest and mean quantile error (in reference SDs) """
     ref = syn.reference()
     rq, rsd = np.quantile(ref, qs, axis=0), ref.std(axis=0)
     rows = []
     for noise, n_runs in [(0, 1), (1.0, 1), (2.0, 1), (2.0, 4)]:
         for bud in [100_000, 400_000]:
-            for method in ['classic', 'imis_plain', 'imis', 'smc']:
+            for method in methods:
                 if noise and method == 'imis':
                     continue # The optimization stage is for deterministic targets (imis_plain covers the rest)
                 for seed in [1, 2]:
@@ -59,7 +62,7 @@ def synthetic():
                                      ridge=e[10:12].max(), edge=e[[5, 6]].max(), flat=e[12:20].max()))
                     print(pd.DataFrame(rows[-1:]).round(3).to_string(index=False, header=len(rows) == 1), flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(here / 'synthetic.csv', index=False)
+    df.to_csv(here / ('synthetic.csv' if 'classic' in methods else f'synthetic_{"_".join(methods)}.csv'), index=False)
     return df
 
 
@@ -119,7 +122,7 @@ def summary():
 if __name__ == '__main__':
     part = sys.argv[1] if len(sys.argv) > 1 else 'summary'
     if part == 'synthetic':
-        synthetic()
+        synthetic(tuple(sys.argv[2:]) or ('classic', 'imis_plain', 'imis', 'smc'))
     elif part == 'tb':
         tb_run(sys.argv[2], int(sys.argv[3]))
     elif part == 'summary':

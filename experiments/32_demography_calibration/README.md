@@ -16,7 +16,7 @@ With ages and India's demography, does the ODE still meet every applicable tb_LA
 
 ## Model
 
-`tbode4.fastode_age.run_cohort()`, as [CONVENTIONS.md 8](../../CONVENTIONS.md#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-imis) prescribes for calibration with ages:
+`tbode4.fastode_age.run_cohort()`, as [CONVENTIONS.md 8](../../CONVENTIONS.md#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-smc) prescribes for calibration with ages:
 
 - **TB and treatment:** exp 24's model (`fastode`'s): the two-state latent model, every reinfection risk at π, homogeneous mixing, every rate the same at every age, treatment as a fixed 6-month course (CONVENTIONS.md 9), tb_LAI_TPT's coverage, efficacy and `sym_dead` trajectories over 1995–2024, and reported notifications = (1 + `over_detection`) × treatment starts.
 - **Demography** (CONVENTIONS.md 10): India's WPP 2024 fertility and mortality by age and sex, interpolated between decades; births as female as the 1950 population; TB deaths not replaced.

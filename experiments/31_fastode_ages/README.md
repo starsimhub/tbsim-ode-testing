@@ -117,7 +117,7 @@ Exp 24's sets 0 and 6 (exp 27's sets file), with treatment, 1950–2041:
 
 ## Next
 
-The recalibration with demography, as its own experiment, using `fastode_age` at the chosen step. It will follow exp 24's IMIS settings and checks ([CONVENTIONS.md 8](../../CONVENTIONS.md#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-imis)):
+The recalibration with demography, as its own experiment, using `fastode_age` at the chosen step. It will follow exp 24's IMIS settings and checks ([CONVENTIONS.md 8](../../CONVENTIONS.md#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-smc)):
 
 1. a coverage check;
 2. re-identification;

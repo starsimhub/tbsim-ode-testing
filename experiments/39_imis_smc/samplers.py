@@ -10,6 +10,7 @@ A Target wraps the log-likelihood. For a noisy (stochastic) model, each point's 
 unbiased estimate of the likelihood (what importance sampling and pseudo-marginal moves need). `noise=` adds synthetic noise to a
 deterministic log-likelihood, unbiased on the likelihood scale (log-normal with mean 1), to test the samplers on noise of a known size.
 """
+import warnings
 import numpy as np
 import scipy.special as sps
 import sciris as sc
@@ -397,3 +398,22 @@ def smc(target, n=2_000, ess_frac=0.5, moved=0.95, max_moves=20, final_moves=3, 
             break
     return sc.objdict(method='smc', Z=to_cube(U), ll=ll, weights=np.full(n, 1/n), log=log, runs=target.runs, time=T.toc(output=True),
                       beta=beta, logZ=logZ, khat=np.nan, done=beta == 1)
+
+
+def starsim(target, n=1000, seed=1, verbose=True):
+    """
+    Starsim's own SMC, `ss.fitting.smc()` (as `sim.fit(method='smc')` runs it), on the logit scale of the cube with the same
+    uniform prior as `smc()`: a check that the code shipped in Starsim gives the prototype's posterior
+    """
+    import starsim as ss
+    T = sc.timer()
+    evaluate = lambda U, rng: target(to_cube(U))
+    prior = lambda m, rng: sps.logit(rng.uniform(size=(m, target.d)))
+    budget = None if not np.isfinite(target.budget) else int(target.budget)
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter('always')
+        out = ss.fitting.smc(evaluate, logprior_u, prior, samples=n, max_runs=budget, rand_seed=seed, verbose=verbose)
+    done = out.beta == 1
+    log = [dict(stage=i, **st) for i, st in enumerate(out.stages)]
+    return sc.objdict(method='starsim', Z=to_cube(out.z), ll=out.loglik, weights=np.full(len(out.z), 1/len(out.z)), log=log, runs=target.runs,
+                      time=T.toc(output=True), khat=np.nan, done=done, beta=out.beta, log_evidence=out.log_evidence, warnings=[str(x.message) for x in w])

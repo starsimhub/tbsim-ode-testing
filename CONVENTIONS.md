@@ -13,7 +13,7 @@ The modelling conventions decided in this repo, written so they can be adopted i
 | 5 | [Incidence: first entry to asymptomatic TB, counted from transitions](#5-incidence-first-entry-to-asymptomatic-tb-counted-from-transitions) | Decided (2026-10-13, 2026-11-05); in v4 since exp 19 |
 | 6 | [Starting and comparing runs](#6-starting-and-comparing-runs) | Practice in this repo |
 | 7 | [Versions](#7-versions) | Practice in this repo |
-| 8 | [Calibrating the ODE: a standalone copy at equilibrium, with IMIS](#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-imis) | Practice in this repo (2026-11-07; with ages and demography, exp 31) |
+| 8 | [Calibrating the ODE: a standalone copy at equilibrium, with SMC](#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-smc) | Practice in this repo (2026-11-07; with ages and demography, exp 31; SMC in place of IMIS, user, 2026-12-04, exp 39) |
 | 9 | [Treatment](#9-treatment) | Decided and implemented (2026-11-09; exp 23): fixed 6-month course. Death and loss to follow-up on treatment added (2026-11-23; exp 35); reparameterisation to clinical efficacy next |
 | 10 | [Demography: births, ages and the starting population](#10-demography-births-ages-and-the-starting-population) | Practice in this repo (2026-11-19; exps 28–30); tested with TB and treatment (exp 30), and across the calibrated posterior (exp 34) |
 | 11 | [Calibration targets: the disease the model represents](#11-calibration-targets-the-disease-the-model-represents) | Practice in this repo (2026-12-02; exps 36–37) |
@@ -140,26 +140,26 @@ B(t) is the share of a cohort, all latent at t = 0, that has ever reached asympt
 - **After bumping the pins,** rerun an anchor test like `v4/tests/test_anchor.py` (the v4 ODE reproduces the reference ODE).
 - **After bumping the pins, also check how results are indexed.** Starsim `d83f4f87` moved a step's flows from the index of the step's end to the index of its start, while states stayed at their times; code that dates flows (e.g. yearly means) then shifts them by a step. Check that a flow at index i equals the change in its source's state from i to i + 1 (exp 26).
 
-## 8. Calibrating the ODE: a standalone copy at equilibrium, with IMIS
+## 8. Calibrating the ODE: a standalone copy at equilibrium, with SMC
 
 **What:** calibrate the ODE with `tbode4.fastode`, a standalone copy of v4's TB ODE (our own code, outside Starsim's solver). Its outputs come from its endemic equilibrium:
 
 - **A short burn-in** (300 years with an adaptive solver), to land near the endemic equilibrium rather than the one where TB has died out.
 - **Then root-finding** for the state where every rate of change is zero.
 
-Sample the posterior with IMIS.
+Sample the posterior with Starsim's likelihood-tempered SMC, `ss.fitting.smc()` (user, 2026-12-04). Exps 20–37 used IMIS; [exp 39](experiments/39_imis_smc/SUMMARY.md) found SMC more accurate, and on exp 24's calibration its two seeds agreed on all 21 parameters, against 8 for IMIS. Its arm `starsim` shows how to call it on a standalone target.
 
 **Why:** one equilibrium takes about 10 ms, against 0.1–0.3 s through Starsim, which steps a full sim for thousands of years. [Exp 20](experiments/20_ode_calibration/SUMMARY.md)'s calibration (228,000 model runs) took about 10 minutes on 4 cores, against roughly 2–5 hours through Starsim. The equilibria are the same: they agree to 1e-14 ([exp 19](experiments/19_v4_incidence/SUMMARY.md)).
 
 **Workflow** (`experiments/20_ode_calibration/calib.py` and `run.py`, reusable):
 
 1. **Coverage check:** about 5,000 prior draws. Does each target's interval fall inside the spread of the model's outputs, and do some draws satisfy every target at once? A target out of reach is a model or prior problem, not something calibration can fix (exp 20's mortality ÷ incidence without treatment).
-2. **Re-identification:** IMIS on synthetic targets from a known parameter set. It should recover the truth's best fit, and cover the truth in most marginals. A truth outside its interval can mean the parameter isn't identified; check whether the likelihood is flat in it (φ in exp 20).
+2. **Re-identification:** SMC on synthetic targets from a known parameter set. It should recover the truth's best fit, and cover the truth in most marginals. A truth outside its interval can mean the parameter isn't identified; check whether the likelihood is flat in it (φ in exp 20).
 3. **Real targets.**
 
 **Settings and likelihoods:**
 
-- **IMIS:** 10,000 initial prior draws; 1,000 draws per added component; stop at (1 − 1/e)·3,000 expected unique points in a resample of 3,000. Allow 300 iterations: broad, weakly identified posteriors can need more than 150.
+- **SMC:** 1,000 samples (`samples=`), the default moves (`max_moves=20`), no `max_runs=`; it is converged when β reaches 1. Exp 24's calibration took about 110,000 runs, about an hour on 8 workers. (IMIS, as used in exps 20–37: 10,000 initial prior draws; 1,000 draws per added component; stop at (1 − 1/e)·3,000 expected unique points in a resample of 3,000; up to 300 iterations.)
 - **Likelihoods:** Binomial for survey proportions, log-Normal (data σ) for ratios and the progression targets. The ODE is deterministic, so there's no simulation-noise term.
 - **Progression targets:** from `tbode4.latent`'s exact chain (convention 4).
 - **No endemic equilibrium:** a draw without one gets zero likelihood (`fastode.equilibrium` returns None).
@@ -171,8 +171,8 @@ Sample the posterior with IMIS.
   - **Compare agents with `fastode_age` directly too,** not only through v4's ODE, so that two small gaps can't combine unseen (exp 35: weekly agents within 0.5% of `fastode_age` in prevalence).
   - **After bumping the v4 pins,** rerun `v4/tests/test_fastode.py`.
 - **The equilibrium shortcut needs constant rates.** With time-varying inputs (treatment scale-up, demography, trends over time), integrate trajectories with `fastode.run`, which is slower than root-finding but still far faster than Starsim. Or start from an equilibrium at an early year and integrate from there.
-- **Check convergence on parameters, not only predictions:** run IMIS again with another seed and compare the marginals. In exp 24, two seeds agreed on every prediction, but not on parameters along a ridge (`k_latent` with `inf_asy`).
-- **Check the weight on badly fitting points:** IMIS can give an initial prior draw that fits badly a large weight where the mixture's density is low. In exp 32, about 1% of each seed's weight sat on draws with log-likelihood more than 20 below the best, and one of them, outside 3 target intervals, was among the heaviest points (exp 34 drew it). Before using a posterior, report this weight and the log-likelihoods of resampled sets.
+- **Check convergence on parameters, not only predictions:** run again with another seed and compare the marginals. In exp 24, two IMIS seeds agreed on every prediction, but not on parameters along a ridge (`k_latent` with `inf_asy`); SMC's agreed on both (exp 39).
+- **Check the weight on badly fitting points (IMIS):** IMIS can give an initial prior draw that fits badly a large weight where the mixture's density is low. In exp 32, about 1% of each seed's weight sat on draws with log-likelihood more than 20 below the best, and one of them, outside 3 target intervals, was among the heaviest points (exp 34 drew it). Before using a posterior, report this weight and the log-likelihoods of resampled sets.
 - **With time-varying inputs** (treatment scale-up), start each draw at its untreated equilibrium before the first change, and integrate from there (exp 24: about 90 ms per draw).
 
 **With ages and demography (convention 10): `tbode4.fastode_age`** ([exp 31](experiments/31_fastode_ages/SUMMARY.md)), about 1.1 s per draw against about 15 s through Starsim's quarter-year ODE.

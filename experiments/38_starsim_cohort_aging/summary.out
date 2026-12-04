@@ -1,12 +1,12 @@
 Exp 38: a whole draw (exp 34's set 1), median of 5 rep(s), seconds (init + run), on one core (NUMBA_NUM_THREADS=1)
                       frozen_start  run_1950_2041  whole_draw
 setup                                                        
-quarter_rate_monthly         2.576          2.683       5.259
-year_cohort_monthly          0.634          0.757       1.391
-year_cohort_quarter          0.249          0.291       0.540
-year_cohort_quarter1         0.091          0.147       0.238
-eighth_rate_monthly          6.939          7.222      14.161
-fastode_age_monthly            NaN            NaN       1.879
+quarter_rate_monthly         2.723          3.190       5.913
+year_cohort_monthly          0.647          0.723       1.370
+year_cohort_quarter          0.245          0.287       0.532
+year_cohort_quarter1         0.088          0.144       0.232
+eighth_rate_monthly          7.038          7.513      14.552
+fastode_age_monthly            NaN            NaN       1.869
 
 Targets ÷ exact aging (2 × eighth − quarter, aged at a rate, monthly):
                         quarter_rate_monthly  year_cohort_monthly  year_cohort_quarter  year_cohort_quarter1

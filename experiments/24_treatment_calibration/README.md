@@ -83,7 +83,7 @@ The means are tb_LAI_TPT's. The σ are its data σ (`hm_common.calibration_sigma
 
 ## Method
 
-As exp 20 ([CONVENTIONS.md 8](../../CONVENTIONS.md#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-imis)):
+As exp 20 ([CONVENTIONS.md 8](../../CONVENTIONS.md#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-smc)):
 
 1. **Coverage check:** 5,000 prior draws. For each target, the share inside its interval, and the share of draws inside every interval at once.
 2. **Re-identification:** IMIS on synthetic targets from a known point, with the real targets' σ and survey sizes.
