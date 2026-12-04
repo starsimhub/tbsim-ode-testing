@@ -1,0 +1,109 @@
+synthetic: classic, noise 0, n_runs 1, budget 100,000, seed 1
+ method  noise  n_runs  budget  seed  runs     ess  khat  done  max_err  mean_err  banana  ridge  edge  flat
+classic      0       1  100000     1 99409 327.229 0.951   NaN    2.508     1.214   2.255  1.712 0.481 2.036
+synthetic: classic, noise 0, n_runs 1, budget 100,000, seed 2
+classic 0 1 100000 2 99620 374.816 0.975 NaN 6.441 1.943 6.441 2.057 0.761 2.947
+synthetic: imis_plain, noise 0, n_runs 1, budget 100,000, seed 1
+imis_plain 0 1 100000 1 100000 58.213 0.83 NaN 1.714 0.997 1.52 1.714 0.912 1.525
+synthetic: imis_plain, noise 0, n_runs 1, budget 100,000, seed 2
+imis_plain 0 1 100000 2 100000 150.241 1.01 NaN 3.332 1.383 1.813 1.763 1.408 3.332
+synthetic: imis, noise 0, n_runs 1, budget 100,000, seed 1
+imis 0 1 100000 1 99506 1747.764 0.262 NaN 2.068 0.285 2.068 0.209 0.346 0.193
+synthetic: imis, noise 0, n_runs 1, budget 100,000, seed 2
+imis 0 1 100000 2 99409 1741.049 0.299 NaN 1.993 0.28 1.993 0.225 0.401 0.144
+synthetic: smc, noise 0, n_runs 1, budget 100,000, seed 1
+smc 0 1 100000 1 100000 1000.0 NaN False 5.756 1.233 5.756 0.082 3.08 0.398
+synthetic: smc, noise 0, n_runs 1, budget 100,000, seed 2
+smc 0 1 100000 2 100000 1000.0 NaN False 5.194 1.166 5.194 0.303 2.457 0.249
+synthetic: classic, noise 0, n_runs 1, budget 400,000, seed 1
+classic 0 1 400000 1 240369 63.776 0.856 NaN 2.538 1.256 2.299 1.81 0.579 2.087
+synthetic: classic, noise 0, n_runs 1, budget 400,000, seed 2
+classic 0 1 400000 2 251669 373.917 0.95 NaN 6.595 1.895 6.595 2.054 0.694 2.92
+synthetic: imis_plain, noise 0, n_runs 1, budget 400,000, seed 1
+imis_plain 0 1 400000 1 310000 776.681 0.806 NaN 1.656 0.957 1.595 1.656 0.924 1.328
+synthetic: imis_plain, noise 0, n_runs 1, budget 400,000, seed 2
+imis_plain 0 1 400000 2 310000 401.614 0.872 NaN 3.333 1.303 1.889 1.595 1.292 3.333
+synthetic: imis, noise 0, n_runs 1, budget 400,000, seed 1
+imis 0 1 400000 1 121506 2181.008 0.245 NaN 1.974 0.269 1.974 0.217 0.332 0.159
+synthetic: imis, noise 0, n_runs 1, budget 400,000, seed 2
+imis 0 1 400000 2 129409 2164.691 0.245 NaN 1.94 0.263 1.94 0.184 0.383 0.104
+synthetic: smc, noise 0, n_runs 1, budget 400,000, seed 1
+smc 0 1 400000 1 143000 1000.0 NaN True 0.402 0.139 0.222 0.047 0.143 0.402
+synthetic: smc, noise 0, n_runs 1, budget 400,000, seed 2
+smc 0 1 400000 2 145000 1000.0 NaN True 0.458 0.181 0.458 0.18 0.143 0.209
+synthetic: classic, noise 1.0, n_runs 1, budget 100,000, seed 1
+classic 1.0 1 100000 1 99518 174.591 0.954 NaN 2.325 1.138 2.325 2.3 0.459 1.955
+synthetic: classic, noise 1.0, n_runs 1, budget 100,000, seed 2
+classic 1.0 1 100000 2 99967 91.418 0.934 NaN 6.865 1.897 6.865 1.973 0.244 2.976
+synthetic: imis_plain, noise 1.0, n_runs 1, budget 100,000, seed 1
+imis_plain 1.0 1 100000 1 99345 2.268 1.694 NaN 2.438 1.493 1.857 2.438 0.984 2.147
+synthetic: imis_plain, noise 1.0, n_runs 1, budget 100,000, seed 2
+imis_plain 1.0 1 100000 2 99345 1.679 1.847 NaN 6.945 2.511 3.085 1.798 6.945 2.857
+synthetic: smc, noise 1.0, n_runs 1, budget 100,000, seed 1
+smc 1.0 1 100000 1 100000 1000.0 NaN False 5.82 1.232 5.82 0.165 3.335 0.298
+synthetic: smc, noise 1.0, n_runs 1, budget 100,000, seed 2
+smc 1.0 1 100000 2 100000 1000.0 NaN False 4.041 1.044 4.041 0.38 2.508 0.299
+synthetic: classic, noise 1.0, n_runs 1, budget 400,000, seed 1
+classic 1.0 1 400000 1 216000 1126.284 0.812 NaN 2.367 1.157 2.367 2.34 0.437 1.973
+synthetic: classic, noise 1.0, n_runs 1, budget 400,000, seed 2
+classic 1.0 1 400000 2 257751 1131.435 0.852 NaN 6.851 1.874 6.851 2.009 0.572 2.91
+synthetic: imis_plain, noise 1.0, n_runs 1, budget 400,000, seed 1
+imis_plain 1.0 1 400000 1 331500 3.909 2.038 NaN 2.471 1.505 2.471 2.25 1.138 2.33
+synthetic: imis_plain, noise 1.0, n_runs 1, budget 400,000, seed 2
+imis_plain 1.0 1 400000 2 331500 4.017 1.672 NaN 3.314 1.837 2.082 1.945 3.233 3.314
+synthetic: smc, noise 1.0, n_runs 1, budget 400,000, seed 1
+smc 1.0 1 400000 1 157000 1000.0 NaN True 0.893 0.248 0.893 0.292 0.262 0.509
+synthetic: smc, noise 1.0, n_runs 1, budget 400,000, seed 2
+smc 1.0 1 400000 2 145000 1000.0 NaN True 0.407 0.155 0.407 0.122 0.168 0.275
+synthetic: classic, noise 2.0, n_runs 1, budget 100,000, seed 1
+classic 2.0 1 100000 1 99199 365.708 0.959 NaN 2.404 1.397 1.802 2.404 0.58 2.241
+synthetic: classic, noise 2.0, n_runs 1, budget 100,000, seed 2
+/home/cliffk/idm/tbsim-ode-testing/experiments/39_imis_smc/samplers.py:112: RuntimeWarning: overflow encountered in exp
+  wb = 1/np.sum(np.exp(lik[None, :] - lik[:, None]), axis=1)
+classic 2.0 1 100000 2 99589 17.012 1.145 NaN 7.427 1.968 7.427 2.136 1.333 2.834
+synthetic: imis_plain, noise 2.0, n_runs 1, budget 100,000, seed 1
+/home/cliffk/idm/tbsim-ode-testing/experiments/39_imis_smc/samplers.py:112: RuntimeWarning: overflow encountered in exp
+  wb = 1/np.sum(np.exp(lik[None, :] - lik[:, None]), axis=1)
+imis_plain 2.0 1 100000 1 99345 2.021 2.01 NaN 3.057 1.966 1.373 2.482 2.367 3.057
+synthetic: imis_plain, noise 2.0, n_runs 1, budget 100,000, seed 2
+imis_plain 2.0 1 100000 2 99345 1.511 1.988 NaN 4.227 2.281 4.227 1.709 3.877 3.009
+synthetic: smc, noise 2.0, n_runs 1, budget 100,000, seed 1
+smc 2.0 1 100000 1 100000 1000.0 NaN False 4.546 1.156 4.546 0.079 3.197 0.322
+synthetic: smc, noise 2.0, n_runs 1, budget 100,000, seed 2
+smc 2.0 1 100000 2 100000 1000.0 NaN False 5.139 1.151 5.139 0.171 3.107 0.172
+synthetic: classic, noise 2.0, n_runs 1, budget 400,000, seed 1
+classic 2.0 1 400000 1 241117 104.71 0.853 NaN 2.337 1.398 2.013 2.328 0.477 2.337
+synthetic: classic, noise 2.0, n_runs 1, budget 400,000, seed 2
+classic 2.0 1 400000 2 267018 820.747 1.017 NaN 7.23 1.776 7.23 2.043 0.617 2.768
+synthetic: imis_plain, noise 2.0, n_runs 1, budget 400,000, seed 1
+imis_plain 2.0 1 400000 1 331500 2.387 1.921 NaN 3.032 1.809 2.839 2.998 1.077 3.032
+synthetic: imis_plain, noise 2.0, n_runs 1, budget 400,000, seed 2
+imis_plain 2.0 1 400000 2 331500 7.724 1.884 NaN 3.326 1.695 2.519 2.16 1.54 3.326
+synthetic: smc, noise 2.0, n_runs 1, budget 400,000, seed 1
+smc 2.0 1 400000 1 167000 1000.0 NaN True 1.053 0.541 0.971 0.514 0.409 1.053
+synthetic: smc, noise 2.0, n_runs 1, budget 400,000, seed 2
+smc 2.0 1 400000 2 169000 1000.0 NaN True 0.766 0.51 0.656 0.637 0.5 0.668
+synthetic: classic, noise 2.0, n_runs 4, budget 100,000, seed 1
+classic 2.0 4 100000 1 96824 68.165 0.912 NaN 2.051 1.307 1.937 2.051 0.56 1.857
+synthetic: classic, noise 2.0, n_runs 4, budget 100,000, seed 2
+classic 2.0 4 100000 2 99136 1.318 1.081 NaN 6.408 2.369 6.408 2.241 1.557 3.076
+synthetic: imis_plain, noise 2.0, n_runs 4, budget 100,000, seed 1
+imis_plain 2.0 4 100000 1 120000 2.006 54.519 NaN 9.641 3.554 2.754 1.699 9.641 2.548
+synthetic: imis_plain, noise 2.0, n_runs 4, budget 100,000, seed 2
+imis_plain 2.0 4 100000 2 120000 4.0 54.252 NaN 10.004 3.085 6.347 1.326 10.004 1.514
+synthetic: smc, noise 2.0, n_runs 4, budget 100,000, seed 1
+smc 2.0 4 100000 1 100000 1000.0 NaN False 28.176 7.261 8.406 0.126 28.176 0.174
+synthetic: smc, noise 2.0, n_runs 4, budget 100,000, seed 2
+smc 2.0 4 100000 2 100000 1000.0 NaN False 28.409 7.159 8.373 0.154 28.409 0.148
+synthetic: classic, noise 2.0, n_runs 4, budget 400,000, seed 1
+classic 2.0 4 400000 1 398852 477.387 0.91 NaN 2.08 1.18 2.08 2.071 0.261 1.788
+synthetic: classic, noise 2.0, n_runs 4, budget 400,000, seed 2
+classic 2.0 4 400000 2 396588 404.236 0.94 NaN 7.367 1.882 7.367 2.006 0.54 2.928
+synthetic: imis_plain, noise 2.0, n_runs 4, budget 400,000, seed 1
+imis_plain 2.0 4 400000 1 397380 7.729 1.738 NaN 2.2 1.299 2.2 2.168 1.599 1.932
+synthetic: imis_plain, noise 2.0, n_runs 4, budget 400,000, seed 2
+imis_plain 2.0 4 400000 2 397380 2.563 1.509 NaN 6.301 2.073 2.106 0.94 6.301 2.788
+synthetic: smc, noise 2.0, n_runs 4, budget 400,000, seed 1
+smc 2.0 4 400000 1 400000 1000.0 NaN False 4.779 1.215 4.779 0.29 3.471 0.466
+synthetic: smc, noise 2.0, n_runs 4, budget 400,000, seed 2
+smc 2.0 4 400000 2 400000 1000.0 NaN False 4.756 1.079 4.756 0.121 2.647 0.295
