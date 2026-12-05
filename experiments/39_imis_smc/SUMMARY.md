@@ -19,6 +19,7 @@ Error of each sampler: the mean over the 21 parameters of the worst quantile err
 - **IMIS with noise:** lucky estimates take nearly all the weight. The effective sample size of the final 20,000 draws is 2–5, with k-hat 1.6–2.0. Rechecking centers with fresh seeds and drawing a fresh final sample didn't prevent it.
 - **SMC with noise** loses accuracy gradually (0.16, 0.20, 0.53) and still uses only 144,000–168,000 runs.
 - **SMC at 100,000 runs didn't finish** (β < 1 when the budget ran out). Its draws are then of a flattened posterior, with mean errors of 1.1–1.2. This is why Starsim's `max_runs=` warns when it stops SMC early.
+- **Starsim's SMC on this target** (the `starsim` arm, `synthetic_starsim.csv`) matches the prototype: 0.18, 0.20 and 0.53 at 400,000 runs. Its `max_runs=` counts points, not runs, so with 4 runs per point it used about 630,000 runs.
 - **Averaging 4 runs per point** (noise SD 2) didn't pay: within 400,000 runs, SMC didn't finish (error 1.15), and IMIS's effective sample size stayed at 5.
 
 ## TB: exp 24's calibration
@@ -34,6 +35,7 @@ Error of each sampler: the mean over the 21 parameters of the worst quantile err
 | `k_latent`, median (95% interval) | 6.3 (1.1–11.8) | 6.2 (1.6–11.4) | 8.3 (5.0–11.1), 4.4 (1.7–8.0) |
 
 - **SMC samples the whole ridge** between `k_latent` and `inf_asy`. Each of exp 24's IMIS seeds weighted only a part of it, so their intervals disagreed; SMC's interval spans both.
+- **Starsim's own SMC** (`ss.fitting.smc()` at starsim `3d0b79f2`; the `starsim` arm) gives the same draws as the prototype in both seeds, to within 2e-8, so every number above holds for it. It took 95 min per seed on 5 workers. The log of its evidence is −13.7 and −13.4.
 - **IMIS with fixes wasn't run to the end:** it was stopped after 30,570 runs (its optimization stage and one IMIS step, with an effective sample size of 38), since it would have taken another 4–5 hours. So the TB comparison is between SMC and exp 24's IMIS.
 
 ## What went into Starsim
@@ -45,4 +47,3 @@ Error of each sampler: the mean over the 21 parameters of the worst quantile err
 ## Caveats
 
 - The runs didn't use the pinned `v4/.venv`, but neither the samplers nor the targets run Starsim or tbsim.
-- The TB runs are the prototype in `samplers.py`, not Starsim's `ss.fitting.smc()`. They should agree, but this hasn't been checked on the TB calibration.
