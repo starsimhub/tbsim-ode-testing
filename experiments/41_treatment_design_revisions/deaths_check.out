@@ -1,0 +1,22 @@
+draws (mu_f >= 0, any kappa): 9912; meeting the relapse target: 3643
+  per track and phase (v12 rule): holds at every knot in 7.4% of draws, 0.7% where relapse fits
+  per phase, averaged over tracks: holds at every knot in 88.7% of draws, 89.3% where relapse fits
+  over the course, per start: holds at every knot in 100.0% of draws, 100.0% where relapse fits
+  1999: worst phase hazard averaged over tracks / sym_dead, median 0.49, 95th pct 0.70, max 0.91; course TB deaths / untreated median 0.27
+  2003: worst phase hazard averaged over tracks / sym_dead, median 0.50, 95th pct 0.72, max 0.92; course TB deaths / untreated median 0.28
+  2014: worst phase hazard averaged over tracks / sym_dead, median 0.62, 95th pct 0.86, max 1.01; course TB deaths / untreated median 0.35
+  2023: worst phase hazard averaged over tracks / sym_dead, median 0.75, 95th pct 1.06, max 1.23; course TB deaths / untreated median 0.42
+  where the per-phase average rule fails: u median 0.92 alpha median 0.78  (all draws: u 0.5 alpha 0.77 )
+
+Where relapse fits: mu_f > sym_dead (so retention on the fail track raises its TB death hazard above untreated)
+  1999: 64% of draws; mu_f ÷ sym_dead median 1.20
+  2003: 61% of draws; mu_f ÷ sym_dead median 1.15
+  2014: 72% of draws; mu_f ÷ sym_dead median 1.42
+  2023: 79% of draws; mu_f ÷ sym_dead median 1.70
+
+Per-track rule with TB death on the cure track in every phase: TB deaths needed ÷ the most possible with every hazard at sym_dead
+  1999: median 0.30, max 0.42; reachable with mu0 as drawn and phases 2–3 at sym_dead in 100.0% of draws
+  2003: median 0.29, max 0.39; reachable with mu0 as drawn and phases 2–3 at sym_dead in 100.0% of draws
+  2014: median 0.36, max 0.46; reachable with mu0 as drawn and phases 2–3 at sym_dead in 100.0% of draws
+  2023: median 0.42, max 0.61; reachable with mu0 as drawn and phases 2–3 at sym_dead in 100.0% of draws
+  reachable at every knot: 100.0% of draws (100.0% where relapse fits)

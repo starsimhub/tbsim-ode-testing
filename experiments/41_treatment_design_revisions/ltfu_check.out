@@ -1,0 +1,4 @@
+median mu_f/sym_dead draw 7598 (c 0.78, mu_f/sd 1.32), 1999, h 0.47: TB deaths within 3 y per fail-track start 0.3772 -> 0.3778 with h halved (+0.0005)
+median mu_f/sym_dead draw 7598 (c 0.78, mu_f/sd 1.70), 2023, h 0.04: TB deaths within 3 y per fail-track start 0.3140 -> 0.3153 with h halved (+0.0013)
+90th pct mu_f/sym_dead draw 6773 (c 0.86, mu_f/sd 2.01), 1999, h 0.47: TB deaths within 3 y per fail-track start 0.4691 -> 0.4721 with h halved (+0.0029)
+90th pct mu_f/sym_dead draw 6773 (c 0.86, mu_f/sd 3.14), 2023, h 0.04: TB deaths within 3 y per fail-track start 0.3868 -> 0.3865 with h halved (-0.0003)

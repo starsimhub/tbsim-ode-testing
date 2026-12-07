@@ -1,14 +1,14 @@
 # 40: Building the reparameterised treatment model
 
-**Status:** stages 0 (code), 1 (the course on its own) and 2 (the solves across the prior) run; see [SUMMARY.md](SUMMARY.md). Stage 3 (agents) next.
+**Status:** stopped after stage 2 (user, 2026-12-07). Stages 0 (code), 1 (the course on its own) and 2 (the solves across the prior) ran; see [SUMMARY.md](SUMMARY.md). Stage 2 led to changes to the design, so the agents and timing checks moved to [exp 41](../41_treatment_design_revisions/README.md), to run with them.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `a2ae583`, starsim `origin/v4` @ `0089ac0f`).
-**Run on:** the laptop for the code, cohort checks and the prior sweep; zebra for the agents (as exp 35).
+**Run on:** the laptop.
 
 ## Why this experiment
 
 **The treatment model now** is exp 35's ([SUMMARY](../35_treatment_outcomes/SUMMARY.md); CONVENTIONS.md 9). A course is drawn at its start onto a cure track or a fail track, runs in three 2-month phases, and has death and loss-to-follow-up (LTFU) hazards by phase, with partial cure for people lost from the cure track. Overall cure among people starting treatment is the calibrated efficacy s(t), and the cure-track share c is carved out of it so that WHO's died and lost shares match. Calibrated efficacy is low (0.35–0.85, against reported success near 0.9), because the fail track stands in for every way treatment doesn't work.
 
-**The agreed design** ([treatment_parameters_v12.docx](../../methods/treatment/treatment_parameters_v12.docx), decisions 1–9, user, 2026-12-04) reparameterises this:
+**The agreed design** ([treatment_parameters_v12.docx](treatment_parameters_v12.docx), decisions 1–9, user, 2026-12-04) reparameterises this:
 
 - **Efficacy is built from parts:** c = α × e, with e = 0.95 the trial efficacy of a completed regimen and α an adherence factor, both constant from 1995.
 - **What happens after completing a fail-track course is split:**
@@ -19,13 +19,13 @@
 - **Previous treatment is remembered:** every TB state has a previously treated copy, so the model can be compared with the share of notifications and of prevalent TB that have been treated before.
 - **New targets:** recorded failure, relapse by 12 months among true cures, and the two previously treated shares. Prev_to_Notif's notifications gain WHO's other previously treated cases.
 
-This experiment builds the model and checks it. Calibrating it is the next experiment (user, 2026-12-04: build, then calibrate).
+This experiment builds the model and checks it (user, 2026-12-04: build, then calibrate).
 
 ## Question
 
 1. **Is the design implemented correctly?**
    - Do a course's outcome shares in `fastode_age` match the closed-form equations (v12, "Outcome equations")?
-   - Do v4's agents match `fastode_age`, at weekly steps, on the main outputs and the new ones?
+   - Do v4's ODE and agents give the same course (`TBTreatV12`), and does v4's ODE match `fastode_age` on the whole model without ages?
 2. **Can the solved quantities be solved across the prior?** For what share of prior draws are h(t), μ_f(t) and κ feasible (κ ≤ 1, hazards ≥ 0), and how often does the deaths rule fail (μ_0 ≤ `sym_dead` and μ_0 + μ_f ≤ `sym_dead`; [deaths_on_treatment_note.md](../../methods/treatment/deaths_on_treatment_note.md))? This decides whether the calibration needs decision 1(b)'s soft version of the rule.
 3. **What does a draw cost?** v12 estimated about 1.5 s, against 1.1 s now.
 
@@ -128,7 +128,7 @@ Exp 37's other targets are unchanged.
   - **The whole model without ages or demography:** v4's ODE against `fastode_age` (mid-step force of infection) within 1e-5 over 30 years, on prevalence, notifications and both previously treated shares. `fastode_age` with the force of infection at the step's start is 0.2% low by year 30.
 - **Weekly phases:** Starsim's week is 7/365 of a year, so `phase_lengths()` for weekly runs takes that step, not 1/52. With 1/52, a 9-week phase is not a whole number of Starsim's steps, which puts v4's ODE about 5e-4 off the closed form.
 
-**Stage 1, the treatment piece on its own** (`cohort.py`, laptop). A cohort entering treatment, with no transmission, natural history paused and no new starts other than restarts after recorded failure, so every difference is in the treatment code. Cheap and with an exact answer, so bugs surface here, not in stages 2–3; **stages 2 and 3 run only once it passes.**
+**Stage 1, the treatment piece on its own** (`cohort.py`, laptop). A cohort entering treatment, with no transmission, natural history paused and no new starts other than restarts after recorded failure, so every difference is in the treatment code. Cheap and with an exact answer, so bugs surface here, not in stage 2; **stage 2 runs only once it passes.**
 
 - **The cohort:** people with symptomatic TB start treatment at 3 per year over 2 years (99.75% start), followed for 5 years (long enough for relapses, restarts after recorded failure, and hidden failures to play out). Starts spread in time are what `fastode_age`'s conveyor assumes within a step; a pulse at time 0 would lengthen its courses by half a step. A course's outcome shares don't depend on when it starts. Background death at a fixed rate (0.0052–0.0061 per year, exp 35's mean for people with symptomatic TB), so it competes as in the full model. People lost to follow-up, hidden failures and relapses can start again while starts are on, as later courses.
 - **Settings:** 6 spanning the priors (α, σ, η and u at low, middle and high values; ψ and the half-life fixed, plus one setting at the ends of each of their priors) and 3 years for h(t) and μ_f(t) (1999, 2014, 2023). One stress setting with η and 1 − σ near their upper bounds and a high h.
@@ -137,7 +137,7 @@ Exp 37's other targets are unchanged.
   - `TBTreat` in v4's ODE, at weekly steps, and as agents (a cohort of 1,000,000, so shares carry under 0.05 percentage points of noise).
 - **Compared:** the shares cured, died (TB and background), lost (cured or not), recorded as failed, hidden failures and relapses; relapse by 12 months; restarts and their own outcomes; time to relapse; everyone counted as previously treated afterwards.
 - **The solves:** for each setting, h, μ_f and κ solved, then a cohort run that reproduces ℓ, d and η.
-- **Every starting state** (the table above): a cohort from asymptomatic TB, non-infectious TB, latent infection and susceptible, with the pitfall checks of stage 3's arm C. People without TB disease are never recorded as failed and never end in a TB state; asymptomatic TB never leads to symptomatic TB through treatment.
+- **Every starting state** (the table above): a cohort from asymptomatic TB, non-infectious TB, latent infection and susceptible, with these checks: people without TB disease are never recorded as failed and never end in a TB state; asymptomatic TB never leads to symptomatic TB through treatment.
 - **Expected:** agreement to rounding in `fastode_age` at weekly steps and v4's ODE, and within noise for agents. At monthly steps, differences come only from the conveyor's half-step release (exp 35).
 
 **Stage 2, the solves across the prior** (`sweep.py`, laptop):
@@ -152,27 +152,11 @@ Not a coverage check: natural history, coverage and over-detection are fixed at 
   - the implied recorded failure and relapse by 12 months against their targets, a first look at whether the priors can reach them.
 - **Full `fastode_age` runs for 1,000 of the feasible draws** (about 6 minutes on 4 cores), for the outputs a cohort can't give: the previously treated shares of notifications (2019) and of prevalent TB (2020), each against its target, and the odds ratio between them, (prevalence share ÷ (1 − prevalence share)) ÷ (notification share ÷ (1 − notification share)). The data give 2.0 (26.5% against 15.5%). With the same natural history and treatment rate for everyone, the model should give about 1 or less, so this shows whether the two targets are in tension in the model's structure (README, Open decisions).
 
-**Stage 3, agents against `fastode_age`** (`agents.py`, zebra; exp 37's agents setup):
-
-- **Sets:** 3 sets from exp 37's posterior for natural history, coverage and over-detection, each with treatment parameters from stage 2's feasible draws, chosen to spread over the outputs (low, middle and high hidden failure and restarts).
-- **Arm A:** the v12 model as specified.
-- **Arm B, a stress test:** as A, with η and 1 − σ near their upper bounds and h raised, so that restarts, hidden failures and LTFU cures are frequent and their paths are exercised.
-- **Arm C, other starting states** (exp 35's arm B, extended): as A, with treatment also from asymptomatic TB (a tenth of symptomatic TB's rate), non-infectious TB (the same), recent latent infection (0.01 per year) and susceptible (0.001 per year). Placeholder rates, to check the return paths, not a model of screening or false positives.
-- **Runs:**
-  - weekly agents, 100,000 at the start, 20 reps per set and arm;
-  - `fastode_age` at weekly steps;
-  - v4's ODE too, if the copies run there (stage 0), at quarter- and eighth-year age groups.
-- **Compare:**
-  - prevalence and ratios per prevalent case, as exp 35;
-  - the new outputs: recorded failure, relapse by 12 months, the two previously treated shares and their odds ratio;
-  - pitfall checks: nobody previously treated returns to a never-treated state; restarts are counted as previously treated; in arm C, nobody treated from a state without TB disease ever moves to a TB state, dies of TB or relapses because of the course; treatment from asymptomatic TB never leads to symptomatic TB through relapse, hidden failure or loss; courses from non-infectious TB and latent infection end in `treated` or, after loss without cure, back, and never relapse; no course from a state other than asymptomatic or symptomatic TB is ever recorded as failed, and every such course not lost and not ending in death is recorded as a success.
-- **Agents at monthly steps aren't run.** Their settling is known (exps 34–37), and the calibration uses `fastode_age` at monthly steps, checked against weekly in stage 4.
-
-**Stage 4, timing and step** (laptop): seconds per draw for `fastode_age` at monthly steps with the v12 model, against exp 37's model, and the change in each target between monthly and weekly steps at the stage 3 sets (CONVENTIONS.md 8 expects under 0.1%).
+**Not run:** the agents against `fastode_age` with ages and India's demography, and the timing and step checks. They moved to exp 41.
 
 ## Not covered
 
-- **Calibration:** the next experiment. It needs this one's answers to questions 2 and 3.
+- **Calibration:** after exp 41. It needs this experiment's answers to questions 2 and 3.
 - **Retreatment outcomes:** every course, restarts included, uses first courses' parameters and WHO's outcomes for new cases. Retreatment usually does worse; giving it its own outcomes is a later step (README, Plan; [retreatment_notes.md](../../methods/treatment/retreatment_notes.md)). Previous treatment's tracking here is what it needs.
 - **Private-sector treatment** (private_sector_notes.md).
 - **The 2017 switch to the daily regimen** (v12: c is constant).

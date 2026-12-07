@@ -10,8 +10,8 @@ from docx.shared import Inches, Pt, RGBColor
 out = sys.argv[1]
 fig_qf = sys.argv[2]
 fig_diagram = sys.argv[3]
-version = 'v12'
-prev = 'v11'
+version = 'v13'
+prev = 'v12'
 na = '—'
 body = 9.5 # Usable page width, inches
 
@@ -31,26 +31,28 @@ params.append(('A. Calibrated', 'a prior, sampled in each draw. All to be recali
     ['σ', 'Relapse share of non-durable outcomes', 'Among people who complete the fail track, the share who relapse; the rest fail.',
      'All years', 'Calibrated', 'U(0.5, 0.9)',
      [trial_arms, 'Fox, Ellard & Mitchison 1999 (IJTLD): BMRC trials.', 'Johnston et al. 2017 (Clin Infect Dis): daily-regimen trial arms, relapse 2.4%, failure 0.2–1.4%, so σ ≈ 0.6–0.9 in trials.'],
-     ['Pinned, with α, by the hidden-failure share η, the recorded-failure target and the relapse target: σ = relapses ÷ (relapses + all failures) among completers.',
-      'Rough check (completers\' survival on treatment 0.96 on the cure track, 0.88 on the fail track): over η\'s prior and the relapse target\'s 95% interval, the implied σ runs from 0.2 (η = 10%, relapse 2.7%) to 0.97 (η = 0, relapse 13.5%); 0.6–0.75 at η = 2–4% and the target\'s median. With α ≤ 0.95, σ ≥ 0.5 means relapse by 12 months of at least about 4.5% and failures no more than relapses, which caps η (about 6.5% at the target\'s median). Trials, which find hidden failures by culture, show far more relapse than failure, so the low-relapse corner this excludes is unlikely (decision 3).',
+     ['Pinned, with α, by the targets for recorded failure, hidden failure (η) and relapse: σ = relapses ÷ (relapses + all failures) among completers.',
+      'Rough check (completers\' survival on treatment 0.96 on the cure track, 0.88 on the fail track): over η\'s range (0–10%) and the relapse target\'s 95% interval, the implied σ runs from 0.2 (η = 10%, relapse 2.7%) to 0.97 (η = 0, relapse 13.5%); 0.6–0.75 at η = 2–4% and the target\'s median. With α ≤ 0.95, σ ≥ 0.5 means relapse by 12 months of at least about 4.5% and failures no more than relapses, which caps η (about 6.5% at the target\'s median). Trials, which find hidden failures by culture, show far more relapse than failure, so the low-relapse corner this excludes is unlikely (decision 3).',
       'Constant, so a course\'s outcome is fixed by its start.'],
      'Agreed on v6; kept on v10 (decision 3).'],
     ['α', 'Adherence factor', 'Scales the trial efficacy e for people who complete the daily regimen: the cure-track share is α × e. A regimen that is easier to adhere to raises α, which lowers both failures and relapses.',
      '1995 on (one value)', 'Calibrated', 'U(0.6, 0.95)',
      'Imperial et al. 2018 (Nat Med): outcomes by doses missed, in pooled phase 3 trials.',
-     ['Pinned, with σ, by η, the recorded-failure target and the relapse target: 1 − c is relapses plus all failures among completers.',
+     ['Pinned, with σ, by the targets for recorded failure, hidden failure (η) and relapse: 1 − c is relapses plus all failures among completers.',
+      'Set mainly by the relapse target (exp 40: rank correlation −0.94 between α and relapse by 12 months across the prior), which needs α near 0.9.',
       'Rough check as for σ: α ≈ 0.92–0.94 at η = 2–4% and the relapse target\'s median (6.8% by 12 months); above 0.95 when η or relapse is low (0.97 at η = 4% and relapse 2.7%; 1.01 at η = 0). The upper bound of 0.95 needs η of at least about 1% at the target\'s median, and 5.5% at its low end (decision 3).',
       'So poorer adherence outside trials shows up mainly as loss to follow-up (ℓ, from data), not as α.',
       'A lower α eases the deaths rule (μ_0).'],
      'Your prior on v6; kept on v10 (decision 3).'],
-    ['η', 'Hidden failure share', 'Share of WHO\'s recorded treatment successes who are still culture-positive at the end of treatment: failures recorded as cured or completed. They return to symptomatic TB.',
-     '1995 on (one value)', 'Calibrated', 'U(0, 0.1)',
-     ['relapse_hidden_failure_summary.md, section 1: Karnataka 2024 (Cureus 2026) and Velayutham 2018 imply 6–7%; research cohorts and trials cap it at 1–5%; bacteriologically confirmed about 4%, all pulmonary about 3.7% (roughly 1–8%).'],
-     ['Replaces κ\'s prior: κ (the share of failures recorded as completed) is solved from η in each draw (section B).',
-      'The prior is wider than the evidence (about 1–8%) so as not to over-constrain the model.',
-      'Constant over time: programme estimates from the thrice-weekly and daily eras are similar.',
-      'With the recorded-failure target, η sets all failures among completers: (1 − σ)(1 − c) × S_fail ≈ recorded failure + η × success. So it is what separates α from recorded failure.'],
-     'Your prior on v9 (U(0, 0.1), on the hidden share of recorded successes), applied by solving κ from it.'],
+    ['κ', 'Failures recorded as completed', 'Share of fail-track completers who fail that WHO\'s data record as "treatment completed" (a success), because no test showed failure. They return to symptomatic TB.',
+     '1995 on (one value)', 'Calibrated', 'U(0, 1)', na,
+     ['Every value is possible, so no draw is rejected for κ (decision 2).',
+      'Pinned, given α and σ, by the recorded-failure target: recorded failure = (1 − κ) F, so κ ≈ 1 − 0.0054 ÷ F. Exp 40\'s prior draws have F of at least 0.67% of starts, so every draw can reach the target. Where the relapse target fits, the κ that meets it is 0.87 (5–95%: 0.60–0.94), and implies η of 3.8% (0.9–9.3%), in line with the evidence (exp 41, change 1).',
+      'The evidence on hidden failure enters through η, an output with a weak target (targets, section B). It is what separates α from recorded failure: with both targets, F ≈ recorded failure + η × success.',
+      'A uniform prior on κ gives more weight to small F (high α and σ). The relapse and η targets should outweigh it; check that α\'s posterior doesn\'t move when the η target is widened.',
+      'Rough check: at η = 4%, programmes record about 15% of true failures (κ ≈ 0.87).',
+      'Also affects dynamics: failures recorded as completed aren\'t known to need retreatment, so they return to symptomatic TB and are treated again at the coverage rate; recorded failures restart at once.'],
+     'Your choice on v12: a prior on κ, with η as a weak target (decision 2).'],
     ['ψ', 'Slope of cure after loss to follow-up', 'Sets q(f), the chance that someone on the cure track who is lost after completing a fraction f of the course is cured, relative to completing it: q(f) = [1 − expit(logit r − ψ ln f)] ÷ (1 − r), with r = 0.05.',
      'All years', 'Calibrated', 'Normal(2.5, 0.3), truncated at 0. r = 0.05 fixed (relapse after a full course).',
      ['ltfu_partial_treatment_cure_note.md: Wallis et al. 2013, 2016 (meta-regression of relapse on log duration in trial arms; slope 2.5, SE 0.23); checked against 3- and 4-month trial arms (Singapore, Madras 1986, Johnson 2009, PredictTB).',
@@ -70,11 +72,12 @@ params.append(('A. Calibrated', 'a prior, sampled in each draw. All to be recali
     ['μ_0', 'Early-death hazard', 'TB death hazard in the first phase (2 months) on both tracks, per year: deaths the regimen can\'t prevent. The cure track has no TB death after month 2; on the fail track, μ_f adds to μ_0 in phase 1 and continues after it.',
      'All years', 'Calibrated', 'μ_0 = u × sym_dead_2024, u ~ U(0, 1)',
      ['Waitt & Squire 2011 (IJTLD): deaths during and after treatment.', 'Indian cohort studies of when deaths on treatment happen.'],
-     ['Rule: treatment never raises the risk of death, in any phase. No TB death hazard on treatment exceeds sym_dead: μ_0 ≤ sym_dead(t) on both tracks, and μ_0 + μ_f(t) ≤ sym_dead(t) on the fail track.',
+     ['Rule (decision 10): starting treatment never raises a person\'s risk of TB death. In every phase, the TB death hazard among people on treatment, averaged over the two tracks, is at most sym_dead(t): μ_0 + (1 − c) μ_f(t) ≤ sym_dead(t) in phase 1, and π_k μ_f(t) ≤ sym_dead(t) in phases 2–3, with π_k the fail track\'s share of those still on treatment at the start of phase k (equations). The fail track alone may die faster than untreated TB.',
       'A fixed hazard, not a multiple of each year\'s sym_dead. sym_dead falls to its 2024 value and stays there, so the prior keeps μ_0 ≤ sym_dead in every year.',
-      'Draws are rejected (zero likelihood) where, in any year, μ_f < 0 (μ_0 too high for WHO\'s died share) or μ_0 + μ_f > sym_dead (too low).',
-      'Expect the rule to bind from 2024 on: at exp 32\'s posterior, 66% of draws break it at α = 1, 32% at α = 0.9 (deaths_on_treatment_note.md).'],
-     'Your choices on v5: a fixed hazard, cure-track TB deaths in months 0–2 only, and no hazard on treatment above sym_dead.'],
+      'Draws are rejected (zero likelihood) where, in any year, μ_f < 0 (μ_0 too high for WHO\'s died share) or the rule is broken.',
+      'Expect the rule to bind from 2024 on: at exp 32\'s posterior, 66% of draws break it at α = 1, 32% at α = 0.9 (deaths_on_treatment_note.md).',
+      'Exp 40\'s prior draws: the rule holds at every knot in 88.7% (89.3% where the relapse target fits); the draws breaking it are mostly at high u (median 0.92). The earlier per-track rule (μ_0 + μ_f ≤ sym_dead) held in 7.4% (decision 10).'],
+     'Your choices on v5: a fixed hazard, cure-track TB deaths in months 0–2 only. On v12: the rule judged for the person starting treatment (decision 10).'],
     ['cov(t)', 'Annual treatment coverage', 'Share of people with symptomatic TB starting treatment within a year (rate −ln(1 − cov)). Every course in the model is notified.',
      '2010', 'Calibrated', f'Prior on the fraction of the 2024 value U(0, 1). {posterior}: 0.87 (0.54–0.99) / 0.80 (0.46–0.98); coverage ≈ 0.50 / 0.49.', na,
      'Linear between knots, constant after 2024. Other shapes over time: a later experiment.', 'Accepted in v1 (to recalibrate).'],
@@ -84,25 +87,19 @@ params.append(('A. Calibrated', 'a prior, sampled in each draw. All to be recali
      'The upper bound: if a share f of clinically diagnosed pulmonary cases (45.6% of pulmonary notifications in 2020) were false positives, over-detection would be 0.456 f ÷ (1 − 0.456 f); 0.5 corresponds to f = 0.73 (exp 36).', 'Accepted in v1. Prior widened in exp 36.'],
 ]))
 
-params.append(('B. Solved in each draw', 'no prior: solved from the draw\'s other parameters so that the model gives WHO\'s died and lost shares exactly (targets, section A), and the hidden failure share η.', [
+params.append(('B. Solved in each draw', 'no prior: solved from the draw\'s other parameters so that the model gives WHO\'s died and lost shares exactly (targets, section A).', [
     ['h(t)', 'Loss-to-follow-up hazard', 'Rate of loss to follow-up, both tracks and every phase.',
      '1995–1999 / 2003 / 2014 / 2023 on', 'Solved from ℓ(t)', 'About 0.44 / 0.15 / 0.12 / 0.04 per year (exp 35\'s, adjusted to the unscaled 1999 and 2003 lost shares)', na,
      'Solved so that each course gives the lost share exactly; values change little between draws. Knots as for ℓ(t).', 'Accepted in v1.'],
     ['μ_f(t)', 'Excess death hazard on the fail track', 'TB death rate on the fail track in every phase, added to the early deaths (μ_0) in phase 1; replaces sym_dead on treatment.',
      '1995 on', 'Solved from d(t)', 'Exp 35: median 0.20 per year (1995), 0.21 (2023), without early deaths on the fail track', na,
      ['Solved so that each course gives the died share exactly. Moves with α and μ_0 in each draw.',
-      'Must satisfy 0 ≤ μ_f ≤ sym_dead − μ_0 in every year (the deaths rule; see μ_0).',
-      'Solved at the knots of ℓ(t) and 2024 (sym_dead\'s last knot), linear between. Between these years both μ_0 + μ_f and sym_dead are linear, so checking the rule at them is enough.',
+      'Must satisfy μ_f ≥ 0 in every year (0.9% of exp 40\'s prior draws don\'t: μ_0 alone gives more than WHO\'s died share), and the deaths rule (see μ_0; decision 10). The fail track\'s hazard may exceed sym_dead.',
+      'Exp 40: median 0.156 per year in 2023 (5–95% 0.045–0.403), against sym_dead of about 0.15–0.17 by 2024; where the relapse target fits, above sym_dead in 64–79% of draws (median 1.2–1.7 × sym_dead).',
+      'Solved at the knots of ℓ(t) and 2024 (sym_dead\'s last knot), linear between. The rule is checked at these years.',
       'The fail track is small (1 − c, about 5–15% of starts), so most deaths on treatment must be early deaths: μ_f is large unless μ_0 is near its upper bound.',
-      'A small code change: carve_out() takes μ_f the same in every phase, and needs the phase-1 early-death term on the fail track.'],
+      'Solved by tbode4.solve_v12() (exp 40), which takes μ_f the same in every phase, with the phase-1 early-death term on the fail track.'],
      'Accepted in v1; early deaths on the fail track added from your comment on v4.'],
-    ['κ', 'Failures recorded as completed', 'Share of fail-track completers who fail that WHO\'s data record as "treatment completed" (a success), because no test showed failure.',
-     '1995 on (one value)', 'Solved from η', 'κ = η (1 − d − ℓ − F) ÷ ((1 − η) F), with F = (1 − σ)(1 − c) S_fail,M+1 the failures among completers (equations)', na,
-     ['Gives η exactly: hidden failures κ F are η of recorded successes.',
-      'Draws with κ > 1 get zero likelihood: they have fewer failures than η hides (F below η × (1 − d − ℓ)), and would record no failures, against the target\'s 0.54%.',
-      'Rough check: at η = 4%, programmes record about 15% of true failures (κ ≈ 0.87).',
-      'Also affects dynamics: failures recorded as completed aren\'t known to need retreatment, so they return to symptomatic TB and are treated again at the coverage rate; recorded failures restart at once.'],
-     'Your prior on v9 applied through η (decision 2).'],
 ]))
 
 params.append(('C. Fixed', 'CONVENTIONS.md 9.', [
@@ -125,6 +122,7 @@ derived = [
      '(treatment/claude_science/india_daily_regimen_switch_decision.md). It is the share of starts who are durably cured if they complete the course, drawn when each course starts. It replaces exp 32\'s calibrated efficacy.'),
     ('Completers\' outcomes: ', 'durably cured c, relapse (1 − c) × σ, fail (1 − c) × (1 − σ); of the failures, κ are recorded as completed (hidden) and 1 − κ as failed. '
      'The relapse share is the counterpart of exp 32\'s p_relapse (0.065 (0.030–0.092) / 0.073 (0.047–0.095)).'),
+    ('Hidden failure share η: ', 'η = κ F ÷ success, the hidden failures\' share of WHO\'s recorded successes (equations), over courses started in 2019–2023; an output with a weak target.'),
     ('Relapse by 12 months among true cures: ', 'the model\'s counterpart of the relapse target (equations): about 0.91 of eventual relapse at a half-life of 3.5 months (0.84–0.96 over the prior).'),
     ('Cure after loss to follow-up: ', 'q_k, the average of q(f) over phase k (f from 0 to 1/3, 1/3 to 2/3, 2/3 to 1).'),
 ]
@@ -164,15 +162,32 @@ targets.append(('B. Calibration targets', 'with a likelihood, added to exp 32\'s
       'Already allows for the regimen: thrice-weekly-era estimates (4–13%) are divided by a relapse ratio of up to 1.9 in setting the range, and for later relapse (×1.1–1.5) and the model\'s timing (×0.84–0.96).',
       'Deliberately wider than the evidence (2.5–10%): judgement-based, not a pooled estimate.'],
      'Your target on v9 (Beta(6, 78); relapse_hidden_failure_summary.md).'],
+    ['Hidden failure share η', 'Share of WHO\'s recorded treatment successes who are still culture-positive at the end of treatment: failures recorded as cured or completed.', '2019–2023 (one target, as recorded failure)', 'Beta(2.5, 60): median 3.5%, 95% interval 0.7–10.0%',
+     'relapse_hidden_failure_summary.md, section 1: Karnataka 2024 (Cureus 2026) and Velayutham 2018 imply 6–7%; research cohorts and trials cap it at 1–5%; bacteriologically confirmed about 4%, all pulmonary about 3.7% (roughly 1–8%).',
+     'Likelihood: the Beta(2.5, 60) density at the model\'s value',
+     ['Model counterpart: κ F ÷ success (equations), in courses started over 2019–2023.',
+      'Weak by design: as wide as v12\'s prior on η, U(0, 0.1), so as not to over-constrain the model, but centred on the evidence. The narrower Beta(3, 75), 95% interval 0.8–9.1%, was considered.',
+      'Constant over time: programme estimates from the thrice-weekly and daily eras are similar.',
+      'Exp 40\'s prior draws, with κ set to meet the recorded-failure target, give η of 3.8% (0.9–9.3%) where the relapse target fits, so the targets agree.',
+      'The evidence is for pulmonary TB; WHO\'s outcome shares (recorded failure, d, ℓ) are for all new cases, extrapulmonary included. A small mismatch, probably within the target\'s width.'],
+     'Your choice on v13 (decision 2): Beta(2.5, 60), the broader of the two proposed.'],
 ]))
 targets.append(('C. Unchanged', None, [
     ['Exp 32\'s targets', 'Burden, notifications, mortality and its trend, and progression (experiments/32_demography_calibration/README.md).', 'As exp 32', 'As exp 32', 'As exp 32', 'As exp 32',
      'Progression (ProgressionY1, ProgressionRatio) is computed exactly from the ODE (tbode4.progression_targets), as in exp 32; it doesn\'t involve treatment.',
      'Your choice on v6: as currently done.'],
 ]))
-targets.append(('D. Targets for previous treatment', 'both need the model to track who has been treated before (decision 6). Retreatment outcomes need the same split (retreatment_notes.md).', [
+targets.append(('D. Previous treatment: one broadened target (decision 11)', 'the model can\'t fit both shares (exp 40), so one target spans both and is applied once, to the notifications share; the prevalence share is an output. Both need the model to track who has been treated before (decision 6). Retreatment outcomes need the same split (retreatment_notes.md).', [
+    ['Previously treated share (broadened)', 'One target spanning both shares below, from the notifications share\'s lower 95% bound to the prevalence share\'s upper one.', '2019 (as the notifications share)', 'Beta(15.5, 59.5): mean 20.7%, 95% interval 12.4–30.5% (CV 0.22)',
+     'Both rows below', 'Likelihood: the Beta(15.5, 59.5) density at the model\'s previously treated share of notifications, 2019 (decision 11)',
+     ['Applied once, so the two sources aren\'t counted twice.',
+      'On the notifications share because the model can reach it there: in exp 40\'s runs, 81% of notifications shares fall within its interval, against 8% of prevalence shares. On the prevalence share it would push the calibration towards more failure and restarts, against the relapse and recorded-failure targets.',
+      'Centred at 20.7%, it favours a higher notifications share than WHO\'s 15.5% alone: the price of covering both sources.',
+      'Interim, until drug resistance is added, which correlates treatment failure across a person\'s courses and may change both shares. The explanation and fixes to try: previously_treated_share_note.md.'],
+     'Your choices on v12 and v13: one broadened target for now, applied to the notifications share.'],
+
     ['Previously treated share of notifications', 'Share of notified pulmonary cases with a previous course of TB treatment.', '2019', '15.5% (2019, pulmonary; range 13.6–16.1% by the form of ret_nrel). All forms: 13.1%. Pulmonary in other years: 17.7% (2018), 18.1% (2020), 15.0% (2021), 12.5% (2023), 10.4% (2024)',
-     'WHO notifications file (2026-03-26 release; ../data): pulmonary relapses plus ret_nrel scaled to pulmonary, ÷ pulmonary new and relapse cases plus the same scaled ret_nrel (formula in "Previously treated share of notifications", below)', 'Likelihood: the Beta(84, 460) density at the model\'s value (mean 15.5%, CV 0.10; 95% interval 12.6–18.7%)',
+     'WHO notifications file (2026-03-26 release; ../data): pulmonary relapses plus ret_nrel scaled to pulmonary, ÷ pulmonary new and relapse cases plus the same scaled ret_nrel (formula in "Previously treated share of notifications", below)', 'Not a target on its own (decision 11). Its interval as a target was Beta(84, 460) (mean 15.5%, CV 0.10; 95% interval 12.6–18.7%)',
      ['Model counterpart: treatment starts by people with a previous course ÷ all starts (recorded failures restarting at once included), over calendar 2019.',
       'Constrains relapse and the return of hidden failures and people lost to follow-up, which the other targets barely inform; helps separate α, σ and η.',
       'WHO\'s categories: c_newinc = new + relapse cases; cases with unknown treatment history are counted as new (in new_labconf, new_clindx, new_ep). Relapse (ret_rel_*) = a recurrence (relapse or reinfection) after a course recorded as cured or completed. ret_nrel = all other previously treated: after failure, after loss to follow-up, and previous outcome unknown or undocumented. It is outside c_newinc and isn\'t split by form.',
@@ -180,24 +195,25 @@ targets.append(('D. Targets for previous treatment', 'both need the model to tra
       'Pulmonary only, as Prev_to_Notif and the model: extrapulmonary TB is 22.8% of new cases but 5.4% of relapses (2019), so the all-forms share understates the pulmonary one. ret_nrel\'s form is unknown; scaled by the relapses\' EP share (5.4%): 15.5%; if all pulmonary: 16.1%; if EP as often as among new cases (22.8%): 13.6%.',
       '2019: the year of Prev_to_Notif\'s notifications (exp 37), before COVID. The series jumps between years (25.6% in 2016, 13.9% in 2017) and falls after 2020, so a single year carries reporting noise, which the likelihood\'s width allows for.',
       'Unknown history is counted as new by WHO but would be previously treated in the model if it was: a small understatement in the data, not quantifiable from the file.'],
-     'Your choices on v10 and v11: 2019; pulmonary with ret_nrel scaled by the relapses\' EP share, and Beta(84, 460) (decision 7).'],
+     'Your choices on v10 and v11: 2019; pulmonary with ret_nrel scaled by the relapses\' EP share, and Beta(84, 460) (decision 7). On v12: the broadened target in its place (decision 11).'],
     ['Previously treated share of prevalent TB', 'Share of survey TB cases not on treatment who report previous TB treatment.', '2019–2021 (survey)', '26.5% crude: 229 of the 863 cases not on treatment (ages 15+; binomial 95% interval 23.7–29.6%)',
-     'India\'s national TB prevalence survey, 2019–2021, report (ICMR-NIRT 2022), section 5.22 and Figure 30. Giridharan et al. 2023 (PLoS One, doi:10.1371/journal.pone.0294254) analyses the same survey with a different case definition (below)', 'Likelihood: Binomial with a design effect of 2 (effectively 114.5 of 431.5; 95% interval 22.5–30.8%)',
+     'India\'s national TB prevalence survey, 2019–2021, report (ICMR-NIRT 2022), section 5.22 and Figure 30. Giridharan et al. 2023 (PLoS One, doi:10.1371/journal.pone.0294254) analyses the same survey with a different case definition (below)', 'An output, reported against 26.5% with its odds ratio against the notifications share (data: 2.0) (decision 11). Its interval as a target: Binomial with a design effect of 2 (effectively 114.5 of 431.5; 95% interval 22.5–30.8%)',
      ['Model counterpart: prevalent TB (15+, asymptomatic and symptomatic) among people with a previous course ÷ all prevalent TB, 1 January 2020. People on treatment are outside both.',
       'Complements the notifications share: it counts people not yet treated again, so it informs relapse and the return to TB after failure or loss to follow-up without depending on who is notified.',
       'Survey cases: the 981 microbiologically confirmed pulmonary TB cases (crude 304, weighted 316 per 100,000, 15+). 118 (12%) were already on treatment and still bacteriologically positive; of the 863 not on treatment, 634 were new and 229 had a past course. Everyone reporting past or current treatment was tested, whatever their symptoms or X-ray.',
       'Past treatment is self-reported ("history of anti-TB treatment (previous/current)"). Among the 863 not on treatment, a past course can only be an earlier one, so the current-course ambiguity doesn\'t arise.',
       'Not used: Giridharan et al.\'s 27.1% (381 of 1,402). Their "recurrent TB" counts people with a past course who were confirmed in the survey and/or on treatment, so it includes 151 on treatment whether or not they were positive, and their 1,402 isn\'t the survey\'s 981 confirmed cases. Their own counts don\'t reconcile (160 + 70 + 151 = 381, but 191 "not on any treatment").',
-      'Crude, not weighted for the survey design: the report gives no weighted share. Self-reported history may miss short or private-sector courses.'],
-     'Your choice on v11: 229 of 863, the cases not on treatment, as the prevalence target excludes them (decision 8).'],
+      'Crude, not weighted for the survey design: the report gives no weighted share. Self-reported history may miss short or private-sector courses.',
+      'Exp 40, across the prior: the model gives 4–13%, never near 26.5%, and its odds ratio against the notifications share is at most 0.63, against the data\'s 2.0. Previously treated people return to symptomatic TB and are treated quickly, skipping the asymptomatic phase that makes up most of prevalence. Possible fixes, to revisit after drug resistance is added: previously_treated_share_note.md.'],
+     'Your choice on v11: 229 of 863, the cases not on treatment, as the prevalence target excludes them (decision 8). On v12: an output, not a target, for now (decision 11).'],
 ]))
 
 changes = [
-    'Decisions 7–9 recorded from your answers on v11: section D\'s two targets and Prev_to_Notif\'s notifications.',
-    'The formula for the previously treated share of notifications, in WHO\'s variable names (new section, after the outcome equations).',
-    'Diagram: the targets are labelled as targets, no longer as proposed.',
-    'Recorded failure\'s likelihood: Beta(11, 2034), CV 0.30 (your choice).',
-    'Priors for 2024 coverage and over-detection: exp 37\'s, U(0.30, 0.95) and U(0, 0.5), in place of exp 32\'s.',
+    'From exp 40, which built v12\'s model and solved h, μ_f and κ across the prior (experiments/40_treatment_v12_build/SUMMARY.md; exp 41 collects the changes):',
+    'Hidden failure (decision 2, your choice on v12): κ is calibrated, U(0, 1), moved from section B to A. η is an output with a weak target, Beta(2.5, 60) (targets, section B; your choice on v13, the broader of the two proposed). Solving κ from a drawn η rejected 35% of draws, and 72% at α ≥ 0.9, where the relapse target fits.',
+    'The deaths rule (decision 10, your choice on v12): judged for the person starting treatment, averaged over the two tracks in each phase, so that treatment never raises the risk of TB death for anyone starting it while the fail track can die faster. It holds in 89% of exp 40\'s draws, against 7.4% for the per-track rule. A scenario check in exp 41 (stage 1b) confirms that more coverage, less loss to follow-up and higher adherence lower TB deaths, overall and on the fail track.',
+    'Previously treated shares (decision 11, your choice on v12): one broadened target, Beta(15.5, 59.5), spanning both shares\' intervals and applied once, to the notifications share (your choice on v13). The prevalence share becomes an output. The model can\'t fit both (exp 40); explanation and fixes in previously_treated_share_note.md.',
+    'Outcome equations: κ drawn, η computed from it.',
 ]
 
 decisions = [
@@ -209,13 +225,16 @@ decisions = [
      'Your choice on v9: (a) for now; (b) eventually, so that everything is calibrated with its uncertainty propagated (flagged in README\'s plan).'],
     ['2', 'How the hidden-failure prior enters',
      ['(a) Calibrate η (hidden share of recorded successes, U(0, 0.1)) and solve κ from it; draws with κ > 1 get zero likelihood.',
-      '(b) Keep κ calibrated, with a prior on κ that roughly matches η\'s range (κ ≈ 0.6–0.95), and check η as an output.'],
-     ['(a): the prior is on the quantity the evidence measures. The draws it rejects would record no failures, so the failure target would reject them anyway.'],
-     'Your choice on v10: (a), as something to watch. If it causes problems (e.g. many draws rejected for κ > 1), put the prior on κ instead (b).'],
+      '(b) Keep κ calibrated, with a prior on κ that roughly matches η\'s range (κ ≈ 0.6–0.95), and check η as an output.',
+      '(c) κ calibrated, U(0, 1), with η an output and the evidence on it a weak target, Beta(2.5, 60) (95% interval 0.7–10.0%).'],
+     ['(c), from exp 40. Under (a), κ > 1 rejected 35% of prior draws: 63% at α ≥ 0.85 and 72% at α ≥ 0.9, where the relapse target fits. There, the largest possible η has a median of 2.9%, so most of η\'s prior can\'t occur, and cutting it at κ = 1 tilts the prior against high α. '
+      'With κ free, every draw can reach the recorded-failure target, and the implied η (3.8%, 0.9–9.3%, where relapse fits) agrees with the evidence. Only 2.4% of draws met both the recorded-failure and relapse targets under (a); with κ free, relapse (36.7%) is the binding constraint. '
+      '(c) keeps the evidence on η, which (b) would drop, as an explicit likelihood term (experiments/41_treatment_design_revisions/README.md, change 1).'],
+     'Your choice on v10: (a), as something to watch. On v12, after exp 40: (c).'],
     ['3', 'Priors for α and σ',
      ['(a) Widen: α ~ U(0.6, 1), σ ~ U(0.1, 1).',
       '(b) Keep α ~ U(0.6, 0.95), σ ~ U(0.5, 0.9): this rules out low hidden failure with low relapse (α > 0.95), and much of η\'s range (σ outside 0.5–0.9).'],
-     ['(a): with η and the two targets, α and σ are pinned by data, so their priors shouldn\'t cut into η\'s prior or the relapse target. Rough implied ranges: α 0.77–1.01, σ 0.2–0.97 (parameter notes).'],
+     ['(a): with η and the two targets, α and σ are pinned by data, so their priors shouldn\'t cut into η\'s range or the relapse target. Rough implied ranges: α 0.77–1.01, σ 0.2–0.97 (parameter notes).'],
      'Your choice on v10: (b). Together the bounds need relapse by 12 months of at least about 4.5%, cutting the lowest 7% of the relapse target, and η between about 1% and 6.5% at its median. Trials show far more relapse than failure, so that corner is unlikely. To watch: posterior relapse piling up near 4.5%, or η at the edges of that range. Reason to reopen σ\'s lower bound if they do: trials have better adherence and supervision than programmes, and failure rises with doses missed (Imperial et al. 2018), so under programme conditions failures can be a larger share of non-durable outcomes than trials suggest. The two programme studies imply hidden failure of 6–7% (Karnataka 2024, Velayutham 2018), against failure of 0.2–1.4% in trials\' daily arms (Johnston et al. 2017); with relapse near the target\'s low end, that puts σ near 0.3.'],
     ['4', 'Shape of relapse timing',
      ['(a) One exponential delay, half-life 2.5–4.5 months: eventual relapse 1.04–1.14 × relapse by 12 months.',
@@ -252,6 +271,21 @@ decisions = [
       'Prevalence needs no change: the target (310.3 per 100,000, 15+) already excludes the 118 cases on treatment. tb_LAI_TPT builds it from the 863 cases not on treatment ÷ 313,112 participants screened by both methods (utils.make_components_full), inflated for the cases the survey misses.'],
      ['(a): a simple change on the data side that makes the target match what the model counts. It shortens Prev_to_Notif by 12%, so recalibrate rather than carry over exp 37\'s posterior.'],
      'Your choice on v11: (a). For the treatment recalibration (README, Plan).'],
+    ['10', 'The deaths rule: no TB death hazard on treatment above sym_dead (found in exp 40)',
+     ['Exp 40: judged per track and phase (μ_0 ≤ sym_dead, μ_0 + μ_f ≤ sym_dead), below sym_dead ≈ 0.2 in 2023 the rule can\'t give WHO\'s 3.9% at any treatment parameters: with the cure track dying only in months 0–2, deaths are at most about sym_dead × 2 months ≈ 2.5–3% at high c, plus 0.3% background. It holds in 7.4% of draws, and 0.7% where the relapse target fits; as a hard rule it would push the calibration towards higher sym_dead and lower α.',
+      '(a) Keep it per track and phase, as a hard rule.',
+      '(b) A soft penalty on the hazard ratio (μ_0 + μ_f) ÷ sym_dead. (c) Count part of the deaths on treatment as non-TB deaths. (d) The died share d as a soft target.',
+      '(e) Judge it for the person starting treatment, whose track isn\'t known: in each phase, the hazard averaged over the tracks among those on treatment is at most sym_dead (equations). The fail track alone may exceed it. Holds in 88.7% of draws (89.3% where relapse fits), failures mostly at high u.',
+      '(f) Keep it per track and phase, with TB death on the cure track after month 2 too. With equal hazards on both tracks, always feasible, but a regimen with higher efficacy couldn\'t lower deaths on treatment. With the fail track r times the cure track (and m μ_0 after month 2): feasible in 54% of draws (46% where relapse fits), needing m ≥ about 0.6 and r below about 2.',
+      'Requirement: treated TB never has a higher death rate than untreated, or raising coverage could raise deaths; and cutting loss to follow-up mustn\'t raise deaths on the fail track. Under (e), keeping someone on the fail track keeps them at μ_f, above sym_dead in most draws, but a rough simulation finds TB deaths per fail-track start over 3 years change by −0.0003 to +0.0029 (against 0.31–0.47) with h halved: relapsing and immediate restarts after completion offset the extra time (exp 41, ltfu_check.py).'],
+     ['(e): it meets the requirement for anyone starting treatment, lets the fail track die faster so better regimens lower deaths, and adds no parameters. (f)\'s second form if exp 41\'s scenario check finds that halving h raises fail-track deaths. sym_dead needn\'t rise under either.'],
+     'Your choice on v12: (e), with exp 41\'s scenario check (stage 1b): more coverage, less loss to follow-up and higher α must lower TB deaths, for all starts and for fail-track starts.'],
+    ['11', 'The previously treated shares of notifications and of prevalent TB (found in exp 40)',
+     ['Exp 40: the model gives a prevalence share of 4–13% (at most 16%) against 26.5%, and an odds ratio against the notifications share of at most 0.63 against 2.0. Previously treated people return to symptomatic TB and are treated quickly, skipping the asymptomatic phase that is most of prevalence (previously_treated_share_note.md).',
+      '(a) Keep both targets, with wider uncertainty. (b) Weight the notifications share less, as a lower bound. (c) Give previously treated people their own rate of starting treatment. (d) Fix the structure: e.g. relapse into asymptomatic TB (note, fix 1).',
+      '(e) For now: one target spanning both shares\' 95% intervals, Beta(15.5, 59.5) (12.4–30.5%), applied once, to the notifications share or to the prevalence share; the other an output.'],
+     ['(e) on the notifications share: 81% of exp 40\'s runs fall within it there, 8% on the prevalence share, where it would pull against the relapse and recorded-failure targets. The notifications share depends mainly on the treatment parameters, the prevalence share also on how long previously treated people stay undiagnosed, the part of the structure in question.'],
+     'Your choices on v12 and v13: (e), on the notifications share, until drug resistance is added (it correlates failure across a person\'s courses).'],
 ]
 
 # Document
@@ -386,10 +420,12 @@ equation('d = Σ_j c_j Σ_k S_jk × (μ_jk + b) / λ_jk × (1 − exp(−λ_jk �
 equation('ℓ = Σ_j c_j Σ_k S_jk × h / λ_jk × (1 − exp(−λ_jk τ))')
 para('TB death on treatment:')
 equation('μ_cure,1 = μ_0,   μ_cure,k = 0 (k > 1);      μ_fail,1 = μ_0 + μ_f,   μ_fail,k = μ_f (k > 1)')
-para('Given d, ℓ, c, μ_0 and b, the equations for d and ℓ are solved for μ_f and h (tbode4.outcome_shares() and carve_out(), with the early-death term added on the fail track).')
-para('Treatment never raises the risk of death: no TB death hazard on treatment exceeds sym_dead, in any phase. With μ_0 = u × sym_dead_2024 (u in [0, 1]) the cure track satisfies this by construction; each draw must also satisfy, in every year a course starts:')
-equation('0 ≤ μ_f(t) ≤ sym_dead(t) − μ_0')
-para('A draw that doesn\'t has no solution and gets zero likelihood. The lower bound fails when μ_0 alone gives more deaths than WHO\'s died share; the upper bound when the cure track (deaths in months 0–2 only) and the small fail track together can\'t reach it.')
+para('Given d, ℓ, c, μ_0 and b, the equations for d and ℓ are solved for μ_f and h (tbode4.solve_v12() and outcome_shares_v12(), exp 40).')
+para('Starting treatment never raises a person\'s risk of TB death (decision 10). The track is drawn at the start, so the comparison is for someone whose track isn\'t known: in each phase k, the TB death hazard among people on treatment, averaged over the tracks, is at most sym_dead s(t) in the year the course starts:')
+equation('m̄_k = [c S_cure,k μ_cure,k + (1 − c) S_fail,k μ_fail,k] ÷ [c S_cure,k + (1 − c) S_fail,k] ≤ s(t),   k = 1, 2, 3')
+para('That is, with π_k = (1 − c) S_fail,k ÷ (c S_cure,k + (1 − c) S_fail,k) the fail track\'s share of those on treatment at the start of phase k (the conservative point: the share falls within a phase, as the fail track dies faster), and μ_f ≥ 0:')
+equation('μ_0 + (1 − c) μ_f(t) ≤ s(t)   (phase 1);      π_k μ_f(t) ≤ s(t)   (k = 2, 3)')
+para('A draw that breaks it, or needs μ_f < 0 (μ_0 alone gives more deaths than WHO\'s died share), gets zero likelihood. The fail track alone may die faster than untreated TB: the people treatment doesn\'t cure are taken to be disproportionately those who would die fastest anyway.')
 para('Where people go: those lost on the cure track in phase k are cured with probability q_k, q(f) averaged over the phase, and then go on as cure-track completers (to treated). '
      'Those not cured, everyone lost on the fail track, and failures recorded as "treatment completed" (κ) return to symptomatic TB, where they start treatment again at the coverage rate. Failures recorded as failures (1 − κ) restart at once. '
      'Fail-track completers who relapse wait in relapsing, leaving at rate ln 2 ÷ half-life for symptomatic TB.')
@@ -399,11 +435,11 @@ para('WHO records as failed only fail-track completers who fail and are found to
 equation('F = (1 − σ) × (1 − c) × S_fail,M+1')
 equation('recorded failure = (1 − κ) × F')
 equation('success = 1 − d − ℓ − recorded failure')
-para('κ is solved so that hidden failures are a share η of recorded successes (κ F = η × success):')
-equation('κ = η (1 − d − ℓ − F) ÷ ((1 − η) F)')
-para('Since d and ℓ are matched exactly, the failure target and η together give F ≈ recorded failure + η × success: all failures among completers. The relapse target, relapse within 12 months among true cures, then gives the relapses:')
+para('κ is drawn from its prior. The hidden failures\' share of recorded successes, η, follows from it, and is compared with its target:')
+equation('η = κ F ÷ success')
+para('Since d and ℓ are matched exactly, the failure and η targets together give F ≈ recorded failure + η × success: all failures among completers. The relapse target, relapse within 12 months among true cures, then gives the relapses:')
 equation('relapse_12 = σ (1 − c) S_fail,M+1 × (1 − 2^(−12 / half-life)) ÷ (c S_cure,M+1 + σ (1 − c) S_fail,M+1)')
-para('Together they pin 1 − c (relapses plus failures, so α) and σ (the relapse share), given η. Background deaths in the 12 months after treatment are left out of relapse_12 (under 1%).')
+para('Together they pin 1 − c (relapses plus failures, so α), σ (the relapse share) and κ. Background deaths in the 12 months after treatment are left out of relapse_12 (under 1%).')
 
 doc.add_heading('Previously treated share of notifications', level=1)
 para('In WHO\'s variable names (India, one year). WHO doesn\'t split other previously treated cases (ret_nrel: after failure, after loss to follow-up, previous outcome unknown) by form, so they are scaled to pulmonary by the extrapulmonary share of relapses, e:')

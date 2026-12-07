@@ -1,0 +1,32 @@
+10,000 prior draws from exp 40 stage 2 (alpha U(0.6, 0.95), sigma U(0.5, 0.9), eta U(0, 0.1), u U(0, 1); exp 37 posterior otherwise)
+
+v12 as specified (eta drawn, kappa solved, kappa > 1 rejected): share rejected for kappa > 1 by alpha
+  alpha >= 0.60: 35%
+  alpha >= 0.70: 44%
+  alpha >= 0.80: 56%
+  alpha >= 0.85: 63%
+  alpha >= 0.90: 72%
+  largest feasible eta, median (5–95%) by alpha:
+    alpha 0.6–0.7: 0.110 (0.043–0.181)
+    alpha 0.7–0.8: 0.081 (0.033–0.137)
+    alpha 0.8–0.9: 0.051 (0.020–0.092)
+    alpha 0.9–0.95: 0.029 (0.011–0.053)
+  draws meeting recorded failure and relapse by 12 months: 2.4% of all draws
+
+kappa free (set so recorded failure is at its target, 0.54%)
+  F, failures among completers (% of starts): median 6.04, 5–95% 1.83–14.83, min 0.67
+  recorded failure reachable (F >= 0.0027): 100.0% of draws
+  relapse by 12 months within its 95% interval: 36.7% of draws (the binding constraint)
+  where relapse fits: kappa median 0.87 (5–95% 0.60–0.94); implied eta median 0.038 (5–95% 0.009–0.093)
+  evidence (relapse_hidden_failure_summary.md, section 1): about 0.037 (0.01–0.08)
+
+The deaths rule in 2023 (mu0 <= sym_dead and mu0 + mu_f <= sym_dead), feasible v12 draws
+  holds, by fifth of sym_dead in 2023: 0.125–0.157 0%, 0.157–0.176 0%, 0.176–0.189 1%, 0.189–0.208 8%, 0.208–0.317 41%
+  holds, by fifth of alpha: 0.60–0.65 25%, 0.65–0.70 13%, 0.70–0.76 6%, 0.76–0.83 3%, 0.83–0.95 1%
+  draws meeting both treatment targets (235): rule holds in 1.3%; fail-track phase-1 hazard ÷ sym_dead median 2.15 (0.80–6.07)
+
+Change 3: one broadened target for the previously treated shares (exp 40 full runs, sweep_runs.csv)
+  Beta spanning 12.6%–30.8%: Beta(15.7, 59.3); rounded Beta(15.5, 59.5)
+  Beta(15.5, 59.5): mean 20.7%, 95% interval 12.4%–30.5%, CV 0.22
+  notifications share, 2019: within the interval 81%, below 18%, above 1% of 1000 runs
+  prevalence share, 15+, 2020: within the interval 8%, below 92%, above 0% of 1000 runs

@@ -1,6 +1,6 @@
 # 40: Building the reparameterised treatment model — summary (stages 0–2)
 
-**Track:** v4 (tbsim `a2ae583`, starsim `0089ac0f`; `versions.json`). Stage 3 (agents against `fastode_age`) is still to run.
+**Track:** v4 (tbsim `a2ae583`, starsim `0089ac0f`; `versions.json`). The experiment stopped after stage 2. Its findings led to changes to the design, and the agents and timing checks moved to [exp 41](../41_treatment_design_revisions/README.md).
 
 The reparameterised course (treatment_parameters_v12.docx) is the same model in three implementations, and each gives the closed form's outcomes:
 
@@ -93,7 +93,7 @@ Stage 2 measures this across the prior, which bears on decision 1(b), a soft ver
 | η | 98% | 84% | 63% | 43% | 33% |
 | u | 63% | 63% | 64% | 66% | 65% |
 
-(Share of draws feasible.) High α and high σ both leave few recorded failures to hide, so a large η can't be met. Decision 2 says to put the prior on κ instead (option b) if many draws are rejected; 35% is many.
+(Share of draws feasible.) High α and high σ both leave few recorded failures to hide, so a large η can't be met. Decision 2 says to put the prior on κ instead (option b) if many draws are rejected; 35% is many. Exp 41 does this, with the evidence on η as a weak target.
 
 **The deaths rule** (μ_0 and μ_0 + μ_f at most the draw's `sym_dead` in each knot's year; feasible draws):
 

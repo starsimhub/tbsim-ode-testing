@@ -87,7 +87,7 @@ relapsing = box(15.2, 6.4, 'Relapsing', w=1.8)
 sym2 = box(15.2, 4.4, 'Symptomatic TB\n(starting state)', w=1.8, h=1.0, ls='--')
 arrow(edge(ccomp, 't'), edge(treated, 'l'), 'durably cured', lx=-0.3, ly=0.3, rad=-0.15, size=9)
 tag(15.2, 7.25, 'target: relapse by 12 months')
-tag(15.2, 3.55, 'target: share previously\ntreated, of prevalent TB')
+tag(15.2, 3.55, 'output: share previously\ntreated, of prevalent TB')
 arrow(edge(relapsing, 'b'), edge(sym2, 't'), 'rate ln 2 / half-life\n(half-life 2.5–4.5 months)', ly=0.1, size=9)
 
 # Losses: cured (cure track, share q_k) or back to symptomatic TB, retreated at the coverage rate
@@ -112,8 +112,8 @@ ax.text(15.2, 10.3, 'Reinfection at π × force of infection → latent infectio
 
 # Key
 key = ['c: cure-track share, durably cured if they complete: c = α × e in every year (the daily regimen; the 2017 switch is not modelled).',
-       'Completers: durably cured c, relapse (1 − c) σ, fail (1 − c)(1 − σ).  h(t) solved from WHO\'s lost share, μ_f(t) from its died share, κ from η.',
-       'No TB death hazard on treatment above sym_dead: μ_0 ≤ sym_dead, μ_0 + μ_f ≤ sym_dead. Cure track: no TB death after month 2.',
+       'Completers: durably cured c, relapse (1 − c) σ, fail (1 − c)(1 − σ).  h(t) solved from WHO\'s lost share, μ_f(t) from its died share, κ calibrated (η an output with a target).',
+       'Deaths rule (decision 10): in each phase, the TB death hazard averaged over the tracks ≤ sym_dead (phase 1: μ_0 + (1 − c) μ_f ≤ sym_dead). Cure track: no TB death after month 2.',
        'b: background death (WPP, by age and sex). On treatment: natural history paused; no transmission; no reinfection (nor while relapsing).',
        'Back to symptomatic TB (dashed box, the same state as on the left): treatment starts again at the coverage rate. Recorded failures start a new course at once.',
        'Grey italics: how WHO\'s outcome data record each exit, and the calibration targets that treatment informs. A relapse is a new episode (counted in incidence); a failure is not.']
