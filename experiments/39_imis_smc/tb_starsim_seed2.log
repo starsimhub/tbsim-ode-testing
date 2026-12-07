@@ -1,0 +1,11 @@
+SMC: β = 0.002624, 12 steps of the population, 22% of proposals accepted, 13000 runs, 694.4 s
+SMC: β = 0.01139, 12 steps of the population, 23% of proposals accepted, 25000 runs, 1286.5 s
+SMC: β = 0.03041, 12 steps of the population, 23% of proposals accepted, 37000 runs, 1905.1 s
+SMC: β = 0.07003, 12 steps of the population, 23% of proposals accepted, 49000 runs, 2532.6 s
+SMC: β = 0.1399, 12 steps of the population, 23% of proposals accepted, 61000 runs, 3161.3 s
+SMC: β = 0.2598, 12 steps of the population, 23% of proposals accepted, 73000 runs, 3795.2 s
+SMC: β = 0.4531, 12 steps of the population, 23% of proposals accepted, 85000 runs, 4425.5 s
+SMC: β = 0.7695, 12 steps of the population, 22% of proposals accepted, 97000 runs, 5079.7 s
+SMC: β = 1, 12 steps of the population, 23% of proposals accepted, 109000 runs, 5721.8 s
+starsim seed 2: 109,000 runs, 95 min, ESS 1000, k-hat nan, max ll 3.26
+/software/conda/lib/python3.13/multiprocessing/pool.py:268: ResourceWarning: unclosed running multiprocessing pool <multiprocessing.pool.Pool state=RUN pool_size=5>

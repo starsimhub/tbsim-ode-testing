@@ -1,0 +1,6 @@
+{
+  "starsim": "4.0.0rc7",
+  "starsim_commit": "3d0b79f2a07d86ce90f70265362a7c707f38a083 HEAD -> v4-dec04, origin/v4-dec04",
+  "tbsim_commit": "73cf821d337066806ffda6acc7e2d3cbbd305268 HEAD -> v4, origin/v4",
+  "note": "base environment with PYTHONPATH=v4, not v4/.venv"
+}
