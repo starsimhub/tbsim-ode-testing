@@ -1,0 +1,5 @@
+/Users/tessryckman/Developer/tbsim-ode-testing/experiments/40_treatment_v12_build/sweep.py:74: UserWarning: Key "index" has the same name as an attribute of objdict, so obj.index will not return it; use obj["index"] instead
+  sc.save(here / 'sweep_posterior.obj', sc.objdict(theta=theta, index=draws['index'].values, runs=res))
+Posterior runs done, 71 s
+Solves done, 79 s
+Full runs done, 438 s

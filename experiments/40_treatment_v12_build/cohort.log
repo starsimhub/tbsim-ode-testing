@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/tessryckman/Developer/tbsim-ode-testing/experiments/40_treatment_v12_build/cohort.py", line 248, in <module>
+    st = starting_states()
+  File "/Users/tessryckman/Developer/tbsim-ode-testing/experiments/40_treatment_v12_build/cohort.py", line 232, in starting_states
+    o = run_fa(p, step, origin) if kind == 'fastode_age' else run_v4(p, kind, origin, n=200_000)
+                                                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tessryckman/Developer/tbsim-ode-testing/experiments/40_treatment_v12_build/cohort.py", line 148, in run_v4
+    out.worse = float(max(np.max(np.asarray(r[k].values, dtype=float)) for k in worse_states(origin)) if worse_states(origin) else 0.0)
+                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tessryckman/Developer/tbsim-ode-testing/experiments/40_treatment_v12_build/cohort.py", line 148, in <genexpr>
+    out.worse = float(max(np.max(np.asarray(r[k].values, dtype=float)) for k in worse_states(origin)) if worse_states(origin) else 0.0)
+                                            ~^^^
+  File "/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/results.py", line 1425, in __getitem__
+    res = self._lookup(key, sc.KeyNotFoundError)
+  File "/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/results.py", line 1419, in _lookup
+    raise error(msg)
+sciris.sc_utils.KeyNotFoundError: "relapsing" is not a result of "TBTreatV12"; did you mean relapsing_asymptomatic, tx_done_fail_asymptomatic.relapsing_asymptomatic? The results are susceptible, infection, cleared, recovered, non_infectious, asymptomatic, symptomatic, treatment, treated, on_cure_asymptomatic_1, on_cure_asymptomatic_2, on_cure_asymptomatic_3, on_fail_asymptomatic_1, on_fail_asymptomatic_2, on_fail_asymptomatic_3, relapsing_asymptomatic, transmission, reinfect_cle, reinfect_rec, reinfect_trd, clearance, latent_non, latent_asy, recovery, worsening, improvement, symptoms, remission, tb_death, diagnosis, failure, completion, births, replace, deaths, tx_start_asymptomatic, tx_start_asymptomatic.on_cure_asymptomatic_1, tx_start_asymptomatic.on_fail_asymptomatic_1, tx_next_on_cure_asymptomatic_1, tx_next_on_cure_asymptomatic_2, tx_next_on_fail_asymptomatic_1, tx_next_on_fail_asymptomatic_2, tx_done_cure_asymptomatic, tx_done_fail_asymptomatic, tx_done_fail_asymptomatic.relapsing_asymptomatic, tx_done_fail_asymptomatic.asymptomatic, tx_done_fail_asymptomatic.on_cure_asymptomatic_1, tx_done_fail_asymptomatic.on_fail_asymptomatic_1, relapse_asymptomatic, tx_ltfu_cured_on_cure_asymptomatic_1, tx_ltfu_on_cure_asymptomatic_1, tx_ltfu_on_fail_asymptomatic_1, tx_ltfu_cured_on_cure_asymptomatic_2, tx_ltfu_on_cure_asymptomatic_2, tx_ltfu_on_fail_asymptomatic_2, tx_ltfu_cured_on_cure_asymptomatic_3, tx_ltfu_on_cure_asymptomatic_3, tx_ltfu_on_fail_asymptomatic_3, infectious, active, prevalence_active, infected, prevalence

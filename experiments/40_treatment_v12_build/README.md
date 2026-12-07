@@ -1,6 +1,6 @@
 # 40: Building the reparameterised treatment model
 
-**Status:** design; not run.
+**Status:** stages 0 (code), 1 (the course on its own) and 2 (the solves across the prior) run; see [SUMMARY.md](SUMMARY.md). Stage 3 (agents) next.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `a2ae583`, starsim `origin/v4` @ `0089ac0f`).
 **Run on:** the laptop for the code, cohort checks and the prior sweep; zebra for the agents (as exp 35).
 
@@ -116,11 +116,21 @@ Exp 37's other targets are unchanged.
 - **`tbode4.fastode_age`:** the v12 course in `generator_parts()` and `tx_options()`, a set of course compartments for each starting state in `tx_from` (by the table above; symptomatic TB only by default), the previously treated copies in `Layout`, and counters for starts by previous treatment, recorded failures, hidden failures and relapses by time since completion. With v12's options off, it must reproduce exp 35's model exactly: a regression test against a saved exp 35 run.
 - **The solves:** extend `tbode4.outcome_shares()` to v12's outcomes, and replace `carve_out()` with a solve for h(t) and μ_f(t) given c, μ_0 and q, then κ from η. Tests: a cohort run reproduces ℓ, d and η.
 - **`tbode4.TBTreat`:** the same course structure, so agents can be checked against `fastode_age`. Previous treatment is a stratification (`ss.Strat`, levels never and ever treated, on the TB states), with `move=` on the transitions that start a course (decision 6). Agents then hold a level each, in effect a flag; v4's ODE holds each TB state's compartments split by level. `fastode_age`, our own matrix code, has the copies written out. If the stratification doesn't combine with `TBTreat`'s generated course states, agents carry an `ever_treated` flag instead and are compared with `fastode_age` only, as exp 35 did directly; the summary will say which.
-- **Tests** in `v4/tests/test_treat.py` and `v4/tests/test_fastode_age.py`, as exp 35's.
+- **Tests** in `v4/tests/test_treat_v12.py`; exp 35's in `test_treat.py` and `test_fastode_age.py` still pass.
+
+**Stage 0 as built.**
+
+- **`TBTreatV12`** in `v4/tbode4/treat.py`: a class beside `TBTreat`, not an option of it, so exp 35's model stays exactly as saved (`tbtreat_reference.npz`). States are `on_cure_<state>_<k>` and `on_fail_<state>_<k>` by phase, `relapsing` (from symptomatic TB) and `relapsing_asymptomatic`. The names are listed in `tx_info`.
+- **Previous treatment** is the stratification `tx_history` (never, ever), declared in the class, with `move=` on each `tx_start_<state>`. It works in v4's ODE and as agents. A flow is counted at the level people leave, so `tx_start_<state>.by('tx_history')` splits starts by never and previously treated. Restarts after recorded failure are the branches of `tx_done_fail_<state>` into a new course, and `tx_outputs()` counts them as notifications by previously treated people.
+- **Checks:**
+  - **Cohort from symptomatic TB, against the closed form:** v4's ODE at weekly steps within 3e-6 of the shares of `outcome_shares_v12()`, and at monthly steps within 5e-5. Agents (200,000, weekly) within noise.
+  - **Every starting state:** every course ends in `treated` or back in its starting state. Only asymptomatic and symptomatic TB fail or relapse.
+  - **The whole model without ages or demography:** v4's ODE against `fastode_age` (mid-step force of infection) within 1e-5 over 30 years, on prevalence, notifications and both previously treated shares. `fastode_age` with the force of infection at the step's start is 0.2% low by year 30.
+- **Weekly phases:** Starsim's week is 7/365 of a year, so `phase_lengths()` for weekly runs takes that step, not 1/52. With 1/52, a 9-week phase is not a whole number of Starsim's steps, which puts v4's ODE about 5e-4 off the closed form.
 
 **Stage 1, the treatment piece on its own** (`cohort.py`, laptop). A cohort entering treatment, with no transmission, natural history paused and no new starts other than restarts after recorded failure, so every difference is in the treatment code. Cheap and with an exact answer, so bugs surface here, not in stages 2–3; **stages 2 and 3 run only once it passes.**
 
-- **The cohort:** everyone starts treatment at time 0, from symptomatic TB, followed for 3 years (long enough for relapses, restarts after recorded failure, and hidden failures to play out). Background death at a fixed rate (an adult's from WPP), so it competes as in the full model.
+- **The cohort:** people with symptomatic TB start treatment at 3 per year over 2 years (99.75% start), followed for 5 years (long enough for relapses, restarts after recorded failure, and hidden failures to play out). Starts spread in time are what `fastode_age`'s conveyor assumes within a step; a pulse at time 0 would lengthen its courses by half a step. A course's outcome shares don't depend on when it starts. Background death at a fixed rate (0.0052–0.0061 per year, exp 35's mean for people with symptomatic TB), so it competes as in the full model. People lost to follow-up, hidden failures and relapses can start again while starts are on, as later courses.
 - **Settings:** 6 spanning the priors (α, σ, η and u at low, middle and high values; ψ and the half-life fixed, plus one setting at the ends of each of their priors) and 3 years for h(t) and μ_f(t) (1999, 2014, 2023). One stress setting with η and 1 − σ near their upper bounds and a high h.
 - **Solvers, each against the closed form** (v12's outcome equations, extended `tbode4.outcome_shares()`):
   - `fastode_age`, at monthly and weekly steps;

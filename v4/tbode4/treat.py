@@ -2,6 +2,7 @@
 Treatment as declared states and transitions (exp 23; the design is CONVENTIONS.md 9), for tbsim v4's ODE and agents alike.
 
 - `TBTreat`: tbsim.TB with exp 23's treatment, in place of tbsim's own (which stays inert: theta = 0, p_relapse = 0)
+- `TBTreatV12`: tbsim.TB with the reparameterised course (exp 40), as `fastode_age.tx_options_v12()`
 - `lai_tpt_treatment()`: tb_LAI_TPT's best-fit coverage and efficacy over time, as ss.timeseries
 - `Incidence`: agents' incidence, the first entry to asymptomatic TB per episode plus relapses (CONVENTIONS.md 5)
 - `TxChecks`: agents' checks of the treatment pitfalls (exp 23's README)
@@ -12,7 +13,7 @@ import sciris as sc
 import starsim as ss
 import tbsim
 
-__all__ = ['TBTreat', 'phase_lengths', 'outcome_shares', 'carve_out', 'theta_from_coverage', 'lai_tpt_treatment', 'Incidence', 'TxChecks', 'ode_incidence', 'tx_outputs']
+__all__ = ['TBTreat', 'TBTreatV12', 'phase_lengths', 'outcome_shares', 'carve_out', 'outcome_shares_v12', 'solve_v12', 'q_curve', 'q_phases', 'theta_from_coverage', 'lai_tpt_treatment', 'Incidence', 'TxChecks', 'ode_incidence', 'tx_outputs']
 
 tx_state_names = ['treatment_success', 'treatment_fail', 'relapsing']
 
@@ -276,6 +277,167 @@ class TBTreat(tbsim.TB):
         return
 
 
+two_track_states = ['symptomatic', 'asymptomatic'] # Starting states of the reparameterised course (exp 40) with a cure and a fail track
+cure_only_states = ['non_infectious', 'infection', 'infection_remote'] # Everyone on the cure track: cured unless lost to follow-up (or dead)
+no_tb_states = ['susceptible', 'cleared', 'recovered', 'treated'] # The cure track with nothing to cure: back to the starting state
+
+
+class TBTreatV12(tbsim.TB):
+    """
+    tbsim.TB with the reparameterised course (treatment_parameters_v12.docx; exp 40), the agents' and v4's ODE counterpart of
+    `fastode_age.tx_options_v12()`. The course is phases of fixed length (`tx_phase_dur`; whole steps in v4's ODE, see phase_lengths()).
+
+    Starting states (`tx_from`):
+
+    - **Asymptomatic or symptomatic TB:** a course is drawn at its start onto the cure track (probability `c`) or the fail track. Completing the
+      cure track cures (to `treated`). Completing the fail track: a share `sigma` goes to a relapsing state for its starting state (`relapsing` for
+      symptomatic TB, `relapsing_asymptomatic`), which returns to the starting state at rate ln 2 ÷ `half_life`; of the rest, a share `kappa` returns
+      to the starting state at once (hidden failures, recorded as completed); the others are recorded as failed and start a new course at once
+      (drawn onto the tracks again, with `c`)
+    - **Non-infectious TB, latent infection:** the cure track only; completing it cures (to `treated`)
+    - **No TB (susceptible, cleared, recovered, treated):** the cure track with nothing to cure; completing it returns to the starting state
+
+    On treatment, TB death at `mu0` in the first phase on both tracks and at `mu_f` on the fail track in every phase, each times `tb_death`'s
+    factor for the starting state ({'symptomatic': 1} by default: none from other states unless given); loss to follow-up at `ltfu` on both tracks,
+    a share `ltfu_cure[k]` of those lost in phase k on the cure track cured (to `treated`; none without TB), the rest back to their starting state.
+    Nobody on treatment transmits or is reinfected, and natural history pauses during the course; background deaths apply in every state.
+
+    Previous treatment is a stratification, `tx_history` (levels never, ever): starting a course moves people to ever, so
+    `tx_start_<state>.by('tx_history')` counts starts by never and previously treated people (a flow is counted at the level people leave).
+    Notifications are every start: `tx_start_<state>`, plus the restarts after recorded failure (the branches of `tx_done_fail_<state>` into the
+    course, listed in tx_info.restart). Names of the generated states and transitions are in `self.tx_info`.
+
+    Args:
+        tx_rate (float/ss.timeseries/dict): the rate of starting treatment per year from symptomatic TB, if tx_from is None
+        tx_from (dict): {starting state: rate of starting treatment}, each rate as tx_rate; None: {'symptomatic': tx_rate}
+        c (float): the chance a course from asymptomatic or symptomatic TB is on the cure track (α e)
+        c_by_origin (dict): {starting state: c}, for a c that differs by starting state
+        sigma (float): of fail-track completers, the share relapsing
+        kappa (float): of fail-track completers who don't relapse, the share hidden (returning to the starting state, recorded as completed)
+        half_life (float): the half-life of the time from completion to relapse (years)
+        mu0 (rate): TB death in the first phase, both tracks (a number, knots {year: value}, or a Starsim rate)
+        mu_f (rate): TB death on the fail track, every phase, as mu0
+        tb_death (dict): {starting state: factor} for mu0 and mu_f; default {'symptomatic': 1}
+        ltfu (rate): loss to follow-up, both tracks and every phase, as mu0
+        ltfu_cure (float/list): the chance that someone on the cure track lost in a phase is cured: a number, or a list by phase
+        tx_phase_dur (list): the phases' lengths (years); default three of 2 months
+        kwargs (dict): passed to tbsim.TB
+    """
+    def __init__(self, tx_rate=0.0, tx_from=None, c=1.0, c_by_origin=None, sigma=0.0, kappa=1.0, half_life=1.0, mu0=0.0, mu_f=0.0, tb_death=None,
+                 ltfu=0.0, ltfu_cure=0.0, tx_phase_dur=None, **kwargs):
+        for key in ['theta', 'phi', 'p_relapse']:
+            if key in kwargs:
+                raise ValueError(f'TBTreatV12 replaces tbsim.TB\'s own treatment, so {key}= is not used')
+        widths = [1/6]*3 if tx_phase_dur is None else [float(x) for x in sc.tolist(tx_phase_dur)]
+        M = len(widths)
+        ltfu_cure = [float(x) for x in ltfu_cure] if isinstance(ltfu_cure, (list, tuple, np.ndarray)) else [float(ltfu_cure)]*M
+        if len(ltfu_cure) != M:
+            raise ValueError(f'ltfu_cure has {len(ltfu_cure)} values, for {M} phases')
+        for name, x in [('sigma', sigma), ('kappa', kappa)] + [(f'c ({o})', v) for o, v in dict(c=c, **(c_by_origin or {})).items()]:
+            if not (isinstance(x, (int, float, np.integer, np.floating)) and 0 <= x <= 1):
+                raise ValueError(f'{name} is a probability, a number from 0 to 1, not {x!r}')
+        super().__init__(**kwargs)
+        origins = {'symptomatic': tx_rate} if tx_from is None else dict(tx_from)
+        known = two_track_states + cure_only_states + no_tb_states
+        has = lambda o: isinstance(getattr(self, o, None), ss.State) # Declared, not yet built
+        missing = [o for o in origins if o not in known or not has(o)]
+        if missing:
+            raise KeyError(f'Treatment can start from {[o for o in known if has(o)]}, not {missing}')
+        tb_death = {'symptomatic': 1.0} if tb_death is None else dict(tb_death)
+        c_by_origin = dict(c_by_origin or {})
+        T = self.define_transitions
+        fixed = lambda w: ss.constant(ss.years(w))
+        scaled = lambda x, f: _rate(x, f) if isinstance(x, (dict, int, float, np.integer, np.floating)) else (x if f == 1.0 else _rate(x, f))
+        ever = dict(tx_history='ever')
+        info = sc.objdict(phases=M, phase_dur=widths, origins=list(origins), cure=[], fail=[], origin_of={}, start=[], restart=[], phase=[],
+                          tx_cure=[], tx_back=[], tx_done_fail=[], relapse_enter=[], hidden=[], tb_death_fail=[], tb_death_cure=[], ltfu_cure=[],
+                          ltfu_back=[], relapse=[], relapsing=[])
+        deaths = []
+        rate_rel = ss.peryear(np.log(2)/half_life)
+        for origin, rate in origins.items():
+            src = getattr(self, origin)
+            two = origin in two_track_states
+            r = rate if (isinstance(rate, ss.timeseries) or not isinstance(rate, (int, float, dict))) else _rate(rate)
+            cure = [ss.State(name=f'on_cure_{origin}_{k + 1}', label=f'On treatment from {origin}, cure track, phase {k + 1}') for k in range(M)]
+            fail = [ss.State(name=f'on_fail_{origin}_{k + 1}', label=f'On treatment from {origin}, fail track, phase {k + 1}') for k in range(M)] if two else []
+            rel = []
+            if two:
+                rname = 'relapsing' if origin == 'symptomatic' else f'relapsing_{origin}'
+                rel = [ss.State(name=rname, label=f'Treated from {origin}, will relapse')]
+            self.define_states(*cure, *fail, *rel)
+            cure = [getattr(self, s.name) for s in cure]
+            fail = [getattr(self, s.name) for s in fail]
+            info.cure += [s.name for s in cure]; info.fail += [s.name for s in fail]
+            info.origin_of.update({s.name: origin for s in cure + fail})
+            cc = float(c_by_origin.get(origin, c))
+            name = f'tx_start_{origin}'
+            dest = {cure[0]: cc, fail[0]: None} if two else cure[0]
+            T(**{name: ss.Transition(src, dest, rate=r, move=ever)})
+            info.start.append(name)
+            for track in [cure, fail]:
+                for k in range(len(track) - 1):
+                    name = f'tx_next_{track[k].name}'
+                    T(**{name: ss.Transition(track[k], track[k + 1], dur=fixed(widths[k]))})
+                    info.phase.append(name)
+            cured = src if origin in no_tb_states else self.treated
+            name = f'tx_done_cure_{origin}'
+            T(**{name: ss.Transition(cure[-1], cured, dur=fixed(widths[-1]))})
+            (info.tx_back if origin in no_tb_states else info.tx_cure).append(name)
+            if two:
+                relapsing = getattr(self, rel[0].name)
+                info.relapsing.append(relapsing.name)
+                name = f'tx_done_fail_{origin}'
+                rec = (1 - sigma)*(1 - kappa)
+                T(**{name: ss.Transition(fail[-1], {relapsing: float(sigma), src: float((1 - sigma)*kappa), cure[0]: float(rec*cc), fail[0]: None}, dur=fixed(widths[-1]))})
+                info.tx_done_fail.append(name)
+                info.relapse_enter.append(f'{name}.{relapsing.name}')
+                info.hidden.append(f'{name}.{origin}')
+                info.restart += [f'{name}.{cure[0].name}', f'{name}.{fail[0].name}']
+                name = f'relapse_{origin}' if origin != 'symptomatic' else 'relapse'
+                T(**{name: ss.Transition(relapsing, src, rate=rate_rel)})
+                info.relapse.append(name)
+            f = float(tb_death.get(origin, 0.0))
+            if f > 0:
+                for k in range(M):
+                    for track, kind in [(cure, 'cure'), (fail, 'fail')]:
+                        if not track:
+                            continue
+                        parts = ([('mu0', mu0)] if k == 0 else []) + ([('muf', mu_f)] if kind == 'fail' else [])
+                        for tag, x in parts:
+                            if _is_zero(x):
+                                continue
+                            name = f'tb_death_{tag}_{track[k].name}'
+                            T(**{name: ss.death(track[k], rate=scaled(x, f))})
+                            info[f'tb_death_{kind}'].append(name)
+                            deaths.append((name, scaled(x, f), track[k]))
+            if not _is_zero(ltfu):
+                for k in range(M):
+                    q = 0.0 if origin in no_tb_states else ltfu_cure[k]
+                    if q > 0:
+                        name = f'tx_ltfu_cured_{cure[k].name}'
+                        T(**{name: ss.Transition(cure[k], self.treated, rate=_rate(ltfu, q))})
+                        info.ltfu_cure.append(name)
+                    if q < 1:
+                        name = f'tx_ltfu_{cure[k].name}'
+                        T(**{name: ss.Transition(cure[k], src, rate=_rate(ltfu, 1 - q))})
+                        info.ltfu_back.append(name)
+                    if two:
+                        name = f'tx_ltfu_{fail[k].name}'
+                        T(**{name: ss.Transition(fail[k], src, rate=_rate(ltfu))})
+                        info.ltfu_back.append(name)
+        if isinstance(getattr(self, 'replace', None), ss.Transition): # Births replace TB deaths on treatment too, as tbsim.TB's replace does those from symptomatic TB
+            for name, rate, state in deaths:
+                T(**{f'replace_{name}': ss.unborn >> self.susceptible @ rate*state.n})
+        d = self.__dict__.get('_declared') # Built after __init__(): the stratification by previous treatment is declared with the rest
+        d.stratify = sc.mergedicts(d.stratify, dict(tx_history=['never', 'ever']))
+        info.states = info.cure + info.fail
+        info.deaths = info.tb_death_fail + info.tb_death_cure
+        self.tx_info = info
+        self.tx = sc.objdict(kind='v12', tx_rate=tx_rate, tx_from=tx_from, c=c, c_by_origin=c_by_origin, sigma=sigma, kappa=kappa, half_life=half_life,
+                             mu0=mu0, mu_f=mu_f, tb_death=tb_death, ltfu=ltfu, ltfu_cure=ltfu_cure, tx_phase_dur=widths)
+        return
+
+
 def phase_lengths(dur, width, dt):
     """
     A course of `dur` years in phases of about `width` years, each a whole number of steps of `dt` years, adding up to the course in whole steps
@@ -337,7 +499,9 @@ class _Grow:
 def _tx(module, key, legacy):
     """ Names of the treatment states or transitions of a kind from module.tx_info (TBTreat), or the legacy names """
     info = getattr(module, 'tx_info', None)
-    return list(info[key]) if info is not None else list(legacy)
+    if info is None:
+        return list(legacy)
+    return list(info[key]) if key in info else list(legacy) # A kind not listed (e.g. TBTreat's one relapse transition, or no latent clearance in TBTreatV12)
 
 
 def _uids_all(module, names):
@@ -394,7 +558,7 @@ class Incidence(ss.Analyzer, _Grow):
         self._grow(new_latent_tb)
         self.flag[new_latent_tb] = False
         from_latent = np.concatenate([get('latent_asy'), get('remote_asy')]) # Always a first entry
-        worsening, relapse = get('worsening'), get('relapse')
+        worsening, relapse = get('worsening'), _uids_all(tb, _tx(tb, 'relapse', ['relapse'])) # TBTreatV12 has a relapse transition for each two-track starting state
         self._grow(np.concatenate([from_latent, worsening, relapse, [0]]).astype(int))
         self.first[self.ti] = len(from_latent) + (~self.flag[worsening]).sum() + len(relapse)
         self.relapses[self.ti] = len(relapse)
@@ -532,12 +696,15 @@ def tx_outputs(sim, incidence=None):
     Per step, per person per year (as shares of the living): prevalence, incidence (with relapses), notifications (every start of treatment),
     the share on treatment, TB mortality (with deaths on treatment), and their parts: deaths on treatment on the fail and cure tracks, losses to
     follow-up, and those cured on being lost. `incidence` is the agents' Incidence analyzer, or for the ODE the output of ode_incidence().
+    With TBTreatV12, also: starts by previously treated people (notifications_pt, restarts included, and share_notif_pt), previously treated
+    people with asymptomatic or symptomatic TB (prevalence_pt, share_prev_pt), recorded and hidden failures, entries to relapsing, and completions.
     Stocks at index i are at t_i; flows at index i are the step from t_i to t_(i+1) (see ode_incidence())
     """
     r = sim.results.tb
     tb = sim.diseases.tb
     alive = np.asarray(sim.results.alive.values, dtype=float)
     dt = sim.t.dt_year
+    v12 = getattr(tb, 'tx', {}).get('kind') == 'v12'
     v = lambda k: np.asarray(r[k].values, dtype=float) if k in r else np.zeros(len(alive))
     total = lambda names: sum((v(k) for k in names), np.zeros(len(alive)))
     d_fail, d_cure = total(_tx(tb, 'tb_death_fail', ['tb_death_tx'])), total(_tx(tb, 'tb_death_cure', []))
@@ -545,7 +712,7 @@ def tx_outputs(sim, incidence=None):
     out = sc.objdict(
         year         = np.asarray(sim.t.yearvec, dtype=float),
         prevalence   = (v('asymptomatic') + v('symptomatic'))/alive,
-        notifications= total(_tx(tb, 'start', ['tx_start']))/alive/dt,
+        notifications= (total(_tx(tb, 'start', ['tx_start'])) + total(_tx(tb, 'restart', [])))/alive/dt, # Every start, restarts after recorded failure included (TBTreatV12)
         on_treatment = total(_tx(tb, 'states', ['treatment_success', 'treatment_fail']))/alive,
         mortality    = (v('tb_death') + d_fail + d_cure)/alive/dt,
         mortality_tx = (d_fail + d_cure)/alive/dt,
@@ -553,8 +720,22 @@ def tx_outputs(sim, incidence=None):
         ltfu         = (ltfu_cured + ltfu_back + ltfu_clear)/alive/dt,
         latent_cleared = (total(_tx(tb, 'tx_clear', [])) + ltfu_clear)/alive/dt,
         ltfu_cured   = ltfu_cured/alive/dt,
-        relapse      = v('relapse')/alive/dt,
+        relapse      = total(_tx(tb, 'relapse', ['relapse']))/alive/dt,
     )
+    if v12: # Previous treatment (the tx_history stratification), and the fail track's outcomes at completion
+        ever = list(tb.strats.tx_history.labels).index('ever')
+        by_ever = lambda k: np.asarray(r[k].by('tx_history').values, dtype=float)[:, ever]
+        starts_pt = sum((by_ever(k) for k in _tx(tb, 'start', [])), np.zeros(len(alive))) + total(_tx(tb, 'restart', [])) # Restarts are by previously treated people
+        prev = v('asymptomatic') + v('symptomatic')
+        prev_pt = by_ever('asymptomatic') + by_ever('symptomatic')
+        out.notifications_pt = starts_pt/alive/dt
+        out.share_notif_pt = np.divide(starts_pt*1.0, out.notifications*alive*dt, out=np.full(len(alive), np.nan), where=out.notifications > 0)
+        out.prevalence_pt = prev_pt/alive
+        out.share_prev_pt = np.divide(prev_pt, prev, out=np.full(len(alive), np.nan), where=prev > 0)
+        out.recorded_failure = total(_tx(tb, 'restart', []))/alive/dt
+        out.hidden_failure = total(_tx(tb, 'hidden', []))/alive/dt
+        out.relapse_enter = total(_tx(tb, 'relapse_enter', []))/alive/dt
+        out.completed = (total(_tx(tb, 'tx_cure', [])) + total(_tx(tb, 'tx_back', [])) + total(_tx(tb, 'tx_done_fail', [])))/alive/dt
     if incidence is not None:
         first = incidence.first if hasattr(incidence, 'first') else incidence
         out.incidence = np.asarray(first, dtype=float)/alive/dt
@@ -594,7 +775,8 @@ def ode_incidence(sim, non0):
         first_non[i] = non_asy*(n0[i]*a + inflow[i]*b)
         if i + 1 < len(inflow):
             n0[i+1] = n0[i]*decay + inflow[i]*(1 - decay)/(rr*dt)
-    first = get('latent_asy') + get('remote_asy') + first_non + get('relapse')
+    relapse = sum((get(k) for k in _tx(tb, 'relapse', ['relapse'])), np.zeros(len(inflow)))
+    first = get('latent_asy') + get('remote_asy') + first_non + relapse
     return sc.objdict(first=first, non0=n0, first_non=first_non)
 
 
@@ -676,3 +858,111 @@ def carve_out(s, d, ell, widths, q=0.0, omega=0.0, bg=0.0):
     o = outcome_shares(c, mu_f, mu_c, h, qs, widths, bg)
     res = float(np.max(np.abs([o.cured - s, o.died - d, o.lost - ell] + ([o.omega - omega] if omega > 0 and not capped else []))))
     return sc.objdict(c=c, c_raw=c_raw, capped=capped, mu_f=mu_f, mu_c=mu_c, h=h, q=qs, shares=o, residual=res)
+
+
+#%% The reparameterised course (v12; exp 40)
+
+def outcome_shares_v12(c, mu0, mu_f, h, q, widths, sigma, kappa, bg=0.0, half_life=None):
+    """
+    The outcomes of one course from symptomatic TB in the reparameterised model (treatment_parameters_v12.docx; exp 40), exactly in continuous time.
+    Phases of fixed lengths `widths` (years); in each, competing exits by TB death, background death (bg) and loss to follow-up (h). TB death is
+    mu0 in the first phase on both tracks, plus mu_f (a number or a list by phase) on the fail track in every phase. On the cure track (share c), a
+    share q (by phase) of those lost is cured, and completing cures. Completing the fail track: a share sigma relapses; of the rest, kappa are
+    hidden failures (recorded as completed, so a success) and 1 − kappa recorded failures (restarting at once, a new course).
+
+    Returns:
+        objdict of shares of starts: died (TB and background: WHO's "died"), died_tb, died_bg, lost (WHO's "lost", cured or not), lost_cured,
+        complete_cure (c × the cure track's share completing), complete_fail ((1 − c) × the fail track's), F (failures among completers:
+        (1 − sigma) × complete_fail), relapse (sigma × complete_fail), hidden (kappa F), recorded_failure ((1 − kappa) F), success (1 − died −
+        lost − recorded_failure), true_cures (complete_cure + relapse: completers culture-negative at the end), and with `half_life` (years)
+        relapse_12, relapse within 12 months of completing among true cures (background deaths after treatment left out, as v12)
+    """
+    M = len(widths)
+    per = lambda x: list(x) if isinstance(x, (list, tuple, np.ndarray)) else [x]*M
+    qs, muf = per(q), per(mu_f)
+    def track(mus, qk):
+        reach, out = 1.0, dict(died_tb=0.0, died_bg=0.0, lost=0.0, lost_cured=0.0)
+        for mk, w, qq in zip(mus, widths, qk):
+            lam = mk + h + bg
+            leave = reach*(-np.expm1(-lam*w)) if lam != 0 else 0.0
+            if lam != 0:
+                out['died_tb'] += leave*mk/lam; out['died_bg'] += leave*bg/lam; out['lost'] += leave*h/lam; out['lost_cured'] += leave*h/lam*qq
+            reach *= np.exp(-lam*w)
+        out['complete'] = reach
+        return out
+    cu = track([mu0] + [0.0]*(M - 1), qs)
+    fa = track([mu0 + muf[0]] + muf[1:], [0.0]*M)
+    o = sc.objdict()
+    o.died_tb = c*cu['died_tb'] + (1 - c)*fa['died_tb']
+    o.died_bg = c*cu['died_bg'] + (1 - c)*fa['died_bg']
+    o.died = o.died_tb + o.died_bg
+    o.lost = c*cu['lost'] + (1 - c)*fa['lost']
+    o.lost_cured = c*cu['lost_cured']
+    o.complete_cure = c*cu['complete']
+    o.complete_fail = (1 - c)*fa['complete']
+    o.F = (1 - sigma)*o.complete_fail
+    o.relapse = sigma*o.complete_fail
+    o.hidden = kappa*o.F
+    o.recorded_failure = (1 - kappa)*o.F
+    o.success = 1 - o.died - o.lost - o.recorded_failure
+    o.true_cures = o.complete_cure + o.relapse
+    if half_life is not None:
+        o.relapse_12 = o.relapse*(1 - 2**(-1/half_life))/o.true_cures if o.true_cures > 0 else np.nan
+    return o
+
+
+def solve_v12(c, mu0, d, ell, eta, sigma, widths, q=0.0, bg=0.0):
+    """
+    The solved quantities of the reparameterised course (v12, parameters section B), for one year: the fail track's TB death rate mu_f (the same in
+    every phase) and the loss-to-follow-up rate h such that a course has WHO's died share d (TB and background) and lost share ell; then kappa, the
+    share of fail-track failures recorded as completed, such that hidden failures are a share eta of recorded successes:
+    kappa = eta (1 − d − ell − F) ÷ ((1 − eta) F), with F the failures among completers (outcome_shares_v12()).
+
+    Infeasible draws are reported, not clipped: mu_f < 0 (d below what mu0 and background deaths give alone), kappa > 1 (too few failures for eta's
+    hidden share), or no solution.
+
+    Returns:
+        objdict: mu_f, h, kappa, feasible, reason ('' if feasible), shares (outcome_shares_v12() at the solution), residual
+    """
+    from scipy.optimize import least_squares
+    def resid(x):
+        o = outcome_shares_v12(c, mu0, x[0], x[1], q, widths, sigma, 0.0, bg)
+        return [o.died - d, o.lost - ell]
+    T = sum(widths)
+    h0 = max(-np.log1p(-ell)/T, 1e-6)
+    sol = least_squares(resid, [0.2, h0], bounds=([-(mu0 + bg + h0 + 50), 0.0], [50.0, 50.0]), xtol=1e-14, ftol=1e-14, gtol=1e-14)
+    mu_f, h = float(sol.x[0]), float(sol.x[1])
+    o = outcome_shares_v12(c, mu0, mu_f, h, q, widths, sigma, 0.0, bg)
+    res = float(np.max(np.abs([o.died - d, o.lost - ell])))
+    F = o.F
+    kappa = eta*(1 - d - ell - F)/((1 - eta)*F) if F > 0 else (0.0 if eta == 0 else np.inf)
+    reason = []
+    if res > 1e-9:
+        reason.append('no solution')
+    if mu_f < 0:
+        reason.append('mu_f < 0')
+    if kappa > 1:
+        reason.append('kappa > 1')
+    shares = outcome_shares_v12(c, mu0, mu_f, h, q, widths, sigma, min(kappa, 1.0), bg)
+    return sc.objdict(mu_f=mu_f, h=h, kappa=float(kappa), feasible=not reason, reason=', '.join(reason), shares=shares, residual=res)
+
+
+def q_curve(f, psi=2.5, r=0.05):
+    """
+    The chance of cure after loss to follow-up at a fraction f of the course completed, relative to completing it: the revised Ryckman et al. 2024
+    curve (ltfu_partial_treatment_cure_note.md), q(f) = (1 − expit(logit(r) − psi ln f)) ÷ (1 − r), with r relapse after a full course; q(0) = 0
+    """
+    from scipy.special import expit, logit
+    f = np.asarray(f, dtype=float)
+    with np.errstate(divide='ignore'):
+        return np.where(f > 0, (1 - expit(logit(r) - psi*np.log(np.where(f > 0, f, 1.0))))/(1 - r), 0.0)
+
+
+def q_phases(psi, widths, r=0.05, n=20000):
+    """ q_k: q_curve() averaged over each phase (v12, decision 5(a)), the phases of lengths `widths`; 0.22 / 0.79 / 0.97 at psi = 2.5 and three equal phases """
+    edges = np.concatenate([[0.0], np.cumsum(widths)])/sum(widths)
+    out = []
+    for a, b in zip(edges[:-1], edges[1:]):
+        f = a + (np.arange(n) + 0.5)/n*(b - a) # Midpoints
+        out.append(float(q_curve(f, psi, r).mean()))
+    return out
