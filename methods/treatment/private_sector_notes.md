@@ -2,6 +2,10 @@
 
 The treatment recalibration ([treatment_parameters_v13.docx](treatment_parameters_v13.docx)) leaves private-sector treatment out: every course in the model is notified and follows the outcomes in that document. These notes keep the thinking so far for an experiment that adds unnotified private treatment. Symbols are those of the treatment parameters document (c the cure-track share, μ_f the fail track's death hazard, over_detection, cov(t) coverage).
 
+## Could it explain the previously treated share?
+
+The model gives about 10–12.5% of notifications previously treated where the treatment targets fit, against WHO's 15.5% (exp 41; [previously_treated_share_note.md](previously_treated_share_note.md)). With P unnotified courses per notified course and a fraction r_priv of them returning to TB, the share rises by about P × r_priv × g, with notifications held at the data, where g is the chance a return is notified again. From exp 41's runs at the draws meeting all three treatment targets (`private_sector_check.py`, 2015–2019), g = 0.62 (0.55–0.71), and public courses return 15% of starts to TB (10–22%; relapse 10%, hidden failure 3%, loss to follow-up not cured 2%, recorded failure 0.5%). Closing a gap of 3–6 points then needs P × r_priv ≈ 0.05–0.10, e.g. P = 0.4 with r_priv = 0.25. The evidence on P and r_priv is to be reviewed ([claude_science/private_sector_review_prompt.md](claude_science/private_sector_review_prompt.md)).
+
 ## Structure
 
 Courses are notified or unnotified. An unnotified share u(t) of courses shrinks over time. Unnotified courses have the same loss to follow-up as notified ones, but outcomes scaled by a quality z, from those of notified courses (z = 0) to no benefit (z = 1).

@@ -1,6 +1,7 @@
 """
-The reparameterised treatment model (treatment_parameters_v12.docx; exp 40) in tbode4: its closed form and solves (treat.py), and fastode_age's
-course (tx_options_v12()): a cohort reproduces the closed form, every starting state returns to where it started, and exp 35's model is unchanged.
+The reparameterised treatment model (treatment_parameters_v12.docx, exp 40; v13's changes, exp 41) in tbode4: its closed form, solves and
+deaths rule (treat.py), and fastode_age's course (tx_options_v12()): a cohort reproduces the closed form, every starting state returns to where
+it started, and exp 35's model is unchanged.
 
     PYTHONPATH=v4 v4/.venv/bin/python -m pytest v4/tests/test_treat_v12.py
 """
@@ -51,6 +52,53 @@ def test_solve_round_trip():
     assert 'kappa > 1' in tbode4.solve_v12(0.99, 0.0, 0.039, 0.019, 0.09, 0.9, w, q).reason # Too few failures for the hidden share
 
 
+def test_solve_v13():
+    """ solve_v13(): kappa drawn, eta an output. The same mu_f and h as solve_v12(), and the inverse of its kappa: solve_v12's kappa for an eta
+    gives that eta back. A kappa that solve_v12() rejects (kappa > 1 for eta) is feasible; only mu_f < 0 is rejected """
+    w = tbode4.phase_lengths(0.5, 1/6, 1/12)
+    q = tbode4.q_phases(2.5, w)
+    a = tbode4.solve_v12(0.76, 0.05, 0.039, 0.019, 0.05, 0.7, w, q, bg=0.01)
+    b = tbode4.solve_v13(0.76, 0.05, 0.039, 0.019, 0.7, a.kappa, w, q, bg=0.01, half_life=3.5/12)
+    assert b.feasible and b.mu_f == a.mu_f and b.h == a.h
+    assert abs(b.eta - 0.05) < 1e-12 and abs(b.shares.eta - b.shares.hidden/b.shares.success) < 1e-15
+    o = b.shares
+    assert abs(o.eta - o.hidden/(o.complete_cure + o.relapse + o.hidden)) < 1e-12 # Recorded successes: true cures and hidden failures
+    assert abs(o.recorded_failure - (1 - b.kappa)*o.F) < 1e-15 and 'relapse_12' in o
+    assert tbode4.solve_v12(0.9, 0.1, 0.039, 0.019, 0.09, 0.9, w, q).reason == 'kappa > 1'
+    etas = []
+    for kappa in [0.0, 0.5, 1.0]:
+        r = tbode4.solve_v13(0.9, 0.1, 0.039, 0.019, 0.9, kappa, w, q)
+        assert r.feasible, kappa
+        etas.append(r.eta)
+    assert etas[0] == 0 and etas[2] < 0.09 and np.all(np.diff(etas) > 0) # eta rises with kappa, and can't reach 0.09 here
+    assert tbode4.solve_v13(0.9, 0.1, 0.039, 0.019, 0.9, 1.0, w, q).shares.recorded_failure == 0
+    assert tbode4.solve_v13(0.76, 0.5, 0.039, 0.019, 0.7, 0.5, w, q).reason == 'mu_f < 0'
+
+
+def test_tb_death_on_treatment():
+    """ Rule A's averaged hazard (v13, decision 10): m_1 = mu0 + (1 − c) mu_f; after, the fail track's share of those on treatment × mu_f, from
+    survival in closed form; the same by brute force, people followed in small steps; and the start of a phase is its largest value """
+    w = [1/6]*3
+    c, mu0, mu_f, h, bg = 0.8, 0.1, 0.6, 0.4, 0.01
+    m = tbode4.tb_death_on_treatment(c, mu0, mu_f, h, w, bg)
+    assert abs(m[0] - (mu0 + (1 - c)*mu_f)) < 1e-15
+    Sc = np.exp(-(mu0 + h + bg)/6); Sf = np.exp(-(mu0 + mu_f + h + bg)/6)
+    assert abs(m[1] - (1 - c)*Sf/(c*Sc + (1 - c)*Sf)*mu_f) < 1e-15
+    Sc2, Sf2 = Sc*np.exp(-(h + bg)/6), Sf*np.exp(-(mu_f + h + bg)/6)
+    assert abs(m[2] - (1 - c)*Sf2/(c*Sc2 + (1 - c)*Sf2)*mu_f) < 1e-15
+    n = 60_000 # Small steps through the course: the average hazard among those on treatment, at each phase's start and over it
+    t = (np.arange(3*n) + 0.5)/(6*n)
+    k = np.minimum((t*6).astype(int), 2)
+    hc = np.where(k == 0, mu0, 0.0); hf = hc + mu_f
+    Sc_t = np.exp(-np.concatenate([[0], np.cumsum((hc + h + bg)/(6*n))]))[:-1]; Sf_t = np.exp(-np.concatenate([[0], np.cumsum((hf + h + bg)/(6*n))]))[:-1]
+    avg = (c*Sc_t*hc + (1 - c)*Sf_t*hf)/(c*Sc_t + (1 - c)*Sf_t)
+    for j in range(3):
+        seg = avg[j*n:(j + 1)*n]
+        assert abs(seg[0] - m[j]) < 1e-4 and seg.max() <= m[j] + 1e-12 and np.all(np.diff(seg) <= 1e-15), j
+    assert np.allclose(tbode4.tb_death_on_treatment(c, mu0, [mu_f]*3, h, w, bg), m) # mu_f by phase
+    assert np.allclose(tbode4.tb_death_on_treatment(1.0, mu0, mu_f, h, w, bg), [mu0, 0, 0]) # The cure track alone
+
+
 def test_cohort_matches_closed_form():
     """ fastode_age: a cohort's outcome shares from symptomatic TB against outcome_shares_v12(), within 2e-5 at weekly steps and 5e-4 at monthly """
     for h, tol in [(1/52, 2e-5), (1/12, 5e-4)]:
@@ -61,6 +109,10 @@ def test_cohort_matches_closed_form():
                    relapse=total(out, 'relapse_enter')/starts, hidden=total(out, 'tx_fail_hidden')/starts, recorded_failure=total(out, 'tx_fail_rec')/starts)
         for k, v in got.items():
             assert abs(v - want[k]) < tol, (h, k, v, want[k])
+        hid = total(out, 'tx_fail_hidden') # eta from the run's completions (tx_targets_v13(), over every year)
+        eta = hid/(total(out, 'cure_complete') + total(out, 'relapse_enter') + hid)
+        assert abs(eta - want.eta) < tol*10, (h, eta, want.eta)
+        assert abs(fa.tx_targets_v13(out, eta_years=(2000, 2019))['eta'] - eta) < 1e-12
         assert out.on_treatment[-1] < 1e-12 # Every course has ended
         assert abs(total(out, 'tx_start_pt') - (starts - (1 - out.X[fa.Y].sum()))) < 1e-9 # Every start after the first is by someone previously treated
 
@@ -119,7 +171,7 @@ def v4_shares(sim):
     starts = tot(I.start) + tot(I.restart)
     return starts, dict(died_tb=tot(I.deaths)/starts, lost=(tot(I.ltfu_cure) + tot(I.ltfu_back))/starts, lost_cured=tot(I.ltfu_cure)/starts,
                         complete_cure=tot(I.tx_cure)/starts, relapse=tot(I.relapse_enter)/starts, hidden=tot(I.hidden)/starts,
-                        recorded_failure=tot(I.restart)/starts)
+                        recorded_failure=tot(I.restart)/starts, eta=tot(I.hidden)/(tot(I.tx_cure) + tot(I.relapse_enter) + tot(I.hidden)))
 
 
 def test_tbtreat_v12_cohort():

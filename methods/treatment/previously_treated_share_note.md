@@ -26,13 +26,20 @@ Roughly, at steady state, each group's share of prevalence is its share of notif
 - **Restarts after recorded failure** lower it further: they are notifications with no prevalent time at all.
 - **Reinfection after treatment** (at π) raises it: it gives treated people a full new episode, asymptomatic phase included.
 
+## A second tension: the relapse target
+
+In [exp 41](../../experiments/41_treatment_design_revisions/SUMMARY.md)'s stage 1, the notifications share is 17.4% (7.6–27.0%) across the usable prior, but only 9.8% (6.4–14.1%) where all three treatment targets (recorded failure, relapse by 12 months, hidden failure) fit. That is below WHO's 15.5% too, so it is not caused by broadening the target.
+
+- **Why:** fitting relapse needs high α (0.84–0.95), so few courses fail and few treated people come back to be notified (rank correlation of the share with α: −0.96).
+- **Fixes 2 and 3 below, now in the design, act on it but not enough.** Relapse timing is calibrated over the evidence's range (half-life 2.5–7.5 months), and the risk after cure between π and 1 (v13 decisions 4 and 12). In exp 41's quick test each was worth about a point on the share. Weighted by all four targets, the share is 12.5% (8.4–15.7%), with relapse by 12 months at 10.7%. WHO's 15.5% needs about 20% of starts to return to TB, against 12–15% in the model. Untested sources: poorer outcomes of private-sector treatment, and treatment before 1995.
+
 ## Possible fixes
 
 **Structural, in the model:**
 
 1. **Relapse (and perhaps hidden failure) into asymptomatic TB,** for a share of them as a parameter. Recurrence is often subclinical when found: 34% of recurrences in C-TRIUMPh/TB-DM were asymptomatic (Gaikwad 2025), and the median time to diagnosing a recurrence in TB Aftermath was 178 days ([relapse_hidden_failure_summary.md](claude_science/relapse_hidden_failure_summary.md), section 4). It allows the odds ratio to reach about 1, not 2: the prevalence share would rise roughly to the notifications share. It is allowed by the rule that a course never leaves anyone worse off than where they started. Relapse by 12 months is unaffected; transmission falls (asymptomatic TB transmits at `trans_asymp`), so it needs recalibrating. A cheap first test: rerun about 100 of exp 40's full runs with the share at 0, 0.5 and 1, and compare the odds ratio.
-2. **A later tail to relapse:** the half-life of 2.5–4.5 months puts nearly all relapse in the first year (decision 4).
-3. **Higher reinfection or reactivation risk after treatment:** `rr_reinfection_treat` above π, or latent infection retained by some cures.
+2. **A later tail to relapse:** in the design (decision 4), with half-life 2.5–7.5 months.
+3. **Higher reinfection or reactivation risk after treatment:** `rr_reinfection_treat` between π and 1 is in the design (decision 12). Not yet: risks above 1, or latent infection retained by some cures.
 4. **Lower treatment-seeking after a course:** a separate rate of starting treatment for previously treated people. A modelling claim that would need its own evidence, and would mostly absorb measurement bias. Fixes 1–3 can't take the odds ratio above about 1 on their own; this, or slower progression to symptoms after treatment, could.
 5. **Drug resistance,** not yet in the model. With resistance, failure is correlated across courses for the same person: someone whose first course failed is more likely to fail again, and to stay with TB, and they count in both shares. Whether that raises the prevalence share relative to the notifications share depends on how long resistant cases stay undiagnosed and untreated. To check once resistance is added.
 

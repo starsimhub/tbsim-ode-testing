@@ -1,0 +1,25 @@
+1. Seconds per draw (median over 10 draws, one core; settle = 100-year frozen start, run = 1950–2050 at monthly steps):
+       settle   run  total
+model                     
+exp37    0.69  0.63   1.35
+v13      0.71  0.82   1.57
+   v13 ÷ exp 37, total: 1.16
+
+2. Monthly ÷ weekly fastode_age at stage 2's 3 sets (arm A); % difference by set, and the largest |difference|:
+set                     0      1      2  max_abs
+target                                          
+eta                -0.032 -0.033 -0.013    0.033
+inc_ratio          -0.036 -0.042 -0.026    0.042
+mort_ratio         -0.071 -0.064 -0.129    0.129
+mort_to_inc        -0.034 -0.034 -0.263    0.263
+notif_pt           -0.313 -0.342 -0.089    0.342
+notifications_2019  0.060  0.061  0.061    0.061
+odds_ratio          0.000 -0.010 -0.008    0.010
+prev_2040_ratio    -0.013 -0.018  0.007    0.018
+prev_pt            -0.321 -0.362 -0.104    0.362
+prev_to_inc        -0.028 -0.042 -0.048    0.048
+prev_to_notif      -0.004 -0.003 -0.010    0.010
+prevalence          0.056  0.059  0.051    0.059
+prop_asymptomatic   0.005  0.007  0.004    0.007
+
+97 s

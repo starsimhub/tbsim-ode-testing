@@ -15,7 +15,7 @@ import sciris as sc
 import starsim as ss
 from .demog import sexes, age_edges
 
-__all__ = ['tb_states', 'drawn_counts', 'use_drawn_start', 'shares_by_group', 'coarsen', 'init_table', 'settled_start']
+__all__ = ['tb_states', 'drawn_counts', 'use_drawn_start', 'shares_by_group', 'coarsen', 'init_table', 'check_init_strata', 'settled_start']
 
 # TBTreat's states (tbsim.TB's, and treatment's)
 tb_states = ['susceptible', 'infection', 'infection_remote', 'cleared', 'recovered', 'non_infectious', 'asymptomatic', 'symptomatic', 'treated',
@@ -118,6 +118,31 @@ def init_table(shares, lows):
             continue
         out[k] = ss.by(pd.DataFrame(dict(age=np.tile(lows, 2), sex=np.repeat(sexes, len(lows)), value=np.concatenate([v[0], v[1]]))))
     return out
+
+
+def check_init_strata(init, sim):
+    """
+    Raise if a TB module's `init=` tables by group can't be read through the sim's groups. Both solvers read an `ss.by` table through the sim's
+    own stratification, and Starsim gives no error without it: unstratified agents started with 34–44% of the ODE's prevalence (exp 41). So
+    every dimension of a table must be stratified (`sim.stratify(age=..., sex=...)`), and every lower age edge of the table must be one of the
+    sim's age edges (groups no coarser than the table's; CONVENTIONS.md 10).
+    """
+    strat = dict(sim.pars.stratify or {})
+    for name, v in dict(init or {}).items():
+        if not isinstance(v, ss.by):
+            continue
+        missing = [d for d in v.dims if d not in strat]
+        if missing:
+            errormsg = f'init["{name}"] is a table by {v.dims}, but the sim isn\'t stratified by {missing}: call sim.stratify({", ".join(f"{d}=..." for d in missing)}) first (CONVENTIONS.md 10)'
+            raise ValueError(errormsg)
+        if 'age' in v.dims and 'age' in v.table:
+            edges = np.asarray(strat['age'], dtype=float)
+            lows = np.unique(np.asarray(v.table['age'], dtype=float))
+            off = lows[~np.isclose(lows[:, None], edges[None, :]).any(axis=1)]
+            if len(off):
+                errormsg = f'init["{name}"] has age groups starting at {off[:5].tolist()}, which aren\'t edges of the sim\'s age groups: stratify by ages at least as fine as the table\'s'
+                raise ValueError(errormsg)
+    return
 
 
 def settled_start(sim, edges=None, drift_years=20, states=None):

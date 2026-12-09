@@ -34,7 +34,7 @@ from scipy.integrate import solve_ivp
 from . import fastode as fo
 from .demog import WPP, wpp_edges, sexes, female_share
 
-__all__ = ['Demography', 'ConstantDemography', 'Layout', 'LayoutV12', 'schedules', 'initial', 'tx_options', 'tx_options_v12', 'run_cohort', 'run_rate', 'settle', 'start_table', 'yearly', 'calendar', 'targets', 'groups5']
+__all__ = ['Demography', 'ConstantDemography', 'Layout', 'LayoutV12', 'schedules', 'initial', 'tx_options', 'tx_options_v12', 'run_cohort', 'run_rate', 'settle', 'start_table', 'yearly', 'calendar', 'targets', 'tx_targets_v13', 'groups5']
 
 base_states = ['susceptible', 'infection', 'infection_remote', 'cleared', 'recovered', 'non0', 'non1', 'asymptomatic', 'symptomatic', 'treated', 'relapsing']
 S, L, M, C, R, N0, N1, A, Y, TR, RL = range(len(base_states))
@@ -535,6 +535,30 @@ def targets(out, over_detection):
     return dict(prevalence=prev(2020), prevalence_15plus=out['prev_15+'][at(2020)], prop_asymptomatic=out.prop_asymptomatic[at(2020)],
                 prev_to_inc=prev(2020)/inc[2020], mort_to_inc=deaths[2024]/inc[2024], prev_to_notif=prev(2020)/notif, inc_ratio=inc[2024]/inc[2015],
                 mort_ratio=deaths[2024]/deaths[2015], prev_2040_ratio=prev(2040)/prev(2020))
+
+
+def tx_targets_v13(out, eta_years=(2019, 2023), notif_year=2019, prev_year=2020):
+    """
+    The treatment model's outputs for v13's targets (treatment_parameters_v13.docx; exp 41) from a run with tx_options_v12():
+
+    - eta: hidden failures ÷ recorded successes (cure-track completions from symptomatic or asymptomatic TB, fail-track completions to relapsing,
+      and the hidden failures), counted from completions over the steps starting in eta_years (inclusive), recorded failure's window
+    - notif_pt: the previously treated share of starts (notifications, restarts after recorded failure included) over the steps starting in
+      notif_year: the broadened target's share (change 3)
+    - prev_pt: the previously treated share of prevalent TB at 15+ on 1 January of prev_year, and odds_ratio, its odds ÷ notif_pt's: outputs
+    """
+    year = out.year
+    over = lambda a, b: (year >= a - 1e-9) & (year < b + 1 - 1e-9)
+    tot = lambda k, sel: float((out[k][sel]*out.population[sel]).sum())
+    ratio = lambda a, b: a/b if b > 0 else np.nan # nan if nothing to count (no completions or starts in the window)
+    e = over(*eta_years)
+    hid = tot('tx_fail_hidden', e)
+    eta = ratio(hid, tot('cure_complete', e) + tot('relapse_enter', e) + hid)
+    n = over(notif_year, notif_year)
+    notif_pt = ratio(tot('tx_start_pt', n), tot('tx_start', n))
+    prev_pt = float(out['prev_pt_15+'][int(np.argmin(np.abs(year - prev_year)))])
+    odds = lambda x: ratio(x, 1 - x)
+    return dict(eta=eta, notif_pt=notif_pt, prev_pt=prev_pt, odds_ratio=ratio(odds(prev_pt), odds(notif_pt)))
 
 
 #%% Exact aging by cohort

@@ -13,7 +13,7 @@ import sciris as sc
 import starsim as ss
 import tbsim
 
-__all__ = ['TBTreat', 'TBTreatV12', 'phase_lengths', 'outcome_shares', 'carve_out', 'outcome_shares_v12', 'solve_v12', 'q_curve', 'q_phases', 'theta_from_coverage', 'lai_tpt_treatment', 'Incidence', 'TxChecks', 'ode_incidence', 'tx_outputs']
+__all__ = ['TBTreat', 'TBTreatV12', 'phase_lengths', 'outcome_shares', 'carve_out', 'outcome_shares_v12', 'solve_v12', 'solve_v13', 'tb_death_on_treatment', 'q_curve', 'q_phases', 'theta_from_coverage', 'lai_tpt_treatment', 'Incidence', 'TxChecks', 'ode_incidence', 'tx_outputs']
 
 tx_state_names = ['treatment_success', 'treatment_fail', 'relapsing']
 
@@ -118,6 +118,7 @@ class TBTreat(tbsim.TB):
         if M > 1 and stages:
             raise ValueError('Erlang stages (stages=) apply to a course of one phase only')
         super().__init__(**kwargs)
+        self._init_tables = kwargs.get('init')
         sym_dead = self.tb_death.rate # The sym_dead parameter itself, so a change to it applies to deaths on treatment too
         ends = np.cumsum(widths)
         mid = [float((e - wk/2)/tx_dur) for e, wk in zip(ends, widths)] # The fraction of the course completed by the middle of each phase
@@ -276,6 +277,12 @@ class TBTreat(tbsim.TB):
                              tx_death_cure=tx_death_cure, tx_ltfu=tx_ltfu, tx_ltfu_cure=tx_ltfu_cure, tx_clear_latent=tx_clear_latent)
         return
 
+    def init_pre(self, sim):
+        """ As tbsim.TB's, and check that `init=` tables by group can be read through the sim's groups (start.check_init_strata) """
+        from .start import check_init_strata
+        check_init_strata(self._init_tables, sim)
+        return super().init_pre(sim)
+
 
 two_track_states = ['symptomatic', 'asymptomatic'] # Starting states of the reparameterised course (exp 40) with a cure and a fail track
 cure_only_states = ['non_infectious', 'infection', 'infection_remote'] # Everyone on the cure track: cured unless lost to follow-up (or dead)
@@ -337,6 +344,7 @@ class TBTreatV12(tbsim.TB):
             if not (isinstance(x, (int, float, np.integer, np.floating)) and 0 <= x <= 1):
                 raise ValueError(f'{name} is a probability, a number from 0 to 1, not {x!r}')
         super().__init__(**kwargs)
+        self._init_tables = kwargs.get('init')
         origins = {'symptomatic': tx_rate} if tx_from is None else dict(tx_from)
         known = two_track_states + cure_only_states + no_tb_states
         has = lambda o: isinstance(getattr(self, o, None), ss.State) # Declared, not yet built
@@ -436,6 +444,12 @@ class TBTreatV12(tbsim.TB):
         self.tx = sc.objdict(kind='v12', tx_rate=tx_rate, tx_from=tx_from, c=c, c_by_origin=c_by_origin, sigma=sigma, kappa=kappa, half_life=half_life,
                              mu0=mu0, mu_f=mu_f, tb_death=tb_death, ltfu=ltfu, ltfu_cure=ltfu_cure, tx_phase_dur=widths)
         return
+
+    def init_pre(self, sim):
+        """ As tbsim.TB's, and check that `init=` tables by group can be read through the sim's groups (start.check_init_strata) """
+        from .start import check_init_strata
+        check_init_strata(self._init_tables, sim)
+        return super().init_pre(sim)
 
 
 def phase_lengths(dur, width, dt):
@@ -874,7 +888,8 @@ def outcome_shares_v12(c, mu0, mu_f, h, q, widths, sigma, kappa, bg=0.0, half_li
         objdict of shares of starts: died (TB and background: WHO's "died"), died_tb, died_bg, lost (WHO's "lost", cured or not), lost_cured,
         complete_cure (c × the cure track's share completing), complete_fail ((1 − c) × the fail track's), F (failures among completers:
         (1 − sigma) × complete_fail), relapse (sigma × complete_fail), hidden (kappa F), recorded_failure ((1 − kappa) F), success (1 − died −
-        lost − recorded_failure), true_cures (complete_cure + relapse: completers culture-negative at the end), and with `half_life` (years)
+        lost − recorded_failure; the hidden failures included), eta (hidden ÷ success), true_cures (complete_cure + relapse: completers
+        culture-negative at the end), and with `half_life` (years)
         relapse_12, relapse within 12 months of completing among true cures (background deaths after treatment left out, as v12)
     """
     M = len(widths)
@@ -905,6 +920,7 @@ def outcome_shares_v12(c, mu0, mu_f, h, q, widths, sigma, kappa, bg=0.0, half_li
     o.hidden = kappa*o.F
     o.recorded_failure = (1 - kappa)*o.F
     o.success = 1 - o.died - o.lost - o.recorded_failure
+    o.eta = o.hidden/o.success if o.success > 0 else np.nan
     o.true_cures = o.complete_cure + o.relapse
     if half_life is not None:
         o.relapse_12 = o.relapse*(1 - 2**(-1/half_life))/o.true_cures if o.true_cures > 0 else np.nan
@@ -945,6 +961,55 @@ def solve_v12(c, mu0, d, ell, eta, sigma, widths, q=0.0, bg=0.0):
         reason.append('kappa > 1')
     shares = outcome_shares_v12(c, mu0, mu_f, h, q, widths, sigma, min(kappa, 1.0), bg)
     return sc.objdict(mu_f=mu_f, h=h, kappa=float(kappa), feasible=not reason, reason=', '.join(reason), shares=shares, residual=res)
+
+
+def solve_v13(c, mu0, d, ell, sigma, kappa, widths, q=0.0, bg=0.0, half_life=None):
+    """
+    The solved quantities of the course in v13 (treatment_parameters_v13.docx; exp 41, change 1), for one year. mu_f and h as solve_v12(): they
+    don't depend on kappa, which is drawn, not solved. eta, the hidden failures' share of recorded successes (the hidden failures among them), is
+    an output: eta = kappa F ÷ (1 − d − ell − (1 − kappa) F). Every kappa from 0 to 1 is feasible; the only infeasible draws are mu_f < 0 (d below
+    what mu0 and background deaths give alone) or no solution.
+
+    Returns:
+        objdict: mu_f, h, kappa, eta, feasible, reason ('' if feasible), shares (outcome_shares_v12() at the solution, with relapse_12 if half_life
+        is given), residual
+    """
+    if not 0 <= kappa <= 1:
+        raise ValueError(f'kappa is a probability, a number from 0 to 1, not {kappa!r}')
+    r = solve_v12(c, mu0, d, ell, 0.0, sigma, widths, q, bg) # eta = 0 gives kappa = 0, so only its other reasons remain
+    shares = outcome_shares_v12(c, mu0, r.mu_f, r.h, q, widths, sigma, kappa, bg, half_life)
+    return sc.objdict(mu_f=r.mu_f, h=r.h, kappa=float(kappa), eta=float(shares.eta), feasible=r.feasible, reason=r.reason, shares=shares,
+                      residual=r.residual)
+
+
+def tb_death_on_treatment(c, mu0, mu_f, h, widths, bg=0.0):
+    """
+    The deaths rule's quantity (v13, decision 10; exp 41, change 2): the TB death hazard among people on treatment, averaged over the two tracks,
+    at the start of each phase k,
+
+        m_k = [c S_cure,k mu_cure,k + (1 − c) S_fail,k mu_fail,k] ÷ [c S_cure,k + (1 − c) S_fail,k]
+
+    with S_jk the share of track j still on treatment at the start of phase k (S_j1 = 1; exits by TB death, background death bg and loss to
+    follow-up h), mu_cure = mu0 in the first phase and 0 after, mu_fail = mu0 + mu_f in the first phase and mu_f after. So m_1 = mu0 + (1 − c) mu_f
+    and m_k = pi_k mu_f after, pi_k the fail track's share of those on treatment. Within a phase the average only falls (the fail track, dying
+    faster, loses share), so the start of each phase is its largest value. The rule: max_k m_k ≤ sym_dead in the year the course starts.
+
+    Args:
+        mu_f (float/list): a number, or a list by phase
+
+    Returns:
+        array of m_k, one per phase
+    """
+    M = len(widths)
+    muf = list(mu_f) if isinstance(mu_f, (list, tuple, np.ndarray)) else [mu_f]*M
+    Sc, Sf, m = 1.0, 1.0, []
+    for k, w in enumerate(widths):
+        hc = mu0 if k == 0 else 0.0
+        hf = hc + muf[k]
+        m.append((c*Sc*hc + (1 - c)*Sf*hf)/(c*Sc + (1 - c)*Sf))
+        Sc *= np.exp(-(hc + h + bg)*w)
+        Sf *= np.exp(-(hf + h + bg)*w)
+    return np.array(m)
 
 
 def q_curve(f, psi=2.5, r=0.05):

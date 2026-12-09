@@ -1,0 +1,72 @@
+10,000 prior draws of alpha U(0.6, 0.95), sigma U(0.5, 0.9), kappa U(0, 1), u U(0, 1), relapse half-life U(2.5, 7.5) months and omega U(0, 1) (rr_reinfection_treat = pi + omega (1 - pi)), each paired with one of exp 37's posterior draws (alpha, sigma, u and the pairing as exp 40's draws)
+
+Usable (feasible and meeting the deaths rule): 87.9%; exp 40 (v12: eta drawn, the rule per track): 6.1%
+Rejected, by reason (a draw can have several):
+  mu_f < 0                     0.9%
+  no solution                  0.0%
+  deaths rule (rule A)         11.2%  (of draws with mu_f >= 0: 11.3%)
+Usable by fifth of each parameter's prior (lowest to highest):
+  alpha  89.3%  86.9%  87.8%  87.9%  87.6%
+  sigma  88.1%  88.5%  86.7%  88.7%  87.5%
+  kappa  87.9%  87.6%  88.3%  87.7%  87.9%
+  u      100.0%  100.0%  100.0%  92.2%  47.4%
+  half_life 88.4%  86.6%  89.2%  87.6%  87.6%
+  omega  89.0%  87.9%  87.2%  87.4%  88.1%
+
+The deaths rule (rule A: the worst phase's TB death hazard averaged over the tracks <= sym_dead in the knot's year), draws with mu_f >= 0:
+  holds at 1999 100.0%, 2003 100.0%, 2014 100.0%, 2023 88.7%; at every knot 88.7%
+  1999: averaged hazard ÷ sym_dead median 0.49 (95th pct 0.70); fail track mu_f ÷ sym_dead median 0.70, above 1 in 28.8%
+  2003: averaged hazard ÷ sym_dead median 0.50 (95th pct 0.72); fail track mu_f ÷ sym_dead median 0.67, above 1 in 26.7%
+  2014: averaged hazard ÷ sym_dead median 0.62 (95th pct 0.86); fail track mu_f ÷ sym_dead median 0.82, above 1 in 37.4%
+  2023: averaged hazard ÷ sym_dead median 0.75 (95th pct 1.06); fail track mu_f ÷ sym_dead median 0.98, above 1 in 48.9%
+  where it fails: alpha median 0.78 (all 0.77), sigma median 0.70 (all 0.70), kappa median 0.50 (all 0.51), u median 0.92 (all 0.50), half_life median 4.92 (all 5.01), omega median 0.51 (all 0.50)
+
+Treatment targets from the cohort solves, usable draws (8,791; 95% intervals of the targets' likelihoods):
+  recorded_failure median 2.5%, 5–95% 0.2%–9.9%; target 0.5% (0.3%–0.9%): 14.3% within
+  relapse_12       median 14.8%, 5–95% 5.2%–27.7%; target 7.1% (2.7%–13.5%): 43.8% within
+  eta              median 3.0%, 5–95% 0.3%–11.0%; target 4.0% (0.7%–10.0%): 80.4% within
+  recorded failure and relapse within: 8.6% (759 draws; exp 40, of its feasible draws: 3.7%)
+  all three within: 7.6% (667 draws)
+  eta in other years against 2019–2023: largest |difference| 0.0015
+
+The three treatment targets as likelihood weights on the usable draws: effective sample size 496 of 8,791
+  alpha            weighted median 0.912, 5–95% 0.841–0.946; unweighted usable 0.771
+  sigma            weighted median 0.743, 5–95% 0.545–0.883; unweighted usable 0.701
+  kappa            weighted median 0.809, 5–95% 0.550–0.922; unweighted usable 0.514
+  u                weighted median 0.419, 5–95% 0.042–0.860; unweighted usable 0.441
+  half_life        weighted median 5.131, 5–95% 2.806–7.236; unweighted usable 5.012
+  omega            weighted median 0.491, 5–95% 0.046–0.962; unweighted usable 0.501
+  eta              weighted median 0.024, 5–95% 0.007–0.054; unweighted usable 0.030
+  recorded_failure weighted median 0.005, 5–95% 0.003–0.008; unweighted usable 0.025
+  relapse_12       weighted median 0.069, 5–95% 0.042–0.114; unweighted usable 0.148
+  without the eta target: effective sample size 562; implied eta weighted median 0.023
+
+Full fastode_age runs: 1000 usable draws
+  previously treated share of notifications, 2019: median 17.4%, 5–95% 7.6%–27.0%; broadened target 20.7% (12.4%–30.5%): 74.9% within (exp 40's runs: 81.4%)
+  previously treated share of prevalent TB, 15+, 2020 (an output; survey 26.5%): median 8.5%, 5–95% 3.9%–13.8%, max 18.1%
+  odds ratio (an output; the data give 2.0): median 0.46, 5–95% 0.31–0.59, max 0.76
+  eta from the run (completions, 2019–2023) against the cohort solve: largest |difference| 2.5e-05, median +2.5e-06
+  The notifications share where the cohort solves meet each treatment target (draws within its 95% interval):
+    recorded failure      127 runs: median 13.9%, 5–95% 6.8%–23.3%; within the broadened target 59.8%, within WHO's alone (15.5%) 38.6%
+    relapse by 12 months  416 runs: median 11.6%, 5–95% 6.8%–17.5%; within the broadened target 42.8%, within WHO's alone (15.5%) 37.0%
+    eta                   789 runs: median 17.2%, 5–95% 7.8%–26.5%; within the broadened target 75.9%, within WHO's alone (15.5%) 33.0%
+    all three              56 runs: median 9.8%, 5–95% 6.4%–14.1%; within the broadened target 26.8%, within WHO's alone (15.5%) 25.0%
+  Rank correlation of the notifications share with: alpha -0.96, sigma -0.08, kappa -0.12, u +0.07, half_life +0.01, omega +0.01, relapse_12 +0.87, recorded_failure +0.54, eta +0.35
+  All four targets as likelihood weights on the runs, with the relapse target as set and broadened (same mean): weighted median (5–95%)
+    relapse Beta(6, 78) (95% 2.7%–13.5%)        : effective sample  41; share 0.083 0.061 0.130; relapse 0.068 0.043 0.117; alpha 0.915 0.835 0.942; half-life 5.189 2.608 7.159; omega 0.529 0.070 0.978
+    relapse Beta(6, 78) (95% 2.7%–13.5%) + share: effective sample  33; share 0.125 0.084 0.157; relapse 0.107 0.069 0.147; alpha 0.850 0.781 0.903; half-life 5.733 2.662 7.343; omega 0.577 0.136 0.953
+    relapse Beta(4.5, 58.5) (95% 2.2%–14.6%)        : effective sample  44; share 0.084 0.061 0.131; relapse 0.069 0.042 0.120; alpha 0.914 0.830 0.941; half-life 5.189 2.658 7.159; omega 0.529 0.070 0.958
+    relapse Beta(4.5, 58.5) (95% 2.2%–14.6%) + share: effective sample  38; share 0.128 0.086 0.160; relapse 0.111 0.070 0.169; alpha 0.841 0.748 0.900; half-life 5.621 2.662 7.343; omega 0.577 0.136 0.953
+    relapse Beta(3, 39) (95% 1.5%–16.5%)        : effective sample  47; share 0.084 0.061 0.134; relapse 0.070 0.042 0.134; alpha 0.912 0.814 0.941; half-life 5.189 2.659 7.159; omega 0.529 0.070 0.953
+    relapse Beta(3, 39) (95% 1.5%–16.5%) + share: effective sample  47; share 0.131 0.094 0.180; relapse 0.117 0.078 0.193; alpha 0.835 0.727 0.895; half-life 5.618 2.661 7.342; omega 0.577 0.136 0.953
+    relapse Beta(2, 26) (95% 0.9%–19.0%)        : effective sample  50; share 0.084 0.061 0.139; relapse 0.070 0.042 0.141; alpha 0.912 0.798 0.941; half-life 5.189 2.659 7.159; omega 0.529 0.070 0.953
+    relapse Beta(2, 26) (95% 0.9%–19.0%) + share: effective sample  54; share 0.134 0.095 0.184; relapse 0.128 0.079 0.209; alpha 0.813 0.706 0.880; half-life 5.617 2.661 7.342; omega 0.577 0.058 0.953
+  Exp 37's targets and outputs with the course ÷ the same posterior draw with exp 37's treatment (median, 5–95%):
+    prevalence         0.859 (0.675–1.065)
+    prev_to_notif      1.015 (0.920–1.107)
+    prev_to_inc        0.926 (0.881–0.961)
+    mort_to_inc        0.888 (0.757–1.026)
+    prop_asymptomatic  1.028 (0.989–1.070)
+    notifications_2019 0.851 (0.627–1.142)
+    incidence_2024     0.916 (0.699–1.179)
+    mortality_2024     0.811 (0.542–1.181)

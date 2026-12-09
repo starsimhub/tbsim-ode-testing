@@ -1,0 +1,20 @@
+Draws meeting all three treatment targets (95% intervals) with relapse by 12 months rescaled to each half-life, and the previously
+treated share of notifications, 2019, from full runs at that half-life (up to 150 draws each). M = eventual ÷ 12-month relapse.
+
+ half-life     M  draws   alpha median (5–95%)   notif share median (5–95%)  in broadened  in WHO prev share
+     3.5 m  1.10    605    0.900 (0.838–0.944)         8.4% (5.9%–12.2%)          4.7%    3.3%       4.7%
+     6.0 m  1.33    728    0.891 (0.811–0.944)         9.0% (5.9%–13.7%)         12.7%   12.7%       5.1%
+     9.0 m  1.66    822    0.872 (0.771–0.937)        10.2% (6.3%–15.7%)         24.7%   24.0%       5.7%
+    12.0 m  2.00    887    0.866 (0.741–0.939)        10.3% (6.0%–16.9%)         28.7%   26.0%       5.9%
+    18.0 m  2.70    909    0.827 (0.639–0.921)        12.6% (7.7%–22.7%)         52.0%   34.0%       7.0%
+
+With rr_reinfection_treat raised (π as calibrated: median 0.30), at the same draws; prevalence 15+ 2020 ÷ the run at π
+ half-life rr_treat   notif share median (5–95%)  in broadened  in WHO prev share  prevalence ÷ at π
+     3.5 m       pi         8.4% (5.9%–12.2%)          4.7%    3.3%       4.7%      1.000 (1.000–1.000)
+     3.5 m      1.0         9.0% (6.4%–12.8%)          8.7%    6.7%       5.6%      1.017 (1.009–1.030)
+     3.5 m      2.0         9.5% (6.8%–13.2%)         12.0%   10.0%       6.2%      1.031 (1.019–1.047)
+     3.5 m      4.0         9.9% (7.2%–13.5%)         12.7%   12.7%       6.7%      1.044 (1.030–1.063)
+     6.0 m       pi         9.0% (5.9%–13.7%)         12.7%   12.7%       5.1%      1.000 (1.000–1.000)
+     6.0 m      1.0         9.5% (6.4%–14.1%)         16.7%   15.3%       6.0%      1.017 (1.009–1.031)
+     6.0 m      2.0        10.0% (6.8%–14.6%)         22.0%   18.0%       6.6%      1.031 (1.020–1.048)
+     6.0 m      4.0        10.4% (7.2%–15.0%)         28.0%   24.7%       7.1%      1.044 (1.031–1.063)

@@ -1,0 +1,75 @@
+Agents (weekly, 10,000 at the start, 2 reps) ÷ fastode_age (weekly), by set, arm and window: mean ± SE over reps (1.00 = match)
+
+Arm A
+  prevalence                 1.196±0.081 | 1.145±0.111 | 0.887±0.134
+  prev_15                    1.232±0.101 | 1.153±0.119 | 0.894±0.132
+  notifications_per_case     0.926±0.037 | 0.996±0.005 | 1.016±0.050
+  mortality_per_case         1.072±0.075 | 1.020±0.013 | 0.949±0.144
+  mortality_tx_per_case      0.761±0.596 | 1.009±0.133 | 0.862±0.143
+  ltfu_per_case              0.858±0.030 | 1.123±0.055 | 0.980±0.284
+  ltfu_cured_per_case        0.850±0.027 | 0.842±0.067 | 0.490±0.087
+  relapse_per_case           0.850±0.405 | 1.049±0.193 | 0.819±0.127
+  relapse_enter_per_case     0.857±0.433 | 1.049±0.198 | 0.786±0.088
+  hidden_failure_per_case    1.562±0.065 | 0.658±0.200 | 1.026±0.532
+  recorded_failure_per_case  1.559±0.214 | 1.764±0.213 | 1.298±0.183
+  cure_complete_per_case     0.929±0.106 | 0.986±0.022 | 1.040±0.056
+  notifications_pt_per_case  0.841±0.210 | 1.018±0.007 | 0.841±0.330
+  incidence_per_case         1.016±0.012 | 0.940±0.001 | 0.958±0.050
+  eta                        1.672±0.187 | 0.677±0.223 | 0.972±0.452
+  share_notif_pt             0.918±0.264 | 1.022±0.001 | 0.814±0.285
+  prev_pt                    1.059±0.239 | 1.246±0.196 | 0.876±0.161
+
+Arm B
+  prevalence                 1.014±0.073 | 1.034±0.126 | 0.903±0.092
+  prev_15                    1.046±0.064 | 1.052±0.127 | 0.924±0.078
+  notifications_per_case     1.026±0.060 | 1.011±0.049 | 1.039±0.047
+  mortality_per_case         0.948±0.012 | 1.060±0.005 | 0.967±0.092
+  mortality_tx_per_case      0.678±0.142 | 0.989±0.049 | 0.427±0.034
+  ltfu_per_case              1.089±0.061 | 0.918±0.019 | 0.727±0.037
+  ltfu_cured_per_case        0.999±0.058 | 0.914±0.182 | 0.644±0.054
+  relapse_per_case           0.915±0.478 | 1.082±0.142 | 1.138±0.368
+  relapse_enter_per_case     0.970±0.360 | 1.070±0.239 | 1.198±0.421
+  hidden_failure_per_case    0.750±0.341 | 1.194±0.095 | 1.407±0.360
+  recorded_failure_per_case  0.000±0.000 | 1.985±1.985 | 3.123±3.123
+  cure_complete_per_case     1.062±0.086 | 1.002±0.078 | 1.064±0.032
+  notifications_pt_per_case  1.354±0.388 | 0.949±0.011 | 0.959±0.254
+  incidence_per_case         1.021±0.009 | 1.013±0.001 | 1.014±0.038
+  eta                        0.735±0.358 | 1.175±0.020 | 1.280±0.253
+  share_notif_pt             1.301±0.302 | 0.941±0.057 | 0.913±0.203
+  prev_pt                    1.039±0.031 | 1.244±0.107 | 1.049±0.260
+
+Arm C
+  prevalence                 1.069±0.098 | 0.960±0.060 | 1.021±0.129
+  prev_15                    1.066±0.118 | 0.954±0.036 | 0.984±0.072
+  notifications_per_case     0.974±0.045 | 1.038±0.030 | 1.018±0.108
+  mortality_per_case         1.028±0.007 | 1.165±0.098 | 1.108±0.205
+  mortality_tx_per_case      1.214±0.437 | 1.015±0.295 | 1.413±0.292
+  ltfu_per_case              1.153±0.147 | 0.711±0.079 | 1.279±0.271
+  ltfu_cured_per_case        1.137±0.035 | 0.711±0.258 | 1.321±0.182
+  relapse_per_case           0.847±0.083 | 1.015±0.125 | 0.805±0.121
+  relapse_enter_per_case     0.815±0.080 | 1.071±0.086 | 0.729±0.214
+  hidden_failure_per_case    0.629±0.415 | 0.766±0.568 | 1.094±0.121
+  recorded_failure_per_case  1.370±1.370 | 0.000±0.000 | 2.266±0.256
+  cure_complete_per_case     0.987±0.018 | 1.061±0.043 | 1.053±0.038
+  notifications_pt_per_case  1.379±0.326 | 0.988±0.033 | 0.849±0.078
+  incidence_per_case         1.016±0.019 | 0.995±0.042 | 1.028±0.004
+  eta                        0.652±0.429 | 0.742±0.559 | 1.059±0.093
+  share_notif_pt             1.404±0.269 | 0.953±0.060 | 0.852±0.167
+  prev_pt                    1.193±0.447 | 0.810±0.133 | 0.801±0.281
+
+Pooled over sets, arms and windows from 1995 (rep-weighted mean of set-level ratios): prevalence 1.0254, prev_15 1.0338, notifications_per_case 1.0050, mortality_per_case 1.0354, mortality_tx_per_case 0.9297, ltfu_per_case 0.9820, ltfu_cured_per_case 0.8789, relapse_per_case 0.9467, relapse_enter_per_case 0.9495, hidden_failure_per_case 1.0095, recorded_failure_per_case 1.4850, cure_complete_per_case 1.0204, notifications_pt_per_case 1.0197, incidence_per_case 1.0002, eta 0.9958, share_notif_pt 1.0132, prev_pt 1.0351
+
+Pitfall checks, summed over all runs (each should be 0 unless noted):
+  start_while_on_tx          0
+  start_not_symptomatic      0
+  relapse_not_from_success   159
+  tb_death_from_success      0
+  notb_cured                 0
+  tb_death_notb              0
+  tb_death_latent            0
+  latent_to_relapsing        0
+  left_elsewhere             0 (of 200 leaving to their starting state)
+  never_in_treated_states    0
+  restart_other_origins      0
+
+Run time per agent run: median 31 s
