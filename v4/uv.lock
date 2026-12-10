@@ -1770,8 +1770,8 @@ wheels = [
 
 [[package]]
 name = "starsim"
-version = "4.0.0rc5"
-source = { git = "https://github.com/starsimhub/starsim?rev=0089ac0f14da63dcdcbebd84db86c2d4cd4f3f44#0089ac0f14da63dcdcbebd84db86c2d4cd4f3f44" }
+version = "4.0.0rc7"
+source = { git = "https://github.com/starsimhub/starsim?rev=784457c826fec6661dbeae60a226d999197ecd16#784457c826fec6661dbeae60a226d999197ecd16" }
 dependencies = [
     { name = "matplotlib" },
     { name = "networkx" },
@@ -1827,8 +1827,8 @@ requires-dist = [
     { name = "pandas" },
     { name = "scipy" },
     { name = "sciris" },
-    { name = "starsim", git = "https://github.com/starsimhub/starsim?rev=0089ac0f14da63dcdcbebd84db86c2d4cd4f3f44" },
-    { name = "tbsim", git = "https://github.com/starsimhub/tbsim?rev=a2ae583fe152da893d2e96c4f9c7a3bf1cd36a9d" },
+    { name = "starsim", git = "https://github.com/starsimhub/starsim?rev=784457c826fec6661dbeae60a226d999197ecd16" },
+    { name = "tbsim", git = "https://github.com/starsimhub/tbsim?rev=1fa92cf888f8e644f38b3bf5f6923e34a301daf6" },
 ]
 
 [package.metadata.requires-dev]
@@ -1840,7 +1840,7 @@ dev = [
 [[package]]
 name = "tbsim"
 version = "0.10.3"
-source = { git = "https://github.com/starsimhub/tbsim?rev=a2ae583fe152da893d2e96c4f9c7a3bf1cd36a9d#a2ae583fe152da893d2e96c4f9c7a3bf1cd36a9d" }
+source = { git = "https://github.com/starsimhub/tbsim?rev=1fa92cf888f8e644f38b3bf5f6923e34a301daf6#1fa92cf888f8e644f38b3bf5f6923e34a301daf6" }
 dependencies = [
     { name = "matplotlib" },
     { name = "networkx" },

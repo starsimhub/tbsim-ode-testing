@@ -1,0 +1,8 @@
+/Users/tessryckman/Developer/tbsim-ode-testing/experiments/42_starsim_rc7_pins/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+starsim_4.0.0rc7: 2.8 s; 16 series
+/Users/tessryckman/Developer/tbsim-ode-testing/experiments/42_starsim_rc7_pins/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 17 states in each of 1,604 groups (age 401 × sex 2 × tx_history 2), 27,268 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=27268) allows it without this
+  ss.warn(msg)
+starsim_4.0.0rc7: exp 35 model 2.9 s, v13 model 16.4 s; v13 series 74

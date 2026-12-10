@@ -39,17 +39,19 @@ here = sc.thispath(__file__)
 root = here.parents[1]
 quick = os.environ.get('EXP41_QUICK') == '1'
 ncpus = int(os.environ.get('EXP41_NCPUS', tbode4.ncpus))
-outdir = here / 'quick' if quick else here
+outdir = sc.path(os.environ['EXP41_OUTDIR']) if os.environ.get('EXP41_OUTDIR') else here / 'quick' if quick else here # EXP41_OUTDIR: e.g. exp 42's rerun at new pins
 parts = outdir / 'agent_runs'
 fn = sc.objdict(sets=outdir / 'agent_sets.obj', ode=outdir / 'agent_ode.obj')
 start, stop = 1950, 2041
 wk = 7/365 # Starsim's weekly step (years)
-n_agents, reps = (10_000, 2) if quick else (100_000, 20)
+n_agents, reps = (10_000, 2) if quick else (100_000, int(os.environ.get('EXP41_REPS', 20)))
+rep0 = int(os.environ.get('EXP41_REP0', 0)) # EXP41_REP0 / EXP41_REPS: extra reps with new seeds (exp 42)
 tx_dur, phase_dur = 0.5, 1/6
 knots = [1999, 2003, 2014, 2023]
 table_lows = np.arange(101, dtype=float)
 tol = 1e-3
-arms = ['A', 'B', 'C']
+arms = os.environ.get('EXP41_ARMS', 'A,B,C').split(',') # EXP41_ARMS / EXP41_SETS: a subset of the agent runs (exp 42)
+run_sets = [int(x) for x in os.environ['EXP41_SETS'].split(',')] if os.environ.get('EXP41_SETS') else None
 stress = dict(sigma=0.5, kappa=0.98, h_scale=3.0) # Arm B
 other_share, latent_rate, susc_rate = 0.1, 0.01, 0.001 # Arm C, from 1995
 windows = sc.objdict(pre=(1950, 1995), early=(1995, 2010), late=(2010, 2025), const=(2025, 2041))
@@ -320,7 +322,7 @@ if __name__ == '__main__':
     elif what == 'agents':
         parts.mkdir(exist_ok=True)
         sets = sc.load(fn.sets)
-        jobs = [(s.set, arm, rep) for s in sets for arm in arms for rep in range(reps)]
+        jobs = [(s.set, arm, rep) for s in sets if run_sets is None or s.set in run_sets for arm in arms for rep in range(rep0, rep0 + reps)]
         tbode4.WPP() # Warm the data before forking
         with mp.get_context('fork').Pool(min(ncpus, len(jobs))) as pool:
             for k, p in enumerate(pool.imap_unordered(run_agents, jobs)):

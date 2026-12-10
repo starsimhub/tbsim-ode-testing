@@ -1,0 +1,4 @@
+starsim_4.0.0rc7: ss.fitting.smc() on exp 39's synthetic target against exp 39's runs (starsim 3d0b79f2)
+ seed   runs  done  max_err  mean_err  log_evidence     secs  runs_39  mean_err_39  max_err_39
+    1 143000  True 0.401539  0.139283    -25.918101 0.556531   143000     0.139283    0.401539
+    2 145000  True 0.457940  0.180725    -25.668541 0.154024   145000     0.180725    0.457940

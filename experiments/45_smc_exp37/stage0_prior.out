@@ -1,0 +1,33 @@
+Stage 0.3: 500 prior draws (400 uniform on the unit cube, 100 corner draws)
+
+Status (Starsim / fastode_age):
+fastode         none   ok
+starsim                  
+no_equilibrium   223    0
+ok                 0  277
+
+Both ran: 277. Log-likelihood gap, Starsim − fastode_age: median +0.1704, 95th percentile of |gap| 292.3103, largest 8936.732
+Smallest compartment 0.00e+00 (draws below −1e-9: 0); largest population gap 6.7e-16; non-finite: 0; draws with warnings: 0
+Best log-likelihood among the prior draws -27.73; draws within 20 of the best on either engine: 4
+
+|Log-likelihood gap| by the recent latent exit rate (inf_cle + inf_non + inf_asy + k_latent, per year):
+          count     50%        max
+rate_bin                          
+(0, 5]    117.0  0.1704  3693.7288
+(5, 10]   103.0  0.3216  8936.7316
+(10, 15]   57.0  0.3052  8379.8984
+
+The 10 largest gaps:
+ draw    kind  ll_starsim  ll_fastode       gap  latent_exit  fastest_rate  prev_ratio
+  416  corner  -1457.6861 -10394.4177 8936.7316       8.4445        6.3362      0.1423
+  432  corner   -430.5340  -8810.4323 8379.8984      13.8833       11.9405      0.0350
+  446  corner  -4306.5053 -10563.8982 6257.3929       8.5826        6.7360      0.4462
+  461  corner  -6706.2126 -10399.9415 3693.7288       2.7191        1.1805      0.6925
+  402  corner   -824.9124  -3267.5707 2442.6583      13.4670       11.9405      0.0363
+   74 uniform  -6352.8386  -7970.5595 1617.7209       4.5934        3.1898      0.8291
+   81 uniform  -1085.8607  -2492.1137 1406.2531      12.5281       11.5997      0.4804
+  474  corner  -4176.3319  -5569.6508 1393.3189       1.1204        0.9878      0.7772
+  232 uniform   -766.6842  -2115.8284 1349.1441      12.4932       11.4013      0.3427
+  431  corner  -1270.9903  -2513.1767 1242.1864      13.4175       11.9405      0.4885
+
+Seconds per whole draw (in the pool): Starsim median 0.37, fastode_age median 1.21

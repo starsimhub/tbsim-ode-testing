@@ -2,7 +2,7 @@
 
 The modelling conventions decided in this repo, written so they can be adopted in a new repo or brought into tb_LAI_TPT. Each says what to do, the code, when it's valid, the pitfalls, and where it was decided. The evidence is in the linked experiments and proposals.
 
-**They assume tbsim v4 on starsim v4** (tbsim `origin/v4` @ `a2ae583`, starsim `origin/v4` @ `0089ac0f` (4.0.0rc5), the versions tested here from exp 33; exps 26–32 ran at tbsim `619c296` and starsim `d83f4f87`, exps 12–25 at tbsim `dcfb522` and starsim `80c81f53`), unless a section says otherwise. tb_LAI_TPT is on v0.10. Bringing these conventions into it means moving it to v4 (or to `tbode.TBExact` for v0.10 agents), and recalibrating (see [Progression targets](#4-progression-targets)).
+**They assume tbsim v4 on starsim v4** (tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8` (4.0.0rc7), the versions tested here from exp 42; exps 33–41 ran at tbsim `a2ae583` and starsim `0089ac0f`, exps 26–32 ran at tbsim `619c296` and starsim `d83f4f87`, exps 12–25 at tbsim `dcfb522` and starsim `80c81f53`), unless a section says otherwise. tb_LAI_TPT is on v0.10. Bringing these conventions into it means moving it to v4 (or to `tbode.TBExact` for v0.10 agents), and recalibrating (see [Progression targets](#4-progression-targets)).
 
 | # | Convention | Status |
 |---|---|---|
@@ -13,9 +13,9 @@ The modelling conventions decided in this repo, written so they can be adopted i
 | 5 | [Incidence: first entry to asymptomatic TB, counted from transitions](#5-incidence-first-entry-to-asymptomatic-tb-counted-from-transitions) | Decided (2026-10-13, 2026-11-05); in v4 since exp 19 |
 | 6 | [Starting and comparing runs](#6-starting-and-comparing-runs) | Practice in this repo |
 | 7 | [Versions](#7-versions) | Practice in this repo |
-| 8 | [Calibrating the ODE: a standalone copy at equilibrium, with SMC](#8-calibrating-the-ode-a-standalone-copy-at-equilibrium-with-smc) | Practice in this repo (2026-11-07; with ages and demography, exp 31; SMC in place of IMIS, user, 2026-12-04, exp 39) |
+| 8 | [Calibrating the ODE: Starsim's ODE with ages, with SMC](#8-calibrating-the-ode-starsims-ode-with-ages-with-smc) | Decided (user, 2026-12-09 and 2026-12-10; exps 43 and 45): Starsim's ODE with single-year groups aged by cohort, sampled by SMC with `moved=0.999`; `fastode_age` frozen as a cross-check |
 | 9 | [Treatment](#9-treatment) | Decided and implemented (2026-11-09; exp 23): fixed 6-month course. Death and loss to follow-up on treatment added (2026-11-23; exp 35); reparameterisation to clinical efficacy next |
-| 10 | [Demography: births, ages and the starting population](#10-demography-births-ages-and-the-starting-population) | Practice in this repo (2026-11-19; exps 28–30); tested with TB and treatment (exp 30), and across the calibrated posterior (exp 34) |
+| 10 | [Demography: births, ages and the starting population](#10-demography-births-ages-and-the-starting-population) | Practice in this repo (2026-11-19; exps 28–30); tested with TB and treatment (exp 30), and across the calibrated posterior (exp 34); single-year groups aged by cohort for calibration (2026-12-09; exp 43) and as the reference for agents (2026-12-10; exp 44) |
 | 11 | [Calibration targets: the disease the model represents](#11-calibration-targets-the-disease-the-model-represents) | Practice in this repo (2026-12-02; exps 36–37) |
 
 ## 1. Contact networks: homogeneous mixing by default; on a random network, calibrate on Starsim's ODE of the network
@@ -139,57 +139,64 @@ B(t) is the share of a cohort, all latent at t = 0, that has ever reached asympt
 - **Record the versions with every run's outputs** (`tbode4.save_versions`).
 - **After bumping the pins,** rerun an anchor test like `v4/tests/test_anchor.py` (the v4 ODE reproduces the reference ODE).
 - **After bumping the pins, also check how results are indexed.** Starsim `d83f4f87` moved a step's flows from the index of the step's end to the index of its start, while states stayed at their times; code that dates flows (e.g. yearly means) then shifts them by a step. Check that a flow at index i equals the change in its source's state from i to i + 1 (exp 26).
+- **From starsim `784457c8` (4.0.0rc7), the ODE reads a time-varying branch probability at mid-step,** as it does a rate; earlier pins read it at the step's start. A probability that changes over time (e.g. `TBTreat`'s `tx_success`) then shifts by half a step: under 0.05% in exp 35's model, none in v13's, which has none (exp 42). `v4/tests/data/tbtreat_reference.npz` was remade then.
 
-## 8. Calibrating the ODE: a standalone copy at equilibrium, with SMC
+## 8. Calibrating the ODE: Starsim's ODE with ages, with SMC
 
-**What:** calibrate the ODE with `tbode4.fastode`, a standalone copy of v4's TB ODE (our own code, outside Starsim's solver). Its outputs come from its endemic equilibrium:
+**What:** calibrate v4's own model (e.g. `TBTreatV12`) through Starsim's ODE, with ages and demography (convention 10): single-year age groups aged by cohort, one RK4 substep (four where the force of infection is high), and the longest step that divides the treatment phases. Agents and the calibration then run one implementation of the model. Sample the posterior with likelihood-tempered SMC (sequential Monte Carlo, `ss.fitting.smc()`), with longer moves than its default.
 
-- **A short burn-in** (300 years with an adaptive solver), to land near the endemic equilibrium rather than the one where TB has died out.
-- **Then root-finding** for the state where every rate of change is zero.
+**Why:** with v13's course, this is within 0.07% of `tbode4.fastode_age` (a standalone copy of the model with exact aging) on every target at three parameter sets, within 0.08% of exact aging on exp 37's targets, and 2.6× faster: about 0.5 s per draw against 1.3 s. Weekly agents match it as closely as they match `fastode_age` ([exp 43](experiments/43_starsim_ode_engine/SUMMARY.md)). A standalone copy needs every feature written twice.
 
-Sample the posterior with Starsim's likelihood-tempered SMC, `ss.fitting.smc()` (user, 2026-12-04). Exps 20–37 used IMIS; [exp 39](experiments/39_imis_smc/SUMMARY.md) found SMC more accurate, and on exp 24's calibration its two seeds agreed on all 21 parameters, against 8 for IMIS. Its arm `starsim` shows how to call it on a standalone target.
+**The setup:**
 
-**Why:** one equilibrium takes about 10 ms, against 0.1–0.3 s through Starsim, which steps a full sim for thousands of years. [Exp 20](experiments/20_ode_calibration/SUMMARY.md)'s calibration (228,000 model runs) took about 10 minutes on 4 cores, against roughly 2–5 hours through Starsim. The equilibria are the same: they agree to 1e-14 ([exp 19](experiments/19_v4_incidence/SUMMARY.md)).
+- **The sim:** `sim.stratify(age=tbode4.age_edges(1.0), sex=tbode4.sexes)`, `ss.Sim(aging='cohort')` (everyone moves up one group at once each year), `solver=ss.solvers.ode(substeps=1)`, demography from `tbode4.ode_demographics()`.
+- **The step:** the longest that divides the treatment phases (convention 9; `tbode4.phase_lengths()`): 2 months for v13's course, about 0.5 s per draw; monthly if phases are shorter, about 1.05 s.
+- **One RK4 substep, not Starsim's automatic choice,** which costs 2.4× for no change in the targets. RK4 (fourth-order Runge–Kutta) integrates the continuous flows within each step; a substep is one RK4 pass, and one pass across the whole step is accurate for these rates (within 1e-5, exp 38).
+- **Four substeps where the force of infection is high:** rerun a draw with `substeps=4` if its largest force of infection on susceptibles × the step, β·(κ·A + S)·h with states as shares of the population, exceeded 0.5 at any step. Above 1, one substep can be badly wrong: prevalence as low as 4% of the right value at 2-month steps, in prior draws where 10–35% of people have TB. Four substeps are within 0.003% there. Only prior draws far from the posterior reach it (exp 45's posterior draws stay below 0.025), so it costs extra early in a calibration and almost nothing after. Keep the check in the model's run function, not only in the calibration, so runs that leave the posterior's region (e.g. counterfactual scenarios) are covered too ([exp 45](experiments/45_smc_exp37/README.md), stage 0).
+- **`beta`'s bounds:** tbsim's `TB` declares `beta` with bounds [0, 50], and Starsim refuses to build a sim with a value outside a parameter's bounds. Where a prior goes above 50 (exp 37's runs to 100), pass `beta=ss.par(ss.peryear(value), bounds=[0, 200])`; the value is used as before. Drafted upstream as [proposal 08](proposals/08_beta_bounds/proposal.md).
+- **Each draw's start:** a 100-year run in the same setup with 1950's demography frozen and no treatment, from the untreated equilibrium without ages (exp 32's `untreated_equilibrium()`); then `tbode4.settled_start()` gives the `init=` tables for 1950–2041. Its targets match a shared start table to within 0.008%. 100 years gives the same targets as 200 to 0.002% (exp 31).
+- **Accuracy by year:** prevalence, population and TB deaths within 0.22% of exact aging (`fastode_age`: 0.01%), against 0.08% on the targets.
+
+**Outputs by age: read them on 1 January, or split the boundary group.** Starsim moves everyone up a group at the start of each year, so between moves the group for age a holds the cohort reaching age a that year (convention 10's pitfall). Results by group are by completed age only on 1 January, just before the move. For cuts by age taken over a year (flows by age, yearly means, survey windows), count a share f of each boundary group in the older age group, f the years since the move (exp 44's `broad()` and `adult()`). Unsplit, outputs by age were 1–5% off on average over windows (up to 14% in the 65+ share between moves); split, within 0.5% at every step.
 
 **Workflow** (`experiments/20_ode_calibration/calib.py` and `run.py`, reusable):
 
 1. **Coverage check:** about 5,000 prior draws. Does each target's interval fall inside the spread of the model's outputs, and do some draws satisfy every target at once? A target out of reach is a model or prior problem, not something calibration can fix (exp 20's mortality ÷ incidence without treatment).
-2. **Re-identification:** SMC on synthetic targets from a known parameter set. It should recover the truth's best fit, and cover the truth in most marginals. A truth outside its interval can mean the parameter isn't identified; check whether the likelihood is flat in it (φ in exp 20).
+2. **Re-identification:** the sampler on synthetic targets from a known parameter set. It should recover the truth's best fit, and cover the truth in most marginals. A truth outside its interval can mean the parameter isn't identified; check whether the likelihood is flat in it (φ in exp 20).
 3. **Real targets.**
 
 **Settings and likelihoods:**
 
-- **SMC:** 1,000 samples (`samples=`), the default moves (`max_moves=20`), no `max_runs=`; it is converged when β reaches 1. Exp 24's calibration took about 110,000 runs, about an hour on 8 workers. (IMIS, as used in exps 20–37: 10,000 initial prior draws; 1,000 draws per added component; stop at (1 − 1/e)·3,000 expected unique points in a resample of 3,000; up to 300 iterations.)
+- **SMC** (user, 2026-12-10; [exp 45](experiments/45_smc_exp37/SUMMARY.md)): `ss.fitting.smc(samples=1000, moved=0.999, max_moves=50)`, on the unit cube mapped to the priors (points outside the cube get zero prior density and aren't run). It raises the likelihood's weight β from 0 to 1 in stages, each keeping half the draws' effective sample size, then resamples and moves the draws by MCMC until each has moved with probability `moved`; it stops at β = 1, with 1,000 equally weighted posterior draws and an estimate of the log evidence.
+  - **Longer moves, not more draws.** With the default `moved=0.95` (about 12 steps per stage), two seeds agreed on 11 of 21 parameters on exp 37's calibration, and 2,000 or 4,000 draws were no more reproducible. With `moved=0.999` (about 27–29 steps; the default cap of 20 would stop it short) they agreed on all 21, median gap 0.14 posterior SDs. IMIS's seeds agreed on 9.
+  - **Cost:** about 242,000 proposed points per seed, of which about 100,000 are model runs (the rest fall outside the prior); 25 minutes on 150 zebra workers at 2-month steps. IMIS took about 310,000 runs per seed and still hadn't met its stopping rule at 300 iterations.
+  - **Parallel runs:** the evaluation pool is created in the script's `__main__`, with a fresh worker for every draw and a memory guard (CLAUDE.md, Environment; exp 45's `run.py`).
 - **Likelihoods:** Binomial for survey proportions, log-Normal (data σ) for ratios and the progression targets. The ODE is deterministic, so there's no simulation-noise term.
 - **Progression targets:** from `tbode4.latent`'s exact chain (convention 4).
-- **No endemic equilibrium:** a draw without one gets zero likelihood (`fastode.equilibrium` returns None).
+- **Targets over calendar years:** stocks on 1 January, and a year's flow as the rate over its steps × 1 year, not their sum (Starsim's weekly step is 7/365 of a year, so some years hold 53 steps; exp 37). Monthly and 2-month steps tile years exactly.
 
-**Keeping it valid:**
+**Checking it:**
 
-- **It is a second implementation of the model.** v4's own ODE stays the reference for ODE↔agents comparisons.
-  - **Every feature added to the model** (child transmission next) goes into `fastode_age` too (and `fastode`, while it's used), and is tested against v4's ODE before it's used for calibration.
-  - **Compare agents with `fastode_age` directly too,** not only through v4's ODE, so that two small gaps can't combine unseen (exp 35: weekly agents within 0.5% of `fastode_age` in prevalence).
-  - **After bumping the v4 pins,** rerun `v4/tests/test_fastode.py`.
-- **The equilibrium shortcut needs constant rates.** With time-varying inputs (treatment scale-up, demography, trends over time), integrate trajectories with `fastode.run`, which is slower than root-finding but still far faster than Starsim. Or start from an equilibrium at an early year and integrate from there.
-- **Check convergence on parameters, not only predictions:** run again with another seed and compare the marginals. In exp 24, two IMIS seeds agreed on every prediction, but not on parameters along a ridge (`k_latent` with `inf_asy`); SMC's agreed on both (exp 39).
-- **Check the weight on badly fitting points (IMIS):** IMIS can give an initial prior draw that fits badly a large weight where the mixture's density is low. In exp 32, about 1% of each seed's weight sat on draws with log-likelihood more than 20 below the best, and one of them, outside 3 target intervals, was among the heaviest points (exp 34 drew it). Before using a posterior, report this weight and the log-likelihoods of resampled sets.
-- **With time-varying inputs** (treatment scale-up), start each draw at its untreated equilibrium before the first change, and integrate from there (exp 24: about 90 ms per draw).
+- **`fastode_age` is frozen at v13's model** (user, 2026-12-09) and is the cross-check:
+  - run it at a few posterior sets of each calibration with v13's model, and compare targets;
+  - rerun `v4/tests/test_fastode_age.py` after every pin bump, as a check on the engine's core dynamics.
+- **Each new feature, without a second implementation:**
+  - a closed-form or cohort check where one exists (as exp 40's for a course's outcomes);
+  - Starsim's ODE against itself at half and a quarter of the step;
+  - weekly agents, with enough reps that the SE is small against the effect checked.
 
-**With ages and demography (convention 10): `tbode4.fastode_age`** ([exp 31](experiments/31_fastode_ages/SUMMARY.md)), about 1.1 s per draw against about 15 s through Starsim's quarter-year ODE.
-
-- **The model:** `run_cohort()`, exact aging by cohort, at monthly steps with the force of infection at mid-step (`foi='mid'`). Groups are one step wide and move up one group each step. Within a step, the TB transitions are one matrix exponential for every age.
-  - **Accuracy:** within 0.1% of exact aging (exp 30's extrapolated reference), and within 0.06% of weekly steps on every target at 20 prior draws. It converges at second order.
-  - **Not the start-of-step force of infection:** that converges at first order and is 2–4% off at monthly steps.
-- **Each draw's start:** `settle(years=100)` (1950's demography frozen, no treatment, from the untreated equilibrium without ages), then `start_table()`; then 1950–2041 from that table. 100 years gives the same targets as 200 to 0.002%; 50 doesn't settle every draw.
-- **Its copy of v4's ODE,** `run_rate()` (quarter-year groups aged at a rate), matches Starsim's within 0.15% in every year. `v4/tests/test_fastode_age.py` checks it against v4's ODE run live; rerun it after bumping the v4 pins.
-- **Pitfalls in exact aging by cohort** (each an error proportional to the step):
-  - **Rates by age over a step:** a group ages a whole width during the step, so it takes the mean of its own rate and the next group's. The lower edge's rate alone put population 1.2% low by 2020 at monthly steps.
-  - **Newborns:** they need half a step of TB transitions.
-  - **The step's births** belong in the predicted end-of-step population, the force of infection's denominator.
-  - **Steps that put WPP's age edges on the grid:** quarter-year, monthly, 1/52 year.
-- **Comparing runs at different steps:** use stocks on 1 January and flows over calendar years (`calendar()`), not yearly means of end-of-step values. Those shift by half a step, up to 0.4% when prevalence falls fast.
-  - **A year's flow is the rate over its steps × 1 year, not their sum.** Starsim's weekly step is 7/365 of a year, so some years (2013, 2020) hold 53 steps and the rest 52: a sum is up to 1.6% off (exp 37). Monthly steps, and fastode_age's grids above, tile years exactly. `calendar()` and `fastode_age.targets()` take the rate.
+  Agents share the model's declaration with the ODE, so they check the solver, not the specification; closed-form checks are the guard against a wrong rate or flow.
+- **Extend `fastode_age` only where those checks are weak:** new structure (strains, coinfection), fast rates, or anything Starsim's cohort aging can't do (it refuses diseases tracked jointly, and groups of unequal width).
+- **Check convergence on parameters, not only predictions:** run two seeds and compare the marginals (each median inside the other seed's central 50%, and the gap between medians in posterior SDs). With IMIS, in exps 24 and 37, two seeds agreed on every prediction but not on parameters along a ridge (`k_latent` with `inf_asy`). With SMC, also check that no stage hits `max_moves`, and compare the seeds' log evidence.
+- **Check the weight on badly fitting points:** report the posterior's weight more than 20 below the best log-likelihood, and the log-likelihoods of resampled sets. SMC's draws are equally weighted, and in exp 45 none were that far below. IMIS gave about 1% of each seed's weight to a few initial prior draws there (exps 32 and 37), and exp 34 drew one of them as a parameter set.
 - **Check identifiability:** compare each marginal with its prior. With few targets, many parameters stay near their priors (exp 20: `beta` and π constrained; φ and the non-infectious cascade not).
+
+**Earlier engines and sampler,** kept to rerun their experiments and, for `fastode_age`, as the cross-check:
+
+- **IMIS** (exps 20–37): 10,000 initial prior draws; 1,000 draws per added component; stop at (1 − 1/e)·3,000 expected unique points in a resample of 3,000, allowing 300 iterations.
+
+- **`tbode4.fastode`** (no ages; exps 20–24): the endemic equilibrium by a 300-year burn-in then root-finding, about 10 ms against 0.1–0.3 s through Starsim, and the same equilibria to 1e-14 (exp 19). With treatment scale-up, each draw integrated from its untreated equilibrium (about 90 ms). A draw without an endemic equilibrium gets zero likelihood.
+- **`tbode4.fastode_age`** (ages and demography; exps 31–42): `run_cohort()`, exact aging by cohort with groups one step wide, at monthly steps with the force of infection at mid-step (`foi='mid'`; the start-of-step force of infection is first order and 2–4% off). Within the step, the TB transitions are one matrix exponential for every age. Within 0.1% of exact aging and 0.06% of weekly steps on every target ([exp 31](experiments/31_fastode_ages/SUMMARY.md)). Its start is `settle(years=100)` then `start_table()`; `run_rate()`, its copy of v4's quarter-year ODE, matches Starsim's within 0.15% in every year. Pitfalls of exact aging by cohort, each an error proportional to the step: a group's rate over a step is the mean of its own and the next group's; newborns need half a step of TB transitions; the step's births belong in the force of infection's denominator; steps must put WPP's age edges on the grid (quarter-year, monthly, 1/52 year). Compare runs at different steps with `calendar()` (stocks on 1 January), not yearly means of end-of-step values, which shift by half a step (up to 0.4% in a fast fall).
 
 ## 9. Treatment
 
@@ -251,9 +258,9 @@ Sample the posterior with Starsim's likelihood-tempered SMC, `ss.fitting.smc()` 
 
 **The ODE:**
 
-- **For calibration, `tbode4.fastode_age`'s exact aging by cohort instead** (convention 8, exp 31): no spread of ages, within 0.1% of exact aging at monthly steps. Its births' female share follows Starsim's default (`Demography.birth_female_default = 'young'`). v4's own ODE, with the groups below, stays the reference for comparisons with agents.
-- **Age groups of a quarter year** (`age_edges(0.25)`). The ODE ages people by constant-rate exits, so a cohort's ages spread with variance (age × group width). With TB and treatment (exp 30), quarter-year groups are within 0.5% of exact aging in population and prevalence by age, at about 30 s per weekly run (1950–2040, one core). Single years are faster (about 22 s) but overstate population by 1.2–1.9% and put prevalence by age up to 2.7% off; WPP's 5-year groups are worse (up to 7% in population against single years, 14% in the 65+ share, 10% in prevalence by age). Keep the rates on their own groups (map each fine group to its rate group).
-- **When a comparison needs better than 0.5%** (e.g. agents against the ODE), also run eighth-year groups (within 0.3%, about 45 s) and extrapolate to exact aging as 2 × eighth − quarter (exps 29–30).
+- **Single-year groups aged by cohort, for calibration and for comparisons with agents** (`age_edges(1.0)`, `ss.Sim(aging='cohort')`, one RK4 substep; convention 8, exps 43–44). Against exact aging (`tbode4.fastode_age`), with outputs by age split as in the pitfall below: within 0.3% on 1 January in population, prevalence and population share by age group, at 12 sets and at weekly and monthly steps; 0.5% at the worst step; 0.08% on the calibration targets. Agents' ratios to it equal their ratios to exact aging within noise (exp 44). About 7 s per weekly run and 0.9 s per monthly run (1950–2041, one core), against 46 s and 6 s for quarter-year groups.
+- **Exact aging, for comparisons that need better than 0.3%:** `tbode4.fastode_age` (exp 31), frozen at v13's model, at steps that put WPP's age edges on its grid: monthly or 1/52 year, not Starsim's weekly 7/365 (population 0.49% low by 2040 there; exp 44). Its births' female share follows Starsim's default (`Demography.birth_female_default = 'young'`).
+- **Not quarter-year groups aged at a rate** (`age_edges(0.25)`, the default `aging=True`), the earlier reference. Aging at a rate (constant-rate exits) spreads a cohort's ages with variance (age × group width): against exact aging, prevalence by age group is up to 1.2% off and the 65+ share 2.9% (exp 44), at about 46 s per weekly run; all-ages prevalence and rates per case are within 0.3%. Single years aged at a rate are worse (population 1.2–1.9% high, prevalence by age up to 2.7% off; exp 30), and WPP's 5-year groups worse still (up to 7% in population, 14% in the 65+ share, 10% in prevalence by age; exp 28). With any groups, keep the rates on their own groups (map each fine group to its rate group).
 - **Split by age and sex** with `sim.stratify(age=edges, sex=['female', 'male'])`: each age group starts with the population's fraction female at that age.
 - **Starsim keeps every step's results by group only up to 100 MB per run;** raise `ss.solvers.Engine.group_bytes` for fine age groups at weekly steps.
 
@@ -266,6 +273,7 @@ Sample the posterior with Starsim's likelihood-tempered SMC, `ss.fitting.smc()` 
 
 **Pitfalls:**
 
+- **With aging by cohort, groups are cohorts, not completed ages, between moves.** Starsim moves everyone up a group at the start of each year; between moves the group for age a holds people aged a − 1 + f to a + f, f the years since the move (Starsim averages each group's rates with the group below to match, `cohort_mean()`). Results by group are by completed age only on 1 January, just before the move. For anything by age over a year, count a share f of each boundary group in the older age group and 1 − f in the younger (exp 44's `broad()` and `adult()`), which assumes ages are spread evenly within a group. Unsplit, the 65+ share was up to 14% off between moves and prevalence by age group 1–3% off on average; split, within 0.5% at every step (exp 44).
 - **Count agents by age in your own analyzer, leaving out those dying in the step.** Analyzers run before `People.step_die()` removes the dead, so counting `auids` at the end of a step includes that step's deaths (up to 0.3% of the population per month for India 1950; exps 30 and 33 counted them). Leave out agents with `ti_dead` or `ti_removed` at or before the current step (exp 34's `AgeCounts`).
 - **Ignore `ss.Pregnancy`'s warning that births are made twice** with `ss.death`: a false positive. Its miscarriage and stillbirth results also miss losses at the mother's death; count them by balance if needed.
 - **Results renamed at starsim `0089ac0f`:** the population's deaths are `death` (was `died`), births have a top-level `birth`, and `emigrated` is gone.
@@ -273,7 +281,7 @@ Sample the posterior with Starsim's likelihood-tempered SMC, `ss.fitting.smc()` 
 
 **Upstream:** [proposal 06](proposals/06_pregnancy/proposal.md)'s changes (the fertility age, the start's share pregnant, the compartmental solver's sex split and births' sex, losses at the mother's death, the warning, 64-bit ages) are in starsim `0089ac0f` (PR #1625). [Proposal 07](proposals/07_starting_states/proposal.md) (draft) asks for drawn starting counts and for shares read per agent to be drawn from all states at once; until then, keep `tbode4.use_drawn_start()` and the single-year table.
 
-**Evidence:** [exp 28](experiments/28_age_demography/SUMMARY.md) (the gap, and single years against 5-year groups); [exp 29](experiments/29_pregnancy_timing/SUMMARY.md) (its parts, and workarounds at earlier pins); [exp 30](experiments/30_tb_corrected_demography/SUMMARY.md) (with TB and treatment, the ODE's widths with TB, and the starting states); [exp 33](experiments/33_starsim_rc5_demography/SUMMARY.md) (Starsim's defaults without workarounds, demography alone and with TB); [exp 34](experiments/34_calibrated_demography_agents/SUMMARY.md) (agents across the calibrated posterior).
+**Evidence:** [exp 28](experiments/28_age_demography/SUMMARY.md) (the gap, and single years against 5-year groups); [exp 29](experiments/29_pregnancy_timing/SUMMARY.md) (its parts, and workarounds at earlier pins); [exp 30](experiments/30_tb_corrected_demography/SUMMARY.md) (with TB and treatment, the ODE's widths with TB, and the starting states); [exp 33](experiments/33_starsim_rc5_demography/SUMMARY.md) (Starsim's defaults without workarounds, demography alone and with TB); [exp 34](experiments/34_calibrated_demography_agents/SUMMARY.md) (agents across the calibrated posterior); [exp 43](experiments/43_starsim_ode_engine/SUMMARY.md) and [exp 44](experiments/44_cohort_ode_reference/SUMMARY.md) (single-year groups aged by cohort).
 
 ## 11. Calibration targets: the disease the model represents
 

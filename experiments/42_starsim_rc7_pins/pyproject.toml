@@ -1,0 +1,25 @@
+[project]
+name = "exp42-trial"
+version = "0.1.0"
+description = "Exp 42's trial environment: the v4 track at starsim 4.0.0rc7 (784457c8) and tbsim 1fa92cf, before v4/ moves to them"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "sciris",
+    "matplotlib",
+    "starsim",
+    "tbsim",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false # tbode4 comes from v4/ (PYTHONPATH=v4)
+
+# The candidate pins. starsim: origin/v4 @ 784457c8 (4.0.0rc7; merge of PR #1656). tbsim: origin/v4 @ 1fa92cf ("small updates to ode model")
+[tool.uv.sources]
+starsim = { git = "https://github.com/starsimhub/starsim", rev = "784457c826fec6661dbeae60a226d999197ecd16" }
+tbsim = { git = "https://github.com/starsimhub/tbsim", rev = "1fa92cf888f8e644f38b3bf5f6923e34a301daf6" }

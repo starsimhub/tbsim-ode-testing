@@ -1,0 +1,78 @@
+Kernels compiled or loaded in 1 s (untimed)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+quarter_rate_monthly: frozen start 2.17 s, 1950–2041 2.27 s, whole draw 4.44 s; prevalence 2020 286.1 per 100,000
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+  ss.warn(msg)
+  1950–2041 run whole and compiled: True
+year_cohort_monthly: frozen start 0.49 s, 1950–2041 0.55 s, whole draw 1.04 s; prevalence 2020 285.9 per 100,000
+  1950–2041 run whole and compiled: True
+year_cohort_quarter: frozen start 0.20 s, 1950–2041 0.23 s, whole draw 0.43 s; prevalence 2020 285.8 per 100,000
+  1950–2041 run whole and compiled: True
+year_cohort_quarter1: frozen start 0.06 s, 1950–2041 0.10 s, whole draw 0.16 s; prevalence 2020 285.8 per 100,000
+  1950–2041 run whole and compiled: True
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 1,602 groups (age 801 × sex 2), 20,826 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=20826) allows it without this
+  ss.warn(msg)
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 1,602 groups (age 801 × sex 2), 20,826 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=20826) allows it without this
+  ss.warn(msg)
+eighth_rate_monthly: frozen start 4.57 s, 1950–2041 4.59 s, whole draw 9.16 s; prevalence 2020 286.0 per 100,000
+/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+it has 13 states in each of 1,602 groups (age 801 × sex 2), 20,826 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=20826) allows it without this
+  ss.warn(msg)
+  1950–2041 run whole and compiled: True
+fastode_age: whole draw 1.12 s; prevalence 2020 285.9 per 100,000
+
+Exp 38: a whole draw (exp 34's set 1), median of 5 rep(s), seconds (init + run), on one core (NUMBA_NUM_THREADS=1)
+                      frozen_start  run_1950_2041  whole_draw
+setup                                                        
+quarter_rate_monthly         2.169          2.272       4.441
+year_cohort_monthly          0.489          0.555       1.044
+year_cohort_quarter          0.204          0.227       0.431
+year_cohort_quarter1         0.059          0.102       0.161
+eighth_rate_monthly          4.569          4.593       9.162
+fastode_age_monthly            NaN            NaN       1.117
+
+Targets ÷ exact aging (2 × eighth − quarter, aged at a rate, monthly):
+                        quarter_rate_monthly  year_cohort_monthly  year_cohort_quarter  year_cohort_quarter1
+prevalence_2020                      1.00118              1.00019              1.00017               1.00018
+prevalence_15plus_2020               1.00268              1.00038              1.00038               1.00038
+notifications_2020                   1.00118              1.00015              1.00093               1.00093
+mortality_2020                       1.00118              1.00015              1.00094               1.00094
+mort_ratio                           0.99976              1.00024              1.00003               1.00003
+prev_2040_ratio                      0.99934              1.00022              1.00024               1.00024
+population_2040                      1.00285              1.00178              1.00176               1.00176
+
+Largest difference from exact aging: quarter_rate_monthly 0.29%, year_cohort_monthly 0.18%, year_cohort_quarter 0.18%, year_cohort_quarter1 0.18%
+Machine: 14 cores; starsim 4.0.0rc7 (/Users/tessryckman/Developer/tbsim-ode-testing/v4/.venv/lib/python3.13/site-packages); backend auto
+STAGE0_DONE

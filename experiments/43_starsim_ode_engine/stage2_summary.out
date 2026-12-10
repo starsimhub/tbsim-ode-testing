@@ -1,0 +1,23 @@
+Stage 2: whole draws at set 1, median of 5 reps, seconds, one at a time on one core (NUMBA_NUM_THREADS=1)
+     frozen_start  run_1950_2041  whole_draw  drift
+arm                                                
+F           0.614          0.692       1.313  0.013
+C2s         0.120          0.377       0.498  0.013
+C1s         0.222          0.828       1.050  0.013
+C1          0.530          2.019       2.549  0.013
+Xq          2.442         16.063      18.480  0.013
+
+Targets with each arm's own frozen start ÷ the same arm from stage 1's shared table, % difference:
+arm                  F    C2s    C1s     C1     Xq
+prevalence         0.0 -0.008 -0.008 -0.008 -0.041
+prop_asymptomatic  0.0 -0.000 -0.000 -0.000  0.000
+prev_to_inc        0.0  0.000  0.000  0.000 -0.006
+mort_to_inc        0.0  0.000  0.000  0.000 -0.005
+prev_to_notif      0.0 -0.001 -0.001 -0.001 -0.001
+inc_ratio          0.0 -0.000 -0.000 -0.000  0.012
+mort_ratio         0.0 -0.001 -0.001 -0.001  0.008
+prev_2040_ratio    0.0  0.002  0.002  0.002  0.029
+eta                0.0 -0.000 -0.000 -0.000  0.000
+notif_pt           0.0  0.000  0.000  0.000 -0.004
+prev_pt            0.0  0.001  0.001  0.001 -0.009
+odds_ratio         0.0  0.001  0.001  0.001 -0.005

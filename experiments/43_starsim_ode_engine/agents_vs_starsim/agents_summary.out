@@ -1,0 +1,36 @@
+Agents (weekly, 100,000 at the start, 80 reps) ÷ fastode_age (weekly), by set, arm and window: mean ± SE over reps (1.00 = match)
+
+Arm A
+  prevalence                 0.995±0.004 | 0.997±0.004 | 0.998±0.005
+  prev_15                    0.994±0.004 | 0.998±0.004 | 0.998±0.005
+  notifications_per_case     1.001±0.003 | 1.002±0.002 | 0.997±0.002
+  mortality_per_case         0.998±0.002 | 0.997±0.003 | 1.000±0.004
+  mortality_tx_per_case      1.019±0.015 | 1.000±0.011 | 0.990±0.011
+  ltfu_per_case              1.014±0.009 | 1.002±0.010 | 0.993±0.017
+  ltfu_cured_per_case        1.018±0.012 | 1.002±0.013 | 0.999±0.023
+  relapse_per_case           1.015±0.011 | 1.008±0.009 | 1.000±0.011
+  relapse_enter_per_case     1.013±0.011 | 1.011±0.009 | 0.998±0.011
+  hidden_failure_per_case    1.016±0.022 | 1.010±0.016 | 1.001±0.017
+  recorded_failure_per_case  0.953±0.045 | 0.983±0.037 | 0.954±0.037
+  cure_complete_per_case     0.998±0.003 | 1.001±0.002 | 0.997±0.003
+  notifications_pt_per_case  1.001±0.016 | 1.009±0.009 | 0.999±0.010
+  incidence_per_case         1.000±0.001 | 1.001±0.001 | 1.000±0.001
+  eta                        1.015±0.021 | 1.008±0.016 | 1.003±0.016
+  share_notif_pt             0.999±0.015 | 1.007±0.008 | 1.002±0.010
+  prev_pt                    1.020±0.011 | 0.999±0.008 | 1.005±0.008
+
+Pooled over sets, arms and windows from 1995 (rep-weighted mean of set-level ratios): prevalence 0.9967, prev_15 0.9965, notifications_per_case 1.0000, mortality_per_case 0.9984, mortality_tx_per_case 1.0030, ltfu_per_case 1.0030, ltfu_cured_per_case 1.0064, relapse_per_case 1.0079, relapse_enter_per_case 1.0075, hidden_failure_per_case 1.0087, recorded_failure_per_case 0.9634, cure_complete_per_case 0.9988, notifications_pt_per_case 1.0031, incidence_per_case 1.0005, eta 1.0084, share_notif_pt 1.0027, prev_pt 1.0083
+
+Pitfall checks, summed over all runs (each should be 0 unless noted; TxChecks' relapse_not_from_success is left out: it is for TBTreat, where relapse follows cure, not the fail track):
+  start_while_on_tx          56
+  start_not_symptomatic      0
+  tb_death_from_success      12
+  notb_cured                 0
+  tb_death_notb              0
+  tb_death_latent            0
+  latent_to_relapsing        0
+  left_elsewhere             34 (of 9326 leaving to their starting state)
+  never_in_treated_states    0
+  restart_other_origins      0
+
+Run time per agent run: median 342 s

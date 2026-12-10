@@ -1,0 +1,98 @@
+starsim_4.0.0rc5 against starsim_4.0.0rc7 (monthly, 1950–2041); largest relative difference at any step, and with the second run shifted by one step
+
+exp35: run time 7.7 s against 2.9 s; steps 1093 against 1093, grids equal: True
+model                  series  max_rel  max_rel_shifted_by_one
+exp35                   alive 1.34e-06                1.90e-03
+exp35       state_susceptible 7.62e-05                2.72e-03
+exp35         state_infection 1.70e-04                3.37e-01
+exp35  state_infection_remote 1.57e-04                4.57e-02
+exp35           state_cleared 3.23e-05                6.52e-02
+exp35         state_recovered 3.78e-05                3.28e-03
+exp35    state_non_infectious 1.57e-04                1.55e-01
+exp35      state_asymptomatic 1.68e-04                5.85e-02
+exp35       state_symptomatic 2.36e-04                2.93e-02
+exp35           state_treated 2.46e-04                2.88e+00
+exp35 state_treatment_success 2.46e-04                2.88e+00
+exp35    state_treatment_fail 4.65e-04                2.84e+00
+exp35         state_relapsing 2.46e-04                2.82e+00
+exp35       out_notifications 2.35e-04                1.88e+00
+exp35           out_mortality 2.78e-04                2.97e-02
+exp35             out_relapse 2.46e-04                3.80e+00
+exp35        out_on_treatment 2.33e-04                2.86e+00
+
+v13: run time 17.9 s against 16.4 s; steps 1093 against 1093, grids equal: True
+model                                            series  max_rel  max_rel_shifted_by_one
+  v13                                         sim_alive 0.00e+00                1.91e-03
+  v13                                         sim_birth 0.00e+00                1.72e-03
+  v13                                         sim_death 0.00e+00                5.91e-03
+  v13                                    tb_susceptible 0.00e+00                2.65e-03
+  v13                                      tb_infection 0.00e+00                4.39e-03
+  v13                                        tb_cleared 0.00e+00                2.03e-03
+  v13                                      tb_recovered 0.00e+00                2.08e-03
+  v13                                 tb_non_infectious 0.00e+00                2.14e-03
+  v13                                   tb_asymptomatic 0.00e+00                2.33e-03
+  v13                                    tb_symptomatic 0.00e+00                4.34e-03
+  v13                                      tb_treatment 0.00e+00                     NaN
+  v13                                        tb_treated 0.00e+00                4.82e+00
+  v13                               tb_infection_remote 0.00e+00                2.61e-03
+  v13                          tb_on_cure_symptomatic_1 0.00e+00                2.84e+00
+  v13                          tb_on_cure_symptomatic_2 0.00e+00                2.84e+00
+  v13                          tb_on_cure_symptomatic_3 0.00e+00                2.84e+00
+  v13                          tb_on_fail_symptomatic_1 0.00e+00                2.79e+00
+  v13                          tb_on_fail_symptomatic_2 0.00e+00                2.79e+00
+  v13                          tb_on_fail_symptomatic_3 0.00e+00                2.79e+00
+  v13                                      tb_relapsing 0.00e+00                2.66e+00
+  v13                                   tb_transmission 0.00e+00                2.62e-03
+  v13                                   tb_reinfect_cle 0.00e+00                3.19e-03
+  v13                                   tb_reinfect_rec 0.00e+00                2.85e-03
+  v13                                   tb_reinfect_trd 0.00e+00                7.79e+00
+  v13                                      tb_clearance 0.00e+00                3.63e-03
+  v13                                     tb_latent_non 0.00e+00                3.63e-03
+  v13                                     tb_latent_asy 0.00e+00                3.63e-03
+  v13                                         tb_remote 0.00e+00                3.63e-03
+  v13                                tb_reinfect_remote 0.00e+00                6.81e-03
+  v13                               tb_clearance_remote 0.00e+00                2.61e-03
+  v13                                     tb_remote_non 0.00e+00                2.61e-03
+  v13                                     tb_remote_asy 0.00e+00                2.61e-03
+  v13                                       tb_recovery 0.00e+00                2.14e-03
+  v13                                      tb_worsening 0.00e+00                2.14e-03
+  v13                                    tb_improvement 0.00e+00                2.33e-03
+  v13                                       tb_symptoms 0.00e+00                2.33e-03
+  v13                                      tb_remission 0.00e+00                4.33e-03
+  v13                                       tb_tb_death 0.00e+00                5.91e-03
+  v13                                      tb_diagnosis 0.00e+00                     NaN
+  v13                                        tb_failure 0.00e+00                     NaN
+  v13                                     tb_completion 0.00e+00                     NaN
+  v13                           tb_tx_start_symptomatic 0.00e+00                1.88e+00
+  v13     tb_tx_start_symptomatic.on_cure_symptomatic_1 0.00e+00                1.88e+00
+  v13     tb_tx_start_symptomatic.on_fail_symptomatic_1 0.00e+00                1.88e+00
+  v13                  tb_tx_next_on_cure_symptomatic_1 0.00e+00                1.88e+00
+  v13                  tb_tx_next_on_cure_symptomatic_2 0.00e+00                1.88e+00
+  v13                  tb_tx_next_on_fail_symptomatic_1 0.00e+00                1.88e+00
+  v13                  tb_tx_next_on_fail_symptomatic_2 0.00e+00                1.88e+00
+  v13                       tb_tx_done_cure_symptomatic 0.00e+00                1.88e+00
+  v13                       tb_tx_done_fail_symptomatic 0.00e+00                1.88e+00
+  v13             tb_tx_done_fail_symptomatic.relapsing 0.00e+00                1.88e+00
+  v13           tb_tx_done_fail_symptomatic.symptomatic 0.00e+00                1.88e+00
+  v13 tb_tx_done_fail_symptomatic.on_cure_symptomatic_1 0.00e+00                1.88e+00
+  v13 tb_tx_done_fail_symptomatic.on_fail_symptomatic_1 0.00e+00                1.88e+00
+  v13                                        tb_relapse 0.00e+00                3.58e+00
+  v13             tb_tb_death_mu0_on_cure_symptomatic_1 0.00e+00                3.83e+00
+  v13             tb_tb_death_mu0_on_fail_symptomatic_1 0.00e+00                3.76e+00
+  v13             tb_tb_death_muf_on_fail_symptomatic_1 0.00e+00                3.76e+00
+  v13             tb_tb_death_muf_on_fail_symptomatic_2 0.00e+00                3.76e+00
+  v13             tb_tb_death_muf_on_fail_symptomatic_3 0.00e+00                3.76e+00
+  v13            tb_tx_ltfu_cured_on_cure_symptomatic_1 0.00e+00                3.83e+00
+  v13                  tb_tx_ltfu_on_cure_symptomatic_1 0.00e+00                3.83e+00
+  v13                  tb_tx_ltfu_on_fail_symptomatic_1 0.00e+00                3.76e+00
+  v13            tb_tx_ltfu_cured_on_cure_symptomatic_2 0.00e+00                3.83e+00
+  v13                  tb_tx_ltfu_on_cure_symptomatic_2 0.00e+00                3.83e+00
+  v13                  tb_tx_ltfu_on_fail_symptomatic_2 0.00e+00                3.76e+00
+  v13            tb_tx_ltfu_cured_on_cure_symptomatic_3 0.00e+00                3.83e+00
+  v13                  tb_tx_ltfu_on_cure_symptomatic_3 0.00e+00                3.83e+00
+  v13                  tb_tx_ltfu_on_fail_symptomatic_3 0.00e+00                3.76e+00
+  v13                                     tb_infectious 0.00e+00                2.99e-03
+  v13                                         tb_active 0.00e+00                2.19e-03
+  v13                              tb_prevalence_active 0.00e+00                4.17e-03
+  v13                                       tb_infected 0.00e+00                2.90e-03
+  v13                                     tb_prevalence 0.00e+00                4.08e-03

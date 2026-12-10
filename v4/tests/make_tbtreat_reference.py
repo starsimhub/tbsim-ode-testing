@@ -1,6 +1,7 @@
 """
-Reference runs of tbode4.TBTreat as it was before exp 35's options (commit 2550e63), for test_treat.py's regression test: the new defaults must
-reproduce them step for step. Run once, before changing TBTreat:
+Reference runs of tbode4.TBTreat with its defaults, for test_treat.py's regression test: TBTreat must reproduce them step for step. First made
+before exp 35's options (commit 2550e63), which the defaults reproduced; remade at starsim 784457c8 (exp 42), which reads time-varying branch
+probabilities (tx_success) at mid-step rather than at the step's start. Rerun only on purpose, e.g. after a pin bump that changes TBTreat's numbers:
 
     PYTHONPATH=v4 v4/.venv/bin/python v4/tests/make_tbtreat_reference.py
 """

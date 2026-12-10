@@ -1,0 +1,68 @@
+Stage 1: each target in each arm ÷ the reference, as % difference (0 = match), by set (0, 1, 2), and the largest |difference| over sets
+
+Against X:
+                      C1    C1s    C2s      F     Fw     Xq
+prevalence         0.076  0.076  0.076  0.023  0.048  0.348
+prop_asymptomatic  0.014  0.014  0.015  0.014  0.018  0.007
+prev_to_inc        0.026  0.026  0.037  0.014  0.048  0.269
+mort_to_inc        0.006  0.006  0.004  0.039  0.231  0.036
+prev_to_notif      0.042  0.042  0.026  0.024  0.034  0.234
+inc_ratio          0.012  0.012  0.015  0.015  0.057  0.058
+mort_ratio         0.030  0.030  0.021  0.002  0.131  0.047
+prev_2040_ratio    0.022  0.022  0.021  0.011  0.017  0.232
+eta                0.000  0.000  0.003  0.049  0.081  0.000
+notif_pt           0.023  0.023  0.024  0.028  0.371  0.029
+prev_pt            0.364  0.364  0.366  0.378  0.702  0.231
+odds_ratio         0.397  0.397  0.400  0.371  0.379  0.271
+
+Against F:
+                      C1    C1s    C2s     Fw     Xq
+prevalence         0.065  0.065  0.066  0.059  0.338
+prop_asymptomatic  0.001  0.001  0.001  0.007  0.020
+prev_to_inc        0.026  0.026  0.039  0.048  0.267
+mort_to_inc        0.035  0.035  0.035  0.263  0.075
+prev_to_notif      0.018  0.018  0.030  0.010  0.229
+inc_ratio          0.018  0.018  0.029  0.042  0.073
+mort_ratio         0.029  0.029  0.020  0.129  0.048
+prev_2040_ratio    0.032  0.032  0.032  0.018  0.233
+eta                0.049  0.049  0.051  0.033  0.049
+notif_pt           0.044  0.044  0.044  0.343  0.015
+prev_pt            0.014  0.014  0.012  0.363  0.607
+odds_ratio         0.056  0.056  0.059  0.010  0.637
+
+Against Fw:
+                      C1    C1s    C2s      F     Xq
+prevalence         0.124  0.124  0.124  0.059  0.395
+prop_asymptomatic  0.007  0.007  0.006  0.007  0.024
+prev_to_inc        0.025  0.025  0.066  0.048  0.239
+mort_to_inc        0.236  0.236  0.234  0.263  0.216
+prev_to_notif      0.014  0.014  0.034  0.010  0.225
+inc_ratio          0.060  0.060  0.071  0.042  0.115
+mort_ratio         0.101  0.101  0.110  0.129  0.137
+prev_2040_ratio    0.039  0.039  0.038  0.018  0.246
+eta                0.081  0.081  0.084  0.033  0.081
+notif_pt           0.386  0.386  0.386  0.342  0.340
+prev_pt            0.354  0.354  0.351  0.362  0.926
+odds_ratio         0.046  0.046  0.048  0.010  0.636
+
+By calendar year 1951–2040, largest |% difference| from X:
+     prevalence  population  notifications  mortality  share_prev_pt
+arm                                                                 
+C1        0.169       0.174          0.103      0.216          0.039
+C1s       0.169       0.174          0.103      0.216          0.039
+C2s       0.169       0.173          0.099      0.123          0.461
+F         0.008       0.012          0.007      0.014          0.079
+Xq        0.242       0.562          0.225      0.233          0.072
+
+Seconds per 1950–2041 run (init + run; up to 3 runs at once, so only indicative; stage 2 times draws alone), median over sets:
+     init    run
+arm             
+C1   0.13   2.31
+C1s  0.10   0.98
+C2s  0.07   0.46
+F    0.00   0.74
+Fw   0.00  21.60
+Xe   0.23  57.70
+Xq   0.13  18.87
+
+Checks: largest |sum over age groups ÷ everyone alive − 1| 8.9e-16; runs not compiled whole: []

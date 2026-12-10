@@ -1,0 +1,129 @@
+Starsim's SMC (1,000 samples, moved=0.999, max_moves=50) on exp 37's calibration, on Starsim's cohort ODE, against exp 37's IMIS (fastode_age)
+
+Speed and diagnostics (points = everything SMC proposed, comparable with IMIS's 310,000 per seed; model runs = those inside the prior's cube):
+ seed  points  model_runs  reruns  stages  capped_stages  median_acceptance  minutes  workers  log_evidence  distinct
+    1  242000       97962     580       9              0             0.2324    23.81      150        -14.33       998
+    2  243000      101775     435       9              0             0.2331    26.57      150        -14.21      1000
+
+SMC seed 1 by stage:
+    beta  moves  acceptance   runs
+0.002119     29      0.2117  30000
+ 0.01179     26      0.2342  56000
+ 0.03566     27      0.2324  83000
+ 0.08234     26      0.2341 109000
+  0.1606     26       0.235 135000
+  0.2942     27      0.2305 162000
+  0.5103     27      0.2324 189000
+   0.819     27      0.2306 216000
+       1     26      0.2334 242000
+
+SMC seed 2 by stage:
+    beta  moves  acceptance   runs
+0.002173     29       0.213  30000
+ 0.01158     27      0.2321  57000
+ 0.03415     26      0.2343  83000
+ 0.08062     26       0.234 109000
+  0.1616     27      0.2307 136000
+  0.2889     27      0.2309 163000
+   0.479     26      0.2335 189000
+  0.7562     27      0.2331 216000
+       1     27      0.2337 243000
+
+Agreement between seeds (each median inside the other seed's central 50%): SMC 21 of 21, IMIS 9 of 21; gap = difference of medians in posterior SDs
+        parameter  SMC_agree  SMC_gap_sd  IMIS_agree  IMIS_gap_sd
+             beta       True       0.087        True        0.259
+      trans_asymp       True       0.109       False        1.583
+               pi       True       0.023        True        0.568
+          inf_cle       True       0.434       False        1.533
+          inf_non       True       0.030       False        1.444
+          inf_asy       True       0.171       False        1.145
+         k_latent       True       0.197       False        1.101
+              phi       True       0.311        True        0.041
+          non_rec       True       0.124        True        0.356
+          non_asy       True       0.707       False        1.264
+          asy_non       True       0.002       False        0.949
+          asy_sym       True       0.120       False        0.850
+          sym_asy       True       0.273       False        0.750
+    sym_dead_1995       True       0.627       False        1.478
+    sym_dead_frac       True       0.140       False        1.534
+     tx_covg_2024       True       0.015        True        0.303
+tx_covg_2010_frac       True       0.100        True        0.148
+    efficacy_1995       True       0.130       False        0.928
+    efficacy_frac       True       0.239        True        0.486
+        p_relapse       True       0.521        True        0.082
+   over_detection       True       0.252        True        0.213
+
+Marginals, median (95% interval):
+        parameter                      SMC 1                      SMC 2                    IMIS 1                    IMIS 2
+             beta        15.21 (8.618–27.08)         14.8 (8.574–24.99)        15.67 (10.3–24.77)       14.78 (9.704–21.98)
+      trans_asymp     0.7285 (0.5108–0.9745)     0.7135 (0.5132–0.9874)    0.8288 (0.6739–0.9598)    0.7017 (0.5413–0.8902)
+               pi       0.3239 (0.2051–0.87)     0.3277 (0.2041–0.7941)    0.2993 (0.2078–0.5181)    0.3474 (0.2181–0.5577)
+          inf_cle      0.7941 (0.5199–1.412)      0.9037 (0.5252–1.448)      1.063 (0.6925–1.419)     0.7885 (0.5456–1.233)
+          inf_non    0.2256 (0.05811–0.4349)    0.2287 (0.05877–0.4198)    0.2758 (0.1517–0.4053)     0.187 (0.0838–0.3307)
+          inf_asy     0.2903 (0.1169–0.4878)     0.2738 (0.1279–0.4836)    0.2781 (0.1735–0.4115)    0.2135 (0.1365–0.3254)
+         k_latent        6.389 (1.338–11.41)        5.812 (1.538–11.64)       6.001 (2.924–9.471)         4.29 (1.906–7.19)
+              phi 0.05355 (0.006196–0.09689) 0.04543 (0.003456–0.09581) 0.06731 (0.02871–0.09483) 0.06667 (0.03819–0.09185)
+          non_rec       0.168 (0.141–0.2193)     0.1708 (0.1423–0.2237)    0.1655 (0.1438–0.2092)    0.1713 (0.1428–0.2041)
+          non_asy     0.2374 (0.2116–0.2764)     0.2504 (0.2153–0.2785)     0.255 (0.2298–0.2753)     0.2404 (0.2189–0.264)
+          asy_non       1.308 (0.8436–1.871)       1.307 (0.8491–1.857)       1.491 (1.107–1.871)      1.309 (0.9601–1.679)
+          asy_sym     0.6804 (0.5676–0.9084)     0.6705 (0.5682–0.8415)    0.6453 (0.5684–0.8016)    0.6996 (0.5788–0.8413)
+          sym_asy     0.7021 (0.4736–0.8429)     0.7291 (0.5116–0.8451)     0.602 (0.4904–0.8003)    0.6621 (0.5009–0.8141)
+    sym_dead_1995     0.3346 (0.2063–0.4838)     0.2872 (0.2052–0.4673)    0.3015 (0.2282–0.3859)     0.3673 (0.273–0.4624)
+    sym_dead_frac     0.6099 (0.2958–0.7783)      0.592 (0.2859–0.7801)    0.4985 (0.2716–0.7027)    0.6561 (0.4667–0.7985)
+     tx_covg_2024     0.5374 (0.4239–0.6748)       0.5384 (0.43–0.6765)    0.5263 (0.4349–0.6193)    0.5404 (0.4524–0.6362)
+tx_covg_2010_frac     0.8803 (0.5141–0.9948)     0.8927 (0.5332–0.9953)    0.8498 (0.5552–0.9884)    0.8326 (0.5533–0.9893)
+    efficacy_1995     0.4165 (0.3057–0.8355)      0.4004 (0.304–0.6892)    0.5293 (0.3392–0.7817)     0.4384 (0.314–0.6246)
+    efficacy_frac   0.1439 (0.006736–0.6578)   0.1077 (0.005613–0.5154)   0.1739 (0.01595–0.5024)  0.1187 (0.008636–0.3496)
+        p_relapse   0.0632 (0.02316–0.09816)  0.07449 (0.02541–0.09837) 0.06379 (0.04454–0.08581)  0.06279 (0.03098–0.0884)
+   over_detection     0.357 (0.07467–0.4907)     0.3287 (0.0876–0.4881)    0.3615 (0.1259–0.4897)    0.3411 (0.1156–0.4852)
+
+Fit (criterion 1): posterior predictive median per target, and posterior mean log-likelihood per target with draws more than 20 below the best log-likelihood found by any of the four (3.34) left out and the rest reweighted ("trimmed"), and as run
+           target          data 95%  SMC 1 median  SMC 2 median  IMIS 1 median  IMIS 2 median
+       prevalence 0.002467–0.003854      0.003095      0.003101       0.003092       0.003113
+prop_asymptomatic     0.5843–0.7195        0.6392        0.6416          0.643         0.6288
+      prev_to_inc       1.606–2.733         1.797         1.882          1.682          1.813
+      mort_to_inc     0.08748–0.144        0.1201        0.1189          0.118         0.1238
+    prev_to_notif       2.006–3.271         2.826         2.857          2.877          2.806
+        inc_ratio       0.6517–1.01        0.8236          0.82         0.7889         0.8388
+       mort_ratio     0.5783–0.9271        0.6252        0.6354         0.6292         0.6105
+  prev_2040_ratio      0.5556–1.171        0.7085        0.7021         0.6523         0.7286
+    ProgressionY1    0.0435–0.06288        0.0519       0.05154        0.05283        0.05211
+ ProgressionRatio      0.5769–0.762        0.6631        0.6686         0.6579         0.6493
+
+           target  SMC 1 mean ll trimmed  SMC 2 mean ll trimmed  IMIS 1 mean ll trimmed  IMIS 2 mean ll trimmed
+       prevalence                -3.5299                -3.5928                 -3.7955                 -3.7612
+prop_asymptomatic                -3.2321                -3.2186                 -3.0781                 -3.2925
+      prev_to_inc                 0.0980                 0.3758                 -0.4733                  0.2335
+      mort_to_inc                 0.5762                 0.6226                  0.6393                  0.4240
+    prev_to_notif                 0.4253                 0.3834                  0.2823                  0.5282
+        inc_ratio                 1.1304                 1.1525                  1.1461                  1.1310
+       mort_ratio                 0.0645                 0.2461                  0.2141                 -0.1222
+  prev_2040_ratio                 0.2993                 0.2820                 -0.0743                  0.4137
+    ProgressionY1                 1.0269                 0.9882                  0.8861                  0.9698
+ ProgressionRatio                 1.2503                 1.3404                  1.4487                  1.3520
+
+           target  SMC 1 mean ll as run  SMC 2 mean ll as run  IMIS 1 mean ll as run  IMIS 2 mean ll as run
+       prevalence               -3.5299               -3.5928                -3.8162                -3.7864
+prop_asymptomatic               -3.2321               -3.2186                -3.0840                -3.2977
+      prev_to_inc                0.0980                0.3758                -0.4740                 0.2298
+      mort_to_inc                0.5762                0.6226                 0.6137                 0.4197
+    prev_to_notif                0.4253                0.3834                 0.2364                 0.4894
+        inc_ratio                1.1304                1.1525                 1.1398                 1.1281
+       mort_ratio                0.0645                0.2461                 0.2006                -0.1458
+  prev_2040_ratio                0.2993                0.2820                -0.1086                 0.3942
+    ProgressionY1                1.0269                0.9882                 0.8645                 0.9582
+ ProgressionRatio                1.2503                1.3404                 1.4056                 1.3412
+
+Weight more than 20 below the best log-likelihood, how many draws carry it (effective number), and each posterior's effective sample size:
+posterior  tail_weight  tail_draws  tail_ess  best_ll  ess
+    SMC 1            0           0         0    2.958 1000
+    SMC 2            0           0         0    2.809 1000
+   IMIS 1      0.01188       18461     8.725    3.247 1023
+   IMIS 2     0.006854       15134     6.451    3.337 1080
+
+Posterior weight within 2% of either prior bound (on the unit cube), parameters with more than 5% in any posterior:
+posterior          SMC 1  SMC 2  IMIS 1  IMIS 2
+pi                 0.082  0.082   0.064   0.019
+tx_covg_2010_frac  0.118  0.101   0.050   0.035
+efficacy_1995      0.054  0.079   0.007   0.023
+efficacy_frac      0.088  0.106   0.032   0.058

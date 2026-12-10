@@ -1,0 +1,42 @@
+......                                  [100%]
+=================================== FAILURES ===================================
+______________________ test_defaults_reproduce_reference _______________________
+
+    def test_defaults_reproduce_reference():
+        """ With exp 35's options at their defaults, TBTreat reproduces its runs from before them (make_tbtreat_reference.py), step for step """
+        ref = np.load(sc.thispath(__file__) / 'data' / 'tbtreat_reference.npz')
+        for name, c in ref_runs.cases.items():
+            got = ref_runs.results(ref_runs.make(**c).run())
+            keys = [k.split('/', 1)[1] for k in ref.files if k.startswith(name + '/')]
+            assert set(keys) == set(got), (name, set(keys) ^ set(got))
+            for k in keys:
+>               assert np.max(np.abs(got[k] - ref[f'{name}/{k}'])) < 1e-12, (name, k)
+E               AssertionError: ('ode_month_fixed', 'tb.susceptible')
+E               assert 4.79191503435783e-06 < 1e-12
+E                +  where 4.79191503435783e-06 = <function max at 0x107226c30>(array([0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,\n       0.00000000e+00, 0.00000000e+00, 0.000000...597e-06, 4.54494153e-06,\n       4.59405868e-06, 4.64331601e-06, 4.69271211e-06, 4.74224558e-06,\n       4.79191503e-06]))
+E                +    where <function max at 0x107226c30> = np.max
+E                +    and   array([0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,\n       0.00000000e+00, 0.00000000e+00, 0.000000...597e-06, 4.54494153e-06,\n       4.59405868e-06, 4.64331601e-06, 4.69271211e-06, 4.74224558e-06,\n       4.79191503e-06]) = <ufunc 'absolute'>((array([0.502     , 0.50025794, 0.49844992, 0.49661875, 0.49478205,\n       0.49294634, 0.49111338, 0.48928302, 0.487454...0258838, 0.20233118, 0.20208125,\n       0.20183853, 0.20160298, 0.20137456, 0.20115321, 0.20093889,\n       0.20073156]) - array([0.502     , 0.50025794, 0.49844992, 0.49661875, 0.49478205,\n       0.49294634, 0.49111338, 0.48928302, 0.487454...0258398, 0.20232674, 0.20207676,\n       0.20183399, 0.20159839, 0.20136991, 0.20114851, 0.20093415,\n       0.20072677])))
+E                +      where <ufunc 'absolute'> = np.abs
+
+v4/tests/test_treat.py:114: AssertionError
+=============================== warnings summary ===============================
+tests/test_fastode_age.py::test_copy_matches_v4_ode
+  /Users/tessryckman/Developer/tbsim-ode-testing/experiments/42_starsim_rc7_pins/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+  it has 13 states in each of 802 groups (age 401 × sex 2), 10,426 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=10426) allows it without this
+    ss.warn(msg)
+
+tests/test_init_strata.py::test_check_init_strata[TBTreatV12]
+  /Users/tessryckman/Developer/tbsim-ode-testing/experiments/42_starsim_rc7_pins/.venv/lib/python3.13/site-packages/starsim/solvers/choose.py:1139: RuntimeWarning: 
+  it has 16 states in each of 1,604 groups (age 401 × sex 2 × tx_history 2), 25,664 compartments, more than ss.options.max_compartments (10,000), so a run may take much memory and time; fewer levels (e.g. wider age groups) make it smaller, and ss.options(max_compartments=25664) allows it without this
+    ss.warn(msg)
+
+tests/test_treat_v12.py::test_tbtreat_v12_matches_fastode_age
+  /Users/tessryckman/Developer/tbsim-ode-testing/v4/tests/test_treat_v12.py:242: RuntimeWarning: invalid value encountered in divide
+    share_notif_pt=(o.share_notif_pt, f.tx_start_pt/f.tx_start), share_prev_pt=(o.share_prev_pt, f.prev_pt))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED v4/tests/test_treat.py::test_defaults_reproduce_reference - AssertionE...
+1 failed, 38 passed, 3 warnings in 154.68s (0:02:34)
+ 
+TESTS_DONE

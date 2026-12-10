@@ -21,8 +21,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 # Pinned to exact commits; bump them on purpose, and rerun the anchor test (tests/test_anchor.py) after each bump.
-# tbsim: origin/v4 @ a2ae583 ("fixes for rc5"). starsim: origin/v4 @ 0089ac0f (4.0.0rc5, the merge of PR #1625: Starsim's demography fixes; exp 33).
-# Earlier pins: starsim d83f4f87 and tbsim 619c296 for exps 26-32; starsim 80c81f53 and tbsim dcfb522 for exps 12-25.
+# tbsim: origin/v4 @ 1fa92cf ("small updates to ode model"). starsim: origin/v4 @ 784457c8 (4.0.0rc7, the merge of PR #1656: aging by cohort and SMC; exp 42).
+# Earlier pins: starsim 0089ac0f and tbsim a2ae583 for exps 33-41; starsim d83f4f87 and tbsim 619c296 for exps 26-32; starsim 80c81f53 and tbsim dcfb522 for exps 12-25.
 [tool.uv.sources]
-starsim = { git = "https://github.com/starsimhub/starsim", rev = "0089ac0f14da63dcdcbebd84db86c2d4cd4f3f44" }
-tbsim = { git = "https://github.com/starsimhub/tbsim", rev = "a2ae583fe152da893d2e96c4f9c7a3bf1cd36a9d" }
+starsim = { git = "https://github.com/starsimhub/starsim", rev = "784457c826fec6661dbeae60a226d999197ecd16" }
+tbsim = { git = "https://github.com/starsimhub/tbsim", rev = "1fa92cf888f8e644f38b3bf5f6923e34a301daf6" }

@@ -1,0 +1,43 @@
+Stage 0.1: Starsim's ODE (single years by cohort, 2-month steps, one substep) ÷ fastode_age (exp 37's engine, monthly, exact aging)
+
+Draw 0: status ok/ok ; log-likelihood -2.2698 vs -2.2723; min compartment 0.00e+00; population gap 3.3e-16; warnings 0; drift 5.0e-03
+  Largest |ratio − 1| on 1 January 1951–2040: prevalence 1.56e-03, prev15 1.11e-03, asy15 5.74e-05, alive 1.83e-03; 15+ prevalence split vs unsplit on 1 January: 3.7e-12
+                     starsim    fastode    ratio
+prevalence        0.00290029 0.00289991  1.00013
+prop_asymptomatic   0.669968   0.669941  1.00004
+prev_to_inc          1.73601    1.73615 0.999917
+mort_to_inc         0.112963   0.112923  1.00035
+prev_to_notif        3.01534    3.01619 0.999718
+inc_ratio           0.753282   0.753487 0.999728
+mort_ratio          0.584585   0.584545  1.00007
+prev_2040_ratio     0.559229   0.559184  1.00008
+ProgressionY1      0.0490549  0.0490549        1
+ProgressionRatio    0.666194   0.666194        1
+
+Draw 1: status ok/ok ; log-likelihood -1.8805 vs -1.8782; min compartment 0.00e+00; population gap 4.4e-16; warnings 0; drift 1.1e-03
+  Largest |ratio − 1| on 1 January 1951–2040: prevalence 6.57e-04, prev15 3.41e-04, asy15 7.70e-05, alive 1.80e-03; 15+ prevalence split vs unsplit on 1 January: 6.3e-12
+                     starsim    fastode    ratio
+prevalence        0.00301369 0.00301287  1.00027
+prop_asymptomatic   0.605814   0.605781  1.00005
+prev_to_inc          1.71949    1.71998 0.999714
+mort_to_inc         0.106443   0.106423  1.00018
+prev_to_notif        2.77013    2.77105  0.99967
+inc_ratio           0.781328    0.78172 0.999499
+mort_ratio           0.61779   0.617834 0.999929
+prev_2040_ratio     0.631528   0.631621 0.999852
+ProgressionY1      0.0443351  0.0443351        1
+ProgressionRatio    0.653366   0.653366        1
+
+Draw 2: status ok/ok ; log-likelihood -0.4648 vs -0.4650; min compartment 0.00e+00; population gap 4.4e-16; warnings 0; drift 1.0e-02
+  Largest |ratio − 1| on 1 January 1951–2040: prevalence 8.54e-04, prev15 5.33e-04, asy15 1.50e-04, alive 1.80e-03; 15+ prevalence split vs unsplit on 1 January: 6.0e-12
+                     starsim   fastode    ratio
+prevalence        0.00292856 0.0029277   1.0003
+prop_asymptomatic   0.620858  0.620794   1.0001
+prev_to_inc          1.72392   1.72456 0.999628
+mort_to_inc          0.12168  0.121678  1.00001
+prev_to_notif        2.78633   2.78734  0.99964
+inc_ratio           0.865886  0.866263 0.999565
+mort_ratio          0.627219  0.627366 0.999766
+prev_2040_ratio     0.770635  0.770975 0.999558
+ProgressionY1       0.051444  0.051444        1
+ProgressionRatio    0.742343  0.742343        1

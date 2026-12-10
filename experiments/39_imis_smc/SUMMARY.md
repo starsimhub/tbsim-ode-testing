@@ -1,5 +1,7 @@
 # 39: Summary
 
+*Written by Cliff Kerr, except "Settings, if SMC is adopted", added in this repo (December 2026) from text he had put in CONVENTIONS.md 8.*
+
 **SMC was the most accurate sampler, and the only one that stayed accurate with noise in the likelihood. On exp 24's calibration, its two seeds agree on all 21 parameters, against 8 of 21 for exp 24's IMIS.** Starsim now has it as `sim.fit(method='smc')`. IMIS is not a method there: its docs point users who look for IMIS to SMC.
 
 The samplers and targets are described in the [README](README.md).
@@ -43,6 +45,10 @@ Error of each sampler: the mean over the 21 parameters of the worst quantile err
 - **`sim.fit(method='smc')`**: the same algorithm, but the moves at each stage stop once a particle has moved with a probability of 0.95 (at most `max_moves=`, 20). It runs in parallel (`workers=`), gives the log of the evidence (`fit.diagnostics.log_evidence`), and warns rather than refusing when `max_runs=` stops it before β = 1. Added to the `ssv4` checkout, uncommitted as of 2026-12-04.
 - **IMIS:** in the docs and docstrings only, pointing to SMC.
 - **Agents:** on an agent SIR in Starsim (not TB) with one run per point, the log-likelihood varied between runs at the same values by an SD of 200–3,200. SMC then held its population at 5 lucky values. Starsim's SMC now reruns its best draw and warns if this SD is above 2. For agents, its suggested posterior stays ABC-SMC.
+
+## Settings, if SMC is adopted
+
+Starsim's `ss.fitting.smc()` with 1,000 samples (`samples=`), the default moves (`max_moves=20`) and no `max_runs=`, so that it runs until β = 1. On exp 24's calibration this took about 110,000 runs, about an hour on 8 workers at 0.1 s per draw. Two seeds, compared on parameters as well as predictions. Its draws are equally weighted, so IMIS's check on weight carried by badly fitting points (exp 32) isn't needed.
 
 ## Caveats
 

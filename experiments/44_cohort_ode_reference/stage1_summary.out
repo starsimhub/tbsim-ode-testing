@@ -1,0 +1,206 @@
+Stage 1: largest |% difference| over 12 sets (0 = match). Starsim arms ÷ fastode_age at the same step; Cm÷Cw etc. the step's effect. Fw is fastode_age at 1/52-year steps; Fw365 at Starsim's 7/365.
+
+1950–1995 window:
+arm                           Cm    Cm÷Cw     Cw  Fm÷Fw  Fw365     Qm    Qm÷Qw     Qw  Qw_auto
+output                                                                                        
+alive                      0.122    0.081  0.132  0.070  0.184  0.369    0.084  0.383    0.379
+incidence_per_case         0.302    0.072  0.278  0.057  0.030  0.285    0.073  0.259    0.213
+ltfu_cured_per_case          NaN  100.000    NaN    NaN    NaN    NaN  100.000    NaN      NaN
+ltfu_per_case                NaN  100.000    NaN    NaN    NaN    NaN  100.000    NaN      NaN
+mortality_per_case         0.014    0.073  0.014  0.073  0.005  0.021    0.073  0.021    0.017
+mortality_tx_per_case        NaN  100.000    NaN    NaN    NaN    NaN  100.000    NaN      NaN
+notifications_per_case       NaN  100.000    NaN    NaN    NaN    NaN  100.000    NaN      NaN
+notifications_pt_per_case    NaN  100.000    NaN    NaN    NaN    NaN  100.000    NaN      NaN
+prev_0-14                  0.259    0.004  0.262  0.006  0.030  0.369    0.005  0.371    0.319
+prev_0-14_raw                NaN    0.055    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+prev_15                    0.091    0.008  0.101  0.006  0.069  0.452    0.003  0.451    0.428
+prev_15-29                 0.085    0.012  0.096  0.005  0.061  0.513    0.003  0.512    0.512
+prev_15-29_raw               NaN    0.080    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+prev_15_raw                  NaN    0.048    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+prev_30-49                 0.102    0.012  0.115  0.006  0.047  0.580    0.005  0.579    0.424
+prev_30-49_raw               NaN    0.049    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+prev_50-64                 0.127    0.008  0.137  0.006  0.040  0.287    0.005  0.286    0.116
+prev_50-64_raw               NaN    0.018    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+prev_65+                   0.133    0.005  0.141  0.006  0.040  0.149    0.004  0.147    0.062
+prev_65+_raw                 NaN    0.004    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+prevalence                 0.159    0.003  0.166  0.005  0.053  0.079    0.004  0.077    0.077
+share_0-14                 0.119    0.008  0.128  0.001  0.042  0.066    0.003  0.068    0.067
+share_0-14_raw               NaN    0.170    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+share_15-29                0.038    0.003  0.034  0.000  0.057  0.134    0.001  0.136    0.135
+share_15-29_raw              NaN    0.089    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+share_30-49                0.092    0.007  0.097  0.001  0.091  0.051    0.000  0.052    0.049
+share_30-49_raw              NaN    0.088    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+share_50-64                0.131    0.022  0.152  0.000  0.098  0.267    0.000  0.267    0.266
+share_50-64_raw              NaN    0.117    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+share_65+                  0.162    0.011  0.195  0.023  0.082  0.108    0.026  0.112    0.109
+share_65+_raw                NaN    0.320    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+share_notif_pt               NaN      NaN    NaN    NaN    NaN    NaN      NaN    NaN      NaN
+
+windows from 1995:
+arm                           Cm  Cm÷Cw     Cw  Fm÷Fw  Fw365     Qm  Qm÷Qw     Qw  Qw_auto
+output                                                                                    
+alive                      0.180  0.073  0.185  0.055  0.478  0.564  0.072  0.581    0.574
+cure_complete_per_case     0.011  0.261  0.199  0.136  0.200  0.020  0.261  0.198    0.180
+eta                        0.095  0.099  0.093  0.089  0.098  0.096  0.099  0.093    0.071
+hidden_failure_per_case    0.107  0.355  0.293  0.114  0.299  0.112  0.354  0.287    0.258
+incidence_per_case         0.105  0.150  0.097  0.150  0.016  0.082  0.152  0.071    0.047
+ltfu_cured_per_case        0.031  2.123  0.316  1.940  0.302  0.030  2.124  0.304    0.284
+ltfu_per_case              0.057  0.274  0.315  0.167  0.303  0.055  0.274  0.303    0.281
+mortality_per_case         0.026  0.327  0.058  0.369  0.053  0.030  0.327  0.050    0.029
+mortality_tx_per_case      0.169  2.178  0.263  2.430  0.262  0.163  2.177  0.257    0.225
+notifications_per_case     0.007  0.232  0.145  0.162  0.141  0.010  0.231  0.142    0.127
+notifications_pt_per_case  0.063  1.062  0.209  0.828  0.220  0.051  1.059  0.208    0.203
+prev_0-14                  0.128  0.160  0.158  0.123  0.093  0.319  0.205  0.365    0.323
+prev_0-14_raw                NaN  0.228    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+prev_15                    0.092  0.162  0.088  0.126  0.155  0.548  0.145  0.520    0.503
+prev_15-29                 0.058  0.143  0.065  0.110  0.127  0.523  0.134  0.514    0.498
+prev_15-29_raw               NaN  0.093    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+prev_15_raw                  NaN  0.117    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+prev_30-49                 0.096  0.156  0.108  0.122  0.121  0.984  0.137  0.973    0.734
+prev_30-49_raw               NaN  0.134    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+prev_50-64                 0.122  0.174  0.119  0.136  0.122  1.007  0.148  1.034    0.368
+prev_50-64_raw               NaN  0.144    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+prev_65+                   0.117  0.182  0.120  0.140  0.129  0.729  0.138  0.776    0.195
+prev_65+_raw                 NaN  0.171    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+prev_pt                    0.040  1.542  0.122  1.409  0.155  0.120  1.540  0.146    0.135
+prevalence                 0.087  0.165  0.106  0.128  0.132  0.241  0.168  0.213    0.160
+recorded_failure_per_case  0.107  0.355  0.293  0.114  0.299  0.112  0.354  0.287    0.258
+relapse_enter_per_case     0.107  0.355  0.293  0.114  0.299  0.112  0.354  0.287    0.258
+relapse_per_case           0.119  0.361  0.298  0.114  0.309  0.123  0.360  0.293    0.266
+share_0-14                 0.070  0.066  0.061  0.054  0.050  0.132  0.072  0.143    0.141
+share_0-14_raw               NaN  0.296    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+share_15-29                0.018  0.047  0.017  0.040  0.118  0.158  0.049  0.161    0.158
+share_15-29_raw              NaN  0.073    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+share_30-49                0.026  0.037  0.020  0.029  0.048  0.211  0.039  0.206    0.204
+share_30-49_raw              NaN  0.118    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+share_50-64                0.136  0.066  0.115  0.052  0.216  0.776  0.065  0.787    0.778
+share_50-64_raw              NaN  0.214    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+share_65+                  0.212  0.102  0.223  0.090  0.322  1.164  0.108  1.182    1.168
+share_65+_raw                NaN  0.395    NaN    NaN    NaN    NaN    NaN    NaN      NaN
+share_notif_pt             0.059  0.864  0.068  0.766  0.081  0.049  0.861  0.095    0.092
+
+1 January, any year:
+arm             Cm     Cw  Fw365     Qm     Qw  Qw_auto
+output                                                 
+alive        0.186  0.192  0.493  0.573  0.587    0.580
+prev_0-14    0.220  0.244  0.116  0.726  0.730    0.531
+prev_15      0.136  0.149  0.174  0.692  0.690    0.659
+prev_15-29   0.125  0.145  0.146  0.833  0.830    0.827
+prev_30-49   0.158  0.185  0.144  1.145  1.148    0.822
+prev_50-64   0.178  0.195  0.148  1.149  1.180    0.458
+prev_65+     0.186  0.200  0.149  0.900  0.949    0.238
+prev_pt      0.071  2.149  2.166  0.124  2.142    1.812
+prevalence   0.170  0.187  0.155  0.281  0.295    0.246
+share_0-14   0.070  0.105  0.099  0.816  0.817    0.816
+share_15-29  0.053  0.136  0.152  1.359  1.360    1.359
+share_30-49  0.099  0.134  0.215  1.139  1.139    1.130
+share_50-64  0.151  0.176  0.317  2.191  2.189    2.173
+share_65+    0.201  0.295  0.374  2.949  2.945    2.922
+
+any step:
+arm             Cm      Cw   Fw365     Qm      Qw  Qw_auto
+output                                                    
+alive        0.186   0.187   0.494  0.573   0.574    0.567
+prev_0-14    0.366   0.388   0.086  0.726   0.728    0.530
+prev_15      0.144   0.166   0.127  0.692   0.690    0.659
+prev_15-29   0.137   0.159   0.098  0.833   0.829    0.826
+prev_30-49   0.165   0.195   0.094  1.145   1.141    0.812
+prev_50-64   0.178   0.197   0.093  1.164   1.200    0.480
+prev_65+     0.186   0.201   0.094  0.925   0.981    0.233
+prev_pt      0.072  41.956  41.956  0.124  41.959   41.955
+prevalence   0.223   0.238   0.103  0.281   0.280    0.246
+share_0-14   0.280   0.276   0.096  0.816   0.813    0.812
+share_15-29  0.284   0.295   0.143  1.359   1.354    1.353
+share_30-49  0.290   0.324   0.206  1.139   1.137    1.128
+share_50-64  0.375   0.382   0.313  2.191   2.188    2.172
+share_65+    0.416   0.503   0.371  2.949   2.949    2.926
+
+windows, unsplit (cohort arms):
+arm             Cm     Cw
+output                   
+prev_0-14    1.108  1.186
+prev_15      0.852  0.882
+prev_15-29   1.565  1.653
+prev_30-49   1.290  1.377
+prev_50-64   0.772  0.816
+prev_65+     0.338  0.349
+share_0-14   3.125  3.351
+share_15-29  1.197  1.287
+share_30-49  1.281  1.379
+share_50-64  1.995  2.167
+share_65+    4.715  5.027
+
+1 January, unsplit:
+arm             Cm     Cw
+output                   
+prev_0-14    0.220  0.281
+prev_15      0.136  0.160
+prev_15-29   0.125  0.150
+prev_30-49   0.158  0.177
+prev_50-64   0.178  0.192
+prev_65+     0.186  0.199
+share_0-14   0.070  0.125
+share_15-29  0.053  0.174
+share_30-49  0.099  0.097
+share_50-64  0.151  0.155
+share_65+    0.201  0.198
+
+any step, unsplit:
+arm              Cm      Cw
+output                     
+prev_0-14     2.312   2.466
+prev_15       1.722   1.841
+prev_15-29    3.256   3.487
+prev_30-49    3.006   3.226
+prev_50-64    1.848   1.980
+prev_65+      0.743   0.797
+share_0-14    6.382   6.836
+share_15-29   3.811   4.121
+share_30-49   3.473   3.721
+share_50-64   5.386   5.788
+share_65+    13.129  14.188
+
+Cohort arms (split) beyond 0.5%: 36 rows
+ set arm   metric    output       pct
+  10  Cw step_max   prev_pt 41.956176
+   1  Cw step_max   prev_pt 41.956029
+   2  Cw step_max   prev_pt 41.956025
+   3  Cw step_max   prev_pt 41.955927
+   6  Cw step_max   prev_pt 41.955907
+   9  Cw step_max   prev_pt 41.955898
+  11  Cw step_max   prev_pt 41.955628
+   4  Cw step_max   prev_pt 41.955413
+   7  Cw step_max   prev_pt 41.955399
+   5  Cw step_max   prev_pt 41.955198
+   8  Cw step_max   prev_pt 41.955144
+   0  Cw step_max   prev_pt 41.954501
+   2  Cw jan1_max   prev_pt  2.148698
+  10  Cw jan1_max   prev_pt  2.084022
+   8  Cw jan1_max   prev_pt  2.050716
+   9  Cw jan1_max   prev_pt  2.027287
+   1  Cw jan1_max   prev_pt  1.972812
+   4  Cw jan1_max   prev_pt  1.962339
+  11  Cw jan1_max   prev_pt  1.909475
+   5  Cw jan1_max   prev_pt  1.894295
+   3  Cw jan1_max   prev_pt  1.882817
+   7  Cw jan1_max   prev_pt  1.862250
+   6  Cw jan1_max   prev_pt  1.847087
+   0  Cw jan1_max   prev_pt  1.812819
+  10  Cw step_max share_65+  0.503311
+   9  Cw step_max share_65+  0.503224
+   2  Cw step_max share_65+  0.503147
+   1  Cw step_max share_65+  0.503129
+   3  Cw step_max share_65+  0.503123
+   7  Cw step_max share_65+  0.503031
+
+Seconds per run (up to 3 at once; `times` gives runs alone), median over sets; yearly moves; largest |group sum ÷ alive − 1|:
+              secs  moves     pop_check
+arm                                    
+Cm        0.948420     91  8.881784e-16
+Cw        6.950318     91  1.110223e-15
+Fm        0.708377      0  0.000000e+00
+Fw       17.054611      0  0.000000e+00
+Fw365    13.627526      0  0.000000e+00
+Qm        7.295213      0  8.881784e-16
+Qw       54.773350      0  8.881784e-16
+Qw_auto  45.461100      0  6.661338e-16

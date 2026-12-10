@@ -1,0 +1,18 @@
+Stage 0.4: Starsim's ODE with 1, 2 and 4 RK4 substeps per 2-month step, at the 277 prior draws where fastode_age runs
+
+By substeps: |prevalence ratio − 1| and |log-likelihood gap| against fastode_age (median, 99th percentile, largest); seconds per draw (median, in a pool of 4)
+          err_median  err_q99  err_max  gap_median  gap_absmax  over_1pct   secs
+substeps                                                                        
+1          0.0003544   0.7054    0.965      0.1704        8937         37 0.3278
+2          0.0002583  0.02515    0.298      0.1541        3685         21 0.3909
+4          0.0002377  0.02331  0.02856      0.1333        2.66         19 0.5486
+
+One substep, by the largest force of infection × step (per susceptible): draws, |prevalence ratio − 1| (largest), best fastode_age log-likelihood
+              draws  err_max  ll_fastode_best
+foi_bin                                      
+(0.0, 0.25]     131  0.02856           -27.74
+(0.25, 0.5]      34 0.001467           -337.1
+(0.5, 1.0]       47 0.001219           -348.7
+(1.0, 2.0]       39   0.5115           -748.5
+(2.0, 5.0]       25    0.965            -1507
+(5.0, 100.0]      1   0.8577       -1.039e+04
