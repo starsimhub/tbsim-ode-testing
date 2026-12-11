@@ -1,0 +1,8 @@
+starsim 4.0.0rc7. 10,000 agents, deaths at 100 per 1,000 per year, monthly steps; half infected (SIS, no transmission, no recovery)
+In step(), at each step: agents in each list (of whom dying in this step); then Starsim's results at the start of the next step
+
+step |         auids |    alive.uids |   female.uids | infected.uids ||  alive female infected
+   0 |   10000 ( 91) |    9909 (  0) |    4995 ( 39) |    4951 (  0) ||   9909   4956     4951
+   1 |    9909 ( 88) |    9821 (  0) |    4956 ( 50) |    4894 (  0) ||   9821   4906     4894
+   2 |    9821 ( 95) |    9726 (  0) |    4906 ( 47) |    4846 (  0) ||   9726   4859     4846
+   3 |    9726 ( 76) |    9650 (  0) |    4859 ( 38) |    4804 (  0) ||   9650   4821     4804

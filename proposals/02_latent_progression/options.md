@@ -1,6 +1,6 @@
 # Latent progression and reinfection in v4: options
 
-**Status:** not to be sent (user, 2026-12-11). Option B is already in tbsim v4 and needs no change there: it is set by parameters (`k_latent` > 0, `inf_non_remote` = φ · `inf_non`, `inf_asy_remote` = φ · `inf_asy`).
+**Status:** not to be sent (user, 2026-12-11). Option B is already in tbsim v4 and needs no new structure there: it is set by parameters (`k_latent` > 0, `inf_non_remote` = φ · `inf_non`, `inf_asy_remote` = φ · `inf_asy`). Making it tbsim's default, with calibrated values, is [proposal 10](../10_latent_reinfection_defaults/proposal.md).
 
 *A comparison of the options, and the tentative decision taken from it. Sources:*
 
