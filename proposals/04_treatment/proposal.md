@@ -1,7 +1,7 @@
 # Proposal 04: treatment outcomes and relapse in tbsim v4
 
 **For:** tbsim v4 (`tbsim.TB`, `tbsim.regimen`).
-**Status:** draft, not sent. We are implementing the same design in our own code first ([CONVENTIONS.md, section 9](../../CONVENTIONS.md#9-treatment)), and will add evidence from [exp 23](../../experiments/23_treatment/README.md), which tests it.
+**Status:** draft, on hold (user, 2026-12-11) while the treatment design is still changing ([CONVENTIONS.md, section 9](../../CONVENTIONS.md#9-treatment)). [Exp 23](../../experiments/23_treatment/README.md) tests the design in our own code.
 **Track:** tbsim `origin/v4` @ `dcfb522`, starsim `origin/v4` @ `80c81f53`.
 
 ## Summary
