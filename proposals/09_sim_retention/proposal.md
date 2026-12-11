@@ -1,6 +1,7 @@
 # Sims with a time-varying `ss.by` rate are never freed
 
 **starsim** `origin/v4` @ `784457c8` (4.0.0rc7). Still present on 2026-12-10 at `origin/v4` @ `84ee4092` (4.0.0rc8) and on branch `v4-dec10` @ `e6ec08d2` (4.0.0).
+**Status:** sent to Starsim (2026-12-10).
 
 A sim whose module has a rate given as `ss.by(...)` with `ss.timeseries` values stays alive after it runs and every reference to it is dropped, even after `gc.collect()`. A process that runs many such sims grows without limit. With India's WPP demography (death and fertility rates by age and sex, varying by decade), each run of our model leaves about 150 MB behind. 150 worker processes, each running many draws of a calibration, filled 314 GB within a minute.
 

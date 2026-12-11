@@ -1,5 +1,5 @@
 """
-Reproductions for proposal 07: agents' starting states given by age group in Starsim v4 (starsim d83f4f87). Starsim only. Run from the repo root:
+Reproductions for proposal 07: agents' starting states given by age group in Starsim v4 (found at starsim d83f4f87; rerun at 784457c8, 4.0.0rc7). Starsim only. Run from the repo root:
 
     PYTHONPATH=v4 v4/.venv/bin/python proposals/07_starting_states/repro.py
 """

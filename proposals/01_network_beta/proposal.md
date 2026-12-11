@@ -2,6 +2,8 @@
 
 *Versions: starsim `origin/v4` \@ `80c81f53` (4.0.0rc1 + 21), tbsim `origin/v4` \@ `dcfb522`.*
 
+**Status:** not sent; nothing is needed upstream. Starsim's network ODE takes per-contact `beta` directly (starsim `5ba36ebb`, with reinfection fixed in `6dcad9fd` after [proposal 03](../03_network_reinfection/proposal.md); [exp 25](../../experiments/25_starsim_network_fix/SUMMARY.md)).
+
 ## Decision
 
 **Adopted, in our own repos only, for now** (user, 2026-11-05).

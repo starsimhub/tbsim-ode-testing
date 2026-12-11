@@ -47,7 +47,7 @@ Where v4's model differs from the v0.10 ABM (front-loading via `k_latent`, laten
   - Reopen it if the underlying behaviour lacks face validity against tb_LAI_TPT's.
   - With strains, match v0.10's multistrain model where possible: `rr_reinfection_inf` = `rr_superinfection_latent` = `rr_superinfection_non` = π.
   - Criteria: fit to the data matters much more than consistency with tb_LAI_TPT as run.
-  - Whether to propose anything upstream is still open.
+  - Nothing to propose upstream (user, 2026-12-11): B is set by tbsim v4's existing parameters.
 
 ## Target ABM configuration (`../tb_LAI_TPT`)
 

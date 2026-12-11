@@ -1,9 +1,9 @@
 # Proposal 07: agents' starting states given by age group
 
 **For:** Starsim v4 (`Agents.init_post()` in `starsim/solvers/agents.py`).
-**Status:** draft, not sent.
-**Track:** starsim `origin/v4` @ `d83f4f87` (4.0.0rc4).
-**Evidence:** [exp 30](https://github.com/starsimhub/tbsim-ode-testing/blob/main/experiments/30_tb_corrected_demography/SUMMARY.md) (Finding 3), and [`repro.py`](https://github.com/starsimhub/tbsim-ode-testing/blob/main/proposals/07_starting_states/repro.py) here, which uses Starsim alone.
+**Status:** sent to Starsim as a GitHub issue (2026-12-11).
+**Track:** found at starsim `origin/v4` @ `d83f4f87` (4.0.0rc4). `repro.py`'s results below are from `784457c8` (4.0.0rc7). The code is unchanged in `origin/v4` @ `7df2d437` (4.0.0).
+**Evidence:** [exp 30](https://github.com/starsimhub/tbsim-ode-testing/blob/main/experiments/30_tb_corrected_demography/SUMMARY.md) (Finding 3) in [tbsim-ode-testing](https://github.com/starsimhub/tbsim-ode-testing), which compares tbsim's agents with ODE versions of the same model; and [`repro.py`](https://github.com/starsimhub/tbsim-ode-testing/blob/main/proposals/07_starting_states/repro.py), which uses Starsim alone.
 
 ## Summary
 
@@ -22,7 +22,7 @@ Agents and the ODE matched closely once we worked around all three (exp 30).
 **What happens now.** For shares given by group, `init_post()` gives each state an exact count in each group, keeping the group's total:
 
 ```python
-plan[g] = (inds, share*len(inds), Compartmental.round_preserving(share*len(inds))) # The number in each state is exact, as it is in a compartmental run
+plan[g] = (inds, frac*len(inds), Compartmental.round_preserving(frac*len(inds))) # The number in each state is exact, as it is in a compartmental run
 ```
 
 `round_preserving()` floors every count and gives the leftover agents to the largest remainders. In a small group, a rare state's expected count is below 1. Its remainder loses to the larger states', so it gets nobody, in every seed. A later step puts one agent in a state that would otherwise have none at all, but only once, in one group.
@@ -42,7 +42,7 @@ plan[g] = (inds, share*len(inds), Compartmental.round_preserving(share*len(inds)
 - **Or round stochastically:** floor each count, then give the leftover agents to states with probability proportional to their remainders. That keeps each group's total and the variance small.
 - **Either way, as an option or the default.** Exact counts suit large groups and comparisons with a compartmental run at the start. But they bias rare states downward in small groups, and the bias is the same in every seed, so reps don't average it out.
 
-**Our workaround:** while agents' states are set, `Compartmental.round_preserving` is swapped for a multinomial draw seeded by the run's seed (`_drawn_start` in [exp 30's `run.py`](https://github.com/starsimhub/tbsim-ode-testing/blob/main/experiments/30_tb_corrected_demography/run.py)). With it, every state matched the table at every age within sampling noise, at 100,000 and 400,000 agents.
+**Our workaround:** while agents' states are set, `Compartmental.round_preserving` is swapped for a multinomial draw seeded by the run's seed (`_drawn_start` in [exp 30's `run.py`](https://github.com/starsimhub/tbsim-ode-testing/blob/8fea7bdab35b036ef07194e9f7d581958cd5a88c/experiments/30_tb_corrected_demography/run.py#L70)). With it, every state matched the table at every age within sampling noise, at 100,000 and 400,000 agents.
 
 ## 2. Shares read per agent are drawn one state at a time
 
@@ -50,8 +50,8 @@ plan[g] = (inds, share*len(inds), Compartmental.round_preserving(share*len(inds)
 
 ```python
 first = self.members(self.graph.default_state)
-share = ... init.lookup(self.sim, self.convert)[first]
-chosen = first[self.draw(f'init_{state.name}', first) < share]
+frac = ... init.lookup(self.sim, self.convert)[first]
+chosen = first[self.draw(f'init_{state.name}', first) < frac]
 ```
 
 That happens when a table's bins of age are finer than the agents' age groups, or when a table is by a property that isn't a dimension of the sim, such as sex.
@@ -64,7 +64,7 @@ That happens when a table's bins of age are finer than the agents' age groups, o
 | Shares at the start | S | I | R |
 |---|---|---|---|
 | Expected | 0.40 | 0.10 | 0.50 |
-| Agents stratified by 5-year groups (table read per agent) | 0.43–0.46 | 0.09–0.10 | 0.44–0.48 |
+| Agents stratified by 5-year groups (table read per agent) | 0.43–0.48 | 0.09–0.11 | 0.44–0.46 |
 | Agents stratified by single years (table read per group) | 0.40 | 0.10 | 0.50 |
 
 R comes out at about 0.5 × (1 − 0.1) = 0.45. With S = 0.4 given too, the 5-year version is refused ("The initial values of "sir" sum to 0, not 1, and it is not clear where the rest start"), while the single-year one runs.

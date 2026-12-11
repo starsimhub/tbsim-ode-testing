@@ -1,5 +1,7 @@
 # Latent progression and reinfection in v4: options
 
+**Status:** not to be sent (user, 2026-12-11). Option B is already in tbsim v4 and needs no change there: it is set by parameters (`k_latent` > 0, `inf_non_remote` = φ · `inf_non`, `inf_asy_remote` = φ · `inf_asy`).
+
 *A comparison of the options, and the tentative decision taken from it. Sources:*
 
 - *[Exp 16](../../experiments/16_two_state_vs_lai_tpt/SUMMARY.md): the two-state model with remote progression, against tb_LAI_TPT as run.*
@@ -230,15 +232,15 @@ Resistance is a low priority in the plan. But superinfecting a latent infection 
   - **Range:** about 0–0.03 from exp 16, or up to about 0.1 if clearance may rise within its prior. The long-term reactivation literature could inform it.
   - **Open:** whether to let `inf_cle`, `non_rec` and `non_asy` move to make room for larger φ, at the cost of less latent infection.
 - **Whether B's latent behaviour is acceptable** (criterion 2). It has a reactivation floor where tb_LAI_TPT's hazard declines to zero, and 2–3 times as much of the progression after year 1 comes from latent infection rather than non-infectious TB. Interventions on latent infection would be affected; tb_LAI_TPT's TPT also acts on non-infectious TB, which limits this.
-- **Reinfection of recent infections.** Is v4's "does nothing" acceptable as a modelling statement? It makes no measurable difference at φ = 0, and with φ ≤ 0.03 it changes cumulative progression by about 0.5% at set B's force of infection (exp 17). Or should we ask for a clock reset in principle?
+- **Reinfection of recent infections.** Is v4's "does nothing" acceptable as a modelling statement? It makes no measurable difference at φ = 0, and with φ ≤ 0.03 it changes cumulative progression by about 0.5% at set B's force of infection (exp 17). Or should we ask for a clock reset in principle? Decided no (user, 2026-12-11).
 - **With strains: match v0.10's multistrain model where possible** (user, 2026-11-05).
   - **The parameters:** in v0.10's `TBResistant`, σ is the risk of reinfecting a latent infection, relative to someone susceptible, with the same strain or another one. It is `rr_reinfection_inf` (σ_L), and `rr_reinfection_non` (σ_N) for non-infectious TB. tb_LAI_TPT sets both to π.
   - **Matching them in v4 means setting three parameters to π:**
     - `rr_reinfection_inf` for remote infections (v4's default is 0.21);
     - `rr_superinfection_latent` for recent infections;
     - `rr_superinfection_non` for non-infectious TB.
-  - **Defaults:** the last two default to 1.0, about 4× π. A wrapper or proposal could tie all three to one value.
+  - **Defaults:** the last two default to 1.0, about 4× π. A wrapper or proposal could tie all three to one value; decided not to propose one (user, 2026-12-11).
   - **What still differs:**
     - **Reinfection of a recent infection:** with a new strain, it adds the strain and leaves the person recent; with the same strain, it does nothing. v0.10 also resets the clock. Within B, a reset would also leave the person recent, because the state has no memory. So the difference is only that B has no hazard declining within the recent state; exp 17 measures its effect.
     - **Strain counts:** v4 doesn't keep them (see above).
-- **Clocks belong to the person, not the strain,** in B as in v0.10. Worth stating if this goes upstream.
+- **Clocks belong to the person, not the strain,** in B as in v0.10. Nothing goes upstream (see Status).

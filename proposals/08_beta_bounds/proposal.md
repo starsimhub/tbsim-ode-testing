@@ -1,6 +1,7 @@
 # `TB`'s bounds on `beta` refuse values above 50
 
 **tbsim** `origin/v4` @ `1fa92cf`, **starsim** @ `784457c8` (4.0.0rc7).
+**Status:** sent to tbsim (2026-12-10).
 
 `tbsim.TB` declares
 
