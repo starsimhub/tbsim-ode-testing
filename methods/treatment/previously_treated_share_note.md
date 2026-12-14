@@ -1,6 +1,6 @@
 # The previously treated share: why the model can't fit both targets, and fixes to try
 
-*December 2026. For the treatment recalibration ([treatment_parameters_v13.docx](treatment_parameters_v13.docx), targets section D and decision 11). To be revisited after drug resistance is added.*
+*December 2026. For the treatment recalibration ([treatment_parameters_v14.docx](treatment_parameters_v14.docx), targets section D and decision 11). To be revisited after drug resistance is added.*
 
 ## The two targets disagree
 
