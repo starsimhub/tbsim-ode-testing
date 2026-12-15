@@ -1,0 +1,44 @@
+Stage 2: the point fit (CMA-ES on the unit cube, 4 starts per arm; README)
+
+Arm A: 5726 draws; statuses ok 5635, rejected 68, no_equilibrium 23
+  start 0 (exp 46 anchored draw 35, log-likelihood 0.28): best 9.10 at generation 25 of 45
+  start 1 (exp 46 anchored draw 1586, log-likelihood -3.87): best 12.67 at generation 44 of 64
+  start 2 (exp 46 anchored draw 1111, log-likelihood -6.61): best 17.95 at generation 149 of 150
+  start 3 (exp 46 prior draw 945, log-likelihood -19.91): best 18.50 at generation 148 of 150
+  Best point (start 3): log-likelihood 18.50; inside 15 of 15 targets' 95% intervals
+    deaths rule margin (largest TB death hazard on treatment ÷ sym_dead) 0.906; force of infection × step 0.065; reruns 0
+    monthly ÷ 2-month steps − 1, largest over the targets: 0.045%
+    parameters within 1% of a prior bound (unit cube): asy_non (0.000)
+    parameters: beta 17.2, trans_asymp 0.6321, pi 0.3038, inf_cle 1.124, inf_non 0.3414, inf_asy 0.3416, k_latent 8.864, phi 0.08341, non_rec 0.1878, non_asy 0.2333, asy_non 0.7006, asy_sym 0.7801, sym_asy 0.5672, sym_dead_1995 0.306, sym_dead_frac 0.6951, tx_covg_2024 0.5238, tx_covg_2010_frac 0.7242, alpha 0.9191, sigma 0.639, kappa 0.8657, psi 2.426, half_life 4.571, omega 0.2298, u_mu 0.4342, f 0.8783, u_pre 0.5679, r2019 0.3114, r2024 0.1252, zeta 0.1215, w 0.04795
+
+Arm B: 6706 draws; statuses ok 6570, rejected 100, no_equilibrium 36
+  start 0 (exp 46 anchored draw 35, log-likelihood 0.28): best 11.72 at generation 48 of 68
+  start 1 (exp 46 anchored draw 1586, log-likelihood -3.87): best 17.99 at generation 125 of 132
+  start 2 (exp 46 anchored draw 1111, log-likelihood -6.61): best 16.39 at generation 109 of 129
+  start 3 (exp 46 prior draw 945, log-likelihood -19.91): best 16.83 at generation 150 of 150
+  Best point (start 1): log-likelihood 17.99; inside 15 of 15 targets' 95% intervals
+    deaths rule margin (largest TB death hazard on treatment ÷ sym_dead) 0.960; force of infection × step 0.041; reruns 0
+    monthly ÷ 2-month steps − 1, largest over the targets: 0.045%
+    parameters within 1% of a prior bound (unit cube): r2024 (0.006)
+    parameters: beta 14.45, trans_asymp 0.7792, pi 0.3184, inf_cle 0.8453, inf_non 0.2992, inf_asy 0.3071, k_latent 6.57, phi 0.03986, non_rec 0.146, non_asy 0.2766, asy_non 0.7865, asy_sym 0.7653, sym_asy 0.5346, sym_dead_1995 0.392, sym_dead_frac 0.7631, tx_covg_2024 0.5737, tx_covg_2010_frac 0.7891, alpha 0.9058, sigma 0.8148, kappa 0.7676, psi 2.597, half_life 3.838, omega 0.3169, u_mu 0.5543, f 0.8115, u_pre 0.5293, r2019 0.3571, r2024 0.006416, zeta 0.1161
+    the same point as arm A (w = 1): prevalence B÷A 0.995, prev_to_inc B÷A 1.018, prev_to_notif B÷A 1.003, notif_ratio B÷A 0.998, notif_pt B÷A 0.967; arm A log-likelihood there 17.51
+    unnotified courses staying in symptomatic TB, 2019: 13.7%
+
+Targets at each arm's best point, with the data's 95% interval
+                         A        B     data       lo       hi
+target                                                        
+prevalence        0.003013 0.002957 0.003103 0.002485 0.003877
+prop_asymptomatic   0.6428   0.6649   0.6543   0.5837   0.7185
+prev_to_inc          1.854    1.834    2.095    1.606    2.733
+mort_to_inc         0.1113     0.11   0.1122  0.08749    0.144
+prev_to_notif        2.518    2.445    2.254    1.766    2.879
+inc_ratio           0.7787   0.7791   0.8115   0.6517     1.01
+mort_ratio          0.7267   0.7047   0.7322   0.5783   0.9271
+prev_2040_ratio     0.8401    0.896   0.8064   0.5556    1.171
+ProgressionY1      0.05218  0.05263   0.0523   0.0435  0.06288
+ProgressionRatio    0.6496   0.6499    0.663   0.5769    0.762
+notif_ratio          1.353    1.365     1.42    1.167    1.727
+recorded_failure  0.004644  0.00474 0.005219 0.002689 0.008979
+relapse_12         0.05704  0.08702  0.06804  0.02699    0.135
+eta                0.03222  0.01686  0.03518 0.006818   0.1002
+notif_pt             0.152   0.1506    0.154   0.1253   0.1859

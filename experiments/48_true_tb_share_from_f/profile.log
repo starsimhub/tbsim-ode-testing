@@ -1,0 +1,1318 @@
+  1/1 draws, 1 s
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 1: best log-likelihood by start 13.86; active 1; 0.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 2: best log-likelihood by start 13.86; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 3: best log-likelihood by start 13.86; active 1; 0.3 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 4: best log-likelihood by start 13.86; active 1; 0.3 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 5: best log-likelihood by start 13.86; active 1; 0.4 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 6: best log-likelihood by start 13.86; active 1; 0.5 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.3 generation 7: best log-likelihood by start 13.86; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 8: best log-likelihood by start 13.86; active 1; 0.6 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 9: best log-likelihood by start 13.86; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 10: best log-likelihood by start 13.86; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 11: best log-likelihood by start 13.86; active 1; 0.8 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 12: best log-likelihood by start 13.86; active 1; 0.9 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 13: best log-likelihood by start 13.86; active 1; 1.0 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 14: best log-likelihood by start 13.93; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 15: best log-likelihood by start 13.93; active 1; 1.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 16: best log-likelihood by start 13.93; active 1; 1.2 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 17: best log-likelihood by start 13.95; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 18: best log-likelihood by start 14.70; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 19: best log-likelihood by start 14.70; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 20: best log-likelihood by start 14.77; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 21: best log-likelihood by start 14.77; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 22: best log-likelihood by start 14.77; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 23: best log-likelihood by start 14.86; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 24: best log-likelihood by start 14.86; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 25: best log-likelihood by start 14.86; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 26: best log-likelihood by start 15.14; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 27: best log-likelihood by start 15.43; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 28: best log-likelihood by start 15.43; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 29: best log-likelihood by start 15.43; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 30: best log-likelihood by start 15.43; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 31: best log-likelihood by start 15.43; active 1; 2.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 32: best log-likelihood by start 15.43; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 33: best log-likelihood by start 15.43; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 34: best log-likelihood by start 15.43; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 35: best log-likelihood by start 15.43; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 36: best log-likelihood by start 15.44; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 37: best log-likelihood by start 15.53; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 38: best log-likelihood by start 15.53; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 39: best log-likelihood by start 15.75; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 40: best log-likelihood by start 15.75; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 41: best log-likelihood by start 15.75; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 42: best log-likelihood by start 15.89; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 43: best log-likelihood by start 15.89; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 44: best log-likelihood by start 15.89; active 1; 3.4 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 45: best log-likelihood by start 16.07; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 46: best log-likelihood by start 16.07; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 47: best log-likelihood by start 16.07; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 48: best log-likelihood by start 16.07; active 1; 3.7 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 49: best log-likelihood by start 16.07; active 1; 3.8 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 50: best log-likelihood by start 16.07; active 1; 3.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 51: best log-likelihood by start 16.07; active 1; 3.9 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 52: best log-likelihood by start 16.07; active 1; 4.0 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 53: best log-likelihood by start 16.07; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 54: best log-likelihood by start 16.07; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 55: best log-likelihood by start 16.07; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 56: best log-likelihood by start 16.07; active 1; 4.3 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 57: best log-likelihood by start 16.07; active 1; 4.4 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 58: best log-likelihood by start 16.07; active 1; 4.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 59: best log-likelihood by start 16.07; active 1; 4.5 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 60: best log-likelihood by start 16.07; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 61: best log-likelihood by start 16.07; active 1; 4.7 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.3 generation 62: best log-likelihood by start 16.07; active 1; 4.7 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.3 generation 63: best log-likelihood by start 16.11; active 1; 4.8 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.3 generation 64: best log-likelihood by start 16.11; active 1; 4.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 65: best log-likelihood by start 16.11; active 1; 5.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 66: best log-likelihood by start 16.11; active 1; 5.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 67: best log-likelihood by start 16.35; active 1; 5.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 68: best log-likelihood by start 16.35; active 1; 5.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 69: best log-likelihood by start 16.35; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 70: best log-likelihood by start 16.35; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 71: best log-likelihood by start 16.35; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 72: best log-likelihood by start 16.39; active 1; 5.5 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 73: best log-likelihood by start 16.39; active 1; 5.6 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 74: best log-likelihood by start 16.39; active 1; 5.7 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.3 generation 75: best log-likelihood by start 16.39; active 1; 5.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 76: best log-likelihood by start 16.39; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 77: best log-likelihood by start 16.39; active 1; 5.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 78: best log-likelihood by start 16.39; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 79: best log-likelihood by start 16.54; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.3 generation 80: best log-likelihood by start 16.54; active 1; 6.1 min
+  1/1 draws, 1 s
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 1: best log-likelihood by start 15.61; active 1; 0.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.45 generation 2: best log-likelihood by start 15.61; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 3: best log-likelihood by start 15.61; active 1; 0.2 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.45 generation 4: best log-likelihood by start 15.61; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 5: best log-likelihood by start 15.61; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 6: best log-likelihood by start 15.61; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 7: best log-likelihood by start 15.61; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 8: best log-likelihood by start 15.61; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 9: best log-likelihood by start 15.61; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 10: best log-likelihood by start 15.61; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 11: best log-likelihood by start 15.61; active 1; 0.9 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.45 generation 12: best log-likelihood by start 15.61; active 1; 0.9 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.45 generation 13: best log-likelihood by start 15.96; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 14: best log-likelihood by start 15.96; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 15: best log-likelihood by start 16.05; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 16: best log-likelihood by start 16.05; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 17: best log-likelihood by start 16.33; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 18: best log-likelihood by start 16.33; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 19: best log-likelihood by start 16.33; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 20: best log-likelihood by start 16.33; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 21: best log-likelihood by start 16.33; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 22: best log-likelihood by start 16.33; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 23: best log-likelihood by start 16.33; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 24: best log-likelihood by start 16.33; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 25: best log-likelihood by start 16.33; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 26: best log-likelihood by start 16.83; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 27: best log-likelihood by start 16.86; active 1; 2.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.45 generation 28: best log-likelihood by start 16.86; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 29: best log-likelihood by start 16.89; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 30: best log-likelihood by start 16.99; active 1; 2.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 31: best log-likelihood by start 17.03; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 32: best log-likelihood by start 17.21; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 33: best log-likelihood by start 17.21; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 34: best log-likelihood by start 17.21; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 35: best log-likelihood by start 17.21; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 36: best log-likelihood by start 17.21; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 37: best log-likelihood by start 17.21; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 38: best log-likelihood by start 17.21; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 39: best log-likelihood by start 17.21; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 40: best log-likelihood by start 17.21; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 41: best log-likelihood by start 17.21; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 42: best log-likelihood by start 17.21; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 43: best log-likelihood by start 17.21; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 44: best log-likelihood by start 17.21; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 45: best log-likelihood by start 17.21; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 46: best log-likelihood by start 17.22; active 1; 3.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 47: best log-likelihood by start 17.22; active 1; 3.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 48: best log-likelihood by start 17.22; active 1; 3.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 49: best log-likelihood by start 17.22; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 50: best log-likelihood by start 17.22; active 1; 4.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 51: best log-likelihood by start 17.22; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 52: best log-likelihood by start 17.32; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 53: best log-likelihood by start 17.32; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 54: best log-likelihood by start 17.32; active 1; 4.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 55: best log-likelihood by start 17.32; active 1; 4.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 56: best log-likelihood by start 17.32; active 1; 4.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 57: best log-likelihood by start 17.32; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 58: best log-likelihood by start 17.32; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 59: best log-likelihood by start 17.32; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 60: best log-likelihood by start 17.32; active 1; 4.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 61: best log-likelihood by start 17.32; active 1; 4.9 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.45 generation 62: best log-likelihood by start 17.32; active 1; 5.0 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.45 generation 63: best log-likelihood by start 17.32; active 1; 5.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 64: best log-likelihood by start 17.32; active 1; 5.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.45 generation 65: best log-likelihood by start 17.32; active 1; 5.2 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.45 generation 66: best log-likelihood by start 17.32; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 67: best log-likelihood by start 17.32; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 68: best log-likelihood by start 17.32; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 69: best log-likelihood by start 17.32; active 1; 5.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 70: best log-likelihood by start 17.32; active 1; 5.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 71: best log-likelihood by start 17.32; active 1; 5.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 72: best log-likelihood by start 17.36; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 73: best log-likelihood by start 17.50; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 74: best log-likelihood by start 17.53; active 1; 5.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 75: best log-likelihood by start 17.54; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 76: best log-likelihood by start 17.54; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 77: best log-likelihood by start 17.56; active 1; 6.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 78: best log-likelihood by start 17.56; active 1; 6.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 79: best log-likelihood by start 17.56; active 1; 6.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.45 generation 80: best log-likelihood by start 17.56; active 1; 6.4 min
+  1/1 draws, 1 s
+  13/13 draws, 3 s
+profile arm 1, f = 0.6 generation 1: best log-likelihood by start 16.94; active 1; 0.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.6 generation 2: best log-likelihood by start 16.94; active 1; 0.2 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.6 generation 3: best log-likelihood by start 16.94; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 4: best log-likelihood by start 16.94; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 5: best log-likelihood by start 16.94; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 6: best log-likelihood by start 16.94; active 1; 0.5 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.6 generation 7: best log-likelihood by start 16.94; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 8: best log-likelihood by start 16.94; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 9: best log-likelihood by start 16.94; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 10: best log-likelihood by start 16.94; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 11: best log-likelihood by start 16.94; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 12: best log-likelihood by start 16.94; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 13: best log-likelihood by start 16.94; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 14: best log-likelihood by start 16.94; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 15: best log-likelihood by start 16.94; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 16: best log-likelihood by start 16.94; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 17: best log-likelihood by start 16.94; active 1; 1.3 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.6 generation 18: best log-likelihood by start 16.94; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 19: best log-likelihood by start 16.94; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 20: best log-likelihood by start 16.94; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 21: best log-likelihood by start 16.94; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 22: best log-likelihood by start 16.94; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 23: best log-likelihood by start 16.94; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 24: best log-likelihood by start 16.94; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 25: best log-likelihood by start 16.94; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 26: best log-likelihood by start 16.94; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 27: best log-likelihood by start 16.94; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 28: best log-likelihood by start 16.94; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 29: best log-likelihood by start 16.94; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 30: best log-likelihood by start 16.94; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.6 generation 31: best log-likelihood by start 16.94; active 0; 2.4 min
+  1/1 draws, 1 s
+  13/13 draws, 3 s
+profile arm 1, f = 0.75 generation 1: best log-likelihood by start 17.78; active 1; 0.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 2: best log-likelihood by start 17.78; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 3: best log-likelihood by start 17.78; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 4: best log-likelihood by start 17.78; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 5: best log-likelihood by start 17.78; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 6: best log-likelihood by start 17.78; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 7: best log-likelihood by start 17.78; active 1; 0.6 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.75 generation 8: best log-likelihood by start 17.78; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 9: best log-likelihood by start 17.78; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 10: best log-likelihood by start 17.78; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 11: best log-likelihood by start 17.78; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 12: best log-likelihood by start 17.78; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 13: best log-likelihood by start 17.78; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 14: best log-likelihood by start 17.78; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 15: best log-likelihood by start 17.78; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 16: best log-likelihood by start 17.78; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 17: best log-likelihood by start 17.78; active 1; 1.3 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.75 generation 18: best log-likelihood by start 17.78; active 1; 1.4 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.75 generation 19: best log-likelihood by start 17.78; active 1; 1.5 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.75 generation 20: best log-likelihood by start 17.78; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 21: best log-likelihood by start 17.78; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 22: best log-likelihood by start 17.78; active 1; 1.7 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.75 generation 23: best log-likelihood by start 17.78; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 24: best log-likelihood by start 17.78; active 1; 1.8 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.75 generation 25: best log-likelihood by start 17.78; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 26: best log-likelihood by start 17.78; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 27: best log-likelihood by start 17.78; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 28: best log-likelihood by start 17.78; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 29: best log-likelihood by start 17.78; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 30: best log-likelihood by start 17.78; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.75 generation 31: best log-likelihood by start 17.78; active 0; 2.4 min
+  1/1 draws, 1 s
+  13/13 draws, 3 s
+profile arm 1, f = 0.9 generation 1: best log-likelihood by start 18.07; active 1; 0.1 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.9 generation 2: best log-likelihood by start 18.07; active 1; 0.2 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.9 generation 3: best log-likelihood by start 18.07; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 4: best log-likelihood by start 18.12; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 5: best log-likelihood by start 18.20; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 6: best log-likelihood by start 18.20; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 7: best log-likelihood by start 18.20; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 8: best log-likelihood by start 18.20; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 9: best log-likelihood by start 18.20; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 10: best log-likelihood by start 18.20; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 11: best log-likelihood by start 18.20; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 12: best log-likelihood by start 18.20; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 13: best log-likelihood by start 18.21; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 14: best log-likelihood by start 18.22; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 15: best log-likelihood by start 18.22; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 16: best log-likelihood by start 18.22; active 1; 1.3 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.9 generation 17: best log-likelihood by start 18.36; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 18: best log-likelihood by start 18.36; active 1; 1.4 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.9 generation 19: best log-likelihood by start 18.36; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 20: best log-likelihood by start 18.36; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 21: best log-likelihood by start 18.36; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 22: best log-likelihood by start 18.50; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 23: best log-likelihood by start 18.50; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 24: best log-likelihood by start 18.50; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 25: best log-likelihood by start 18.50; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 26: best log-likelihood by start 18.50; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 27: best log-likelihood by start 18.53; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 28: best log-likelihood by start 18.53; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 29: best log-likelihood by start 18.53; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 30: best log-likelihood by start 18.53; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 31: best log-likelihood by start 18.53; active 1; 2.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 32: best log-likelihood by start 18.53; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 33: best log-likelihood by start 18.56; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 34: best log-likelihood by start 18.58; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 35: best log-likelihood by start 18.58; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 36: best log-likelihood by start 18.59; active 1; 2.8 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.9 generation 37: best log-likelihood by start 18.59; active 1; 2.9 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.9 generation 38: best log-likelihood by start 18.70; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 39: best log-likelihood by start 18.70; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 40: best log-likelihood by start 18.70; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 41: best log-likelihood by start 18.71; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 42: best log-likelihood by start 18.71; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 43: best log-likelihood by start 18.72; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 44: best log-likelihood by start 18.72; active 1; 3.5 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.9 generation 45: best log-likelihood by start 18.72; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 46: best log-likelihood by start 18.72; active 1; 3.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 47: best log-likelihood by start 18.75; active 1; 3.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 48: best log-likelihood by start 18.79; active 1; 3.8 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.9 generation 49: best log-likelihood by start 18.79; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 50: best log-likelihood by start 18.79; active 1; 4.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 51: best log-likelihood by start 18.79; active 1; 4.0 min
+  13/13 draws, 3 s
+profile arm 1, f = 0.9 generation 52: best log-likelihood by start 18.79; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 53: best log-likelihood by start 18.79; active 1; 4.2 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.9 generation 54: best log-likelihood by start 18.79; active 1; 4.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 55: best log-likelihood by start 18.79; active 1; 4.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 56: best log-likelihood by start 18.79; active 1; 4.4 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 57: best log-likelihood by start 18.79; active 1; 4.5 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 58: best log-likelihood by start 18.79; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 59: best log-likelihood by start 18.79; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 60: best log-likelihood by start 18.79; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 61: best log-likelihood by start 18.79; active 1; 4.8 min
+  13/13 draws, 5 s
+profile arm 1, f = 0.9 generation 62: best log-likelihood by start 18.79; active 1; 4.9 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 63: best log-likelihood by start 18.79; active 1; 5.0 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 64: best log-likelihood by start 18.79; active 1; 5.1 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 65: best log-likelihood by start 18.79; active 1; 5.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 66: best log-likelihood by start 18.79; active 1; 5.2 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 67: best log-likelihood by start 18.79; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 1, f = 0.9 generation 68: best log-likelihood by start 18.79; active 0; 5.4 min
+  1/1 draws, 1 s
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 1: best log-likelihood by start 1.60; active 1; 0.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 2: best log-likelihood by start 2.48; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 3: best log-likelihood by start 3.66; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 4: best log-likelihood by start 6.37; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 5: best log-likelihood by start 6.37; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 6: best log-likelihood by start 7.31; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 7: best log-likelihood by start 7.62; active 1; 0.6 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 8: best log-likelihood by start 8.05; active 1; 0.7 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 9: best log-likelihood by start 8.52; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 10: best log-likelihood by start 8.95; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 11: best log-likelihood by start 8.95; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 12: best log-likelihood by start 8.95; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 13: best log-likelihood by start 8.98; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 14: best log-likelihood by start 10.42; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 15: best log-likelihood by start 10.43; active 1; 1.2 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 16: best log-likelihood by start 10.43; active 1; 1.3 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 17: best log-likelihood by start 10.43; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 18: best log-likelihood by start 10.80; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 19: best log-likelihood by start 11.75; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 20: best log-likelihood by start 11.75; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 21: best log-likelihood by start 11.88; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 22: best log-likelihood by start 11.88; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 23: best log-likelihood by start 11.88; active 1; 1.9 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 24: best log-likelihood by start 11.88; active 1; 2.0 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 25: best log-likelihood by start 11.88; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 26: best log-likelihood by start 11.88; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 27: best log-likelihood by start 11.88; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 28: best log-likelihood by start 11.88; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 29: best log-likelihood by start 12.23; active 1; 2.4 min
+  13/13 draws, 3 s
+profile arm 2, f = 0.3 generation 30: best log-likelihood by start 12.23; active 1; 2.5 min
+  13/13 draws, 3 s
+profile arm 2, f = 0.3 generation 31: best log-likelihood by start 12.23; active 1; 2.5 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 32: best log-likelihood by start 12.23; active 1; 2.6 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 33: best log-likelihood by start 13.10; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 34: best log-likelihood by start 13.10; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 35: best log-likelihood by start 13.10; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 36: best log-likelihood by start 13.10; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 37: best log-likelihood by start 13.10; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 38: best log-likelihood by start 13.10; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 39: best log-likelihood by start 13.10; active 1; 3.2 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 40: best log-likelihood by start 13.10; active 1; 3.3 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 41: best log-likelihood by start 13.10; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 42: best log-likelihood by start 13.48; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 43: best log-likelihood by start 13.48; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 44: best log-likelihood by start 13.48; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 45: best log-likelihood by start 13.48; active 1; 3.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 46: best log-likelihood by start 13.48; active 1; 3.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 47: best log-likelihood by start 13.48; active 1; 3.8 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 48: best log-likelihood by start 13.78; active 1; 3.9 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 49: best log-likelihood by start 13.78; active 1; 4.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 50: best log-likelihood by start 13.78; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 51: best log-likelihood by start 13.78; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 52: best log-likelihood by start 13.78; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 53: best log-likelihood by start 13.78; active 1; 4.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 54: best log-likelihood by start 13.78; active 1; 4.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 55: best log-likelihood by start 13.78; active 1; 4.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 56: best log-likelihood by start 14.16; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 57: best log-likelihood by start 14.16; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 58: best log-likelihood by start 14.16; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 59: best log-likelihood by start 14.16; active 1; 4.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 60: best log-likelihood by start 14.16; active 1; 4.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 61: best log-likelihood by start 14.16; active 1; 4.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 62: best log-likelihood by start 14.31; active 1; 5.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 63: best log-likelihood by start 14.56; active 1; 5.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 64: best log-likelihood by start 14.69; active 1; 5.2 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.3 generation 65: best log-likelihood by start 14.69; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 66: best log-likelihood by start 14.93; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 67: best log-likelihood by start 15.00; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 68: best log-likelihood by start 15.00; active 1; 5.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 69: best log-likelihood by start 15.00; active 1; 5.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 70: best log-likelihood by start 15.00; active 1; 5.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 71: best log-likelihood by start 15.00; active 1; 5.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 72: best log-likelihood by start 15.00; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 73: best log-likelihood by start 15.00; active 1; 5.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 74: best log-likelihood by start 15.00; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 75: best log-likelihood by start 15.04; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 76: best log-likelihood by start 15.04; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 77: best log-likelihood by start 15.18; active 1; 6.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 78: best log-likelihood by start 15.18; active 1; 6.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 79: best log-likelihood by start 15.18; active 1; 6.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.3 generation 80: best log-likelihood by start 15.18; active 1; 6.5 min
+  1/1 draws, 1 s
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 1: best log-likelihood by start 7.55; active 1; 0.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 2: best log-likelihood by start 8.71; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 3: best log-likelihood by start 9.99; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 4: best log-likelihood by start 11.24; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 5: best log-likelihood by start 12.20; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 6: best log-likelihood by start 12.20; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 7: best log-likelihood by start 12.20; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 8: best log-likelihood by start 12.20; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 9: best log-likelihood by start 12.20; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 10: best log-likelihood by start 12.20; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 11: best log-likelihood by start 12.20; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 12: best log-likelihood by start 12.60; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 13: best log-likelihood by start 12.63; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 14: best log-likelihood by start 12.63; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 15: best log-likelihood by start 12.76; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 16: best log-likelihood by start 12.99; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 17: best log-likelihood by start 12.99; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 18: best log-likelihood by start 12.99; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 19: best log-likelihood by start 12.99; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 20: best log-likelihood by start 12.99; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 21: best log-likelihood by start 12.99; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 22: best log-likelihood by start 12.99; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 23: best log-likelihood by start 12.99; active 1; 1.8 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 24: best log-likelihood by start 12.99; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 25: best log-likelihood by start 12.99; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 26: best log-likelihood by start 12.99; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 27: best log-likelihood by start 13.57; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 28: best log-likelihood by start 13.57; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 29: best log-likelihood by start 13.57; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 30: best log-likelihood by start 14.37; active 1; 2.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 31: best log-likelihood by start 14.76; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 32: best log-likelihood by start 14.77; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 33: best log-likelihood by start 14.77; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 34: best log-likelihood by start 14.84; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 35: best log-likelihood by start 14.84; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 36: best log-likelihood by start 14.84; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 37: best log-likelihood by start 14.84; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 38: best log-likelihood by start 14.84; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 39: best log-likelihood by start 14.84; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 40: best log-likelihood by start 14.84; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 41: best log-likelihood by start 14.84; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 42: best log-likelihood by start 14.84; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 43: best log-likelihood by start 14.84; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 44: best log-likelihood by start 14.84; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 45: best log-likelihood by start 14.84; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 46: best log-likelihood by start 15.06; active 1; 3.7 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 47: best log-likelihood by start 15.39; active 1; 3.8 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 48: best log-likelihood by start 15.39; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 49: best log-likelihood by start 15.39; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 50: best log-likelihood by start 15.39; active 1; 4.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 51: best log-likelihood by start 15.39; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 52: best log-likelihood by start 15.39; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 53: best log-likelihood by start 15.39; active 1; 4.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 54: best log-likelihood by start 15.39; active 1; 4.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 55: best log-likelihood by start 15.39; active 1; 4.4 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 56: best log-likelihood by start 15.39; active 1; 4.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 57: best log-likelihood by start 15.39; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 58: best log-likelihood by start 15.39; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 59: best log-likelihood by start 15.39; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 60: best log-likelihood by start 15.39; active 1; 4.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 61: best log-likelihood by start 15.39; active 1; 4.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 62: best log-likelihood by start 15.39; active 1; 5.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 63: best log-likelihood by start 15.39; active 1; 5.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 64: best log-likelihood by start 15.39; active 1; 5.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 65: best log-likelihood by start 15.39; active 1; 5.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 66: best log-likelihood by start 15.39; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 67: best log-likelihood by start 15.55; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 68: best log-likelihood by start 15.55; active 1; 5.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 69: best log-likelihood by start 15.65; active 1; 5.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 70: best log-likelihood by start 15.65; active 1; 5.6 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 71: best log-likelihood by start 15.75; active 1; 5.7 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 72: best log-likelihood by start 15.80; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 73: best log-likelihood by start 15.97; active 1; 5.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 74: best log-likelihood by start 15.97; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 75: best log-likelihood by start 15.97; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 76: best log-likelihood by start 15.97; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 77: best log-likelihood by start 16.06; active 1; 6.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.45 generation 78: best log-likelihood by start 16.06; active 1; 6.3 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 79: best log-likelihood by start 16.13; active 1; 6.4 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.45 generation 80: best log-likelihood by start 16.13; active 1; 6.5 min
+  1/1 draws, 1 s
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 1: best log-likelihood by start 14.38; active 1; 0.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 2: best log-likelihood by start 15.30; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 3: best log-likelihood by start 15.30; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 4: best log-likelihood by start 15.68; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 5: best log-likelihood by start 15.88; active 1; 0.4 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.6 generation 6: best log-likelihood by start 15.88; active 1; 0.5 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.6 generation 7: best log-likelihood by start 15.88; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 8: best log-likelihood by start 15.88; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 9: best log-likelihood by start 16.12; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 10: best log-likelihood by start 16.12; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 11: best log-likelihood by start 16.12; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 12: best log-likelihood by start 16.13; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 13: best log-likelihood by start 16.54; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 14: best log-likelihood by start 16.74; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 15: best log-likelihood by start 16.94; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 16: best log-likelihood by start 16.94; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 17: best log-likelihood by start 16.94; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 18: best log-likelihood by start 16.94; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 19: best log-likelihood by start 16.94; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 20: best log-likelihood by start 16.94; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 21: best log-likelihood by start 16.94; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 22: best log-likelihood by start 16.94; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 23: best log-likelihood by start 16.94; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 24: best log-likelihood by start 16.94; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 25: best log-likelihood by start 16.94; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 26: best log-likelihood by start 16.94; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 27: best log-likelihood by start 16.94; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 28: best log-likelihood by start 16.94; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 29: best log-likelihood by start 16.94; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 30: best log-likelihood by start 16.94; active 1; 2.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 31: best log-likelihood by start 17.01; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 32: best log-likelihood by start 17.02; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 33: best log-likelihood by start 17.12; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 34: best log-likelihood by start 17.12; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 35: best log-likelihood by start 17.12; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 36: best log-likelihood by start 17.23; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 37: best log-likelihood by start 17.23; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 38: best log-likelihood by start 17.23; active 1; 3.1 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.6 generation 39: best log-likelihood by start 17.31; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 40: best log-likelihood by start 17.31; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 41: best log-likelihood by start 17.44; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 42: best log-likelihood by start 17.60; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 43: best log-likelihood by start 17.60; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 44: best log-likelihood by start 17.62; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 45: best log-likelihood by start 17.82; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 46: best log-likelihood by start 17.82; active 1; 3.7 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.6 generation 47: best log-likelihood by start 17.82; active 1; 3.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 48: best log-likelihood by start 17.82; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 49: best log-likelihood by start 17.82; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 50: best log-likelihood by start 17.83; active 1; 4.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 51: best log-likelihood by start 17.84; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 52: best log-likelihood by start 17.94; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 53: best log-likelihood by start 17.94; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 54: best log-likelihood by start 18.02; active 1; 4.3 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.6 generation 55: best log-likelihood by start 18.06; active 1; 4.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 56: best log-likelihood by start 18.06; active 1; 4.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 57: best log-likelihood by start 18.06; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 58: best log-likelihood by start 18.06; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 59: best log-likelihood by start 18.06; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 60: best log-likelihood by start 18.06; active 1; 4.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 61: best log-likelihood by start 18.06; active 1; 4.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 62: best log-likelihood by start 18.06; active 1; 5.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 63: best log-likelihood by start 18.06; active 1; 5.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 64: best log-likelihood by start 18.06; active 1; 5.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 65: best log-likelihood by start 18.06; active 1; 5.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 66: best log-likelihood by start 18.06; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 67: best log-likelihood by start 18.06; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 68: best log-likelihood by start 18.06; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 69: best log-likelihood by start 18.06; active 1; 5.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 70: best log-likelihood by start 18.06; active 1; 5.6 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.6 generation 71: best log-likelihood by start 18.06; active 1; 5.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 72: best log-likelihood by start 18.06; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 73: best log-likelihood by start 18.06; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 74: best log-likelihood by start 18.06; active 1; 5.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 75: best log-likelihood by start 18.06; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 76: best log-likelihood by start 18.06; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 77: best log-likelihood by start 18.06; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 78: best log-likelihood by start 18.06; active 1; 6.2 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.6 generation 79: best log-likelihood by start 18.06; active 1; 6.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.6 generation 80: best log-likelihood by start 18.06; active 1; 6.4 min
+  1/1 draws, 1 s
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 1: best log-likelihood by start 18.31; active 1; 0.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 2: best log-likelihood by start 18.31; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 3: best log-likelihood by start 18.31; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 4: best log-likelihood by start 18.31; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 5: best log-likelihood by start 18.31; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 6: best log-likelihood by start 18.31; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 7: best log-likelihood by start 18.31; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 8: best log-likelihood by start 18.31; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 9: best log-likelihood by start 18.31; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 10: best log-likelihood by start 18.32; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 11: best log-likelihood by start 18.32; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 12: best log-likelihood by start 18.41; active 1; 1.0 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.75 generation 13: best log-likelihood by start 18.41; active 1; 1.1 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.75 generation 14: best log-likelihood by start 18.41; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 15: best log-likelihood by start 18.41; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 16: best log-likelihood by start 18.60; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 17: best log-likelihood by start 18.60; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 18: best log-likelihood by start 18.60; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 19: best log-likelihood by start 18.60; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 20: best log-likelihood by start 18.60; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 21: best log-likelihood by start 18.60; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 22: best log-likelihood by start 18.60; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 23: best log-likelihood by start 18.60; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 24: best log-likelihood by start 18.60; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 25: best log-likelihood by start 18.60; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 26: best log-likelihood by start 18.60; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 27: best log-likelihood by start 18.60; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 28: best log-likelihood by start 18.60; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 29: best log-likelihood by start 18.60; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 30: best log-likelihood by start 18.60; active 1; 2.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 31: best log-likelihood by start 18.60; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 32: best log-likelihood by start 18.60; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 33: best log-likelihood by start 18.60; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 34: best log-likelihood by start 18.60; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 35: best log-likelihood by start 18.60; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 36: best log-likelihood by start 18.60; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 37: best log-likelihood by start 18.60; active 1; 3.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 38: best log-likelihood by start 18.60; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 39: best log-likelihood by start 18.60; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 40: best log-likelihood by start 18.60; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 41: best log-likelihood by start 18.60; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 42: best log-likelihood by start 18.60; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 43: best log-likelihood by start 18.60; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 44: best log-likelihood by start 18.60; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 45: best log-likelihood by start 18.62; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.75 generation 46: best log-likelihood by start 18.62; active 0; 3.7 min
+  1/1 draws, 1 s
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 1: best log-likelihood by start 16.63; active 1; 0.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 2: best log-likelihood by start 16.63; active 1; 0.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 3: best log-likelihood by start 16.63; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 4: best log-likelihood by start 16.63; active 1; 0.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 5: best log-likelihood by start 17.30; active 1; 0.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 6: best log-likelihood by start 18.00; active 1; 0.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 7: best log-likelihood by start 18.00; active 1; 0.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 8: best log-likelihood by start 18.20; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 9: best log-likelihood by start 18.20; active 1; 0.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 10: best log-likelihood by start 18.20; active 1; 0.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 11: best log-likelihood by start 18.32; active 1; 0.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 12: best log-likelihood by start 18.38; active 1; 1.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 13: best log-likelihood by start 18.38; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 14: best log-likelihood by start 18.64; active 1; 1.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 15: best log-likelihood by start 18.64; active 1; 1.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 16: best log-likelihood by start 18.64; active 1; 1.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 17: best log-likelihood by start 18.64; active 1; 1.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 18: best log-likelihood by start 18.64; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 19: best log-likelihood by start 18.77; active 1; 1.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 20: best log-likelihood by start 18.77; active 1; 1.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 21: best log-likelihood by start 18.77; active 1; 1.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 22: best log-likelihood by start 18.77; active 1; 1.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 23: best log-likelihood by start 18.77; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 24: best log-likelihood by start 18.77; active 1; 1.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 25: best log-likelihood by start 18.77; active 1; 2.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 26: best log-likelihood by start 18.77; active 1; 2.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 27: best log-likelihood by start 18.77; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 28: best log-likelihood by start 18.77; active 1; 2.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 29: best log-likelihood by start 18.77; active 1; 2.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 30: best log-likelihood by start 18.77; active 1; 2.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 31: best log-likelihood by start 18.77; active 1; 2.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 32: best log-likelihood by start 18.77; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 33: best log-likelihood by start 18.77; active 1; 2.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 34: best log-likelihood by start 18.77; active 1; 2.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 35: best log-likelihood by start 18.77; active 1; 2.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 36: best log-likelihood by start 18.77; active 1; 2.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 37: best log-likelihood by start 18.77; active 1; 3.0 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.9 generation 38: best log-likelihood by start 18.77; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 39: best log-likelihood by start 18.77; active 1; 3.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 40: best log-likelihood by start 18.77; active 1; 3.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 41: best log-likelihood by start 18.77; active 1; 3.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 42: best log-likelihood by start 18.77; active 1; 3.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 43: best log-likelihood by start 18.77; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 44: best log-likelihood by start 18.77; active 1; 3.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 45: best log-likelihood by start 18.77; active 1; 3.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 46: best log-likelihood by start 18.77; active 1; 3.7 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.9 generation 47: best log-likelihood by start 18.77; active 1; 3.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 48: best log-likelihood by start 18.91; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 49: best log-likelihood by start 18.91; active 1; 3.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 50: best log-likelihood by start 18.91; active 1; 4.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 51: best log-likelihood by start 18.91; active 1; 4.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 52: best log-likelihood by start 18.91; active 1; 4.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 53: best log-likelihood by start 18.91; active 1; 4.3 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.9 generation 54: best log-likelihood by start 18.91; active 1; 4.4 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.9 generation 55: best log-likelihood by start 18.91; active 1; 4.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 56: best log-likelihood by start 18.91; active 1; 4.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 57: best log-likelihood by start 18.91; active 1; 4.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 58: best log-likelihood by start 18.93; active 1; 4.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 59: best log-likelihood by start 18.93; active 1; 4.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 60: best log-likelihood by start 18.93; active 1; 4.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 61: best log-likelihood by start 18.93; active 1; 4.9 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.9 generation 62: best log-likelihood by start 18.93; active 1; 5.0 min
+  13/13 draws, 5 s
+profile arm 2, f = 0.9 generation 63: best log-likelihood by start 18.93; active 1; 5.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 64: best log-likelihood by start 18.93; active 1; 5.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 65: best log-likelihood by start 18.93; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 66: best log-likelihood by start 18.93; active 1; 5.3 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 67: best log-likelihood by start 18.93; active 1; 5.4 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 68: best log-likelihood by start 18.93; active 1; 5.5 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 69: best log-likelihood by start 18.93; active 1; 5.6 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 70: best log-likelihood by start 18.93; active 1; 5.7 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 71: best log-likelihood by start 18.93; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 72: best log-likelihood by start 18.93; active 1; 5.8 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 73: best log-likelihood by start 18.93; active 1; 5.9 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 74: best log-likelihood by start 18.93; active 1; 6.0 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 75: best log-likelihood by start 18.93; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 76: best log-likelihood by start 18.93; active 1; 6.1 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 77: best log-likelihood by start 18.93; active 1; 6.2 min
+  13/13 draws, 4 s
+profile arm 2, f = 0.9 generation 78: best log-likelihood by start 18.93; active 0; 6.3 min

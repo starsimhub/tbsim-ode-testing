@@ -2,7 +2,7 @@
 Treatment as declared states and transitions (exp 23; the design is CONVENTIONS.md 9), for tbsim v4's ODE and agents alike.
 
 - `TBTreat`: tbsim.TB with exp 23's treatment, in place of tbsim's own (which stays inert: theta = 0, p_relapse = 0)
-- `TBTreatV12`: tbsim.TB with the reparameterised course (exp 40), as `fastode_age.tx_options_v12()`
+- `TBTreatV12`: tbsim.TB with the reparameterised course (exp 40), as `fastode_age.tx_options_v12()`; with v14's unnotified private treatment as an option (exp 46)
 - `lai_tpt_treatment()`: tb_LAI_TPT's best-fit coverage and efficacy over time, as ss.timeseries
 - `Incidence`: agents' incidence, the first entry to asymptomatic TB per episode plus relapses (CONVENTIONS.md 5)
 - `TxChecks`: agents' checks of the treatment pitfalls (exp 23's README)
@@ -328,10 +328,18 @@ class TBTreatV12(tbsim.TB):
         ltfu (rate): loss to follow-up, both tracks and every phase, as mu0
         ltfu_cure (float/list): the chance that someone on the cure track lost in a phase is cured: a number, or a list by phase
         tx_phase_dur (list): the phases' lengths (years); default three of 2 months
+        tx_unnotified (rate): unnotified private treatment (v14, decision 13; exp 46), the rate at which people with symptomatic TB start it per year
+            (a number, knots {year: value}, or a Starsim rate; tbode4.v14_schedules()). None (default): none. Not a course: the outcome is
+            immediate, to `relapsing_unnotified` with share `r_unnotified` or cured (to `treated`), both previously treated; not a notification.
+            `relapsing_unnotified` returns to symptomatic TB at the relapse rate (as `relapsing`), as its own state so that these returns
+            can be counted apart from notified relapses (transition `relapse_unnotified`)
+        r_unnotified (float/dict/ss.timeseries): the share of unnotified courses returning to TB through `relapsing_unnotified`, r_u
+        r_unnotified_stay (float/dict/ss.timeseries): if given, the share of unnotified courses that fail or are abandoned and stay in symptomatic
+            TB, moved to previously treated (exp 47's split returns); `r_unnotified` is then the relapse share alone. Off by default
         kwargs (dict): passed to tbsim.TB
     """
     def __init__(self, tx_rate=0.0, tx_from=None, c=1.0, c_by_origin=None, sigma=0.0, kappa=1.0, half_life=1.0, mu0=0.0, mu_f=0.0, tb_death=None,
-                 ltfu=0.0, ltfu_cure=0.0, tx_phase_dur=None, **kwargs):
+                 ltfu=0.0, ltfu_cure=0.0, tx_phase_dur=None, tx_unnotified=None, r_unnotified=0.0, r_unnotified_stay=None, **kwargs):
         for key in ['theta', 'phi', 'p_relapse']:
             if key in kwargs:
                 raise ValueError(f'TBTreatV12 replaces tbsim.TB\'s own treatment, so {key}= is not used')
@@ -359,7 +367,7 @@ class TBTreatV12(tbsim.TB):
         ever = dict(tx_history='ever')
         info = sc.objdict(phases=M, phase_dur=widths, origins=list(origins), cure=[], fail=[], origin_of={}, start=[], restart=[], phase=[],
                           tx_cure=[], tx_back=[], tx_done_fail=[], relapse_enter=[], hidden=[], tb_death_fail=[], tb_death_cure=[], ltfu_cure=[],
-                          ltfu_back=[], relapse=[], relapsing=[])
+                          ltfu_back=[], relapse=[], relapsing=[], unnotified=[], unnotified_relapse=[], unnotified_cure=[], relapse_unnotified=[], unnotified_stay=[])
         deaths = []
         rate_rel = ss.peryear(np.log(2)/half_life)
         for origin, rate in origins.items():
@@ -433,6 +441,26 @@ class TBTreatV12(tbsim.TB):
                         name = f'tx_ltfu_{fail[k].name}'
                         T(**{name: ss.Transition(fail[k], src, rate=_rate(ltfu))})
                         info.ltfu_back.append(name)
+        if tx_unnotified is not None: # Unnotified private treatment (v14): from symptomatic TB, the outcome at once
+            if 'symptomatic' not in origins:
+                raise ValueError('Unnotified treatment (tx_unnotified) needs notified treatment from symptomatic TB, for its relapsing state')
+            name = 'tx_unnotified_symptomatic'
+            r = tx_unnotified if (isinstance(tx_unnotified, ss.timeseries) or not isinstance(tx_unnotified, (int, float, dict))) else _rate(tx_unnotified)
+            ru = _prob(r_unnotified) if isinstance(r_unnotified, dict) else (float(r_unnotified) if isinstance(r_unnotified, (int, float, np.integer, np.floating)) else r_unnotified)
+            self.define_states(ss.State(name='relapsing_unnotified', label='Treated without notification, will return to TB'))
+            back = self.relapsing_unnotified # Its own state, so that returns after unnotified courses can be counted apart (exp 46)
+            as_share = lambda x: _prob(x) if isinstance(x, dict) else (float(x) if isinstance(x, (int, float, np.integer, np.floating)) else x)
+            dest = {back: ru, self.treated: None}
+            if r_unnotified_stay is not None: # Split returns (exp 47): failures and losses not cured stay in symptomatic TB, now previously treated
+                dest = {back: ru, self.symptomatic: as_share(r_unnotified_stay), self.treated: None}
+                info.unnotified_stay.append(f'{name}.symptomatic')
+            T(**{name: ss.Transition(self.symptomatic, dest, rate=r, move=ever)})
+            T(relapse_unnotified=ss.Transition(back, self.symptomatic, rate=rate_rel)) # As notified relapses: half-life `half_life`
+            info.unnotified.append(name)
+            info.unnotified_relapse.append(f'{name}.{back.name}')
+            info.unnotified_cure.append(f'{name}.treated')
+            info.relapse_unnotified.append('relapse_unnotified')
+            info.relapsing.append(back.name)
         if isinstance(getattr(self, 'replace', None), ss.Transition): # Births replace TB deaths on treatment too, as tbsim.TB's replace does those from symptomatic TB
             for name, rate, state in deaths:
                 T(**{f'replace_{name}': ss.unborn >> self.susceptible @ rate*state.n})
@@ -442,7 +470,8 @@ class TBTreatV12(tbsim.TB):
         info.deaths = info.tb_death_fail + info.tb_death_cure
         self.tx_info = info
         self.tx = sc.objdict(kind='v12', tx_rate=tx_rate, tx_from=tx_from, c=c, c_by_origin=c_by_origin, sigma=sigma, kappa=kappa, half_life=half_life,
-                             mu0=mu0, mu_f=mu_f, tb_death=tb_death, ltfu=ltfu, ltfu_cure=ltfu_cure, tx_phase_dur=widths)
+                             mu0=mu0, mu_f=mu_f, tb_death=tb_death, ltfu=ltfu, ltfu_cure=ltfu_cure, tx_phase_dur=widths, tx_unnotified=tx_unnotified,
+                             r_unnotified=r_unnotified, r_unnotified_stay=r_unnotified_stay)
         return
 
     def init_pre(self, sim):
@@ -532,7 +561,8 @@ def _uids(module, name):
 
 class Incidence(ss.Analyzer, _Grow):
     """
-    Agents' incidence: the first entry to asymptomatic TB per episode, plus relapses (CONVENTIONS.md 5), counted from transitions
+    Agents' incidence: the first entry to asymptomatic TB per episode, plus relapses (CONVENTIONS.md 5), counted from transitions.
+    Relapses include returns after unnotified treatment (v14), which are also counted on their own (unnotified_returns)
 
     Each agent has a flag for "has been asymptomatic in this episode". It is set on entering asymptomatic TB (from latent infection,
     non-infectious TB or symptomatic TB) and on relapse; it is cleared when a new episode can start: entering non-infectious TB from
@@ -562,7 +592,8 @@ class Incidence(ss.Analyzer, _Grow):
         self.flag[non[rng.random(len(non)) < self.share_flagged]] = True
         npts = self.sim.t.npts
         self.first = np.zeros(npts) # New episodes in each step, relapses included
-        self.relapses = np.zeros(npts)
+        self.relapses = np.zeros(npts) # Relapses, returns after unnotified treatment included
+        self.unnotified_returns = np.zeros(npts) # Returns after unnotified treatment (v14): in first and relapses, for weighting them
         return
 
     def step(self):
@@ -573,11 +604,16 @@ class Incidence(ss.Analyzer, _Grow):
         self.flag[new_latent_tb] = False
         from_latent = np.concatenate([get('latent_asy'), get('remote_asy')]) # Always a first entry
         worsening, relapse = get('worsening'), _uids_all(tb, _tx(tb, 'relapse', ['relapse'])) # TBTreatV12 has a relapse transition for each two-track starting state
+        back = _uids_all(tb, _tx(tb, 'relapse_unnotified', [])) # Returns after unnotified treatment (v14)
+        relapse = np.concatenate([relapse, back]).astype(int)
         self._grow(np.concatenate([from_latent, worsening, relapse, [0]]).astype(int))
         self.first[self.ti] = len(from_latent) + (~self.flag[worsening]).sum() + len(relapse)
         self.relapses[self.ti] = len(relapse)
+        self.unnotified_returns[self.ti] = len(back)
         on = np.concatenate([from_latent, worsening, get('remission'), relapse]).astype(int)
-        off = np.concatenate([get('recovery'), _uids_all(tb, _tx(tb, 'tx_cure', ['tx_cure']) + _tx(tb, 'ltfu_cure', []))]).astype(int) # The episode ends (at any cure)
+        unn = _uids_all(tb, _tx(tb, 'unnotified', []))
+        unn = unn[~np.asarray(tb.symptomatic[ss.uids(unn)], dtype=bool)] if len(unn) else unn # Those staying in symptomatic TB (split returns, exp 47) go on with the episode
+        off = np.concatenate([get('recovery'), _uids_all(tb, _tx(tb, 'tx_cure', ['tx_cure']) + _tx(tb, 'ltfu_cure', [])), unn]).astype(int) # The episode ends (at any cure, or unnotified treatment)
         self._grow(np.concatenate([on, off, [0]]).astype(int))
         self.flag[on] = True
         self.flag[off] = False
@@ -750,6 +786,10 @@ def tx_outputs(sim, incidence=None):
         out.hidden_failure = total(_tx(tb, 'hidden', []))/alive/dt
         out.relapse_enter = total(_tx(tb, 'relapse_enter', []))/alive/dt
         out.completed = (total(_tx(tb, 'tx_cure', [])) + total(_tx(tb, 'tx_back', [])) + total(_tx(tb, 'tx_done_fail', [])))/alive/dt
+        out.unnotified = total(_tx(tb, 'unnotified', []))/alive/dt # Unnotified private courses (v14), not in notifications
+        out.unnotified_relapse = total(_tx(tb, 'unnotified_relapse', []))/alive/dt
+        out.unnotified_stay = total(_tx(tb, 'unnotified_stay', []))/alive/dt # Split returns (exp 47): staying in symptomatic TB
+        out.relapse_unnotified = total(_tx(tb, 'relapse_unnotified', []))/alive/dt # Returns to symptomatic TB after unnotified courses; not in `relapse`
     if incidence is not None:
         first = incidence.first if hasattr(incidence, 'first') else incidence
         out.incidence = np.asarray(first, dtype=float)/alive/dt
@@ -789,9 +829,10 @@ def ode_incidence(sim, non0):
         first_non[i] = non_asy*(n0[i]*a + inflow[i]*b)
         if i + 1 < len(inflow):
             n0[i+1] = n0[i]*decay + inflow[i]*(1 - decay)/(rr*dt)
-    relapse = sum((get(k) for k in _tx(tb, 'relapse', ['relapse'])), np.zeros(len(inflow)))
+    back = sum((get(k) for k in _tx(tb, 'relapse_unnotified', [])), np.zeros(len(inflow))) # Returns after unnotified treatment (v14)
+    relapse = sum((get(k) for k in _tx(tb, 'relapse', ['relapse'])), np.zeros(len(inflow))) + back
     first = get('latent_asy') + get('remote_asy') + first_non + relapse
-    return sc.objdict(first=first, non0=n0, first_non=first_non)
+    return sc.objdict(first=first, non0=n0, first_non=first_non, unnotified_returns=back)
 
 
 #%% Outcome shares of a course, and the carve-out (exp 35)

@@ -1,0 +1,95 @@
+  3/15 draws, 3 s
+  6/15 draws, 4 s
+  9/15 draws, 6 s
+  12/15 draws, 8 s
+  15/15 draws, 9 s
+/Users/tessryckman/Developer/tbsim-ode-testing/experiments/46_treatment_v14/run.py:561: RuntimeWarning: invalid value encountered in divide
+  grid_ratio = np.interp(mid, sc_.times, sc_.unn_grid)/np.interp(mid, sc_.times, sc_.theta_grid)
+Stage 1: checks at exp 41's three sets (v14's new parameters at their prior centres; f = 0.6)
+
+1. u_pre = 0 with the option against the option absent (v13's model): largest |difference| over the targets and per-step prevalence
+  set 0: targets 0.0e+00, prevalence 0.0e+00
+  set 1: targets 0.0e+00, prevalence 0.0e+00
+  set 2: targets 0.0e+00, prevalence 0.0e+00
+
+2. Flows step by step (2-month steps, 1995–2040): unnotified ÷ notified first starts against P(1 + od)θ ÷ θ at mid-step, and the share to relapsing against r_u
+ set  vs_grid  vs_exact  relapsing_vs_r_u  P_1995  P_2019  P_2024  r_u_2000  r_u_2019  r_n_2019
+   0 2.41e-10   2.4e-10          1.41e-11    1.22    0.33    0.15     0.262     0.224     0.108
+   1 2.41e-10   2.4e-10          1.44e-11    1.22    0.33    0.15     0.258      0.22     0.103
+   2 2.41e-10   2.4e-10           8.4e-12    1.22    0.33    0.15     0.362     0.329     0.229
+
+3. Step halving: each target at 2-month ÷ monthly steps − 1 (%), by set (an error first-order in the step puts 2-month steps about twice this from exact)
+                       set 0  set 1  set 2
+prevalence            -0.001 -0.001 -0.001
+prop_asymptomatic      0.002  0.002  0.001
+prev_to_inc           -0.044 -0.044 -0.045
+mort_to_inc           -0.003 -0.003 -0.002
+prev_to_notif         -0.040 -0.040 -0.039
+inc_ratio             -0.011 -0.010 -0.010
+mort_ratio            -0.028 -0.028 -0.030
+prev_2040_ratio        0.001  0.002  0.002
+ProgressionY1          0.000  0.000  0.000
+ProgressionRatio       0.000  0.000  0.000
+notif_ratio           -0.026 -0.027 -0.029
+recorded_failure      -0.000 -0.000 -0.000
+relapse_12            -0.000 -0.000 -0.000
+eta                   -0.000 -0.000 -0.000
+notif_pt               0.006  0.008  0.004
+prev_pt                0.003  0.003  0.001
+odds_ratio            -0.003 -0.006 -0.004
+eta_run                0.001  0.000 -0.000
+unnotified_share_2019  0.000  0.000 -0.000
+od_2019                0.001  0.001  0.001
+
+4. Background death of people with symptomatic TB (per year): the estimate before the run (frozen start's rate by age × that year's population) against the run's; died share over 2019–2023
+  set 0: ratio − 1 at 1999/2014/2023/2024: -0.002, +0.049, +0.157, +0.169; died share solved 3.882%, given by the run's background deaths 3.852%
+  set 1: ratio − 1 at 1999/2014/2023/2024: -0.000, +0.029, +0.106, +0.116; died share solved 3.881%, given by the run's background deaths 3.863%
+  set 2: ratio − 1 at 1999/2014/2023/2024: +0.004, +0.021, +0.078, +0.085; died share solved 3.882%, given by the run's background deaths 3.866%
+  Two passes (solved again with the run's background death, rerun) ÷ one pass − 1, largest over the targets, and the died share then:
+  set 0: -0.292% (eta_run); died share given by the run 3.882%
+  set 1: -0.188% (relapse_12); died share given by the run 3.882%
+  set 2: +0.083% (mort_to_inc); died share given by the run 3.883%
+
+6. Returns after unnotified treatment in their own state (relapsing_unnotified) against the same runs with one relapsing state (stage1_runs_one_state.obj), counting all returns (w = 1): largest |relative difference| over the targets and per-step prevalence
+  set 0 v14 h=0.1667: targets 4.4e-16, prevalence 6.7e-16
+  set 0 v14 h=0.0833: targets 4.4e-16, prevalence 6.7e-16
+  set 0 u0 h=0.1667: targets 0.0e+00, prevalence 0.0e+00
+  set 0 v13 h=0.1667: targets 0.0e+00, prevalence 0.0e+00
+  set 1 v14 h=0.1667: targets 4.4e-16, prevalence 6.7e-16
+  set 1 v14 h=0.0833: targets 4.4e-16, prevalence 6.7e-16
+  set 1 u0 h=0.1667: targets 0.0e+00, prevalence 0.0e+00
+  set 1 v13 h=0.1667: targets 0.0e+00, prevalence 0.0e+00
+  set 2 v14 h=0.1667: targets 4.4e-16, prevalence 6.7e-16
+  set 2 v14 h=0.0833: targets 4.4e-16, prevalence 6.7e-16
+  set 2 u0 h=0.1667: targets 0.0e+00, prevalence 0.0e+00
+  set 2 v13 h=0.1667: targets 0.0e+00, prevalence 0.0e+00
+  Returns after unnotified treatment ÷ incidence counting them all, 2020, and the incidence targets at w = 0 ÷ w = 1 − 1 (%):
+  set 0: 2.44%; prev_to_inc +2.50, mort_to_inc +1.36, inc_ratio +5.58
+  set 1: 2.38%; prev_to_inc +2.44, mort_to_inc +1.35, inc_ratio +5.56
+  set 2: 3.99%; prev_to_inc +4.16, mort_to_inc +2.29, inc_ratio +8.36
+
+Targets at 2-month steps (v14, central new parameters), with the data's 95% interval
+                         set 0    set 1    set 2  data_lo  data_hi
+prevalence            0.001929 0.001215 0.001315 0.002485 0.003877
+prop_asymptomatic        0.699   0.7022   0.7233   0.5837   0.7185
+prev_to_inc              1.367    1.535     1.36    1.606    2.733
+mort_to_inc             0.1028  0.09037  0.07524  0.08749    0.144
+prev_to_notif            4.062    4.235    3.701    1.766    2.879
+inc_ratio               0.8564   0.7598   0.7284   0.6517     1.01
+mort_ratio              0.8213    0.789   0.7552   0.5783   0.9271
+prev_2040_ratio         0.9772   0.7521   0.6702   0.5556    1.171
+ProgressionY1          0.05139  0.05384  0.04959   0.0435  0.06288
+ProgressionRatio         0.657    0.642   0.6407   0.5769    0.762
+notif_ratio              1.309    1.181    1.196    1.167    1.727
+recorded_failure      0.008307 0.004054 0.008206 0.002689 0.008979
+relapse_12             0.06043  0.06313   0.1173  0.02699    0.135
+eta                    0.01029   0.0269  0.05994 0.006818   0.1002
+notif_pt                0.1093     0.11   0.2046   0.1253   0.1859
+prev_pt                 0.0625  0.05945  0.09694      NaN      NaN
+odds_ratio              0.5431   0.5113   0.4173      NaN      NaN
+eta_run                0.01029  0.02691  0.05994      NaN      NaN
+unnotified_share_2019   0.3009   0.3018    0.301      NaN      NaN
+od_2019                 0.3147   0.3147   0.3147      NaN      NaN
+
+5. Seconds per whole draw at set 1 (2-month steps, one substep): median 0.80 (of 5: 0.87, 0.80, 0.79, 0.87, 0.79)
+Done, 15 s

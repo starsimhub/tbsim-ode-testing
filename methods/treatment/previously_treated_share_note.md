@@ -4,7 +4,7 @@
 
 ## The two targets disagree
 
-- **Notifications:** previously treated people are 15.5% of India's pulmonary notifications in 2019 (WHO; Beta(84, 460), 95% interval 12.6–18.7%).
+- **Notifications:** previously treated people are 15.5% of India's pulmonary notifications in 2019 (WHO; Beta(84, 460), 95% interval 12.5–18.6%).
 - **Prevalent TB:** they are 26.5% of the prevalence survey's cases not on treatment, at ages 15+ (2019–2021; 229 of 863, Binomial with a design effect of 2, 95% interval 22.5–30.8%).
 
 The odds ratio between the two, (prevalence share ÷ (1 − prevalence share)) ÷ (notifications share ÷ (1 − notifications share)), is 2.0: previously treated people with TB are more likely to be found by the survey than to be notified.
@@ -50,16 +50,16 @@ In [exp 41](../../experiments/41_treatment_design_revisions/SUMMARY.md)'s stage 
 
 Both sources have plausible biases in the direction of the gap.
 
-## Until then: one broadened target, on the notifications share
+## Until then: a target on the notifications share only
 
-**The target (exp 41, change 3; v13, decision 11):** a Beta whose 95% interval spans both targets' intervals, from the notifications share's lower bound (12.6%) to the prevalence share's upper bound (30.8%): Beta(15.5, 59.5), mean 20.7%, 95% interval 12.4–30.5% (CV 0.22). It is applied once, to one share, so the data aren't counted twice.
+**The target (v14, decision 11; user, 2026-12-08, confirmed 2026-12-14):** WHO's 15.5%, Beta(84, 460) (95% interval 12.5–18.6%), applied to the model's previously treated share of notifications in 2019.
 
-**Applied to the notifications share, not the prevalence share:**
+**On the notifications share, not the prevalence share:**
 
-- **The model can reach it there.** In exp 40's runs, 81% of notifications shares fall within its interval, against 8% of prevalence shares. On the prevalence share the target would sit at the model's upper edge, and would push the calibration towards more treatment failure and restarts to raise the share, against the relapse and recorded-failure targets: the same tension, deferred in name only.
+- **The model can reach it there.** In exp 46's prior coverage check, 13.5% of usable draws fall within it, and where the three treatment targets fit at exp 37's posterior, unnotified private treatment brings the share to 13.8% (9.4–20.5%). On the prevalence share a target would sit at the model's upper edge, and would push the calibration towards more treatment failure and restarts, against the relapse and recorded-failure targets.
 - **It doesn't depend on the structure that's missing.** The notifications share is set mainly by how many treated people come back and are treated again, which the treatment parameters describe. The prevalence share depends also on how long they stay undiagnosed, which is where the model's structure (fixes 1–4) is in question.
 - **The data are a full count**, though with recording problems, while the survey share is self-reported from 863 cases.
 
-**What it costs:** centred at 20.7%, it favours a somewhat higher notifications share than WHO's 15.5% alone. That is the price of covering both sources with one target.
+**The alternative used in exps 40–41:** one broadened target spanning both shares' intervals, Beta(15.5, 59.5) (12.4–30.5%), applied to the notifications share. Centred at 20.7%, it favoured a higher notifications share than WHO's alone.
 
 **Reported as outputs, not targets:** the prevalence share and the odds ratio, against 26.5% and 2.0, so the gap stays visible in every calibration until it is fixed.

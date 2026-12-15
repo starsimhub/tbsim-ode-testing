@@ -1,0 +1,301 @@
+  56/56 draws, 15 s
+B generation 1: best log-likelihood by start 0.01, -2.71, -15.71, -26.29; active 4; 0.3 min
+  56/56 draws, 14 s
+B generation 2: best log-likelihood by start 5.33, -2.40, -9.07, -14.40; active 4; 0.5 min
+  56/56 draws, 14 s
+B generation 3: best log-likelihood by start 5.33, -1.99, -9.07, -14.40; active 4; 0.8 min
+  56/56 draws, 14 s
+B generation 4: best log-likelihood by start 5.33, -1.99, -9.07, -7.27; active 4; 1.0 min
+  56/56 draws, 16 s
+B generation 5: best log-likelihood by start 5.33, -1.99, -9.07, -7.27; active 4; 1.3 min
+  56/56 draws, 14 s
+B generation 6: best log-likelihood by start 5.33, -1.99, -9.07, -7.27; active 4; 1.5 min
+  56/56 draws, 15 s
+B generation 7: best log-likelihood by start 5.33, -1.99, -9.07, -7.27; active 4; 1.8 min
+  56/56 draws, 14 s
+B generation 8: best log-likelihood by start 5.33, -1.99, -9.07, -7.27; active 4; 2.0 min
+  56/56 draws, 16 s
+B generation 9: best log-likelihood by start 5.33, -1.99, -9.07, -7.27; active 4; 2.3 min
+  56/56 draws, 15 s
+B generation 10: best log-likelihood by start 5.33, 0.22, -9.07, -7.27; active 4; 2.6 min
+  56/56 draws, 14 s
+B generation 11: best log-likelihood by start 5.33, 0.22, -8.84, -7.27; active 4; 2.8 min
+  56/56 draws, 14 s
+B generation 12: best log-likelihood by start 5.33, 6.29, -8.84, -7.27; active 4; 3.1 min
+  56/56 draws, 14 s
+B generation 13: best log-likelihood by start 5.33, 6.29, -8.84, -0.81; active 4; 3.3 min
+  56/56 draws, 14 s
+B generation 14: best log-likelihood by start 5.33, 6.29, -5.54, -0.81; active 4; 3.6 min
+  56/56 draws, 14 s
+B generation 15: best log-likelihood by start 5.58, 6.29, -5.54, -0.81; active 4; 3.8 min
+  56/56 draws, 16 s
+B generation 16: best log-likelihood by start 5.58, 6.29, -5.54, -0.81; active 4; 4.1 min
+  56/56 draws, 16 s
+B generation 17: best log-likelihood by start 5.96, 6.29, -1.52, -0.81; active 4; 4.4 min
+  56/56 draws, 14 s
+B generation 18: best log-likelihood by start 5.96, 6.29, 0.65, -0.81; active 4; 4.6 min
+  56/56 draws, 14 s
+B generation 19: best log-likelihood by start 5.96, 6.29, 0.65, -0.81; active 4; 4.9 min
+  56/56 draws, 14 s
+B generation 20: best log-likelihood by start 8.17, 6.29, 1.32, -0.81; active 4; 5.1 min
+  56/56 draws, 13 s
+B generation 21: best log-likelihood by start 8.17, 6.29, 1.32, -0.81; active 4; 5.4 min
+  56/56 draws, 14 s
+B generation 22: best log-likelihood by start 8.17, 6.29, 1.32, -0.15; active 4; 5.6 min
+  56/56 draws, 16 s
+B generation 23: best log-likelihood by start 8.17, 6.29, 1.32, -0.15; active 4; 5.9 min
+  56/56 draws, 16 s
+B generation 24: best log-likelihood by start 8.17, 6.29, 2.88, 1.63; active 4; 6.2 min
+  56/56 draws, 14 s
+B generation 25: best log-likelihood by start 10.26, 6.29, 2.88, 1.63; active 4; 6.4 min
+  56/56 draws, 14 s
+B generation 26: best log-likelihood by start 10.26, 6.29, 2.88, 2.13; active 4; 6.7 min
+  56/56 draws, 14 s
+B generation 27: best log-likelihood by start 10.26, 6.29, 4.04, 2.13; active 4; 6.9 min
+  56/56 draws, 14 s
+B generation 28: best log-likelihood by start 10.26, 6.29, 4.33, 2.13; active 4; 7.2 min
+  56/56 draws, 15 s
+B generation 29: best log-likelihood by start 10.26, 6.29, 4.46, 2.13; active 4; 7.4 min
+  56/56 draws, 16 s
+B generation 30: best log-likelihood by start 10.26, 6.29, 5.82, 2.13; active 4; 7.7 min
+  56/56 draws, 16 s
+B generation 31: best log-likelihood by start 10.26, 6.29, 5.82, 2.13; active 4; 8.0 min
+  56/56 draws, 15 s
+B generation 32: best log-likelihood by start 10.26, 9.21, 5.82, 2.13; active 4; 8.2 min
+  56/56 draws, 15 s
+B generation 33: best log-likelihood by start 10.26, 9.21, 5.82, 2.43; active 4; 8.5 min
+  56/56 draws, 15 s
+B generation 34: best log-likelihood by start 10.26, 9.21, 5.82, 4.41; active 4; 8.7 min
+  56/56 draws, 14 s
+B generation 35: best log-likelihood by start 10.26, 9.21, 5.82, 4.50; active 4; 9.0 min
+  56/56 draws, 14 s
+B generation 36: best log-likelihood by start 10.26, 10.06, 7.72, 4.50; active 4; 9.2 min
+  56/56 draws, 14 s
+B generation 37: best log-likelihood by start 10.26, 10.06, 7.72, 6.61; active 4; 9.5 min
+  56/56 draws, 16 s
+B generation 38: best log-likelihood by start 10.26, 10.06, 8.10, 7.04; active 4; 9.8 min
+  56/56 draws, 16 s
+B generation 39: best log-likelihood by start 10.26, 10.06, 8.10, 7.04; active 4; 10.0 min
+  56/56 draws, 14 s
+B generation 40: best log-likelihood by start 10.26, 10.42, 8.10, 7.04; active 4; 10.3 min
+  56/56 draws, 15 s
+B generation 41: best log-likelihood by start 10.26, 10.42, 8.10, 7.04; active 4; 10.5 min
+  56/56 draws, 14 s
+B generation 42: best log-likelihood by start 10.66, 10.42, 8.10, 7.04; active 4; 10.8 min
+  56/56 draws, 14 s
+B generation 43: best log-likelihood by start 10.66, 10.42, 8.76, 7.04; active 4; 11.0 min
+  56/56 draws, 14 s
+B generation 44: best log-likelihood by start 10.66, 10.42, 8.76, 7.98; active 4; 11.3 min
+  56/56 draws, 16 s
+B generation 45: best log-likelihood by start 10.66, 10.42, 9.37, 7.98; active 4; 11.6 min
+  56/56 draws, 16 s
+B generation 46: best log-likelihood by start 10.66, 10.42, 9.37, 7.98; active 4; 11.8 min
+  56/56 draws, 14 s
+B generation 47: best log-likelihood by start 10.66, 10.42, 9.37, 7.98; active 4; 12.1 min
+  56/56 draws, 14 s
+B generation 48: best log-likelihood by start 11.72, 10.42, 9.56, 7.98; active 4; 12.3 min
+  56/56 draws, 14 s
+B generation 49: best log-likelihood by start 11.72, 10.42, 9.93, 7.98; active 4; 12.6 min
+  56/56 draws, 14 s
+B generation 50: best log-likelihood by start 11.72, 10.42, 9.93, 7.98; active 4; 12.8 min
+  56/56 draws, 14 s
+B generation 51: best log-likelihood by start 11.72, 10.42, 9.93, 7.98; active 4; 13.1 min
+  56/56 draws, 16 s
+B generation 52: best log-likelihood by start 11.72, 10.42, 10.74, 7.98; active 4; 13.4 min
+  56/56 draws, 16 s
+B generation 53: best log-likelihood by start 11.72, 10.42, 10.74, 7.98; active 4; 13.7 min
+  56/56 draws, 14 s
+B generation 54: best log-likelihood by start 11.72, 10.42, 10.74, 7.98; active 4; 13.9 min
+  56/56 draws, 14 s
+B generation 55: best log-likelihood by start 11.72, 10.42, 10.74, 7.98; active 4; 14.2 min
+  56/56 draws, 14 s
+B generation 56: best log-likelihood by start 11.72, 11.51, 10.74, 7.98; active 4; 14.4 min
+  56/56 draws, 14 s
+B generation 57: best log-likelihood by start 11.72, 11.51, 10.74, 7.98; active 4; 14.7 min
+  56/56 draws, 14 s
+B generation 58: best log-likelihood by start 11.72, 11.51, 12.62, 7.98; active 4; 14.9 min
+  56/56 draws, 16 s
+B generation 59: best log-likelihood by start 11.72, 11.51, 12.62, 8.59; active 4; 15.2 min
+  56/56 draws, 18 s
+B generation 60: best log-likelihood by start 11.72, 11.51, 12.62, 8.59; active 4; 15.5 min
+  56/56 draws, 15 s
+B generation 61: best log-likelihood by start 11.72, 11.51, 12.62, 8.59; active 4; 15.8 min
+  56/56 draws, 14 s
+B generation 62: best log-likelihood by start 11.72, 11.51, 12.62, 8.73; active 4; 16.0 min
+  56/56 draws, 15 s
+B generation 63: best log-likelihood by start 11.72, 11.51, 12.62, 9.59; active 4; 16.3 min
+  56/56 draws, 15 s
+B generation 64: best log-likelihood by start 11.72, 11.51, 12.62, 9.94; active 4; 16.5 min
+  56/56 draws, 15 s
+B generation 65: best log-likelihood by start 11.72, 11.51, 12.62, 9.94; active 4; 16.8 min
+  56/56 draws, 17 s
+B generation 66: best log-likelihood by start 11.72, 11.51, 12.62, 9.94; active 4; 17.1 min
+  56/56 draws, 16 s
+B generation 67: best log-likelihood by start 11.72, 11.51, 12.62, 9.94; active 4; 17.3 min
+  56/56 draws, 14 s
+B generation 68: best log-likelihood by start 11.72, 12.18, 12.62, 9.94; active 3; 17.6 min
+  42/42 draws, 11 s
+B generation 69: best log-likelihood by start 11.72, 12.18, 12.62, 10.23; active 3; 17.8 min
+  42/42 draws, 11 s
+B generation 70: best log-likelihood by start 11.72, 12.18, 12.62, 10.23; active 3; 18.0 min
+  42/42 draws, 11 s
+B generation 71: best log-likelihood by start 11.72, 12.18, 12.62, 10.56; active 3; 18.2 min
+  42/42 draws, 12 s
+B generation 72: best log-likelihood by start 11.72, 13.85, 12.62, 11.12; active 3; 18.4 min
+  42/42 draws, 11 s
+B generation 73: best log-likelihood by start 11.72, 13.85, 12.62, 11.12; active 3; 18.6 min
+  42/42 draws, 12 s
+B generation 74: best log-likelihood by start 11.72, 13.85, 12.62, 11.12; active 3; 18.8 min
+  42/42 draws, 13 s
+B generation 75: best log-likelihood by start 11.72, 13.85, 13.39, 11.28; active 3; 19.0 min
+  42/42 draws, 11 s
+B generation 76: best log-likelihood by start 11.72, 13.85, 13.39, 11.28; active 3; 19.2 min
+  42/42 draws, 10 s
+B generation 77: best log-likelihood by start 11.72, 13.85, 14.39, 11.56; active 3; 19.4 min
+  42/42 draws, 11 s
+B generation 78: best log-likelihood by start 11.72, 13.85, 14.39, 11.60; active 3; 19.6 min
+  42/42 draws, 11 s
+B generation 79: best log-likelihood by start 11.72, 13.85, 14.39, 11.60; active 3; 19.8 min
+  42/42 draws, 11 s
+B generation 80: best log-likelihood by start 11.72, 13.85, 14.39, 11.60; active 3; 20.0 min
+  42/42 draws, 12 s
+B generation 81: best log-likelihood by start 11.72, 13.85, 14.40, 11.60; active 3; 20.2 min
+  42/42 draws, 13 s
+B generation 82: best log-likelihood by start 11.72, 14.18, 14.40, 11.60; active 3; 20.4 min
+  42/42 draws, 11 s
+B generation 83: best log-likelihood by start 11.72, 14.18, 14.40, 11.76; active 3; 20.6 min
+  42/42 draws, 11 s
+B generation 84: best log-likelihood by start 11.72, 14.18, 15.01, 11.96; active 3; 20.8 min
+  42/42 draws, 12 s
+B generation 85: best log-likelihood by start 11.72, 14.20, 15.01, 11.96; active 3; 21.0 min
+  42/42 draws, 11 s
+B generation 86: best log-likelihood by start 11.72, 15.22, 15.01, 12.12; active 3; 21.2 min
+  42/42 draws, 11 s
+B generation 87: best log-likelihood by start 11.72, 15.22, 15.01, 12.12; active 3; 21.4 min
+  42/42 draws, 11 s
+B generation 88: best log-likelihood by start 11.72, 15.22, 15.50, 12.43; active 3; 21.6 min
+  42/42 draws, 13 s
+B generation 89: best log-likelihood by start 11.72, 15.22, 15.50, 12.43; active 3; 21.9 min
+  42/42 draws, 13 s
+B generation 90: best log-likelihood by start 11.72, 15.22, 15.50, 13.17; active 3; 22.1 min
+  42/42 draws, 11 s
+B generation 91: best log-likelihood by start 11.72, 15.22, 15.50, 13.17; active 3; 22.3 min
+  42/42 draws, 11 s
+B generation 92: best log-likelihood by start 11.72, 15.22, 15.50, 13.17; active 3; 22.5 min
+  42/42 draws, 11 s
+B generation 93: best log-likelihood by start 11.72, 15.69, 15.50, 13.17; active 3; 22.7 min
+  42/42 draws, 11 s
+B generation 94: best log-likelihood by start 11.72, 15.69, 15.50, 13.17; active 3; 22.9 min
+  42/42 draws, 11 s
+B generation 95: best log-likelihood by start 11.72, 15.69, 15.50, 13.17; active 3; 23.1 min
+  42/42 draws, 11 s
+B generation 96: best log-likelihood by start 11.72, 15.81, 15.58, 13.17; active 3; 23.3 min
+  42/42 draws, 13 s
+B generation 97: best log-likelihood by start 11.72, 16.15, 15.58, 13.17; active 3; 23.5 min
+  42/42 draws, 13 s
+B generation 98: best log-likelihood by start 11.72, 16.15, 15.61, 13.17; active 3; 23.7 min
+  42/42 draws, 11 s
+B generation 99: best log-likelihood by start 11.72, 16.15, 15.82, 13.33; active 3; 23.9 min
+  42/42 draws, 12 s
+B generation 100: best log-likelihood by start 11.72, 16.15, 15.82, 13.33; active 3; 24.1 min
+  42/42 draws, 12 s
+B generation 101: best log-likelihood by start 11.72, 16.65, 15.82, 13.33; active 3; 24.3 min
+  42/42 draws, 11 s
+B generation 102: best log-likelihood by start 11.72, 16.65, 15.82, 13.33; active 3; 24.5 min
+  42/42 draws, 11 s
+B generation 103: best log-likelihood by start 11.72, 17.24, 15.82, 13.33; active 3; 24.7 min
+  42/42 draws, 13 s
+B generation 104: best log-likelihood by start 11.72, 17.24, 15.82, 13.33; active 3; 25.0 min
+  42/42 draws, 12 s
+B generation 105: best log-likelihood by start 11.72, 17.24, 15.82, 13.33; active 3; 25.2 min
+  42/42 draws, 10 s
+B generation 106: best log-likelihood by start 11.72, 17.24, 16.11, 13.33; active 3; 25.4 min
+  42/42 draws, 11 s
+B generation 107: best log-likelihood by start 11.72, 17.24, 16.17, 13.33; active 3; 25.6 min
+  42/42 draws, 11 s
+B generation 108: best log-likelihood by start 11.72, 17.25, 16.17, 13.97; active 3; 25.7 min
+  42/42 draws, 11 s
+B generation 109: best log-likelihood by start 11.72, 17.27, 16.39, 13.97; active 3; 25.9 min
+  42/42 draws, 11 s
+B generation 110: best log-likelihood by start 11.72, 17.27, 16.39, 13.97; active 3; 26.1 min
+  42/42 draws, 10 s
+B generation 111: best log-likelihood by start 11.72, 17.27, 16.39, 14.02; active 3; 26.3 min
+  42/42 draws, 12 s
+B generation 112: best log-likelihood by start 11.72, 17.91, 16.39, 14.20; active 3; 26.5 min
+  42/42 draws, 13 s
+B generation 113: best log-likelihood by start 11.72, 17.91, 16.39, 14.28; active 3; 26.8 min
+  42/42 draws, 10 s
+B generation 114: best log-likelihood by start 11.72, 17.91, 16.39, 14.50; active 3; 26.9 min
+  42/42 draws, 11 s
+B generation 115: best log-likelihood by start 11.72, 17.91, 16.39, 14.65; active 3; 27.1 min
+  42/42 draws, 11 s
+B generation 116: best log-likelihood by start 11.72, 17.91, 16.39, 14.65; active 3; 27.3 min
+  42/42 draws, 11 s
+B generation 117: best log-likelihood by start 11.72, 17.91, 16.39, 14.65; active 3; 27.5 min
+  42/42 draws, 11 s
+B generation 118: best log-likelihood by start 11.72, 17.91, 16.39, 14.65; active 3; 27.7 min
+  42/42 draws, 13 s
+B generation 119: best log-likelihood by start 11.72, 17.91, 16.39, 14.82; active 3; 27.9 min
+  42/42 draws, 11 s
+B generation 120: best log-likelihood by start 11.72, 17.91, 16.39, 14.82; active 3; 28.1 min
+  42/42 draws, 11 s
+B generation 121: best log-likelihood by start 11.72, 17.91, 16.39, 14.82; active 3; 28.4 min
+  42/42 draws, 11 s
+B generation 122: best log-likelihood by start 11.72, 17.91, 16.39, 14.82; active 3; 28.6 min
+  42/42 draws, 11 s
+B generation 123: best log-likelihood by start 11.72, 17.91, 16.39, 14.82; active 3; 28.8 min
+  42/42 draws, 11 s
+B generation 124: best log-likelihood by start 11.72, 17.91, 16.39, 14.82; active 3; 29.0 min
+  42/42 draws, 11 s
+B generation 125: best log-likelihood by start 11.72, 17.99, 16.39, 14.82; active 3; 29.2 min
+  42/42 draws, 11 s
+B generation 126: best log-likelihood by start 11.72, 17.99, 16.39, 15.14; active 3; 29.4 min
+  42/42 draws, 13 s
+B generation 127: best log-likelihood by start 11.72, 17.99, 16.39, 15.14; active 3; 29.6 min
+  42/42 draws, 13 s
+B generation 128: best log-likelihood by start 11.72, 17.99, 16.39, 15.21; active 3; 29.8 min
+  42/42 draws, 11 s
+B generation 129: best log-likelihood by start 11.72, 17.99, 16.39, 15.50; active 2; 30.0 min
+  28/28 draws, 7 s
+B generation 130: best log-likelihood by start 11.72, 17.99, 16.39, 15.50; active 2; 30.1 min
+  28/28 draws, 7 s
+B generation 131: best log-likelihood by start 11.72, 17.99, 16.39, 15.73; active 2; 30.3 min
+  28/28 draws, 7 s
+B generation 132: best log-likelihood by start 11.72, 17.99, 16.39, 15.73; active 1; 30.4 min
+  14/14 draws, 4 s
+B generation 133: best log-likelihood by start 11.72, 17.99, 16.39, 15.73; active 1; 30.5 min
+  14/14 draws, 4 s
+B generation 134: best log-likelihood by start 11.72, 17.99, 16.39, 15.73; active 1; 30.6 min
+  14/14 draws, 5 s
+B generation 135: best log-likelihood by start 11.72, 17.99, 16.39, 15.73; active 1; 30.7 min
+  14/14 draws, 5 s
+B generation 136: best log-likelihood by start 11.72, 17.99, 16.39, 15.73; active 1; 30.8 min
+  14/14 draws, 4 s
+B generation 137: best log-likelihood by start 11.72, 17.99, 16.39, 15.73; active 1; 30.8 min
+  14/14 draws, 4 s
+B generation 138: best log-likelihood by start 11.72, 17.99, 16.39, 15.93; active 1; 30.9 min
+  14/14 draws, 4 s
+B generation 139: best log-likelihood by start 11.72, 17.99, 16.39, 15.93; active 1; 31.0 min
+  14/14 draws, 4 s
+B generation 140: best log-likelihood by start 11.72, 17.99, 16.39, 15.93; active 1; 31.1 min
+  14/14 draws, 4 s
+B generation 141: best log-likelihood by start 11.72, 17.99, 16.39, 16.23; active 1; 31.2 min
+  14/14 draws, 4 s
+B generation 142: best log-likelihood by start 11.72, 17.99, 16.39, 16.23; active 1; 31.3 min
+  14/14 draws, 5 s
+B generation 143: best log-likelihood by start 11.72, 17.99, 16.39, 16.23; active 1; 31.3 min
+  14/14 draws, 5 s
+B generation 144: best log-likelihood by start 11.72, 17.99, 16.39, 16.40; active 1; 31.4 min
+  14/14 draws, 4 s
+B generation 145: best log-likelihood by start 11.72, 17.99, 16.39, 16.54; active 1; 31.5 min
+  14/14 draws, 4 s
+B generation 146: best log-likelihood by start 11.72, 17.99, 16.39, 16.54; active 1; 31.6 min
+  14/14 draws, 4 s
+B generation 147: best log-likelihood by start 11.72, 17.99, 16.39, 16.54; active 1; 31.7 min
+  14/14 draws, 4 s
+B generation 148: best log-likelihood by start 11.72, 17.99, 16.39, 16.77; active 1; 31.8 min
+  14/14 draws, 4 s
+B generation 149: best log-likelihood by start 11.72, 17.99, 16.39, 16.77; active 1; 31.9 min
+  14/14 draws, 4 s
+B generation 150: best log-likelihood by start 11.72, 17.99, 16.39, 16.83; active 1; 31.9 min
+  3/3 draws, 2 s

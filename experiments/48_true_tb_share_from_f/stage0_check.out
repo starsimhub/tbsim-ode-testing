@@ -1,0 +1,4 @@
+Stage 0: arm 2 (tau from f) against arm 1 (tau from the review) at f = 0.55/0.92 = 0.5978, where tau(f) = 0.45 (exp 46's stage 1 sets, split returns)
+  set 0: largest |relative difference| over the targets 2.2e-16, per-step prevalence 6.7e-16; log-likelihood -15.1217 / -15.1217
+  set 1: largest |relative difference| over the targets 4.4e-16, per-step prevalence 4.4e-16; log-likelihood -31.1044 / -31.1044
+  set 2: largest |relative difference| over the targets 5.6e-16, per-step prevalence 6.7e-16; log-likelihood -31.6272 / -31.6272

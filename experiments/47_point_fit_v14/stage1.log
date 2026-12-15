@@ -1,0 +1,73 @@
+  3/9 draws, 2 s
+  6/9 draws, 4 s
+  9/9 draws, 6 s
+Stage 1: arm B (split returns) at exp 46's stage 1 sets (exp 41's sets 0–2, v14's new parameters at their prior centres)
+
+1. Nobody staying (every return through relapsing_unnotified) against exp 46's v14 runs with all returns counted: largest |relative difference|
+  set 0: targets 0.0e+00, prevalence 0.0e+00
+  set 1: targets 0.0e+00, prevalence 0.0e+00
+  set 2: targets 0.0e+00, prevalence 0.0e+00
+
+2. Flows step by step (2-month steps, 1995–2040): shares of unnotified courses to relapsing_unnotified and staying, against r_rel and r_u − r_rel at mid-step
+  set 0: relapse share 1.6e-11, staying share 2.7e-11; 2019: r_u 0.224, r_rel 0.075, staying 0.149
+  set 1: relapse share 1.6e-11, staying share 2.4e-11; 2019: r_u 0.220, r_rel 0.060, staying 0.160
+  set 2: relapse share 1.5e-11, staying share 2.5e-11; 2019: r_u 0.329, r_rel 0.148, staying 0.181
+
+3. Step halving: each target at 2-month ÷ monthly steps − 1 (%)
+                   set 0  set 1  set 2
+prevalence        -0.001 -0.001 -0.001
+prop_asymptomatic  0.001  0.001  0.001
+prev_to_inc       -0.043 -0.044 -0.044
+mort_to_inc       -0.003 -0.002 -0.002
+prev_to_notif     -0.040 -0.040 -0.039
+inc_ratio         -0.013 -0.013 -0.012
+mort_ratio        -0.027 -0.028 -0.028
+prev_2040_ratio    0.001  0.002  0.001
+ProgressionY1      0.000  0.000  0.000
+ProgressionRatio   0.000  0.000  0.000
+notif_ratio       -0.025 -0.026 -0.027
+recorded_failure  -0.000 -0.000 -0.000
+relapse_12        -0.000 -0.000 -0.000
+eta               -0.000 -0.000 -0.000
+notif_pt           0.009  0.010  0.007
+prev_pt            0.007  0.007  0.004
+
+4. Arm B against arm A (exp 46's v14 runs, w = 1) at the same sets: B ÷ A − 1 (%)
+                   set 0  set 1  set 2
+prevalence         -0.48  -0.21  -0.53
+prop_asymptomatic  +0.15  +0.07  +0.28
+prev_to_inc        +1.58  +1.76  +2.21
+mort_to_inc        +0.79  +0.92  +1.04
+prev_to_notif      +0.30  +0.18  +0.68
+inc_ratio          +3.19  +3.83  +3.72
+mort_ratio         -0.40  -0.07  -0.57
+prev_2040_ratio    +0.20  +0.01  -0.01
+ProgressionY1      +0.00  +0.00  +0.00
+ProgressionRatio   +0.00  +0.00  +0.00
+notif_ratio        -0.39  -0.06  -0.55
+recorded_failure   +0.00  +0.00  +0.00
+relapse_12         +0.00  +0.00  +0.00
+eta                +0.00  +0.00  +0.00
+notif_pt           -5.57  -2.77  -4.81
+prev_pt            -5.14  -2.26  -4.63
+
+Arm B's targets at these sets, with the data's 95% interval
+                     set 0    set 1    set 2  data_lo  data_hi
+prevalence         0.00192 0.001212 0.001308 0.002485 0.003877
+prop_asymptomatic      0.7   0.7027   0.7253   0.5837   0.7185
+prev_to_inc          1.389    1.562     1.39    1.606    2.733
+mort_to_inc         0.1036  0.09121  0.07602  0.08749    0.144
+prev_to_notif        4.074    4.243    3.726    1.766    2.879
+inc_ratio           0.8837   0.7889   0.7555   0.6517     1.01
+mort_ratio           0.818   0.7885    0.751   0.5783   0.9271
+prev_2040_ratio     0.9792   0.7522   0.6702   0.5556    1.171
+ProgressionY1      0.05139  0.05384  0.04959   0.0435  0.06288
+ProgressionRatio     0.657    0.642   0.6407   0.5769    0.762
+notif_ratio          1.304    1.181    1.189    1.167    1.727
+recorded_failure  0.008307 0.004054 0.008206 0.002689 0.008979
+relapse_12         0.06043  0.06313   0.1173  0.02699    0.135
+eta                0.01029   0.0269  0.05994 0.006818   0.1002
+notif_pt            0.1032    0.107   0.1948   0.1253   0.1859
+prev_pt            0.05929  0.05811  0.09246      NaN      NaN
+
+5. Seconds per whole draw, arm B, set 1: median 0.88 (0.95, 0.88, 0.86, 0.90, 0.87)

@@ -1,0 +1,55 @@
+Exp 48: tau from the review (arm 1, exp 47's arm B) against tau from f (arm 2), point fits (README)
+
+Arm 1, tau from the review (exp 47 arm B best point): log-likelihood 17.99
+  inside 15 of 15 targets' 95% intervals
+  f 0.812; tau(f) nan; P before 2015 1.124, in 2019 0.205; u_pre 0.529, u_2019/u_pre 0.357, u_2024/u_2019 0.006
+  deaths rule margin 0.960; force of infection × step 0.041; reruns 0
+  parameters: beta 14.45, trans_asymp 0.7792, pi 0.3184, inf_cle 0.8453, inf_non 0.2992, inf_asy 0.3071, k_latent 6.57, phi 0.03986, non_rec 0.146, non_asy 0.2766, asy_non 0.7865, asy_sym 0.7653, sym_asy 0.5346, sym_dead_1995 0.392, sym_dead_frac 0.7631, tx_covg_2024 0.5737, tx_covg_2010_frac 0.7891, alpha 0.9058, sigma 0.8148, kappa 0.7676, psi 2.597, half_life 3.838, omega 0.3169, u_mu 0.5543, f 0.8115, u_pre 0.5293, r2019 0.3571, r2024 0.006416, zeta 0.1161
+
+Arm 2, tau from f: 5292 draws; statuses ok 5239, rejected 33, no_equilibrium 20
+  start 0 (exp 46 anchored draw 35): best 8.14 at generation 25 of 45
+  start 1 (exp 46 anchored draw 1586): best 6.44 at generation 13 of 33
+  start 2 (exp 46 anchored draw 1111): best 18.21 at generation 150 of 150
+  start 3 (exp 46 prior draw 945): best 18.72 at generation 133 of 150
+
+Arm 2 best point: log-likelihood 18.72
+  inside 15 of 15 targets' 95% intervals
+  f 0.815; tau(f) 0.250; P before 2015 1.216, in 2019 0.116; u_pre 0.686, u_2019/u_pre 0.273, u_2024/u_2019 0.189
+  deaths rule margin 0.773; force of infection × step 0.043; reruns 0
+  parameters within 1% of a prior bound (unit cube): none
+  parameters: beta 15.05, trans_asymp 0.6828, pi 0.3817, inf_cle 0.918, inf_non 0.2418, inf_asy 0.3884, k_latent 10.24, phi 0.06699, non_rec 0.1731, non_asy 0.2576, asy_non 0.727, asy_sym 0.7437, sym_asy 0.4925, sym_dead_1995 0.407, sym_dead_frac 0.7694, tx_covg_2024 0.5647, tx_covg_2010_frac 0.7926, alpha 0.8998, sigma 0.7437, kappa 0.8476, psi 2.927, half_life 6.544, omega 0.4038, u_mu 0.2565, f 0.8151, u_pre 0.6863, r2019 0.2728, r2024 0.1894, zeta 0.1501
+  monthly ÷ 2-month steps − 1, largest over the targets: 0.046%
+  draws with log-likelihood above 10: 2121; f median 0.724 (5–95% 0.593–0.823); deaths rule margin above 0.9 in 0%
+  draws inside all 15 targets' 95% intervals: 1183
+
+Targets at each arm's best point, with the data's 95% interval
+                         1        2     data       lo       hi
+target                                                        
+prevalence        0.002957 0.002916 0.003103 0.002485 0.003877
+prop_asymptomatic   0.6649    0.651   0.6543   0.5837   0.7185
+prev_to_inc          1.834    1.857    2.095    1.606    2.733
+mort_to_inc           0.11   0.1093   0.1122  0.08749    0.144
+prev_to_notif        2.445    2.435    2.254    1.766    2.879
+inc_ratio           0.7791   0.8021   0.8115   0.6517     1.01
+mort_ratio          0.7047   0.7068   0.7322   0.5783   0.9271
+prev_2040_ratio      0.896   0.8406   0.8064   0.5556    1.171
+ProgressionY1      0.05263  0.05166   0.0523   0.0435  0.06288
+ProgressionRatio    0.6499     0.67    0.663   0.5769    0.762
+notif_ratio          1.365    1.385     1.42    1.167    1.727
+recorded_failure   0.00474 0.004309 0.005219 0.002689 0.008979
+relapse_12         0.08702  0.06519  0.06804  0.02699    0.135
+eta                0.01686  0.02579  0.03518 0.006818   0.1002
+notif_pt            0.1506   0.1493    0.154   0.1253   0.1859
+
+Stage 2: profile over f (best log-likelihood with f fixed, every other parameter free; one start from the arm's best point, spread 0.02; start: the start's own log-likelihood)
+ arm     f  loglik   start  gens  draws  u_pre   beta  P_pre
+   1 0.300  16.538  13.366    80   1041  0.560 21.192  1.275
+   1 0.450  17.560  15.278    80   1041  0.562 17.514  1.285
+   1 0.600  16.939  16.790    31    404  0.543 14.395  1.188
+   1 0.750  17.776  17.776    31    404  0.529 14.453  1.124
+   1 0.900  18.786  18.066    68    885  0.547 14.666  1.209
+   2 0.300  15.181 -15.344    80   1041  0.588 16.754  2.295
+   2 0.450  16.134  -3.685    80   1041  0.605 15.226  1.996
+   2 0.600  18.059   7.778    80   1041  0.623 15.485  1.642
+   2 0.750  18.624  16.895    46    599  0.658 13.077  1.325
+   2 0.900  18.930  16.631    78   1015  0.749 15.379  1.139

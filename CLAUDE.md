@@ -164,7 +164,7 @@ Reuse what is useful, but check it against current tbsim first.
 ## Conventions
 
 - **One folder per experiment** under `experiments/`, e.g. `experiments/01_baseline/`:
-  - `README.md`, written before running: the question, the design, and the tbsim commit
+  - `README.md`, written before running: the question, the design, and the tbsim commit. **Ask the user to approve it before running anything beyond the build and its unit tests** (user, 2026-12-14), and ask again before changing the design mid-experiment (new arms, dropped checks, different methods or draw counts), rather than changing it and reporting afterwards
   - the run script(s)
   - outputs, including the raw results behind every figure (e.g. per-seed time series and ODE runs, saved with `sc.save`), so figures can be redrawn without rerunning
   - `SUMMARY.md`, written after running: the findings

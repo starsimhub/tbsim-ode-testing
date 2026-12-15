@@ -15,6 +15,7 @@ from .latent import *
 from .treat import *
 from .demog import *
 from .start import *
+from .private import *
 from . import fastode
 from . import fastode_age
 

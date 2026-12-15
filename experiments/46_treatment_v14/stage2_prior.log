@@ -1,0 +1,178 @@
+  50/4000 draws, 8 s
+  100/4000 draws, 18 s
+  150/4000 draws, 28 s
+  200/4000 draws, 36 s
+  250/4000 draws, 43 s
+  300/4000 draws, 55 s
+  350/4000 draws, 63 s
+  400/4000 draws, 66 s
+  450/4000 draws, 73 s
+  500/4000 draws, 81 s
+  550/4000 draws, 87 s
+  600/4000 draws, 95 s
+  650/4000 draws, 101 s
+  700/4000 draws, 107 s
+  750/4000 draws, 114 s
+  800/4000 draws, 122 s
+  850/4000 draws, 129 s
+  900/4000 draws, 136 s
+  950/4000 draws, 142 s
+  1000/4000 draws, 148 s
+  1050/4000 draws, 154 s
+  1100/4000 draws, 163 s
+  1150/4000 draws, 174 s
+  1200/4000 draws, 184 s
+  1250/4000 draws, 194 s
+  1300/4000 draws, 203 s
+  1350/4000 draws, 214 s
+  1400/4000 draws, 223 s
+  1450/4000 draws, 231 s
+  1500/4000 draws, 237 s
+  1550/4000 draws, 246 s
+  1600/4000 draws, 253 s
+  1650/4000 draws, 259 s
+  1700/4000 draws, 267 s
+  1750/4000 draws, 275 s
+  1800/4000 draws, 282 s
+  1850/4000 draws, 291 s
+  1900/4000 draws, 299 s
+  1950/4000 draws, 305 s
+  2000/4000 draws, 316 s
+  2050/4000 draws, 328 s
+  2100/4000 draws, 335 s
+  2150/4000 draws, 340 s
+  2200/4000 draws, 347 s
+  2250/4000 draws, 353 s
+  2300/4000 draws, 361 s
+  2350/4000 draws, 370 s
+  2400/4000 draws, 381 s
+  2450/4000 draws, 389 s
+  2500/4000 draws, 400 s
+  2550/4000 draws, 410 s
+  2600/4000 draws, 416 s
+  2650/4000 draws, 423 s
+  2700/4000 draws, 430 s
+  2750/4000 draws, 438 s
+  2800/4000 draws, 446 s
+  2850/4000 draws, 457 s
+  2900/4000 draws, 466 s
+  2950/4000 draws, 476 s
+  3000/4000 draws, 482 s
+  3050/4000 draws, 489 s
+  3100/4000 draws, 497 s
+  3150/4000 draws, 504 s
+  3200/4000 draws, 512 s
+  3250/4000 draws, 522 s
+  3300/4000 draws, 531 s
+  3350/4000 draws, 541 s
+  3400/4000 draws, 550 s
+  3450/4000 draws, 560 s
+  3500/4000 draws, 568 s
+  3550/4000 draws, 578 s
+  3600/4000 draws, 589 s
+  3650/4000 draws, 596 s
+  3700/4000 draws, 602 s
+  3750/4000 draws, 610 s
+  3800/4000 draws, 617 s
+  3850/4000 draws, 626 s
+  3900/4000 draws, 633 s
+  3950/4000 draws, 640 s
+  4000/4000 draws, 648 s
+Stage 2 (prior): 4000 draws. Status: no_equilibrium 1790 (44.8%), ok 1406 (35.1%), rejected 804 (20.1%)
+  Rejected, by reason: deaths rule: 593, mu_f < 0: 211
+  Reruns at four substeps: 501; errors: 
+  Seconds per usable draw: median 0.96; died share given by the run's background deaths: median 3.865% (5–95% 3.841–3.888%) against 3.88%
+
+Share of draws rejected by the solves or the deaths rule, by quintile of each treatment parameter (with its prior range)
+                 0    1    2    3    4
+alpha         0.31 0.40 0.36 0.37 0.38
+sigma         0.36 0.38 0.38 0.34 0.35
+kappa         0.36 0.38 0.35 0.37 0.36
+psi           0.37 0.37 0.36 0.35 0.37
+half_life     0.33 0.34 0.38 0.37 0.39
+omega         0.36 0.36 0.37 0.35 0.38
+u_mu          0.14 0.19 0.22 0.46 0.81
+f             0.36 0.40 0.36 0.35 0.36
+u_pre         0.36 0.38 0.33 0.37 0.37
+r2019         0.33 0.37 0.39 0.36 0.36
+r2024         0.36 0.35 0.38 0.38 0.34
+zeta          0.39 0.35 0.39 0.31 0.37
+w             0.36 0.34 0.41 0.34 0.37
+sym_dead_1995 0.40 0.33 0.38 0.34 0.37
+sym_dead_frac 0.27 0.20 0.15 0.33 0.88
+
+Coverage by target (1406 usable draws): the prior predictive distribution's percentiles, the data's position in it (% of draws below the data's centre), and the % of draws inside the data's 95% interval
+                      data  data_lo  data_hi        p5      p25     p50     p75    p95  data_pct  in_interval
+target                                                                                                       
+prevalence        0.003103 0.002485 0.003877 7.146e-05 0.001887 0.02198 0.07083 0.1506     30.01        4.054
+prop_asymptomatic   0.6543   0.5837   0.7185    0.5717   0.6339  0.6798  0.7274 0.7836     34.64         63.8
+prev_to_inc          2.095    1.606    2.733      1.01    1.258   1.479   1.748  2.207     92.39        37.27
+mort_to_inc         0.1122  0.08749    0.144   0.05049   0.0733  0.0997  0.1309 0.1924     61.81        43.39
+prev_to_notif        2.254    1.766    2.879     1.823    2.683   3.591   4.862  7.202     13.73        27.52
+inc_ratio           0.8115   0.6517     1.01    0.4172   0.6348  0.8285  0.9762  1.045      47.8        59.46
+mort_ratio          0.7322   0.5783   0.9271    0.3512   0.5371  0.7052  0.9024  1.223     53.49         46.8
+prev_2040_ratio     0.8064   0.5556    1.171     0.131   0.3766   0.709  0.9454  1.099     58.53        58.25
+ProgressionY1       0.0523   0.0435  0.06288  0.008233   0.0163 0.03209 0.05933 0.1359     70.48        12.59
+ProgressionRatio     0.663   0.5769    0.762    0.2724   0.3702  0.5274  0.6774 0.8137     72.55        30.73
+notif_ratio           1.42    1.167    1.727    0.8011    1.204    1.53    1.82  2.305     41.04        45.45
+recorded_failure  0.005219 0.002689 0.008979  0.002601  0.01155 0.02496 0.04959  0.101      11.1        13.73
+relapse_12         0.06804  0.02699    0.135   0.05082  0.09432  0.1475  0.2066 0.2738     12.59        44.95
+eta                0.03518 0.006818   0.1002  0.002839  0.01274 0.02693 0.05259 0.1092     59.03        78.66
+notif_pt             0.154   0.1253   0.1859    0.1223    0.207  0.2839  0.3766  0.554     11.66        13.16
+notif_pt_broad       0.204   0.1235   0.3046    0.1223    0.207  0.2839  0.3766  0.554     24.32        50.92
+
+Joint: draws inside all 15 targets' 95% intervals: 0 (0.00%); all but one: 0 (0.0%); all but two: 0
+  inside every burden target (prevalence, prop_asymptomatic, prev_to_inc, mort_to_inc, inc_ratio, mort_ratio, prev_2040_ratio): 0.1%
+  inside every notifications target (prev_to_notif, notif_ratio): 10.8%
+  inside every treatment target (recorded_failure, relapse_12, eta): 7.6%
+  inside every progression target (ProgressionY1, ProgressionRatio): 5.5%
+
+Among draws inside each target's interval: each parameter's median, as a percentile of its distribution over all usable draws (50 = no pull)
+                   prevalence  prop_asymptomatic  prev_to_inc  mort_to_inc  prev_to_notif  inc_ratio  mort_ratio  prev_2040_ratio  ProgressionY1  ProgressionRatio  notif_ratio  recorded_failure  relapse_12   eta  notif_pt
+beta                     30.0               49.0         37.0         46.0           47.0       56.0        51.0             63.0           42.0              48.0         51.0              54.0        49.0  50.0      37.0
+trans_asymp              51.0               50.0         47.0         49.0           48.0       52.0        48.0             55.0           53.0              51.0         50.0              50.0        50.0  51.0      47.0
+pi                       32.0               49.0         48.0         51.0           51.0       52.0        50.0             58.0           54.0              52.0         46.0              52.0        51.0  51.0      42.0
+inf_cle                  58.0               51.0         52.0         50.0           48.0       49.0        51.0             49.0           51.0              55.0         48.0              49.0        51.0  50.0      51.0
+inf_non                  57.0               49.0         50.0         49.0           47.0       52.0        54.0             53.0           54.0              41.0         52.0              49.0        50.0  50.0      51.0
+inf_asy                  48.0               49.0         45.0         49.0           50.0       47.0        46.0             54.0           71.0              74.0         51.0              46.0        49.0  51.0      34.0
+k_latent                 51.0               49.0         54.0         51.0           48.0       48.0        50.0             46.0           49.0              50.0         51.0              49.0        49.0  51.0      55.0
+phi                      41.0               50.0         50.0         48.0           51.0       51.0        51.0             52.0           50.0              49.0         48.0              45.0        50.0  51.0      52.0
+non_rec                  43.0               49.0         44.0         46.0           46.0       49.0        49.0             51.0           50.0              53.0         50.0              47.0        50.0  50.0      45.0
+non_asy                  57.0               50.0         55.0         50.0           54.0       49.0        48.0             48.0           57.0              46.0         50.0              58.0        50.0  49.0      49.0
+asy_non                  57.0               50.0         26.0         47.0           51.0       52.0        53.0             50.0           49.0              50.0         50.0              54.0        49.0  50.0      55.0
+asy_sym                  44.0               57.0         49.0         54.0           62.0       46.0        46.0             46.0           47.0              49.0         49.0              50.0        51.0  49.0      48.0
+sym_asy                  41.0               50.0         52.0         49.0           44.0       52.0        53.0             51.0           50.0              50.0         51.0              48.0        50.0  50.0      55.0
+sym_dead_1995            44.0               48.0         44.0         50.0           51.0       52.0        52.0             53.0           54.0              47.0         50.0              48.0        51.0  50.0      57.0
+sym_dead_frac            47.0               50.0         53.0         45.0           55.0       50.0        50.0             52.0           52.0              47.0         50.0              54.0        51.0  51.0      45.0
+tx_covg_2024             43.0               41.0         34.0         44.0           79.0       43.0        39.0             40.0           45.0              52.0         44.0              50.0        48.0  50.0      32.0
+tx_covg_2010_frac        53.0               45.0         40.0         48.0           57.0       48.0        47.0             54.0           51.0              49.0         55.0              54.0        50.0  50.0      39.0
+alpha                    52.0               48.0         52.0         48.0           44.0       48.0        48.0             50.0           54.0              46.0         52.0              70.0        77.0  50.0      76.0
+sigma                    52.0               48.0         47.0         48.0           47.0       51.0        50.0             52.0           48.0              52.0         51.0              67.0        41.0  51.0      58.0
+kappa                    47.0               51.0         50.0         48.0           49.0       50.0        49.0             51.0           51.0              49.0         50.0              86.0        51.0  54.0      55.0
+psi                      53.0               49.0         52.0         50.0           50.0       52.0        51.0             49.0           51.0              52.0         52.0              49.0        47.0  50.0      50.0
+half_life                57.0               50.0         52.0         45.0           49.0       50.0        49.0             50.0           52.0              51.0         49.0              52.0        57.0  50.0      49.0
+omega                    52.0               51.0         45.0         48.0           52.0       50.0        50.0             49.0           52.0              49.0         49.0              50.0        50.0  50.0      46.0
+u_mu                     56.0               50.0         49.0         53.0           47.0       50.0        52.0             51.0           57.0              53.0         52.0              44.0        48.0  51.0      49.0
+f                        62.0               49.0         49.0         50.0           61.0       51.0        50.0             50.0           53.0              47.0         45.0              52.0        49.0  51.0      47.0
+u_pre                    58.0               47.0         46.0         49.0           43.0       50.0        50.0             49.0           48.0              49.0         46.0              53.0        47.0  50.0      45.0
+r2019                    38.0               48.0         49.0         46.0           46.0       51.0        50.0             51.0           47.0              50.0         53.0              46.0        51.0  50.0      47.0
+r2024                    48.0               50.0         50.0         47.0           50.0       49.0        48.0             48.0           51.0              52.0         51.0              50.0        49.0  49.0      46.0
+zeta                     52.0               49.0         48.0         51.0           53.0       50.0        48.0             50.0           55.0              51.0         52.0              51.0        51.0  51.0      43.0
+w                        50.0               49.0         46.0         46.0           52.0       53.0        50.0             50.0           48.0              48.0         49.0              56.0        50.0  50.0      51.0
+
+Previously treated share of notifications (2019), data 15.5% (95% interval 12.5–18.6%): all usable draws median 28.4% (5–95% 12.2–55.4%); where the three treatment targets fit (107): 21.0% (9.2–48.9%)
+  × q = 0.4: median 8.4% where the treatment targets fit
+  × q = 0.6: median 12.6% where the treatment targets fit
+  × q = 0.9: median 18.9% where the treatment targets fit
+  by quartile of u_pre (where treatment targets fit): Q1 21.8%, Q2 22.0%, Q3 19.8%, Q4 20.7%
+  by quartile of zeta (where treatment targets fit): Q1 20.8%, Q2 18.2%, Q3 21.8%, Q4 21.0%
+  by quartile of omega (where treatment targets fit): Q1 19.8%, Q2 17.1%, Q3 21.6%, Q4 25.2%
+  by quartile of r2019 (where treatment targets fit): Q1 18.3%, Q2 21.4%, Q3 21.2%, Q4 21.0%
+  by quartile of half_life (where treatment targets fit): Q1 21.0%, Q2 19.2%, Q3 21.5%, Q4 21.6%
+  by quartile of sigma (where treatment targets fit): Q1 21.9%, Q2 19.8%, Q3 20.9%, Q4 20.1%
+  Rank correlations with the share, where treatment targets fit: tx_covg_2024 +0.30, pi +0.29, beta +0.29, inf_asy +0.24, k_latent -0.23, tx_covg_2010_frac +0.22, omega +0.22, inf_cle -0.22
+  Previously treated share of prevalent TB (15+, 2020; data 26.5%): median 17.6% (5–95% 6.1–55.7%); odds ratio against the notifications share 0.59 (data 2.0)
+  Unnotified share of courses for people with TB, 2019: median 27.4%; od(2019) median 0.225
+
+Log-likelihood of usable draws: max -19.9, 99th percentile -60.5, median -647.6
+Done, 652 s

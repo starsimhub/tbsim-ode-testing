@@ -99,13 +99,13 @@ params.append(('A. Calibrated', 'a prior, sampled in each draw. All to be recali
       'Treats every confirmed diagnosis as TB (the review: about 90%).',
       'Exp 37\'s posterior on over_detection reached its upper bound (0.5), so the prior on f should allow od(2019) above 0.5. With x fixed at 0.30 and 0.65: f = 0.8 gives od(2019) = 0.47, f = 0.9 gives 0.56, f = 1 (no clinical diagnosis is TB) 0.66. Exp 37\'s posterior median, 0.35, is f ≈ 0.65.'],
      'Your choices (2026-12-14): over-detection by sector, through one f (decision 14); prior U(0, 0.9) approved.'],
-    ['u_pre', 'Unnotified share of courses, 1995–2015', 'Unnotified private courses for people with TB ÷ (those courses + notifications), as the review defines it, so that P = u ÷ (1 − u) is unnotified courses per notification. Not quite the unnotified share of courses for people with TB, since notifications include false positives (od).',
-     '1995–2015', 'Calibrated', 'Beta(18.5, 15): median 0.55, 95% interval 0.39–0.72 (the review\'s range)',
-     [f'{psr}, Tables A–B: private drug sales (Wells et al. 2011; Arinaminpathy et al. 2016, 2019; Mandal et al. 2023), converted to true-TB courses with an assumed course length (2–6 months) and true-TB share of private diagnoses (30–60%). Per-study values: claude_science/private_sector_extraction.csv.'],
-     ['Drug sales were roughly constant over 2004–2015; held back to 1995. Course length and the true-TB share set the level and apply every year, so the level is uncertain and the trend much less so.',
+    ['u_pre', 'Unnotified share of courses, 1995–2015', 'Unnotified private courses for people with TB ÷ (those courses + notifications), as the review defines it, so that P = u ÷ (1 − u) is unnotified courses per notification. Not quite the unnotified share of courses for people with TB, since notifications include false positives (od). u_pre is u at the review\'s central true-TB share, 0.45; each draw scales P by τ(f) ÷ 0.45 (decision 14).',
+     '1995–2015', 'Calibrated', 'Beta(29.7, 23.1): median 0.56, 95% interval 0.43–0.69 (the review\'s drug-sales calculation with the true-TB share held at 0.45; exp 48)',
+     [f'{psr}, Tables A–B: private drug sales (Wells et al. 2011; Arinaminpathy et al. 2016, 2019; Mandal et al. 2023), converted to courses with an assumed course length (2–6 months). Per-study values: claude_science/private_sector_extraction.csv. The prior: experiments/48_true_tb_share_from_f/u_prior.py.'],
+     ['Drug sales were roughly constant over 2004–2015; held back to 1995. Course length sets the level and applies every year, so the level is uncertain and the trend much less so. The review also drew the true-TB share, τ ~ U(0.3, 0.6), into u; τ comes from f instead (decision 14), so u\'s prior leaves it out (v14 first had Beta(18.5, 15), with it).',
       'The 2019–21 prevalence survey suggests less unnotified private treatment than drug sales do (21.8% of recurrent TB after private care, against 68% implied by these priors): accepted as a flag, with broad priors (your choice, 2026-12-11; private_sector_notes.md). Not a target.',
       'Course length enters only here: unnotified courses have no duration in the model (decision 13).'],
-     'Your choice (2026-12-14): approved.'],
+     'Your choices: approved (2026-12-14); without the true-TB share, which comes from f (2026-12-15; exp 48).'],
     ['u_2019 ÷ u_pre', 'Fall in the unnotified share, 2015–2019', 'u is linear from u_pre in 2015 to u_2019.', '2015–2019', 'Calibrated', 'U(0.25, 0.7) (the review: central 0.49)',
      f'{psr}: private drug sales fell 44% over 2016–2019 while private notification rose (Arinaminpathy et al. 2019; Mandal et al. 2023).',
      ['Depends most on the share of notified private patients buying their own drugs (assumed: 30–90% in 2019).', 'The review\'s yearly estimates for 2010–2019 lie within 0.04 of this shape.'], 'Your choice (2026-12-14): approved.'],
@@ -163,6 +163,10 @@ params.append(('C. Fixed', 'CONVENTIONS.md 9.', [
       'Fixed rather than calibrated: over-detection depends only on x_k f, so f absorbs x\'s level. Given od(2019), od(t) over 2010–2024 changes by under 0.01 across the review\'s ranges.',
       'At these values the model\'s national clinically diagnosed share is 0.30 before 2012, 0.40 in 2019 and 0.41 in 2024; WHO\'s data average 0.39 over 2018–2024.'],
      'Your choice (2026-12-14): fixed at the review\'s central values.'],
+    ['x_u', 'Clinically diagnosed share of unnotified courses', 'Share of unnotified private courses given on a clinical diagnosis. Sets their true-TB share from f: τ(f) = 1 − x_u f (decision 14).', '1995 on', 'Fixed', '0.92',
+     [f'{psr}: 0–16% of unnotified private courses bacteriologically confirmed; 0.92 is the range\'s midpoint.'],
+     ['At f\'s prior centre (about 0.6), τ(f) = 0.45, the review\'s central true-TB share. At f = 0.85, τ(f) = 0.22, and unnotified true-TB courses per notification before 2015 fall from 1.28 to 0.62 (at u_pre\'s prior median).'],
+     'Your choice (2026-12-14; exp 48): 0.92, fixed.'],
     ['tx_from', 'States treatment starts from', 'Which states can start a course.', 'All years', 'Fixed', 'Symptomatic TB only (exp 35)', na, 'Unnotified private treatment too (decision 13).', 'Accepted in v1.'],
 ]))
 
@@ -241,17 +245,9 @@ targets.append(('C. Unchanged', None, [
       'Prev_to_Notif\'s notifications are the model\'s notified starts × (1 + od(t)), od(t) from decision 14. Notifications over time: Notif_Ratio (section B; decision 16).'],
      'Your choice on v6: as currently done.'],
 ]))
-targets.append(('D. Previous treatment: one broadened target (decision 11)', 'the model can\'t fit both shares (exp 40), so one target spans both and is applied once, to the notifications share; the prevalence share is an output. Both need the model to track who has been treated before (decision 6). Retreatment outcomes need the same split (retreatment_notes.md).', [
-    ['Previously treated share (broadened)', 'One target spanning both shares below, from the notifications share\'s lower 95% bound to the prevalence share\'s upper one.', '2019 (as the notifications share)', 'Beta(15.5, 59.5): mean 20.7%, 95% interval 12.4–30.5% (CV 0.22)',
-     'Both rows below', 'Likelihood: the Beta(15.5, 59.5) density at the model\'s previously treated share of notifications, 2019 (decision 11)',
-     ['Applied once, so the two sources aren\'t counted twice.',
-      'On the notifications share because the model can reach it there: in exp 40\'s runs, 81% of notifications shares fall within its interval, against 8% of prevalence shares. On the prevalence share it would push the calibration towards more failure and restarts, against the relapse and recorded-failure targets.',
-      'Centred at 20.7%, it favours a higher notifications share than WHO\'s 15.5% alone: the price of covering both sources.',
-      'Interim, until drug resistance is added, which correlates treatment failure across a person\'s courses and may change both shares. The explanation and fixes to try: previously_treated_share_note.md.'],
-     'Your choices on v12 and v13: one broadened target for now, applied to the notifications share.'],
-
+targets.append(('D. Previous treatment (decision 11)', 'the model can\'t fit both shares (exp 40), so the notifications share is the target and the prevalence share an output. Both need the model to track who has been treated before (decision 6). Retreatment outcomes need the same split (retreatment_notes.md).', [
     ['Previously treated share of notifications', 'Share of notified pulmonary cases with a previous course of TB treatment.', '2019', '15.5% (2019, pulmonary; range 13.6–16.1% by the form of ret_nrel). All forms: 13.1%. Pulmonary in other years: 17.7% (2018), 18.1% (2020), 15.0% (2021), 12.5% (2023), 10.4% (2024)',
-     'WHO notifications file (2026-03-26 release; ../data): pulmonary relapses plus ret_nrel scaled to pulmonary, ÷ pulmonary new and relapse cases plus the same scaled ret_nrel (formula in "Previously treated share of notifications", below)', 'Not a target on its own (decision 11). Its interval as a target was Beta(84, 460) (mean 15.5%, CV 0.10; 95% interval 12.6–18.7%)',
+     'WHO notifications file (2026-03-26 release; ../data): pulmonary relapses plus ret_nrel scaled to pulmonary, ÷ pulmonary new and relapse cases plus the same scaled ret_nrel (formula in "Previously treated share of notifications", below)', 'Likelihood: the Beta(84, 460) density at the model\'s value (mean 15.5%, CV 0.10; 95% interval 12.5–18.6%) (decisions 7 and 11)',
      ['Model counterpart: treatment starts by people with a previous course ÷ all starts (recorded failures restarting at once included), over calendar 2019.',
       'Constrains relapse and the return of hidden failures and people lost to follow-up, which the other targets barely inform; helps separate α, σ and η.',
       'WHO\'s categories: c_newinc = new + relapse cases; cases with unknown treatment history are counted as new (in new_labconf, new_clindx, new_ep). Relapse (ret_rel_*) = a recurrence (relapse or reinfection) after a course recorded as cured or completed. ret_nrel = all other previously treated: after failure, after loss to follow-up, and previous outcome unknown or undocumented. It is outside c_newinc and isn\'t split by form.',
@@ -260,7 +256,7 @@ targets.append(('D. Previous treatment: one broadened target (decision 11)', 'th
       '2019: the year of Prev_to_Notif\'s notifications (exp 37), before COVID. The series jumps between years (25.6% in 2016, 13.9% in 2017) and falls after 2020, so a single year carries reporting noise, which the likelihood\'s width allows for.',
       'Recording: WHO counts recorded history only, and recording misses many past courses (11% of smear-positive patients registered as new reported earlier treatment at a home interview, Shewade et al. 2019; 3–5% of private notifications are recorded as previously treated). The model counts every past course, notified or not. A recording probability is left out for now; the review\'s evidence on it and a prior to use if needed are in decision 15.',
       'Unnotified private courses count as previous treatment: by rule, India uses WHO\'s definition (at least a month of past treatment), with no sector qualifier.'],
-     'Your choices on v10 and v11: 2019; pulmonary with ret_nrel scaled by the relapses\' EP share, and Beta(84, 460) (decision 7). On v12: the broadened target in its place (decision 11).'],
+     'Your choices on v10 and v11: 2019; pulmonary with ret_nrel scaled by the relapses\' EP share, and Beta(84, 460) (decision 7). On v12 and v13, the broadened target in its place; from 2026-12-08, Beta(84, 460) again, as the target (decision 11), confirmed 2026-12-14.'],
     ['Previously treated share of prevalent TB', 'Share of survey TB cases not on treatment who report previous TB treatment.', '2019–2021 (survey)', '26.5% crude: 229 of the 863 cases not on treatment (ages 15+; binomial 95% interval 23.7–29.6%)',
      'India\'s national TB prevalence survey, 2019–2021, report (ICMR-NIRT 2022), section 5.22 and Figure 30. Giridharan et al. 2023 (PLoS One, doi:10.1371/journal.pone.0294254) analyses the same survey with a different case definition (below)', 'An output, reported against 26.5% with its odds ratio against the notifications share (data: 2.0) (decision 11). Its interval as a target: Binomial with a design effect of 2 (effectively 114.5 of 431.5; 95% interval 22.5–30.8%)',
      ['Model counterpart: prevalent TB (15+, asymptomatic and symptomatic) among people with a previous course ÷ all prevalent TB, 1 January 2020. People on treatment are outside both.',
@@ -277,7 +273,10 @@ changes = [
     f'Unnotified private-sector treatment (decision 13, your choices, 2026-12-11): a simple adjustment, without courses, phases or exits. People with symptomatic TB start it at P(t) unnotified courses per notification, and are cured or return to TB at once. Coverage counts notified treatment only, and there is none before 1995. New rows u_pre, u_2019 ÷ u_pre, u_2024 ÷ u_2019 and ζ, with priors from the evidence review ({psr}).',
     f'Over-detection by sector (decision 14, your choice, 2026-12-14): f, the share of clinical diagnoses without TB, replaces over_detection\'s prior, and over-detection follows the private share of notifications, s(t), and each sector\'s clinically diagnosed share, x_k, from a second evidence review ({psd}): s(t) a smoothed series from 2012, x fixed at 0.30 (public) and 0.65 (private). f\'s prior widened to U(0, 0.9), since pulmonary x is lower than the all-forms values it was set on.',
     'Recording of previous treatment (decision 15, your choice, 2026-12-14): left out for now; a possible fix if the previously treated share of notifications can\'t be fitted.',
+    'Returns after unnotified treatment split (decision 13, your choice, 2026-12-14; exp 47): relapses through relapsing_unnotified, counted as incidence; failures and losses not cured stay in symptomatic TB and aren\'t a new episode.',
+    'The true-TB share of unnotified courses from f (decision 14, your choice, 2026-12-15; exp 48): τ(f) = 1 − x_u f, x_u = 0.92 (new row); u_pre\'s prior re-derived without the true-TB share, Beta(29.7, 23.1).',
     'Notifications over time as a target (decision 16, your choice, 2026-12-14): one ratio, Notif_Ratio (2024 ÷ 2015), in section B.',
+    'The previously treated share of notifications (decision 11, your choice, 2026-12-08, confirmed 2026-12-14): WHO\'s 15.5% as the target, Beta(84, 460) (95% interval 12.5–18.6%), replacing the broadened Beta(15.5, 59.5) of v12–v13; the prevalence share an output (section D).',
 ]
 
 decisions = [
@@ -321,7 +320,7 @@ decisions = [
      ['Definition: (a) pulmonary only, ret_nrel scaled by the relapses\' EP share: 15.5% (13.6–16.1% by ret_nrel\'s form). (b) All forms (c_newinc + ret_nrel): 13.1%.',
       'Likelihood, as for notifications: tb_LAI_TPT gives notifications a fixed relative error, CV = 1/19.6 = 0.051 (a 95% interval of ±10%), not a sampling one, since counts of millions would imply almost none; exps 24–37 carry it into Prev_to_Notif\'s log-Normal σ (0.125, combined with the prevalence survey\'s). The same here, as a Beta with that mean and CV:',
       '(i) CV 0.051, as notifications: Beta(324, 1769), 95% interval 14.0–17.1%.',
-      '(ii) CV 0.10: Beta(84, 460), 12.6–18.7%.'],
+      '(ii) CV 0.10: Beta(84, 460), 12.5–18.6%.'],
      ['(a) with (ii). The form of ret_nrel alone spans 13.6–16.1%, and the share moves 2–3 points between adjacent years (17.7%, 15.5%, 18.1%, 15.0% over 2018–2021), so a ±10% interval would be tighter than the data\'s own noise. A Beta, not a log-Normal, since it is a share.'],
      'Your choice on v11: (a) with (ii). Formula in "Previously treated share of notifications", below.'],
     ['8', 'Previously treated share of prevalent TB: which form',
@@ -348,9 +347,10 @@ decisions = [
     ['11', 'The previously treated shares of notifications and of prevalent TB (found in exp 40)',
      ['Exp 40: the model gives a prevalence share of 4–13% (at most 16%) against 26.5%, and an odds ratio against the notifications share of at most 0.63 against 2.0. Previously treated people return to symptomatic TB and are treated quickly, skipping the asymptomatic phase that is most of prevalence (previously_treated_share_note.md).',
       '(a) Keep both targets, with wider uncertainty. (b) Weight the notifications share less, as a lower bound. (c) Give previously treated people their own rate of starting treatment. (d) Fix the structure: e.g. relapse into asymptomatic TB (note, fix 1).',
-      '(e) For now: one target spanning both shares\' 95% intervals, Beta(15.5, 59.5) (12.4–30.5%), applied once, to the notifications share or to the prevalence share; the other an output.'],
+      '(e) For now: one target spanning both shares\' 95% intervals, Beta(15.5, 59.5) (12.4–30.5%), applied once, to the notifications share or to the prevalence share; the other an output.',
+      '(f) The notifications share alone as the target, at WHO\'s value, Beta(84, 460) (12.5–18.6%); the prevalence share and the odds ratio reported as outputs.'],
      ['(e) on the notifications share: 81% of exp 40\'s runs fall within it there, 8% on the prevalence share, where it would pull against the relapse and recorded-failure targets. The notifications share depends mainly on the treatment parameters, the prevalence share also on how long previously treated people stay undiagnosed, the part of the structure in question.'],
-     'Your choices on v12 and v13: (e), on the notifications share, until drug resistance is added (it correlates failure across a person\'s courses).'],
+     'Your choices on v12 and v13: (e), on the notifications share. From 2026-12-08, confirmed 2026-12-14: (f), Beta(84, 460) on the notifications share, the prevalence share an output, until drug resistance is added (it correlates failure across a person\'s courses). In exp 46\'s prior coverage check, 13.5% of usable draws fall within it (50% within (e)), and where the treatment targets fit at exp 37\'s posterior the share is 13.8% (9.4–20.5%).'],
     ['12', 'Risk of new disease after cure (found in exp 41)',
      ['Cured people (treated state) are reinfected at the natural history\'s reinfection risk ratio, π ≈ 0.3 (CONVENTIONS.md 9), so cure protects. Evidence from Cape Town (Verver et al. 2005) points to higher risk after treatment. More new disease after cure raises the previously treated share of notifications without raising relapse.',
       '(a) Keep rr_reinfection_treat = π. (b) Calibrate it between π and 1: rr_reinfection_treat = π + ω (1 − π), ω ~ U(0, 1). (c) Calibrate it on a wider range, above 1.'],
@@ -362,14 +362,14 @@ decisions = [
       '(b) Adjustment factors: notified outcomes as a public–private mix, and a notified share of starts.',
       '(c) A simple adjustment: unnotified starts from symptomatic TB at P(t) per notification (u(t) from drug sales), with an immediate outcome: cured, or to relapsing with share r_u. Coverage counts notified treatment only.'],
      ['(c): it represents what matters for the targets (treatment that isn\'t notified, and returns to TB after it) with four parameters, and the evidence on private courses is too thin for (a)\'s detail. Costs: no time on treatment (no comparison with the prevalence survey\'s 28.4% of people on treatment in private care), and no record of the sector of the last course.'],
-     'Your choices (2026-12-11): (c), a fudge factor rather than explicit courses; coverage counts notified treatment only; none before 1995.'],
+     'Your choices (2026-12-11): (c), a fudge factor rather than explicit courses; coverage counts notified treatment only; none before 1995. Returns split (2026-12-14; exp 47): of r_u, the relapse share of notified courses goes through relapsing_unnotified and counts in incidence as a relapse; failures and losses not cured stay in symptomatic TB, previously treated, and aren\'t a new episode.'],
     ['14', 'Over-detection by sector',
      ['Private notifications are much more often clinically diagnosed (0.65 against 0.30 of pulmonary notifications), and the private share of notifications rose from 0 before notification was mandatory (2012) to 0.28 (2019) and 0.33 (2024).',
       '(a) One over_detection, constant, as now.',
       '(b) By sector, with one f: od_k = x_k f ÷ (1 − x_k f), x_k from data, combined by the private share s(t) (derived). One parameter, as now.',
       '(c) As (b), with a second parameter for less specific private clinical diagnosis, f_priv ≥ f.'],
      ['(b) first: the sectors then differ through x_k, which is measured, and the rise in over-detection over time comes from data. (c) if (b) can\'t fit notifications.'],
-     'Your choices (2026-12-14): by sector, (b), with (c) kept in reserve if (b) can\'t fit notifications; x fixed at 0.30 and 0.65, as calibrating them would only trade off against f.'],
+     'Your choices (2026-12-14): by sector, (b), with (c) kept in reserve if (b) can\'t fit notifications; x fixed at 0.30 and 0.65, as calibrating them would only trade off against f. The true-TB share of unnotified courses from f too (2026-12-15; exp 48): τ(f) = 1 − x_u f, x_u = 0.92, in place of the review\'s independent τ ~ U(0.3, 0.6), so one quantity, how often a clinical diagnosis is TB, sets both.'],
     ['15', 'Recording of previous treatment',
      ['WHO\'s 15.5% counts recorded history only; recording misses many past courses, so the true share is probably higher.',
       '(a) Leave it out: compare the model\'s share of starts by people with any past course with the 15.5%. Biases returns to TB low and makes the target easier to meet.',
@@ -546,8 +546,8 @@ equation('r_n = (1 − c) S_fail,M+1 + ℓ − ℓ_cured,   ℓ_cured = c Σ_k S
 
 doc.add_heading('Unnotified private treatment and over-detection', level=1)
 para('People with symptomatic TB start notified treatment at θ(t) = −ln(1 − cov(t)). They start unnotified private treatment at a multiple of it, so that there are P(t) unnotified courses per notification (decision 13):')
-equation('P(t) = u(t) ÷ (1 − u(t)),   unnotified start rate = P(t) (1 + od(t)) θ(t)')
-para('u(t) is u_pre to 2015, linear to u_2019 (2019) and u_2024 (2024), constant after; 0 before 1995, with θ. An unnotified start is cured at once (to treated) with probability 1 − r_u, or goes to relapsing with r_u, returning to symptomatic TB at rate ln 2 ÷ half-life:')
+equation('P(t) = [u(t) ÷ (1 − u(t))] × τ(f) ÷ 0.45,   τ(f) = 1 − x_u f,   unnotified start rate = P(t) (1 + od(t)) θ(t)')
+para('u(t) is u_pre to 2015, linear to u_2019 (2019) and u_2024 (2024), constant after; 0 before 1995, with θ. u_pre is set at the review\'s central true-TB share, 0.45; τ(f) replaces it (decision 14). An unnotified start returns to TB with probability r_u: the relapse share of notified courses starting that year, σ × (1 − c) S_fail,M+1, goes to relapsing_unnotified and returns to symptomatic TB at rate ln 2 ÷ half-life; the rest of r_u stays in symptomatic TB, previously treated. The others are cured at once (to treated):')
 equation('r_u(t) = r_n(t) + ζ (1 − r_n(t))')
 para('Over-detection by sector (decision 14), with x_k the clinically diagnosed share of the sector\'s notifications and s(t) the private share of notifications:')
 equation('od_k = x_k f ÷ (1 − x_k f),   k = pub, priv')

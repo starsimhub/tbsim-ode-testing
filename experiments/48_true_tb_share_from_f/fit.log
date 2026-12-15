@@ -1,0 +1,301 @@
+  56/56 draws, 16 s
+arm 2 generation 1: best log-likelihood by start -5.52, -0.39, -12.07, -20.39; active 4; 0.3 min
+  56/56 draws, 15 s
+arm 2 generation 2: best log-likelihood by start -0.10, -0.39, -6.14, -20.39; active 4; 0.6 min
+  56/56 draws, 13 s
+arm 2 generation 3: best log-likelihood by start -0.10, -0.39, 3.45, -20.39; active 4; 0.8 min
+  56/56 draws, 14 s
+arm 2 generation 4: best log-likelihood by start -0.10, -0.39, 3.45, -16.65; active 4; 1.0 min
+  56/56 draws, 14 s
+arm 2 generation 5: best log-likelihood by start -0.10, -0.39, 3.45, -14.02; active 4; 1.3 min
+  56/56 draws, 14 s
+arm 2 generation 6: best log-likelihood by start -0.10, -0.39, 3.45, -12.05; active 4; 1.5 min
+  56/56 draws, 14 s
+arm 2 generation 7: best log-likelihood by start -0.10, -0.39, 3.45, -12.05; active 4; 1.8 min
+  56/56 draws, 15 s
+arm 2 generation 8: best log-likelihood by start -0.10, -0.39, 3.45, -10.38; active 4; 2.0 min
+  56/56 draws, 17 s
+arm 2 generation 9: best log-likelihood by start -0.10, -0.39, 3.45, -10.38; active 4; 2.3 min
+  56/56 draws, 15 s
+arm 2 generation 10: best log-likelihood by start -0.10, -0.39, 3.45, -10.38; active 4; 2.6 min
+  56/56 draws, 15 s
+arm 2 generation 11: best log-likelihood by start 1.28, -0.39, 3.45, -10.38; active 4; 2.8 min
+  56/56 draws, 13 s
+arm 2 generation 12: best log-likelihood by start 3.14, -0.39, 3.45, -9.39; active 4; 3.1 min
+  56/56 draws, 14 s
+arm 2 generation 13: best log-likelihood by start 4.78, 6.44, 3.45, -9.39; active 4; 3.3 min
+  56/56 draws, 15 s
+arm 2 generation 14: best log-likelihood by start 4.78, 6.44, 3.45, -9.39; active 4; 3.6 min
+  56/56 draws, 16 s
+arm 2 generation 15: best log-likelihood by start 4.78, 6.44, 3.45, -9.39; active 4; 3.9 min
+  56/56 draws, 16 s
+arm 2 generation 16: best log-likelihood by start 4.78, 6.44, 3.45, -9.39; active 4; 4.1 min
+  56/56 draws, 14 s
+arm 2 generation 17: best log-likelihood by start 4.78, 6.44, 3.45, -9.39; active 4; 4.4 min
+  56/56 draws, 14 s
+arm 2 generation 18: best log-likelihood by start 4.78, 6.44, 3.45, -2.69; active 4; 4.6 min
+  56/56 draws, 14 s
+arm 2 generation 19: best log-likelihood by start 5.23, 6.44, 3.45, -1.82; active 4; 4.9 min
+  56/56 draws, 14 s
+arm 2 generation 20: best log-likelihood by start 5.23, 6.44, 3.45, -1.82; active 4; 5.1 min
+  56/56 draws, 15 s
+arm 2 generation 21: best log-likelihood by start 5.23, 6.44, 3.92, -1.82; active 4; 5.4 min
+  56/56 draws, 16 s
+arm 2 generation 22: best log-likelihood by start 5.23, 6.44, 3.92, -1.44; active 4; 5.7 min
+  56/56 draws, 16 s
+arm 2 generation 23: best log-likelihood by start 5.23, 6.44, 3.92, -1.44; active 4; 5.9 min
+  56/56 draws, 15 s
+arm 2 generation 24: best log-likelihood by start 5.23, 6.44, 3.92, 2.44; active 4; 6.2 min
+  56/56 draws, 14 s
+arm 2 generation 25: best log-likelihood by start 8.14, 6.44, 3.92, 2.44; active 4; 6.5 min
+  56/56 draws, 15 s
+arm 2 generation 26: best log-likelihood by start 8.14, 6.44, 3.92, 2.44; active 4; 6.7 min
+  56/56 draws, 14 s
+arm 2 generation 27: best log-likelihood by start 8.14, 6.44, 6.31, 2.44; active 4; 7.0 min
+  56/56 draws, 14 s
+arm 2 generation 28: best log-likelihood by start 8.14, 6.44, 6.31, 2.44; active 4; 7.2 min
+  56/56 draws, 16 s
+arm 2 generation 29: best log-likelihood by start 8.14, 6.44, 6.31, 2.44; active 4; 7.5 min
+  56/56 draws, 16 s
+arm 2 generation 30: best log-likelihood by start 8.14, 6.44, 6.31, 2.44; active 4; 7.8 min
+  56/56 draws, 14 s
+arm 2 generation 31: best log-likelihood by start 8.14, 6.44, 6.31, 2.44; active 4; 8.0 min
+  56/56 draws, 14 s
+arm 2 generation 32: best log-likelihood by start 8.14, 6.44, 8.58, 2.44; active 4; 8.3 min
+  56/56 draws, 14 s
+arm 2 generation 33: best log-likelihood by start 8.14, 6.44, 8.58, 2.44; active 3; 8.5 min
+  42/42 draws, 11 s
+arm 2 generation 34: best log-likelihood by start 8.14, 6.44, 8.58, 2.44; active 3; 8.7 min
+  42/42 draws, 11 s
+arm 2 generation 35: best log-likelihood by start 8.14, 6.44, 8.58, 2.44; active 3; 8.9 min
+  42/42 draws, 12 s
+arm 2 generation 36: best log-likelihood by start 8.14, 6.44, 8.58, 2.44; active 3; 9.1 min
+  42/42 draws, 13 s
+arm 2 generation 37: best log-likelihood by start 8.14, 6.44, 9.80, 3.49; active 3; 9.4 min
+  42/42 draws, 11 s
+arm 2 generation 38: best log-likelihood by start 8.14, 6.44, 9.80, 3.49; active 3; 9.6 min
+  42/42 draws, 11 s
+arm 2 generation 39: best log-likelihood by start 8.14, 6.44, 9.80, 3.49; active 3; 9.8 min
+  42/42 draws, 11 s
+arm 2 generation 40: best log-likelihood by start 8.14, 6.44, 9.80, 3.49; active 3; 10.0 min
+  42/42 draws, 11 s
+arm 2 generation 41: best log-likelihood by start 8.14, 6.44, 9.80, 5.37; active 3; 10.2 min
+  42/42 draws, 11 s
+arm 2 generation 42: best log-likelihood by start 8.14, 6.44, 10.24, 5.86; active 3; 10.4 min
+  42/42 draws, 13 s
+arm 2 generation 43: best log-likelihood by start 8.14, 6.44, 10.62, 5.86; active 3; 10.6 min
+  42/42 draws, 13 s
+arm 2 generation 44: best log-likelihood by start 8.14, 6.44, 11.56, 5.86; active 3; 10.8 min
+  42/42 draws, 11 s
+arm 2 generation 45: best log-likelihood by start 8.14, 6.44, 11.56, 7.26; active 2; 11.0 min
+  28/28 draws, 7 s
+arm 2 generation 46: best log-likelihood by start 8.14, 6.44, 12.96, 7.26; active 2; 11.1 min
+  28/28 draws, 7 s
+arm 2 generation 47: best log-likelihood by start 8.14, 6.44, 12.96, 9.21; active 2; 11.3 min
+  28/28 draws, 7 s
+arm 2 generation 48: best log-likelihood by start 8.14, 6.44, 12.96, 9.21; active 2; 11.4 min
+  28/28 draws, 7 s
+arm 2 generation 49: best log-likelihood by start 8.14, 6.44, 12.96, 9.75; active 2; 11.5 min
+  28/28 draws, 7 s
+arm 2 generation 50: best log-likelihood by start 8.14, 6.44, 12.96, 10.33; active 2; 11.7 min
+  28/28 draws, 8 s
+arm 2 generation 51: best log-likelihood by start 8.14, 6.44, 12.96, 11.69; active 2; 11.8 min
+  28/28 draws, 8 s
+arm 2 generation 52: best log-likelihood by start 8.14, 6.44, 12.96, 11.69; active 2; 12.0 min
+  28/28 draws, 7 s
+arm 2 generation 53: best log-likelihood by start 8.14, 6.44, 12.96, 11.69; active 2; 12.1 min
+  28/28 draws, 8 s
+arm 2 generation 54: best log-likelihood by start 8.14, 6.44, 12.96, 11.69; active 2; 12.3 min
+  28/28 draws, 7 s
+arm 2 generation 55: best log-likelihood by start 8.14, 6.44, 12.96, 12.03; active 2; 12.4 min
+  28/28 draws, 7 s
+arm 2 generation 56: best log-likelihood by start 8.14, 6.44, 12.96, 12.03; active 2; 12.5 min
+  28/28 draws, 7 s
+arm 2 generation 57: best log-likelihood by start 8.14, 6.44, 12.99, 12.03; active 2; 12.7 min
+  28/28 draws, 8 s
+arm 2 generation 58: best log-likelihood by start 8.14, 6.44, 12.99, 12.03; active 2; 12.8 min
+  28/28 draws, 8 s
+arm 2 generation 59: best log-likelihood by start 8.14, 6.44, 13.72, 12.03; active 2; 12.9 min
+  28/28 draws, 7 s
+arm 2 generation 60: best log-likelihood by start 8.14, 6.44, 13.72, 12.03; active 2; 13.1 min
+  28/28 draws, 8 s
+arm 2 generation 61: best log-likelihood by start 8.14, 6.44, 13.72, 12.35; active 2; 13.2 min
+  28/28 draws, 7 s
+arm 2 generation 62: best log-likelihood by start 8.14, 6.44, 14.02, 12.35; active 2; 13.4 min
+  28/28 draws, 7 s
+arm 2 generation 63: best log-likelihood by start 8.14, 6.44, 14.02, 12.35; active 2; 13.5 min
+  28/28 draws, 7 s
+arm 2 generation 64: best log-likelihood by start 8.14, 6.44, 14.42, 12.35; active 2; 13.6 min
+  28/28 draws, 8 s
+arm 2 generation 65: best log-likelihood by start 8.14, 6.44, 14.42, 12.35; active 2; 13.8 min
+  28/28 draws, 8 s
+arm 2 generation 66: best log-likelihood by start 8.14, 6.44, 14.42, 12.35; active 2; 13.9 min
+  28/28 draws, 8 s
+arm 2 generation 67: best log-likelihood by start 8.14, 6.44, 15.07, 12.35; active 2; 14.1 min
+  28/28 draws, 8 s
+arm 2 generation 68: best log-likelihood by start 8.14, 6.44, 15.07, 12.35; active 2; 14.2 min
+  28/28 draws, 7 s
+arm 2 generation 69: best log-likelihood by start 8.14, 6.44, 15.07, 12.35; active 2; 14.3 min
+  28/28 draws, 7 s
+arm 2 generation 70: best log-likelihood by start 8.14, 6.44, 15.07, 12.82; active 2; 14.5 min
+  28/28 draws, 8 s
+arm 2 generation 71: best log-likelihood by start 8.14, 6.44, 15.07, 13.62; active 2; 14.6 min
+  28/28 draws, 7 s
+arm 2 generation 72: best log-likelihood by start 8.14, 6.44, 15.23, 13.62; active 2; 14.8 min
+  28/28 draws, 8 s
+arm 2 generation 73: best log-likelihood by start 8.14, 6.44, 15.23, 13.62; active 2; 14.9 min
+  28/28 draws, 8 s
+arm 2 generation 74: best log-likelihood by start 8.14, 6.44, 15.23, 14.17; active 2; 15.0 min
+  28/28 draws, 8 s
+arm 2 generation 75: best log-likelihood by start 8.14, 6.44, 15.23, 14.17; active 2; 15.2 min
+  28/28 draws, 7 s
+arm 2 generation 76: best log-likelihood by start 8.14, 6.44, 15.45, 14.17; active 2; 15.3 min
+  28/28 draws, 7 s
+arm 2 generation 77: best log-likelihood by start 8.14, 6.44, 15.45, 14.17; active 2; 15.5 min
+  28/28 draws, 7 s
+arm 2 generation 78: best log-likelihood by start 8.14, 6.44, 16.06, 14.17; active 2; 15.6 min
+  28/28 draws, 7 s
+arm 2 generation 79: best log-likelihood by start 8.14, 6.44, 16.06, 14.17; active 2; 15.7 min
+  28/28 draws, 7 s
+arm 2 generation 80: best log-likelihood by start 8.14, 6.44, 16.06, 14.17; active 2; 15.9 min
+  28/28 draws, 8 s
+arm 2 generation 81: best log-likelihood by start 8.14, 6.44, 16.06, 14.64; active 2; 16.0 min
+  28/28 draws, 8 s
+arm 2 generation 82: best log-likelihood by start 8.14, 6.44, 16.07, 14.91; active 2; 16.2 min
+  28/28 draws, 7 s
+arm 2 generation 83: best log-likelihood by start 8.14, 6.44, 16.07, 14.91; active 2; 16.3 min
+  28/28 draws, 7 s
+arm 2 generation 84: best log-likelihood by start 8.14, 6.44, 16.07, 14.91; active 2; 16.4 min
+  28/28 draws, 7 s
+arm 2 generation 85: best log-likelihood by start 8.14, 6.44, 16.07, 14.91; active 2; 16.5 min
+  28/28 draws, 7 s
+arm 2 generation 86: best log-likelihood by start 8.14, 6.44, 16.07, 15.42; active 2; 16.7 min
+  28/28 draws, 7 s
+arm 2 generation 87: best log-likelihood by start 8.14, 6.44, 16.07, 15.42; active 2; 16.8 min
+  28/28 draws, 7 s
+arm 2 generation 88: best log-likelihood by start 8.14, 6.44, 16.07, 15.51; active 2; 16.9 min
+  28/28 draws, 8 s
+arm 2 generation 89: best log-likelihood by start 8.14, 6.44, 16.26, 15.51; active 2; 17.1 min
+  28/28 draws, 8 s
+arm 2 generation 90: best log-likelihood by start 8.14, 6.44, 16.35, 15.57; active 2; 17.2 min
+  28/28 draws, 7 s
+arm 2 generation 91: best log-likelihood by start 8.14, 6.44, 16.35, 15.89; active 2; 17.4 min
+  28/28 draws, 7 s
+arm 2 generation 92: best log-likelihood by start 8.14, 6.44, 16.35, 15.89; active 2; 17.5 min
+  28/28 draws, 7 s
+arm 2 generation 93: best log-likelihood by start 8.14, 6.44, 16.35, 15.89; active 2; 17.6 min
+  28/28 draws, 7 s
+arm 2 generation 94: best log-likelihood by start 8.14, 6.44, 16.35, 16.06; active 2; 17.8 min
+  28/28 draws, 7 s
+arm 2 generation 95: best log-likelihood by start 8.14, 6.44, 16.35, 16.32; active 2; 17.9 min
+  28/28 draws, 8 s
+arm 2 generation 96: best log-likelihood by start 8.14, 6.44, 16.35, 16.32; active 2; 18.0 min
+  28/28 draws, 8 s
+arm 2 generation 97: best log-likelihood by start 8.14, 6.44, 16.35, 16.77; active 2; 18.2 min
+  28/28 draws, 7 s
+arm 2 generation 98: best log-likelihood by start 8.14, 6.44, 16.35, 16.83; active 2; 18.3 min
+  28/28 draws, 7 s
+arm 2 generation 99: best log-likelihood by start 8.14, 6.44, 16.35, 17.36; active 2; 18.5 min
+  28/28 draws, 7 s
+arm 2 generation 100: best log-likelihood by start 8.14, 6.44, 16.35, 17.36; active 2; 18.6 min
+  28/28 draws, 7 s
+arm 2 generation 101: best log-likelihood by start 8.14, 6.44, 16.39, 17.50; active 2; 18.7 min
+  28/28 draws, 7 s
+arm 2 generation 102: best log-likelihood by start 8.14, 6.44, 16.86, 17.67; active 2; 18.8 min
+  28/28 draws, 7 s
+arm 2 generation 103: best log-likelihood by start 8.14, 6.44, 16.86, 17.67; active 2; 19.0 min
+  28/28 draws, 8 s
+arm 2 generation 104: best log-likelihood by start 8.14, 6.44, 16.86, 17.67; active 2; 19.1 min
+  28/28 draws, 8 s
+arm 2 generation 105: best log-likelihood by start 8.14, 6.44, 16.86, 17.67; active 2; 19.3 min
+  28/28 draws, 7 s
+arm 2 generation 106: best log-likelihood by start 8.14, 6.44, 16.86, 18.08; active 2; 19.4 min
+  28/28 draws, 7 s
+arm 2 generation 107: best log-likelihood by start 8.14, 6.44, 16.87, 18.08; active 2; 19.5 min
+  28/28 draws, 7 s
+arm 2 generation 108: best log-likelihood by start 8.14, 6.44, 16.87, 18.08; active 2; 19.7 min
+  28/28 draws, 7 s
+arm 2 generation 109: best log-likelihood by start 8.14, 6.44, 16.87, 18.08; active 2; 19.8 min
+  28/28 draws, 7 s
+arm 2 generation 110: best log-likelihood by start 8.14, 6.44, 17.03, 18.08; active 2; 19.9 min
+  28/28 draws, 8 s
+arm 2 generation 111: best log-likelihood by start 8.14, 6.44, 17.29, 18.08; active 2; 20.1 min
+  28/28 draws, 8 s
+arm 2 generation 112: best log-likelihood by start 8.14, 6.44, 17.29, 18.08; active 2; 20.2 min
+  28/28 draws, 7 s
+arm 2 generation 113: best log-likelihood by start 8.14, 6.44, 17.29, 18.13; active 2; 20.4 min
+  28/28 draws, 7 s
+arm 2 generation 114: best log-likelihood by start 8.14, 6.44, 17.36, 18.13; active 2; 20.5 min
+  28/28 draws, 7 s
+arm 2 generation 115: best log-likelihood by start 8.14, 6.44, 17.36, 18.17; active 2; 20.6 min
+  28/28 draws, 7 s
+arm 2 generation 116: best log-likelihood by start 8.14, 6.44, 17.36, 18.18; active 2; 20.8 min
+  28/28 draws, 7 s
+arm 2 generation 117: best log-likelihood by start 8.14, 6.44, 17.36, 18.25; active 2; 20.9 min
+  28/28 draws, 7 s
+arm 2 generation 118: best log-likelihood by start 8.14, 6.44, 17.36, 18.25; active 2; 21.0 min
+  28/28 draws, 8 s
+arm 2 generation 119: best log-likelihood by start 8.14, 6.44, 17.36, 18.25; active 2; 21.2 min
+  28/28 draws, 8 s
+arm 2 generation 120: best log-likelihood by start 8.14, 6.44, 17.36, 18.25; active 2; 21.3 min
+  28/28 draws, 7 s
+arm 2 generation 121: best log-likelihood by start 8.14, 6.44, 17.36, 18.25; active 2; 21.5 min
+  28/28 draws, 7 s
+arm 2 generation 122: best log-likelihood by start 8.14, 6.44, 17.36, 18.43; active 2; 21.6 min
+  28/28 draws, 7 s
+arm 2 generation 123: best log-likelihood by start 8.14, 6.44, 17.36, 18.59; active 2; 21.7 min
+  28/28 draws, 7 s
+arm 2 generation 124: best log-likelihood by start 8.14, 6.44, 17.36, 18.59; active 2; 21.9 min
+  28/28 draws, 7 s
+arm 2 generation 125: best log-likelihood by start 8.14, 6.44, 17.36, 18.59; active 2; 22.0 min
+  28/28 draws, 8 s
+arm 2 generation 126: best log-likelihood by start 8.14, 6.44, 17.36, 18.59; active 2; 22.2 min
+  28/28 draws, 8 s
+arm 2 generation 127: best log-likelihood by start 8.14, 6.44, 17.36, 18.59; active 2; 22.3 min
+  28/28 draws, 7 s
+arm 2 generation 128: best log-likelihood by start 8.14, 6.44, 17.36, 18.59; active 2; 22.4 min
+  28/28 draws, 7 s
+arm 2 generation 129: best log-likelihood by start 8.14, 6.44, 17.36, 18.59; active 2; 22.6 min
+  28/28 draws, 7 s
+arm 2 generation 130: best log-likelihood by start 8.14, 6.44, 17.42, 18.59; active 2; 22.7 min
+  28/28 draws, 7 s
+arm 2 generation 131: best log-likelihood by start 8.14, 6.44, 17.42, 18.59; active 2; 22.8 min
+  28/28 draws, 7 s
+arm 2 generation 132: best log-likelihood by start 8.14, 6.44, 17.42, 18.59; active 2; 23.0 min
+  28/28 draws, 7 s
+arm 2 generation 133: best log-likelihood by start 8.14, 6.44, 17.42, 18.72; active 2; 23.1 min
+  28/28 draws, 8 s
+arm 2 generation 134: best log-likelihood by start 8.14, 6.44, 17.71, 18.72; active 2; 23.2 min
+  28/28 draws, 8 s
+arm 2 generation 135: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 23.4 min
+  28/28 draws, 7 s
+arm 2 generation 136: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 23.5 min
+  28/28 draws, 7 s
+arm 2 generation 137: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 23.7 min
+  28/28 draws, 7 s
+arm 2 generation 138: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 23.8 min
+  28/28 draws, 7 s
+arm 2 generation 139: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 23.9 min
+  28/28 draws, 7 s
+arm 2 generation 140: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 24.1 min
+  28/28 draws, 8 s
+arm 2 generation 141: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 24.2 min
+  28/28 draws, 8 s
+arm 2 generation 142: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 24.4 min
+  28/28 draws, 8 s
+arm 2 generation 143: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 24.5 min
+  28/28 draws, 7 s
+arm 2 generation 144: best log-likelihood by start 8.14, 6.44, 17.93, 18.72; active 2; 24.6 min
+  28/28 draws, 7 s
+arm 2 generation 145: best log-likelihood by start 8.14, 6.44, 17.96, 18.72; active 2; 24.8 min
+  28/28 draws, 7 s
+arm 2 generation 146: best log-likelihood by start 8.14, 6.44, 17.99, 18.72; active 2; 24.9 min
+  28/28 draws, 7 s
+arm 2 generation 147: best log-likelihood by start 8.14, 6.44, 17.99, 18.72; active 2; 25.0 min
+  28/28 draws, 7 s
+arm 2 generation 148: best log-likelihood by start 8.14, 6.44, 18.11, 18.72; active 2; 25.2 min
+  28/28 draws, 8 s
+arm 2 generation 149: best log-likelihood by start 8.14, 6.44, 18.15, 18.72; active 2; 25.3 min
+  28/28 draws, 8 s
+arm 2 generation 150: best log-likelihood by start 8.14, 6.44, 18.21, 18.72; active 2; 25.5 min
+  2/2 draws, 2 s

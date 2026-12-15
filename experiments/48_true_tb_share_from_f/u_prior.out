@@ -1,0 +1,3 @@
+review, tau ~ U(0.3, 0.6): u_pre median 0.546, 95% 0.386-0.722; Beta(17.9, 14.5): median 0.554, 95% 0.382-0.717
+tau from f, held at 0.45: u_pre median 0.546, 95% 0.435-0.700; Beta(29.7, 23.1): median 0.562, 95% 0.427-0.691
+v14 prior Beta(18.5, 15): median 0.553, 95% 0.384-0.714
