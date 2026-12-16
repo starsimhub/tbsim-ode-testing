@@ -1,0 +1,278 @@
+[2026-12-16 14:40:41,444][INFO    ][coiled.software_utils] No username or password found for https://conda.anaconda.org/conda-forge
+[2026-12-16 14:40:41,444][INFO    ][coiled] Creating software environment
+--- Logs from remote build follow ---
+[2026-12-16 22:44:21,138][INFO    ][cloud-env.build] Ensuring tmpdir /opt/coiled/tmp exists
+[2026-12-16 22:44:21,138][INFO    ][cloud-env.build] Downloading environment definition
+[2026-12-16 22:44:21,250][INFO    ][cloud-env.build] ================================================================================
+[2026-12-16 22:44:21,250][INFO    ][cloud-env.build] Starting environment installation
+[2026-12-16 22:44:21,250][INFO    ][cloud-env.build] Total packages to install: 2
+[2026-12-16 22:44:21,250][INFO    ][cloud-env.build]   - Conda packages: 2
+[2026-12-16 22:44:21,250][INFO    ][cloud-env.build]   - Pip packages: 0
+[2026-12-16 22:44:21,250][INFO    ][cloud-env.build] Using uv for pip package installation
+[2026-12-16 22:44:21,250][INFO    ][cloud-env.build] Installing from raw environment.yml
+[2026-12-16 22:44:21,251][INFO    ][cloud-env.build] Installing from environment.yml
+[2026-12-16 22:44:21,251][INFO    ][cloud-env.build] Environment YAML (redacted):
+channel_priority: strict
+channels:
+- https://conda.anaconda.org/conda-forge
+dependencies:
+- python=3.13.12
+- pip
+[2026-12-16 22:44:21,251][INFO    ][cloud-env.build] Parsed 2 conda package specification(s)
+[2026-12-16 22:44:21,251][INFO    ][cloud-env.build] Package specs:
+[2026-12-16 22:44:21,251][INFO    ][cloud-env.build]   - python=3.13.12
+[2026-12-16 22:44:21,251][INFO    ][cloud-env.build]   - pip
+[2026-12-16 22:44:21,251][INFO    ][cloud-env.build] Using channel: https://conda.anaconda.org/conda-forge
+[2026-12-16 22:44:21,255][INFO    ][cloud-env.build] Building environment with 2 package(s)
+[2026-12-16 22:44:21,255][INFO    ][cloud-env.build] Channels (priority order):
+[2026-12-16 22:44:21,255][INFO    ][cloud-env.build]   - https://conda.anaconda.org/conda-forge
+[2026-12-16 22:44:21,255][INFO    ][cloud-env.build] Packages to install:
+[2026-12-16 22:44:21,255][INFO    ][cloud-env.build]   - python=3.13.12
+[2026-12-16 22:44:21,255][INFO    ][cloud-env.build]   - pip
+[2026-12-16 22:44:21,258][INFO    ][cloud-env.build] Target platform (detected): linux-64
+[2026-12-16 22:44:21,258][INFO    ][cloud-env.build] Virtual packages: 4
+[2026-12-16 22:44:21,258][INFO    ][cloud-env.build] Solving conda environment dependencies...
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build] Environment solved in 2.46s
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build] Resolved to 22 package(s) (including dependencies)
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build] Resolved packages:
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - python=3.13.12=hc97d973_100_cp313
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - pip=26.3.1=pyh145f28c_0
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - bzip2=1.0.8=hda65f42_10
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - ld_impl_linux-64=2.46.1=default_hbd61a6d_103
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libexpat=2.11.0=hd2095e1_0
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libffi=3.5.2=h3435931_0
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libgcc=16.2.0=ha9f2e26_8
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - liblzma=5.8.5=h7cc23a3_0
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libmpdec=4.0.0=hb03c661_2
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libsqlite=3.55.0=h0737f62_100
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libuuid=2.42.4=hcfc3c73_1
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libzlib=1.3.2=hc0fcb76_4
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - ncurses=6.6=hdb14827_1
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - openssl=3.6.5=h781a0a9_0
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - python_abi=3.13=9_cp313
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - readline=8.3=h45f7bd0_2
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - tk=8.6.13=noxft_h1df4ec4_4
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - tzdata=2026e=h5d301ff_0
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - ca-certificates=2026.11.20=hbd8a1cb_0
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - zstd=1.5.7=hb78ec9c_7
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - _openmp_mutex=4.5=20_gnu
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build]   - libgomp=16.2.0=he0feb66_8
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build] Installing packages to /opt/coiled/env
+[2026-12-16 22:44:23,715][INFO    ][cloud-env.build] Using cache directory: /opt/coiled/cache/rattler
+[2026-12-16 22:44:24,318][INFO    ][cloud-env.build] Packages installed in 0.60s
+[2026-12-16 22:44:24,318][INFO    ][cloud-env.build] Conda environment created successfully at /opt/coiled/env
+[2026-12-16 22:44:24,318][INFO    ][cloud-env.build] Total time: 3.06s
+[2026-12-16 22:44:24,350][INFO    ][cloud-env.build] Conda package installation complete
+[2026-12-16 22:44:24,350][INFO    ][cloud-env.build] ================================================================================
+[2026-12-16 22:44:24,351][INFO    ][cloud-env.subproc] /usr/local/bin/uv pip install --python /opt/coiled/env/bin/python -r /tmp/tmpfm84mioi.txt
+Using Python 3.13.12 environment at: env
+   Updating https://github.com/starsimhub/tbsim (1fa92cf888f8e644f38b3bf5f6923e34a301daf6)
+   Updating https://github.com/starsimhub/starsim (784457c826fec6661dbeae60a226d999197ecd16)
+    Updated https://github.com/starsimhub/tbsim (1fa92cf888f8e644f38b3bf5f6923e34a301daf6)
+    Updated https://github.com/starsimhub/starsim (784457c826fec6661dbeae60a226d999197ecd16)
+Resolved 136 packages in 4.29s
+   Building tbsim @ git+https://github.com/starsimhub/tbsim@1fa92cf888f8e644f38b3bf5f6923e34a301daf6
+   Building starsim @ git+https://github.com/starsimhub/starsim@784457c826fec6661dbeae60a226d999197ecd16
+Downloading sqlalchemy (4.4MiB)
+Downloading h5py (5.2MiB)
+Downloading numba (3.7MiB)
+Downloading aiohttp (1.8MiB)
+Downloading llvmlite (56.9MiB)
+Downloading pynacl (1.3MiB)
+Downloading widgetsnbextension (2.1MiB)
+Downloading cryptography (4.7MiB)
+Downloading jedi (4.7MiB)
+Downloading zstandard (5.3MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading pandas (11.4MiB)
+Downloading pillow (6.8MiB)
+Downloading pygments (1.2MiB)
+Downloading scipy (33.7MiB)
+Downloading matplotlib (9.4MiB)
+Downloading dask (1.4MiB)
+Downloading networkx (2.0MiB)
+Downloading botocore (16.9MiB)
+Downloading line-profiler (1.3MiB)
+Downloading numpy (15.9MiB)
+Downloading fonttools (5.2MiB)
+Downloading starsim-data (2.2MiB)
+      Built tbsim @ git+https://github.com/starsimhub/tbsim@1fa92cf888f8e644f38b3bf5f6923e34a301daf6
+ Downloaded line-profiler
+ Downloaded kiwisolver
+ Downloaded pynacl
+ Downloaded aiohttp
+ Downloaded pygments
+ Downloaded widgetsnbextension
+ Downloaded starsim-data
+      Built starsim @ git+https://github.com/starsimhub/starsim@784457c826fec6661dbeae60a226d999197ecd16
+ Downloaded dask
+ Downloaded networkx
+ Downloaded sqlalchemy
+ Downloaded cryptography
+ Downloaded fonttools
+ Downloaded zstandard
+ Downloaded h5py
+ Downloaded numba
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded numpy
+ Downloaded pandas
+ Downloaded botocore
+ Downloaded scipy
+ Downloaded llvmlite
+ Downloaded jedi
+Prepared 134 packages in 2.53s
+Installed 135 packages in 125ms
+Bytecode compiled 10320 files in 2.31s
+ + adlfs==2026.8.0
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + alembic==1.20.1
+ + anyio==4.16.0
+ + asttokens==3.0.2
+ + attrs==26.1.0
+ + azure-core==1.41.0
+ + azure-identity==1.27.0
+ + azure-storage-blob==12.31.1
+ + backoff==2.2.1
+ + bcrypt==5.1.0
+ + boto3==1.45.2
+ + botocore==1.45.2
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + cmaes==0.13.1
+ + coiled==1.135.6
+ + colorlog==6.12.0
+ + comm==0.2.3
+ + contourpy==1.4.0
+ + cryptography==51.0.1
+ + cycler==0.12.1
+ + dask==2026.11.0
+ + decorator==5.3.2
+ + deprecated==3.0.1
+ + dill==0.4.1
+ + distributed==2026.11.0
+ + et-xmlfile==2.0.0
+ + executing==2.3.0
+ + fabric==3.2.3
+ + filelock==4.6.1
+ + fonttools==4.68.0
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + gilknocker==0.4.2
+ + gitdb==4.0.12
+ + gitpython==3.2.1
+ + h11==0.16.0
+ + h2==4.4.1
+[2026-12-16 14:44:48,012][INFO    ][coiled] Build successful
+
+[2026-12-16 14:44:48,012][INFO    ][coiled] Software environment created
+ + h5py==3.16.0
+ + hpack==4.2.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + hyperframe==6.1.0
+ + idna==3.22
+ + invoke==2.2.1
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + ipywidgets==8.1.9
+ + isodate==0.7.2
+ + jedi==0.20.2
+ + jellyfish==1.3.0
+ + jinja2==3.1.6
+ + jmespath==1.1.0
+ + jsondiff==2.2.1
+ + jsonpickle==4.1.4
+ + jupyterlab-widgets==3.0.17
+ + kiwisolver==1.5.1
+ + line-profiler==5.1.0
+ + llvmlite==0.50.0
+ + locket==1.0.0
+ + mako==1.4.3
+ + markdown-it-py==4.4.0
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + matplotlib-inline==0.2.2
+ + mdurl==0.1.2
+ + memory-profiler==0.61.0
+ + msal==1.40.0
+ + msal-extensions==1.3.1
+ + msgpack==1.2.4
+ + multidict==7.3.0
+ + multiprocess==0.70.19
+ + networkx==3.7
+ + numba==0.68.1
+ + numpy==2.5.4
+ + openpyxl==3.1.5
+ + optuna==5.0.0
+ + packaging==26.3
+ + pandas==3.1.0
+ + paramiko==5.1.0
+ + parso==0.8.8
+ + partd==1.4.2
+ + pexpect==4.9.0
+ + pillow==13.0.0
+ + pip-requirements-parser==32.0.1
+ + prometheus-client==0.27.0
+ + prompt-toolkit==3.0.53
+ + propcache==0.5.4
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pycparser==3.12
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pynacl==1.6.2
+ + pyparsing==3.3.3
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.3
+ + requests==2.34.2
+ + rich==15.0.0
+ + s3transfer==0.19.4
+ + scipy==1.18.1
+ + sciris==3.7.0
+ + seaborn==0.13.2
+ + setuptools==84.2.1
+ + smmap==5.0.3
+ + sortedcontainers==2.4.0
+ + sqlalchemy==2.1.6
+ + stack-data==0.6.3
+ + starsim==4.0.0rc7 (from git+https://github.com/starsimhub/starsim@784457c826fec6661dbeae60a226d999197ecd16)
+ + starsim-data==2.2.0
+ + tblib==3.2.2
+ + tbsim==0.10.3 (from git+https://github.com/starsimhub/tbsim@1fa92cf888f8e644f38b3bf5f6923e34a301daf6)
+ + toml==0.10.2
+ + toolz==1.2.0
+ + tornado==6.6.2
+ + tqdm==4.70.1
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + urllib3==2.8.1
+ + wcwidth==0.9.6
+ + wheel==0.48.0
+ + widgetsnbextension==4.0.16
+ + wrapt==2.5.2
+ + xlsxwriter==3.3.1
+ + yarl==1.25.1
+ + zict==3.0.0
+ + zstandard==0.25.0
+[2026-12-16 22:44:33,690][INFO    ][cloud-env.subproc] /opt/coiled/env/bin/python -c import json, sys; print(json.dumps(sys.path))
+["", "/opt/coiled/env/lib/python313.zip", "/opt/coiled/env/lib/python3.13", "/opt/coiled/env/lib/python3.13/lib-dynload", "/opt/coiled/env/lib/python3.13/site-packages"]
+[2026-12-16 22:44:33,729][INFO    ][cloud-env.scan] No username or password found for https://conda.anaconda.org/conda-forge/
+[2026-12-16 22:44:33,924][INFO    ][cloud-env.build] Calculating chunks
+[2026-12-16 22:44:34,653][INFO    ][cloud-env.build] Environment size is 1054 MB 
+[2026-12-16 22:44:34,653][INFO    ][cloud-env.build] Will split into 19 chunks
+[2026-12-16 22:44:34,653][INFO    ][cloud-env.build] Getting upload URLs
+[2026-12-16 22:44:34,654][INFO    ][cloud-env.build] Uploading 19 chunks
+[2026-12-16 22:44:34,654][INFO    ][cloud-env.build] Requesting multipart upload URLs for 19 chunks
+[2026-12-16 22:44:36,996][INFO    ][cloud-env.build] Received upload URLS for 19 chunks
+[2026-12-16 22:44:43,668][INFO    ][cloud-env.build] Uploaded 1054 MB @ 117 MB/s in 0:00:09.014539
+[2026-12-16 22:44:43,670][INFO    ][cloud-env.build] Phoning home
+[2026-12-16 22:44:43,765][INFO    ][cloud-env.build] Built & uploaded environment in 0:00:22.531384
+--- Logs end, may be truncated, see https://cloud.coiled.io/software/alias/217293/build/191364?account=idm-coiled-idmad-r2&tab=logs for full output ---
