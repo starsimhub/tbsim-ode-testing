@@ -31,6 +31,20 @@ def test_over_detection():
     assert tbode4.od_t(0.0, 2019) == 0
 
 
+def test_schedules_death_split():
+    """ v14_schedules(d_u=...) splits the unnotified rate into a dying share d_u (linear between knots) and the rest, summing to the rate without it """
+    args = (0.6, 0.8, 0.7, 0.55, 0.5, 0.4, {1995: 0.2, 2024: 0.3})
+    d_u = {1995: 0.03, 2024: 0.05}
+    a, b = tbode4.v14_schedules(*args, end=2030), tbode4.v14_schedules(*args, end=2030, d_u=d_u)
+    assert a.tx_unnotified_death is None
+    vals = lambda ts: np.array([float(v.value) for v in ts.values]) # The grid's rates (per year)
+    tot, die, live = vals(a.tx_unnotified), vals(b.tx_unnotified_death), vals(b.tx_unnotified)
+    assert np.array_equal(a.tx_unnotified.times, b.tx_unnotified_death.times)
+    d = np.interp(b.tx_unnotified.times, [1995, 2024], [0.03, 0.05])
+    on = tot > 0
+    assert np.allclose(die + live, tot, rtol=1e-14, atol=0) and np.max(np.abs(die[on]/tot[on] - d[on])) < 1e-12
+
+
 def test_u_and_p():
     """ u(t): u_pre to 2015, linear to 2019 and 2024, constant after; P = u ÷ (1 − u) """
     u = tbode4.u_t([2000, 2015, 2017, 2019, 2024, 2030], 0.55, 0.5, 0.4)
@@ -49,7 +63,7 @@ def test_p_scale():
         assert np.array_equal(getattr(a, k)(t), getattr(b, k)(t)), k
 
 
-def cohort(solver='ode', n_agents=None, unnotified=True, analyzers=None, split=None, **kwargs):
+def cohort(solver='ode', n_agents=None, unnotified=True, analyzers=None, split=None, death=None, **kwargs):
     """ A cohort in symptomatic TB with nothing but treatment: notified at 0.3 per year and (optionally) unnotified at `ratio` × that, until year 15 """
     w = tbode4.phase_lengths(0.5, 1/6, wk)
     kw = sc.mergedicts(course, kwargs)
@@ -57,6 +71,8 @@ def cohort(solver='ode', n_agents=None, unnotified=True, analyzers=None, split=N
     extra = dict(tx_unnotified=step(ratio*0.3), r_unnotified=r_u) if unnotified else {}
     if split is not None: # Split returns (exp 47): (relapse share, share staying in symptomatic TB)
         extra.update(r_unnotified=split[0], r_unnotified_stay=split[1])
+    if death is not None: # TB deaths on unnotified treatment (exp 50): a share `death` of unnotified starts die, the rest as above
+        extra.update(tx_unnotified=step(ratio*0.3*(1 - death)), tx_unnotified_death=step(ratio*0.3*death))
     tb = tbode4.TBTreatV12(tx_rate=step(0.3), init={'symptomatic': 1.0}, ltfu_cure=tbode4.q_phases(2.5, w), tx_phase_dur=w, **extra, **kw, **zero)
     size = dict(total_pop=1) if solver == 'ode' else dict(n_agents=n_agents)
     sim = ss.Sim(tb, solver=solver, start=0, stop=20, dt=ss.days(7), analyzers=analyzers, verbose=0, **size).run()
@@ -187,3 +203,47 @@ def test_split_agents():
     an = [a for a in sim.analyzers.values() if isinstance(a, tbode4.Incidence)][0]
     sym = np.asarray(sim.diseases.tb.symptomatic.uids)
     assert f([f'{name}.symptomatic']).sum() > 1000 and an.flag[sym].all()
+
+
+d_die = 0.05 # TB deaths on unnotified treatment: share of unnotified starts (exp 50)
+
+
+def test_unnotified_death_ode():
+    """ TB deaths on unnotified treatment (exp 50) in v4's ODE: a share d_die of unnotified starts die (from symptomatic TB, as TB deaths); the rest
+    split into relapsing, staying and cured in the shares given; the deaths are in tx_outputs' mortality and mortality_unnotified """
+    sim, w, kw = cohort(split=(r_rel, r_stay), death=d_die)
+    I, f = flows(sim)
+    assert I.tb_death_unnotified == ['tb_death_unnotified']
+    unn, die = f(I.unnotified), f(I.tb_death_unnotified)
+    on = unn > 1e-12
+    assert np.max(np.abs(die[on]/(unn[on] + die[on]) - d_die)) < 1e-9
+    name = I.unnotified[0]
+    for key, share in [(f'{name}.relapsing_unnotified', r_rel), (f'{name}.symptomatic', r_stay), (f'{name}.treated', 1 - r_rel - r_stay)]:
+        assert abs(f([key]).sum()/unn.sum() - share) < 1e-9, key
+    o = tbode4.tx_outputs(sim)
+    alive, dt = np.asarray(sim.results.alive.values, dtype=float), sim.t.dt_year
+    assert np.allclose(o.mortality_unnotified, die/alive/dt)
+    a = tbode4.tx_outputs(cohort(split=(r_rel, r_stay))[0])
+    unn0 = (a.unnotified*alive).sum() # Unnotified exits from symptomatic TB without deaths: about the same total, now split with the dying
+    assert abs((unn.sum() + die.sum())/dt - unn0) < 0.02*unn0
+    assert np.all(o.mortality - o.mortality_unnotified >= -1e-12) and o.mortality_unnotified.sum() > 0
+
+
+def test_unnotified_death_needs_unnotified():
+    """ tx_unnotified_death without tx_unnotified is refused """
+    try:
+        tbode4.TBTreatV12(tx_rate=ss.peryear(0.3), tx_unnotified_death=ss.peryear(0.01), init={'symptomatic': 1.0}, **course, **zero)
+    except ValueError:
+        return
+    raise AssertionError('tx_unnotified_death without tx_unnotified was accepted')
+
+
+def test_unnotified_death_agents():
+    """ TB deaths on unnotified treatment as agents (200,000, weekly): the dying share of unnotified exits within 4 standard errors, and the agents die """
+    sim, w, kw = cohort(solver='abm', n_agents=200_000, split=(r_rel, r_stay), death=d_die)
+    I, f = flows(sim)
+    unn, die = f(I.unnotified).sum(), f(I.tb_death_unnotified).sum()
+    se = np.sqrt(d_die*(1 - d_die)/(unn + die))
+    assert die > 1000 and abs(die/(unn + die) - d_die) < 4*se, (die/(unn + die), d_die, se)
+    alive = np.asarray(sim.results.alive.values, dtype=float)
+    assert alive[0] - alive[-1] >= die # They leave the population (other TB deaths on treatment add to the fall)

@@ -101,8 +101,15 @@ def to_pars(x):
     nat, trend = cb.to_pars(theta)
     pi = nat['rr_reinfection_treat']
     tx = sc.objdict(c=x['alpha']*e, sigma=x['sigma'], kappa=x['kappa'], psi=x['psi'], half_life=x['half_life']/12, mu0=x['u_mu']*trend.sym_dead_2024,
-                    rr_treat=pi + x['omega']*(1 - pi), f=x['f'], u_pre=x['u_pre'], r2019=x['r2019'], r2024=x['r2024'], zeta=x['zeta'])
+                    rr_treat=pi + x['omega']*(1 - pi), f=x['f'], u_pre=x['u_pre'], r2019=x['r2019'], r2024=x['r2024'], zeta=x['zeta'],
+                    unn_death=bool(x.get('unn_death', False)), delta=float(x.get('delta', 0.0))) # Exp 50: TB deaths on unnotified treatment; zeta's phase-in
     return nat, trend, tx
+
+
+def zeta_at(tx, y):
+    """ Exp 50's phase-in: zeta + delta (1 − zeta) before 2015, linear to zeta by 2019 (delta = 0: zeta in every year) """
+    pre = tx.zeta + tx.delta*(1 - tx.zeta)
+    return float(np.interp(y, [2015.0, 2019.0], [pre, tx.zeta]))
 
 
 def sym_dead_at(trend, y):
@@ -141,12 +148,13 @@ def centre(t):
     return t['mean']
 
 
-def loglik(v):
-    """ The log-likelihood of a draw's targets (-inf if any is missing): exp 37's forms, and the Beta density for the Beta targets """
+def loglik(v, tg=None):
+    """ The log-likelihood of a draw's targets (-inf if any is missing): exp 37's forms, and the Beta density for the Beta targets. tg: the targets
+    (default exp 46's); a target's 'max' makes values above it impossible (exp 50's incidence ratio) """
     total = 0.0
-    for k, t in targets.items():
+    for k, t in (targets if tg is None else tg).items():
         x = v.get(k, np.nan)
-        if not np.isfinite(x) or x <= 0:
+        if not np.isfinite(x) or x <= 0 or ('max' in t and x > t['max']):
             return -np.inf
         if t['kind'] == 'binomial':
             total += stats.binom.logpmf(t['x'], t['n'], min(x, 1 - 1e-12))
@@ -232,8 +240,15 @@ def solve(nat, trend, tx, bg, h):
     at = lambda kn, y: float(np.interp(y, kx, [kn[k] for k in knots]))
     shares = {y: tbode4.outcome_shares_v12(tx.c, tx.mu0, at(sol.mu_f, y), at(sol.h, y), q, widths, tx.sigma, tx.kappa, bg=bg[y], half_life=tx.half_life) for y in years}
     sol.r_n = {int(y): tbode4.returns_notified(shares[y]) for y in years}
-    sol.r_u = {int(y): sol.r_n[y] + tx.zeta*(1 - sol.r_n[y]) for y in years}
     sol.r_rel = {int(y): float(shares[y].relapse) for y in years} # Relapse share of notified courses: unnotified courses' relapse share with split returns (exp 47)
+    if not tx.get('unn_death', False) and not tx.get('delta', 0.0): # Exps 46–49
+        sol.r_u = {int(y): sol.r_n[y] + tx.zeta*(1 - sol.r_n[y]) for y in years}
+    else: # Exp 50: a share d_u (the notified course's TB deaths) dies; of the rest k = 1 − r_n − d_u, zeta(y) returns; shares among those not dying
+        d = {int(y): float(shares[y].died_tb) if tx.get('unn_death', False) else 0.0 for y in years}
+        sol.r_u_all = {y: sol.r_n[y] + zeta_at(tx, y)*(1 - sol.r_n[y] - d[y]) for y in d} # Of all unnotified true-TB starts
+        sol.r_u = {y: sol.r_u_all[y]/(1 - d[y]) for y in d}
+        sol.r_rel = {y: sol.r_rel[y]/(1 - d[y]) for y in d}
+        sol.d_u = d if tx.get('unn_death', False) else None
     o = [shares[y] for y in window]
     sol.closed = dict(recorded_failure=float(np.mean([v.recorded_failure for v in o])), relapse_12=float(np.mean([v.relapse_12 for v in o])),
                       eta=float(np.sum([v.hidden for v in o])/np.sum([v.success for v in o])), F=float(np.mean([v.F for v in o])),
@@ -249,6 +264,8 @@ def main_sim(nat, trend, tx, sol, sched, init, h, substeps, unnotified=True, spl
     nat['rr_reinfection_treat'] = tx.rr_treat
     sym_dead = ss.peryear(ss.timeseries({1995.0: trend.sym_dead_1995, 2024.0: trend.sym_dead_2024}, interpolation='linear'))
     extra = dict(tx_unnotified=sched.tx_unnotified, r_unnotified=sched.r_unnotified) if unnotified else {}
+    if unnotified and sched.get('tx_unnotified_death', None) is not None: # Exp 50
+        extra['tx_unnotified_death'] = sched.tx_unnotified_death
     if unnotified and split:
         yearly = lambda d: ss.timeseries({float(y): float(d[y]) for y in sorted(d)}, interpolation='linear')
         rel = sol.r_u if split == 'equiv' else sol.r_rel # 'equiv': every return through relapsing_unnotified, nobody staying (exp 47's check)
@@ -331,8 +348,8 @@ def run_targets(s, prog, closed, w=1.0):
     count = lambda x, a, b: float((x*s.alive)[(year >= a - 1e-9) & (year < b + 1 - 1e-9)].sum())
     reported = (1 + s.od)*s.tx_start
     counted = s.first - (1 - w)*s.back
-    inc = {y: total(counted, y) for y in [2015, 2020, 2024]}
-    deaths = {y: total(s.deaths, y) for y in [2015, 2024]}
+    inc = {y: total(counted, y) for y in [2005, 2015, 2020, 2024]}
+    deaths = {y: total(s.deaths, y) for y in [2005, 2015, 2024]}
     notif = {y: total(reported, y) for y in [2015, 2019, 2024]}
     p15 = lambda y: s.prev_15[at(y)]
     hid = count(s.hidden, 2019, 2023)
@@ -343,6 +360,7 @@ def run_targets(s, prog, closed, w=1.0):
     v = dict(prevalence=p15(2020), prop_asymptomatic=s.prop_asy_15[at(2020)], prev_to_inc=p15(2020)/inc[2020], mort_to_inc=deaths[2024]/inc[2024],
              prev_to_notif=p15(2020)/notif[2019] if notif[2019] > 0 else np.nan, inc_ratio=inc[2024]/inc[2015], mort_ratio=deaths[2024]/deaths[2015],
              prev_2040_ratio=p15(2040)/p15(2020), notif_ratio=notif[2024]/notif[2015] if notif[2015] > 0 else np.nan,
+             inc_ratio_2005=inc[2015]/inc[2005], mort_ratio_2005=deaths[2015]/deaths[2005], # Exp 50's targets (outputs in exps 46–49)
              recorded_failure=closed['recorded_failure'], relapse_12=closed['relapse_12'], eta=closed['eta'], notif_pt=notif_pt,
              # Outputs
              prev_pt=prev_pt, odds_ratio=odds(prev_pt)/odds(notif_pt), eta_run=hid/(count(s.cure2, 2019, 2023) + count(s.relapse_enter, 2019, 2023) + hid),
@@ -410,13 +428,15 @@ def _draw(x, h, substeps, keep, unnotified, bg_given=None):
         pops = population_by_age()
         bg = {int(y): bg_from(rate0*pops[int(y)], lows, y) for y in years} if bg_given is None else dict(bg_given)
         sol = solve(nat, trend, tx, bg, h)
-        res.solves = sc.objdict(h=sol.h, mu_f=sol.mu_f, rule=sol.rule, r_n=sol.r_n, r_u=sol.r_u, r_rel=sol.r_rel, bg=bg, closed=sol.closed, c=tx.c, mu0=tx.mu0)
+        res.solves = sc.objdict(h=sol.h, mu_f=sol.mu_f, rule=sol.rule, r_n=sol.r_n, r_u=sol.r_u, r_rel=sol.r_rel, bg=bg, closed=sol.closed, c=tx.c, mu0=tx.mu0,
+                                d_u=sol.get('d_u', None), r_u_all=sol.get('r_u_all', None))
         if sol.reasons:
             res.status, res.reasons = 'rejected', ', '.join(sorted(sol.reasons))
             res.secs = time.perf_counter() - t0
             return res
         p_scale = (1 - x['x_u']*tx.f)/0.45 if 'x_u' in x else 1.0 # Exp 48: the true-TB share of unnotified courses from f, τ(f) = 1 − x_u f, against the review's 0.45
-        sched = tbode4.v14_schedules(trend.tx_covg_2010, trend.tx_covg_2024, tx.f, tx.u_pre, tx.r2019, tx.r2024, sol.r_u, end=stop, p_scale=p_scale)
+        sched = tbode4.v14_schedules(trend.tx_covg_2010, trend.tx_covg_2024, tx.f, tx.u_pre, tx.r2019, tx.r2024, sol.r_u, end=stop, p_scale=p_scale,
+                                     d_u=sol.get('d_u', None))
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')
             sim2 = main_sim(nat, trend, tx, sol, sched, st.init, h, substeps, unnotified, split=x.get('split', False)).run()

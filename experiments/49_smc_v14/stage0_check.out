@@ -1,0 +1,4 @@
+Stage 0.1: exp 48's arm 2 best point on mac (BMGF-L4P4Y4V07G)
+  log-likelihood: here 18.7218498687, saved 18.7218498687, difference 0.00e+00
+  largest relative difference over 26 targets and outputs: 0.00e+00 (prevalence)
+  status ok, deaths rule margin 0.7727, reruns 0, 1.05 s, peak memory 1484640 MB

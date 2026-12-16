@@ -1,0 +1,8 @@
+Stage 0.1: exp 48's arm 2 best point on linux (zebra)
+  log-likelihood: here 18.7218498687, saved 18.7218498687, difference -2.13e-14
+  largest relative difference over 26 targets and outputs: 1.11e-15 (mort_to_inc)
+  status ok, deaths rule margin 0.7727, reruns 0, 1.22 s, peak memory 1278 MB
+  [memory] 73% free at 0.1 min; 0 points so far
+SMC: β = 0.002885, 2 steps of the population, 5% of proposals accepted, 3000 runs, 35.8 s
+SMC seed 1: beta = 0.0028852613367842794, 3,000 points (1,136 run; by status {'no_equilibrium': 473, 'ok': 437, 'outside': 1864, 'rejected': 226}; 125 rerun at 4 substeps), 1 stages, log evidence -2.596, 0.6 min on 150 workers
+  seconds per usable draw: median 3.41; peak memory per worker: median 548 MB, largest 1539 MB; best log-likelihood -62.65

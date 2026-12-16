@@ -1,0 +1,25 @@
+Stage 2: checks at 10 of seed 1's posterior draws (the first is the draw nearest the medians)
+Largest relative difference over the 15 targets (%), against the run at 2-month steps with the solves done once
+ draw     arm status  largest      target  loglik_base  loglik_arm
+  832 monthly     ok   0.0437 prev_to_inc      12.8569     12.8630
+  832 passes2     ok  -0.5111  relapse_12      12.8569     12.7749
+  622 monthly     ok   0.0432 prev_to_inc       8.5160      8.5258
+  622 passes2     ok  -0.3694  relapse_12       8.5160      8.5726
+  518 monthly     ok   0.0447 prev_to_inc      12.9570     12.9629
+  518 passes2     ok  -0.4382  relapse_12      12.9570     12.9469
+  902 monthly     ok   0.0423 prev_to_inc      12.5513     12.5589
+  902 passes2     ok  -0.2661  relapse_12      12.5513     12.5440
+  359 monthly     ok   0.0423 prev_to_inc      13.3552     13.3585
+  359 passes2     ok  -0.3692  relapse_12      13.3552     13.3865
+  589 monthly     ok   0.0456 prev_to_inc       7.8100      7.8090
+  589 passes2     ok  -0.2006  relapse_12       7.8100      7.8495
+  846 monthly     ok   0.0470 prev_to_inc      14.0208     14.0196
+  846 passes2     ok  -0.3143  relapse_12      14.0208     14.0288
+   42 monthly     ok   0.0411 prev_to_inc      11.9989     12.0050
+   42 passes2     ok  -0.2741  relapse_12      11.9989     11.9714
+   46 monthly     ok   0.0433 prev_to_inc      13.8375     13.8451
+   46 passes2     ok  -0.4938  relapse_12      13.8375     13.8685
+  390 monthly     ok   0.0438 prev_to_inc      14.8343     14.8350
+  390 passes2     ok  -0.3691  relapse_12      14.8343     14.8336
+
+Largest over the draws: monthly 0.047% (standard 0.1%), solves twice 0.511% (standard 0.3%)

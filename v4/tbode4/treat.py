@@ -336,10 +336,13 @@ class TBTreatV12(tbsim.TB):
         r_unnotified (float/dict/ss.timeseries): the share of unnotified courses returning to TB through `relapsing_unnotified`, r_u
         r_unnotified_stay (float/dict/ss.timeseries): if given, the share of unnotified courses that fail or are abandoned and stay in symptomatic
             TB, moved to previously treated (exp 47's split returns); `r_unnotified` is then the relapse share alone. Off by default
+        tx_unnotified_death (rate): TB deaths among people starting unnotified private treatment (exp 50), a hazard from symptomatic TB competing
+            with `tx_unnotified`, so the share of unnotified starts that die is tx_unnotified_death ÷ (tx_unnotified + tx_unnotified_death); counted
+            in TB mortality (transition `tb_death_unnotified`). Forms as tx_unnotified; None (default): none
         kwargs (dict): passed to tbsim.TB
     """
     def __init__(self, tx_rate=0.0, tx_from=None, c=1.0, c_by_origin=None, sigma=0.0, kappa=1.0, half_life=1.0, mu0=0.0, mu_f=0.0, tb_death=None,
-                 ltfu=0.0, ltfu_cure=0.0, tx_phase_dur=None, tx_unnotified=None, r_unnotified=0.0, r_unnotified_stay=None, **kwargs):
+                 ltfu=0.0, ltfu_cure=0.0, tx_phase_dur=None, tx_unnotified=None, r_unnotified=0.0, r_unnotified_stay=None, tx_unnotified_death=None, **kwargs):
         for key in ['theta', 'phi', 'p_relapse']:
             if key in kwargs:
                 raise ValueError(f'TBTreatV12 replaces tbsim.TB\'s own treatment, so {key}= is not used')
@@ -367,7 +370,8 @@ class TBTreatV12(tbsim.TB):
         ever = dict(tx_history='ever')
         info = sc.objdict(phases=M, phase_dur=widths, origins=list(origins), cure=[], fail=[], origin_of={}, start=[], restart=[], phase=[],
                           tx_cure=[], tx_back=[], tx_done_fail=[], relapse_enter=[], hidden=[], tb_death_fail=[], tb_death_cure=[], ltfu_cure=[],
-                          ltfu_back=[], relapse=[], relapsing=[], unnotified=[], unnotified_relapse=[], unnotified_cure=[], relapse_unnotified=[], unnotified_stay=[])
+                          ltfu_back=[], relapse=[], relapsing=[], unnotified=[], unnotified_relapse=[], unnotified_cure=[], relapse_unnotified=[], unnotified_stay=[],
+                          tb_death_unnotified=[])
         deaths = []
         rate_rel = ss.peryear(np.log(2)/half_life)
         for origin, rate in origins.items():
@@ -461,6 +465,13 @@ class TBTreatV12(tbsim.TB):
             info.unnotified_cure.append(f'{name}.treated')
             info.relapse_unnotified.append('relapse_unnotified')
             info.relapsing.append(back.name)
+            if tx_unnotified_death is not None: # TB deaths among those starting unnotified treatment (exp 50): a competing hazard from symptomatic TB
+                rd = tx_unnotified_death if (isinstance(tx_unnotified_death, ss.timeseries) or not isinstance(tx_unnotified_death, (int, float, dict))) else _rate(tx_unnotified_death)
+                T(tb_death_unnotified=ss.death(self.symptomatic, rate=rd))
+                info.tb_death_unnotified.append('tb_death_unnotified')
+                deaths.append(('tb_death_unnotified', rd, self.symptomatic))
+        elif tx_unnotified_death is not None:
+            raise ValueError('tx_unnotified_death needs tx_unnotified')
         if isinstance(getattr(self, 'replace', None), ss.Transition): # Births replace TB deaths on treatment too, as tbsim.TB's replace does those from symptomatic TB
             for name, rate, state in deaths:
                 T(**{f'replace_{name}': ss.unborn >> self.susceptible @ rate*state.n})
@@ -471,7 +482,7 @@ class TBTreatV12(tbsim.TB):
         self.tx_info = info
         self.tx = sc.objdict(kind='v12', tx_rate=tx_rate, tx_from=tx_from, c=c, c_by_origin=c_by_origin, sigma=sigma, kappa=kappa, half_life=half_life,
                              mu0=mu0, mu_f=mu_f, tb_death=tb_death, ltfu=ltfu, ltfu_cure=ltfu_cure, tx_phase_dur=widths, tx_unnotified=tx_unnotified,
-                             r_unnotified=r_unnotified, r_unnotified_stay=r_unnotified_stay)
+                             r_unnotified=r_unnotified, r_unnotified_stay=r_unnotified_stay, tx_unnotified_death=tx_unnotified_death)
         return
 
     def init_pre(self, sim):
@@ -758,13 +769,14 @@ def tx_outputs(sim, incidence=None):
     v = lambda k: np.asarray(r[k].values, dtype=float) if k in r else np.zeros(len(alive))
     total = lambda names: sum((v(k) for k in names), np.zeros(len(alive)))
     d_fail, d_cure = total(_tx(tb, 'tb_death_fail', ['tb_death_tx'])), total(_tx(tb, 'tb_death_cure', []))
+    d_unn = total(_tx(tb, 'tb_death_unnotified', [])) # Deaths among those starting unnotified treatment (exp 50)
     ltfu_cured, ltfu_back, ltfu_clear = total(_tx(tb, 'ltfu_cure', [])), total(_tx(tb, 'ltfu_back', [])), total(_tx(tb, 'ltfu_clear', []))
     out = sc.objdict(
         year         = np.asarray(sim.t.yearvec, dtype=float),
         prevalence   = (v('asymptomatic') + v('symptomatic'))/alive,
         notifications= (total(_tx(tb, 'start', ['tx_start'])) + total(_tx(tb, 'restart', [])))/alive/dt, # Every start, restarts after recorded failure included (TBTreatV12)
         on_treatment = total(_tx(tb, 'states', ['treatment_success', 'treatment_fail']))/alive,
-        mortality    = (v('tb_death') + d_fail + d_cure)/alive/dt,
+        mortality    = (v('tb_death') + d_fail + d_cure + d_unn)/alive/dt,
         mortality_tx = (d_fail + d_cure)/alive/dt,
         mortality_tx_cure = d_cure/alive/dt,
         ltfu         = (ltfu_cured + ltfu_back + ltfu_clear)/alive/dt,
@@ -790,6 +802,7 @@ def tx_outputs(sim, incidence=None):
         out.unnotified_relapse = total(_tx(tb, 'unnotified_relapse', []))/alive/dt
         out.unnotified_stay = total(_tx(tb, 'unnotified_stay', []))/alive/dt # Split returns (exp 47): staying in symptomatic TB
         out.relapse_unnotified = total(_tx(tb, 'relapse_unnotified', []))/alive/dt # Returns to symptomatic TB after unnotified courses; not in `relapse`
+        out.mortality_unnotified = d_unn/alive/dt # TB deaths among those starting unnotified treatment (exp 50); in `mortality`
     if incidence is not None:
         first = incidence.first if hasattr(incidence, 'first') else incidence
         out.incidence = np.asarray(first, dtype=float)/alive/dt

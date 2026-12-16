@@ -1,0 +1,180 @@
+Experiment 49: SMC on v14's treatment model (split returns, tau from f), seeds [1, 2]; 1,000 draws each, moved=0.999, max_moves=50
+
+1. Each run
+seed                           1          2
+stages                        11         11
+max_steps                     30         30
+capped_stages                  0          0
+median_acceptance       0.233538   0.234038
+points                    294000     294000
+model_runs                123162     129100
+ok                        119190     123579
+no_equilibrium               722        855
+rejected                    3250       4666
+extinct                        0          0
+error                          0          0
+outside                   170838     164900
+reruns                       576        886
+distinct                    1000        999
+log_evidence           -8.112505  -7.955348
+minutes                92.561853  99.214992
+workers                      100        100
+host                       zebra      zebra
+best_loglik_any_point  17.718329  16.903897
+best_loglik_posterior  16.907198  16.634494
+
+2. Agreement between seeds (each median inside the other seed's central 50%): 26 of 29; gap between medians in posterior SDs: median 0.29, largest 1.00 (sym_asy)
+        parameter  agree  gap_sd  median_1  median_2
+             beta   True  0.1907     17.42     18.32
+      trans_asymp   True  0.2123    0.7647    0.7906
+               pi   True 0.06241    0.2919    0.2862
+          inf_cle   True  0.4374    0.9166     1.025
+          inf_non   True  0.0211    0.2638    0.2659
+          inf_asy   True  0.4131    0.2682    0.3101
+         k_latent   True  0.5419     5.474      7.04
+              phi   True   0.161   0.05616   0.05239
+          non_rec   True  0.2878    0.1655    0.1596
+          non_asy   True   0.534    0.2518    0.2608
+          asy_non   True  0.3411    0.8865    0.9574
+          asy_sym   True  0.4825    0.8487    0.8093
+          sym_asy  False   1.002    0.6924     0.595
+    sym_dead_1995   True 0.05292    0.3848    0.3813
+    sym_dead_frac   True 0.07501    0.6655    0.6584
+     tx_covg_2024   True  0.1692    0.5612    0.5528
+tx_covg_2010_frac   True 0.08867    0.7127    0.7229
+            alpha   True 0.02884    0.8971     0.898
+            sigma   True  0.6168    0.7403    0.6816
+            kappa   True  0.3351    0.8136    0.8467
+              psi   True  0.2728     2.333     2.402
+        half_life   True  0.4011     4.834     4.329
+            omega   True  0.6389    0.5125    0.6731
+             u_mu  False  0.8159    0.2942    0.4689
+                f   True 0.07317    0.6988    0.6887
+            u_pre  False  0.6516    0.6085    0.5755
+            r2019   True   0.497    0.3375    0.3776
+            r2024   True  0.2681    0.3927     0.331
+             zeta   True  0.2278    0.1341    0.1195
+
+3. Fit: posterior predictive median and 95% interval of each target, against the data's 95% interval; mean log-likelihood term
+           target     data  data_lo  data_hi  median_1     lo_1     hi_1  inside_1  mean_ll_1  median_2     lo_2     hi_2  inside_2  mean_ll_2
+       prevalence 0.003103 0.002485 0.003877  0.003083 0.002408 0.003794      True     -3.589  0.003102 0.002467 0.003851      True     -3.605
+prop_asymptomatic   0.6543   0.5837   0.7185    0.6571   0.5965   0.7151      True     -3.166    0.6526   0.6029   0.7035      True      -3.08
+      prev_to_inc    2.095    1.606    2.733     1.611    1.328    1.941      True     -1.055     1.623    1.334    1.945      True     -0.957
+      mort_to_inc   0.1122  0.08749    0.144    0.1108  0.08908   0.1393      True     0.7466    0.1138  0.09209   0.1418      True     0.7488
+    prev_to_notif    2.254    1.766    2.879     2.701    2.223    3.284      True    -0.2555     2.712    2.252    3.365      True    -0.3483
+        inc_ratio   0.8115   0.6517     1.01    0.7811   0.6994   0.8747      True      1.081    0.7809   0.6975   0.8613      True      1.089
+       mort_ratio   0.7322   0.5783   0.9271     0.711   0.5873   0.8686      True     0.8131    0.7014   0.5822   0.8614      True     0.8027
+  prev_2040_ratio   0.8064   0.5556    1.171    0.7604   0.5733    1.035      True     0.3945    0.7531    0.576    0.993      True     0.4079
+    ProgressionY1   0.0523   0.0435  0.06288   0.05322  0.04446  0.06319      True      1.004   0.05193  0.04275   0.0624      True     0.9165
+ ProgressionRatio    0.663   0.5769    0.762    0.6499     0.57   0.7389      True      1.232     0.671   0.5961   0.7563      True      1.347
+      notif_ratio     1.42    1.167    1.727     1.317    1.117    1.548      True     0.7539     1.283    1.088    1.513      True     0.5256
+ recorded_failure 0.005219 0.002689 0.008979  0.005337 0.002795 0.008495      True       5.09  0.005363 0.002885 0.009249      True      5.044
+       relapse_12  0.06804  0.02699    0.135   0.07656  0.04515   0.1254      True      2.335   0.07508  0.04364   0.1252      True      2.343
+              eta  0.03518 0.006818   0.1002    0.0252 0.007758  0.06114      True      2.733   0.03335 0.008488  0.07562      True      2.641
+         notif_pt    0.154   0.1253   0.1859    0.1495   0.1243   0.1793      True      2.808    0.1516   0.1289   0.1792      True      2.919
+Best log-likelihood of any point evaluated: 17.72 (exp 48's point fits: 18.7–18.9). Posterior draws: median 11.21, 5–95% 6.20 to 14.77; share more than 20 below the best 0.0000
+
+4. The deaths rule (largest TB death hazard on treatment ÷ sym_dead, over the knots) and mu_f: pooled posterior against the effective prior (exp 46's prior draws passing the solves, 1,406 of 2,210)
+                                      posterior  effective prior
+deaths rule margin, median                0.762            0.659
+share above 0.9                           0.196            0.130
+share above 0.95                          0.095            0.063
+smallest mu_f over the knots, median      0.386            0.177
+smallest mu_f, 2.5th percentile           0.111            0.017
+Rejected proposals by stage (counts among points run)
+ seed  stage     beta   run  deaths_rule  other_rejections  deaths_rule_share
+    1      1 0.002885  8475          424               169            0.05003
+    1      2  0.01153  7927          249                89            0.03141
+    1      3  0.02978  8899          196               114            0.02202
+    1      4  0.06223  9556          204               115            0.02135
+    1      5   0.1154 10732          208                82            0.01938
+    1      6   0.1954 11204          239                59            0.02133
+    1      7   0.3069 11825          230                41            0.01945
+    1      8    0.457 12632          246                25            0.01947
+    1      9   0.6713 13708          164                22            0.01196
+    1     10   0.9824 14020          182                16            0.01298
+    1     11        1 14184          160                16            0.01128
+    2      1   0.0024  8538          378               148            0.04427
+    2      2  0.01056  8003          175                95            0.02187
+    2      3  0.02724  8860          170                94            0.01919
+    2      4  0.05847 10094          203                96            0.02011
+    2      5   0.1055 10792          246               114            0.02279
+    2      6   0.1802 11823          303               142            0.02563
+    2      7   0.2956 13128          331               145            0.02521
+    2      8   0.4566 13529          376               124            0.02779
+    2      9   0.6595 14252          472                74            0.03312
+    2     10    0.934 15264          435                19             0.0285
+    2     11        1 14817          501                25            0.03381
+Rejection reasons, all points
+deaths rule    6092
+mu_f < 0       1824
+
+5. Each parameter: posterior median and 95% interval; the median's percentile in the nominal and effective priors; 95% width ÷ the prior's (unit cube); share of draws within 2% of a bound
+        parameter  median      lo      hi  pct_nominal  pct_effective  width_vs_nominal  width_vs_effective  near_bound  effective_prior_median
+             beta   17.92   11.28   29.64        56.06          25.53              0.26              0.3254           0                   0.715
+      trans_asymp  0.7804  0.5341  0.9852        56.07          53.77            0.9497              0.9511       0.022                  0.5236
+               pi  0.2904  0.2042  0.5452         11.3          10.53            0.4487              0.4512       0.097                  0.5146
+          inf_cle  0.9743   0.544   1.452        60.73          62.23            0.9404              0.9429      0.0215                  0.4785
+          inf_non  0.2649  0.0707  0.4359        54.86          49.15            0.9375               0.943      0.0175                  0.5646
+          inf_asy  0.2879  0.1048  0.4845        82.07          75.11            0.3937               0.397      0.0025                   0.581
+         k_latent   6.191   1.028   11.36        51.19          58.75            0.9136              0.9115      0.0115                  0.4211
+              phi 0.05399 0.00789 0.09653        53.99          50.14            0.9331              0.9243       0.015                   0.538
+          non_rec  0.1623  0.1412  0.2175        24.82          24.04            0.8924              0.8907       0.042                  0.4823
+          non_asy   0.257  0.2169  0.2789        67.17             66            0.9317              0.9357       0.035                  0.5122
+          asy_non  0.9182   0.713    1.47         16.4          17.28            0.5991              0.6035      0.0555                  0.4675
+          asy_sym   0.828  0.6599  0.9723        62.32          59.82            0.7648              0.7711      0.0115                   0.511
+          sym_asy  0.6351   0.471  0.8311         44.9          42.89             0.972               0.983      0.0265                  0.5293
+    sym_dead_1995  0.3834  0.2416  0.4907        61.12          62.52            0.8743              0.8736       0.015                  0.4865
+    sym_dead_frac  0.6618  0.4271  0.7996        66.18          82.93            0.3921              0.4581           0                  0.4168
+     tx_covg_2024  0.5567  0.4629  0.6547        39.49           39.9            0.3105               0.312           0                  0.4983
+tx_covg_2010_frac  0.7172  0.5002  0.9546        71.72          71.76            0.4783              0.4723       0.007                  0.4931
+            alpha  0.8974  0.8277  0.9452        84.98          83.93            0.3535              0.3532       0.036                   0.509
+            sigma  0.7152  0.5209  0.8822        53.81          52.63            0.9508              0.9517       0.017                  0.5101
+            kappa  0.8305  0.5602  0.9392        83.05          83.64             0.399              0.4006           0                  0.4948
+              psi   2.371   1.867   2.895        33.34          32.29            0.9352              0.9367       0.034                   0.505
+        half_life   4.562   2.619   7.193        41.24          42.11            0.9629              0.9624       0.027                  0.4982
+            omega  0.5862 0.04962  0.9671        58.62          59.74            0.9658              0.9578       0.024                  0.4793
+             u_mu  0.3763 0.02179  0.8231        37.63          49.72            0.8435              0.9416       0.022                  0.3787
+                f  0.6942  0.3571  0.8808        77.13          76.81            0.6125              0.6123      0.0225                   0.511
+            u_pre  0.5934  0.4981  0.6983        67.05          66.22              0.85              0.8559      0.0265                  0.4829
+            r2019  0.3579  0.2542  0.5513        23.98          25.75            0.6948              0.6962      0.0485                  0.4945
+            r2024  0.3541  0.0189  0.8604        35.41          35.63            0.8858              0.8868      0.0315                  0.5042
+             zeta  0.1259 0.03271  0.2839        48.34          48.65            0.9435              0.9424       0.016                  0.4967
+
+6. Medians against exp 37's posterior (both IMIS seeds)
+        parameter  exp37   exp49
+             beta  15.27   17.92
+      trans_asymp  0.772  0.7804
+               pi 0.3227  0.2904
+          inf_cle  0.931  0.9743
+          inf_non 0.2301  0.2649
+          inf_asy 0.2434  0.2879
+         k_latent  5.041   6.191
+              phi  0.067 0.05399
+          non_rec 0.1679  0.1623
+          non_asy 0.2483   0.257
+          asy_non  1.394  0.9182
+          asy_sym  0.671   0.828
+          sym_asy 0.6348  0.6351
+    sym_dead_1995 0.3327  0.3834
+    sym_dead_frac 0.5904  0.6618
+     tx_covg_2024 0.5324  0.5567
+tx_covg_2010_frac 0.8406  0.7172
+
+7. Outputs that aren't targets: median and 95% interval (prev_pt: previously treated share of prevalent TB, 15+, 2020; odds_ratio: its odds ÷ those of the notifications share; back_share_2020: returns after unnotified treatment ÷ incidence; P_2010: unnotified true-TB courses per notification)
+                output   median        lo       hi
+               prev_pt   0.1143   0.08782    0.147
+            odds_ratio   0.7246    0.5835   0.9049
+               eta_run  0.02895  0.008007  0.06658
+ unnotified_share_2019   0.2161    0.1278   0.3334
+    notifications_2015 0.000927 0.0006616  0.00128
+    notifications_2019  0.00114 0.0008382 0.001518
+    notifications_2024 0.001209 0.0008848 0.001605
+               od_2019    0.383    0.1662   0.5418
+       back_share_2020 0.009201  0.004977  0.01667
+prevalence_15plus_1995  0.01683  0.008407   0.0388
+   prevalence_all_2020 0.003428  0.002649 0.004319
+                   tau   0.3613    0.1897   0.6714
+                P_2010    1.202    0.6138    2.079
+
+Posterior draws rerun at four substeps: 0

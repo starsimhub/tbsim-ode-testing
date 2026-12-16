@@ -62,7 +62,7 @@ def coverage_t(t, cov2010, cov2024):
     return np.interp(np.asarray(t, dtype=float), [tx_start_year, 2010.0, 2024.0], [0.0, cov2010, cov2024], left=0.0)
 
 
-def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=2041, p_scale=1.0):
+def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=2041, p_scale=1.0, d_u=None):
     """
     The rates of v14's treatment as Starsim time series, on a grid of `grid` years from 1995 (the same grid whatever the step, so step halving
     doesn't change the inputs; Starsim reads them at mid-step, linear between grid points).
@@ -75,9 +75,12 @@ def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=
         grid (float): the grid's spacing (years)
         end (float): the grid's last year
         p_scale (float): a factor on P, unnotified true-TB courses per notification (exp 48: τ(f)/0.45, with the true-TB share of unnotified courses taken from f)
+        d_u (dict): {year: share of unnotified true-TB courses ending in TB death} (exp 50; linear between, constant outside). If given, those courses
+            become tx_unnotified_death (TBTreatV12's `tx_unnotified_death`), and tx_unnotified holds the rest, so r_u should then be the share among them
 
     Returns:
-        objdict: tx_rate (θ, ss.peryear), tx_unnotified (P (1 + od) θ, ss.peryear), r_unnotified (ss.timeseries), and functions of time
+        objdict: tx_rate (θ, ss.peryear), tx_unnotified (P (1 + od) θ, ss.peryear; × (1 − d_u) if d_u is given), r_unnotified (ss.timeseries),
+        tx_unnotified_death (P (1 + od) θ d_u, or None), and functions of time
         theta, unnotified, od, p, u, coverage
     """
     times = np.round(np.arange(1995, end + grid/2, grid), 9)
@@ -88,7 +91,12 @@ def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=
     ts = lambda v: ss.timeseries({float(t): ss.peryear(float(x)) for t, x in zip(times, v)}, interpolation='linear')
     ry = np.array(sorted(r_u), dtype=float)
     rv = np.array([r_u[k] for k in sorted(r_u)], dtype=float)
-    return sc.objdict(tx_rate=ts(theta), tx_unnotified=ts(unn), r_unnotified=ss.timeseries({float(t): float(v) for t, v in zip(ry, rv)}, interpolation='linear'),
+    unn_death = None
+    if d_u is not None:
+        dy = np.array(sorted(d_u), dtype=float)
+        d = np.interp(times, dy, np.array([d_u[k] for k in sorted(d_u)], dtype=float))
+        unn, unn_death = unn*(1 - d), unn*d
+    return sc.objdict(tx_rate=ts(theta), tx_unnotified=ts(unn), tx_unnotified_death=None if unn_death is None else ts(unn_death), r_unnotified=ss.timeseries({float(t): float(v) for t, v in zip(ry, rv)}, interpolation='linear'),
                       theta=lambda t: -np.log1p(-coverage_t(t, cov2010, cov2024)), unnotified=lambda t: np.interp(t, times, unn),
                       od=lambda t: od_t(f, t), p=lambda t: p_scale*p_t(t, u_pre, r2019, r2024), u=lambda t: u_t(t, u_pre, r2019, r2024),
                       coverage=lambda t: coverage_t(t, cov2010, cov2024), times=times)

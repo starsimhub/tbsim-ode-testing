@@ -1,0 +1,105 @@
+  [memory] 77% free at 0.1 min; 0 points so far
+  [memory] 87% free at 1.1 min; 6,000 points so far
+  [memory] 83% free at 2.1 min; 10,000 points so far
+  [memory] 79% free at 3.1 min; 15,000 points so far
+  [memory] 83% free at 4.1 min; 20,000 points so far
+  [memory] 73% free at 5.1 min; 24,000 points so far
+  [memory] 71% free at 6.1 min; 28,000 points so far
+SMC: β = 0.002885, 30 steps of the population, 21% of proposals accepted, 31000 runs, 408.1 s
+  [memory] 71% free at 7.1 min; 32,000 points so far
+  [memory] 72% free at 8.1 min; 36,000 points so far
+  [memory] 78% free at 9.1 min; 40,000 points so far
+  [memory] 78% free at 10.1 min; 44,000 points so far
+  [memory] 82% free at 11.1 min; 48,000 points so far
+  [memory] 74% free at 12.1 min; 53,000 points so far
+SMC: β = 0.01153, 26 steps of the population, 24% of proposals accepted, 57000 runs, 782.1 s
+  [memory] 77% free at 13.1 min; 57,000 points so far
+  [memory] 72% free at 14.1 min; 61,000 points so far
+  [memory] 86% free at 15.1 min; 65,000 points so far
+  [memory] 76% free at 16.2 min; 68,000 points so far
+  [memory] 76% free at 17.2 min; 72,000 points so far
+  [memory] 76% free at 18.2 min; 76,000 points so far
+  [memory] 77% free at 19.2 min; 80,000 points so far
+SMC: β = 0.02978, 26 steps of the population, 24% of proposals accepted, 83000 runs, 1191.2 s
+  [memory] 70% free at 20.2 min; 84,000 points so far
+  [memory] 76% free at 21.2 min; 87,000 points so far
+  [memory] 78% free at 22.2 min; 91,000 points so far
+  [memory] 78% free at 23.2 min; 95,000 points so far
+  [memory] 83% free at 24.2 min; 99,000 points so far
+  [memory] 76% free at 25.2 min; 102,000 points so far
+  [memory] 76% free at 26.2 min; 106,000 points so far
+SMC: β = 0.06223, 26 steps of the population, 24% of proposals accepted, 109000 runs, 1618.1 s
+  [memory] 76% free at 27.2 min; 109,000 points so far
+  [memory] 76% free at 28.2 min; 113,000 points so far
+  [memory] 78% free at 29.2 min; 116,000 points so far
+  [memory] 73% free at 30.2 min; 120,000 points so far
+  [memory] 74% free at 31.2 min; 123,000 points so far
+  [memory] 75% free at 32.2 min; 126,000 points so far
+  [memory] 71% free at 33.2 min; 130,000 points so far
+  [memory] 76% free at 34.3 min; 133,000 points so far
+SMC: β = 0.1154, 27 steps of the population, 23% of proposals accepted, 136000 runs, 2095.5 s
+  [memory] 81% free at 35.3 min; 137,000 points so far
+  [memory] 79% free at 36.3 min; 140,000 points so far
+  [memory] 71% free at 37.3 min; 143,000 points so far
+  [memory] 67% free at 38.3 min; 146,000 points so far
+  [memory] 78% free at 39.3 min; 149,000 points so far
+  [memory] 69% free at 40.3 min; 152,000 points so far
+  [memory] 67% free at 41.3 min; 155,000 points so far
+  [memory] 68% free at 42.3 min; 158,000 points so far
+  [memory] 69% free at 43.3 min; 161,000 points so far
+SMC: β = 0.1954, 26 steps of the population, 23% of proposals accepted, 162000 runs, 2614.0 s
+  [memory] 80% free at 44.3 min; 164,000 points so far
+  [memory] 81% free at 45.3 min; 166,000 points so far
+  [memory] 76% free at 46.3 min; 169,000 points so far
+  [memory] 75% free at 47.3 min; 172,000 points so far
+  [memory] 77% free at 48.3 min; 175,000 points so far
+  [memory] 77% free at 49.3 min; 178,000 points so far
+  [memory] 75% free at 50.3 min; 181,000 points so far
+  [memory] 77% free at 51.3 min; 184,000 points so far
+  [memory] 83% free at 52.3 min; 186,000 points so far
+SMC: β = 0.3069, 26 steps of the population, 23% of proposals accepted, 188000 runs, 3161.9 s
+  [memory] 77% free at 53.4 min; 189,000 points so far
+  [memory] 77% free at 54.4 min; 192,000 points so far
+  [memory] 75% free at 55.4 min; 195,000 points so far
+  [memory] 76% free at 56.4 min; 198,000 points so far
+  [memory] 74% free at 57.4 min; 201,000 points so far
+  [memory] 70% free at 58.4 min; 204,000 points so far
+  [memory] 70% free at 59.4 min; 207,000 points so far
+  [memory] 84% free at 60.4 min; 209,000 points so far
+  [memory] 77% free at 61.4 min; 212,000 points so far
+SMC: β = 0.457, 26 steps of the population, 23% of proposals accepted, 214000 runs, 3710.4 s
+  [memory] 78% free at 62.4 min; 215,000 points so far
+  [memory] 80% free at 63.4 min; 218,000 points so far
+  [memory] 84% free at 64.4 min; 220,000 points so far
+  [memory] 78% free at 65.4 min; 223,000 points so far
+  [memory] 77% free at 66.4 min; 226,000 points so far
+  [memory] 70% free at 67.4 min; 229,000 points so far
+  [memory] 77% free at 68.5 min; 231,000 points so far
+  [memory] 77% free at 69.5 min; 234,000 points so far
+  [memory] 80% free at 70.5 min; 237,000 points so far
+  [memory] 70% free at 71.5 min; 240,000 points so far
+SMC: β = 0.6713, 27 steps of the population, 23% of proposals accepted, 241000 runs, 4308.0 s
+  [memory] 77% free at 72.5 min; 242,000 points so far
+  [memory] 78% free at 73.5 min; 245,000 points so far
+  [memory] 79% free at 74.5 min; 247,000 points so far
+  [memory] 79% free at 75.5 min; 250,000 points so far
+  [memory] 77% free at 76.5 min; 252,000 points so far
+  [memory] 77% free at 77.5 min; 255,000 points so far
+  [memory] 80% free at 78.5 min; 257,000 points so far
+  [memory] 78% free at 79.5 min; 260,000 points so far
+  [memory] 75% free at 80.5 min; 263,000 points so far
+  [memory] 78% free at 81.5 min; 265,000 points so far
+SMC: β = 0.9824, 26 steps of the population, 23% of proposals accepted, 267000 runs, 4922.8 s
+  [memory] 77% free at 82.5 min; 268,000 points so far
+  [memory] 77% free at 83.6 min; 270,000 points so far
+  [memory] 78% free at 84.6 min; 273,000 points so far
+  [memory] 81% free at 85.6 min; 276,000 points so far
+  [memory] 77% free at 86.6 min; 278,000 points so far
+  [memory] 78% free at 87.6 min; 281,000 points so far
+  [memory] 78% free at 88.6 min; 283,000 points so far
+  [memory] 77% free at 89.6 min; 286,000 points so far
+  [memory] 71% free at 90.6 min; 289,000 points so far
+  [memory] 78% free at 91.6 min; 291,000 points so far
+SMC: β = 1, 27 steps of the population, 23% of proposals accepted, 294000 runs, 5552.6 s
+SMC seed 1: beta = 1.0, 294,000 points (123,162 run; by status {'no_equilibrium': 722, 'ok': 119190, 'outside': 170838, 'rejected': 3250}; 576 rerun at 4 substeps), 11 stages, log evidence -8.113, 92.6 min on 100 workers
+  seconds per usable draw: median 3.14; peak memory per worker: median 1288 MB, largest 1689 MB; best log-likelihood 17.72

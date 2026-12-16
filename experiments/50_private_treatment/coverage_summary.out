@@ -1,0 +1,11 @@
+Coverage check (stage 1), all arms: 2,000 prior draws each, on zebra (2026-12-16)
+Every target's data interval overlaps the prior predictive 2.5-97.5% spread in every arm (none "NO"); no draw meets all 17 at once in any arm.
+
+ arm  usable  fewest targets missed  draws at fewest  missed by the best draw                                         fewest missed of exp 49's 15  both 2005 ratios met  best log-likelihood (17)
+   0     563                      5                4  prevalence, prev_to_inc, ProgressionY1, recorded_failure, notif_pt                          4                 43.0%                     -39.8
+   1     555                      3                1  prevalence, recorded_failure, notif_pt                                                      3                 47.2%                     -22.0
+   2     567                      4                2  prevalence, prev_to_notif, recorded_failure, notif_pt                                       4                 43.7%                     -51.3
+   3     609                      4                2  prev_to_notif, ProgressionY1, notif_ratio, recorded_failure                                 4                 51.2%                     -37.1
+   4     583                      4                3  prevalence, prev_to_inc, relapse_12, notif_pt                                               4                 48.4%                     -47.0
+
+Exp 46, the same model's 15 targets, 4,000 prior draws: no draw met every target, nor all but three (best missed four).

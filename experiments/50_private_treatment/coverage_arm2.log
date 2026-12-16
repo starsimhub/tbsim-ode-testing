@@ -1,0 +1,29 @@
+  250/2000 draws, 4 s
+  500/2000 draws, 7 s
+  750/2000 draws, 11 s
+  1000/2000 draws, 15 s
+  1250/2000 draws, 19 s
+  1500/2000 draws, 23 s
+  1750/2000 draws, 27 s
+  2000/2000 draws, 33 s
+Coverage check, arm 2: 2000 prior draws; by status {'no_equilibrium': 1087, 'ok': 567, 'rejected': 346}
+  target                        data 95%   prior predictive 2.5–97.5%  share inside  inside the spread
+  prevalence             0.0025–0.0039           0.0000–0.1729                3.4%  yes
+  prop_asymptomatic      0.5837–0.7185           0.5604–0.8185               66.0%  yes
+  prev_to_inc            1.6062–2.7330           0.9867–2.3772               41.4%  partly
+  mort_to_inc            0.0875–0.1440           0.0513–0.2240               45.1%  yes
+  prev_to_notif          1.7656–2.8786           1.5920–8.2571               26.8%  yes
+  inc_ratio              0.6517–1.0105           0.3222–1.0159               61.6%  yes
+  mort_ratio             0.5783–0.9271           0.2303–1.0130               41.6%  yes
+  prev_2040_ratio        0.5556–1.1705           0.0849–1.1150               52.7%  partly
+  ProgressionY1          0.0435–0.0629           0.0077–0.1760               15.7%  yes
+  ProgressionRatio       0.5769–0.7620           0.2432–0.8461               33.0%  yes
+  notif_ratio            1.1673–1.7275           0.5080–2.2327               41.3%  yes
+  recorded_failure       0.0027–0.0090           0.0010–0.1256               15.0%  yes
+  relapse_12             0.0270–0.1350           0.0484–0.2984               40.6%  partly
+  eta                    0.0068–0.1002           0.0023–0.1265               81.3%  yes
+  notif_pt               0.1253–0.1859           0.1402–0.5841               11.5%  partly
+  inc_ratio_2005         0.6039–1.0000           0.3329–1.1155               54.7%  yes
+  mort_ratio_2005        0.4177–0.7147           0.2080–0.8329               56.1%  yes
+  draws meeting all 17 targets at once: 0 of 567 usable
+  FAIL
