@@ -37,8 +37,9 @@ SOFTWARE = 'tbode-v4-784457c8-blob' # v4's lock file (starsim 784457c8, tbsim 1f
 EXTRA = ['coiled==1.135.6', 'adlfs==2026.8.0', 'azure-identity==1.27.0', 'azure-storage-blob==12.31.1'] # As Daniel's tb-exp06 environment
 PRICES = {'Standard_F64als_v7': (3.872, 0.716), 'Standard_F32als_v7': (1.936, 0.358), 'Standard_E64as_v6': (4.651, 0.861)} # $/h on-demand, spot (westus2)
 
-# What a run needs (exp 50's draw reads code, exp 35's outcome schedule and exps 36-37's targets; traced 2026-12-16)
-BUNDLE = ['v4/tbode4', 'experiments/3[5-9]_*/*.py', 'experiments/4[0-9]_*/*.py', 'experiments/50_private_treatment/*.py',
+# What a run needs, traced with an audit hook on every file a draw opens, bytecode included (2026-12-16): code from exps 24, 32, 36-37 and 46-50 and
+# tbode4, exp 35's outcome schedule and exps 36-37's targets. Exp 46's demography_pop.obj isn't committed; a VM computes it once, before forking.
+BUNDLE = ['v4/tbode4', 'experiments/24_treatment_calibration/calib.py', 'experiments/32_demography_calibration/calib.py', 'experiments/3[5-9]_*/*.py', 'experiments/4[0-9]_*/*.py', 'experiments/50_private_treatment/*.py',
           'experiments/50_private_treatment/coiled/*.py', 'experiments/35_treatment_outcomes/outcome_schedule.csv',
           'experiments/36_pulmonary_hivneg_targets/targets.csv', 'experiments/37_notif2019_coverage_bound/targets.csv']
 
