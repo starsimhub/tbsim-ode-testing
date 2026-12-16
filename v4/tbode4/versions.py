@@ -3,6 +3,7 @@ The versions a run used, saved beside its outputs (as versions.json), so that ea
 
 The same file is in both tracks (tbode/versions.py for v0.10, tbode4/versions.py for v4), since their environments can't import each other.
 """
+import os
 import sys
 import json
 import datetime
@@ -33,10 +34,18 @@ def package_info(name):
 
 
 def repo_info():
-    """ This repo's commit, and whether the working tree had changes (which the commit doesn't capture) """
+    """
+    This repo's commit, and whether the working tree had changes (which the commit doesn't capture). Code run from a bundle without git (Coiled;
+    experiments/50_private_treatment/coiled/) gives its commit in TBODE_REPO_COMMIT; bundles are built only from committed files.
+    """
+    if os.environ.get('TBODE_REPO_COMMIT'):
+        return dict(commit=os.environ['TBODE_REPO_COMMIT'], dirty=False, source='bundle')
     root = Path(__file__).resolve().parent
-    git = lambda *args: subprocess.run(['git', *args], cwd=root, capture_output=True, text=True).stdout.strip()
-    return dict(commit=git('rev-parse', 'HEAD'), dirty=bool(git('status', '--porcelain')))
+    try:
+        git = lambda *args: subprocess.run(['git', *args], cwd=root, capture_output=True, text=True).stdout.strip()
+        return dict(commit=git('rev-parse', 'HEAD') or None, dirty=bool(git('status', '--porcelain')))
+    except FileNotFoundError: # No git on this machine
+        return dict(commit=None, dirty=None)
 
 
 def versions(track):

@@ -8,6 +8,8 @@ through exp 49's smc_staged(). From the repo root:
     PYTHONPATH=v4 v4/.venv/bin/python experiments/50_private_treatment/run.py queue               # zebra: stage 2's eight runs, two at a time, pausable
 
 EXP50_NCPUS sets the worker count (default 4); EXP50_SAMPLES the SMC sample size (default 1000; smaller only to test the plumbing).
+EXP50_STORE (a folder, or az://<container>/<prefix> on Coiled; coiled/store.py) mirrors a run's checkpoints there as they're written, and
+fills its local checkpoint folder from there before it starts, so a run moves between machines (coiled/README.md).
 Workers are replaced after every draw, and a guard stops the job below 30% free memory (CLAUDE.md, Environment).
 
 The queue checks for a file named PAUSE in this folder before starting each pair of runs, and waits while it exists. Stopping its tmux session stops
@@ -17,6 +19,7 @@ import os
 os.environ.setdefault('NUMBA_NUM_THREADS', '1')
 import sys
 import time
+import hashlib
 import resource
 import subprocess
 import importlib.util
@@ -251,30 +254,76 @@ def run_smc(arm, seed, max_runs=None, samples=1000, moved=0.9999, max_moves=100)
     """ Exp 49's run_smc() for one arm: checkpointed after every stage in checkpoints/<tag>/ and resumed from there; saved to smc_<tag>.obj """
     tag = tag_of(arm, seed, max_runs, samples)
     ckpt = here / 'checkpoints' / tag
-    ckpt.mkdir(parents=True, exist_ok=True)
+    batches = ckpt / 'batches' # Each batch of likelihoods of the stage in progress, so a run stopped mid-stage replays them (coiled/README.md)
+    batches.mkdir(parents=True, exist_ok=True)
+    store = None
+    if os.environ.get('EXP50_STORE'):
+        sys.path.insert(0, str(here / 'coiled'))
+        from store import Store
+        store = Store(os.environ['EXP50_STORE'])
+        n_ckpt, n_batch = store.pull(f'{tag}/ckpt', ckpt), store.pull(f'{tag}/batches', batches)
+        print(f'Store {store.root}: {n_ckpt} checkpoint files and {n_batch} batches pulled for {tag}', flush=True)
+    push = (lambda path, rel: store.push(path, rel)) if store else (lambda path, rel: None)
+    drop = (lambda rel: store.delete(rel)) if store else (lambda rel: None)
     state = ckpt / 'state.obj'
     done = sc.load(state).k if state.exists() else -1
     for fn in ckpt.glob('points_*.obj'): # Points of a stage whose checkpoint wasn't written are run again on resuming
         if int(fn.stem.split('_')[1]) > done:
             fn.unlink()
+            drop(f'{tag}/ckpt/{fn.name}')
+    for fn in batches.glob('s*_b*.obj'): # Batches of finished stages
+        if int(fn.stem[1:4]) <= done:
+            fn.unlink()
+            drop(f'{tag}/batches/{fn.name}')
     log, counted = r49._log, r49._counted # Exp 49's lists, which its memory guard reports
     log.clear()
     counted[0] = sum(len(sc.load(fn)) for fn in ckpt.glob('points_*.obj'))
+    cur = sc.objdict(stage=done + 1, batch=0, state_mtime=state.stat().st_mtime if state.exists() else None, replayed=0, computed=0)
+
+    def sync_state():
+        """ Push state.obj once smc_staged() has rewritten it, then drop the finished stage's batches """
+        if state.exists() and state.stat().st_mtime != cur.state_mtime:
+            push(state, f'{tag}/ckpt/state.obj')
+            cur.state_mtime = state.stat().st_mtime
+            k = sc.load(state).k
+            for fn in batches.glob('s*_b*.obj'):
+                if int(fn.stem[1:4]) <= k:
+                    fn.unlink()
+                    drop(f'{tag}/batches/{fn.name}')
 
     def on_checkpoint(k):
-        sc.save(ckpt / f'points_{k:03d}.obj', list(log))
+        fn = ckpt / f'points_{k:03d}.obj'
+        sc.save(fn, list(log))
+        push(fn, f'{tag}/ckpt/{fn.name}')
         counted[0] += len(log)
         log.clear()
+        cur.stage, cur.batch = k + 1, 0
 
     def evaluate(Z, rng):
+        sync_state()
         Z = np.atleast_2d(Z)
-        inside = np.all((Z >= 0) & (Z <= 1), axis=1)
-        ll = np.full(len(Z), -np.inf)
-        kept = [None]*len(Z)
-        idx = np.flatnonzero(inside)
-        if len(idx):
-            for j, (l, k) in zip(idx, pool.map(score, [Z[j] for j in idx], chunksize=1)):
-                ll[j], kept[j] = l, k
+        key = hashlib.sha1(np.ascontiguousarray(Z).tobytes()).hexdigest()
+        fn = batches / f's{cur.stage:03d}_b{cur.batch:04d}.obj'
+        cur.batch += 1
+        cached = sc.load(fn) if fn.exists() else None
+        if cached is not None and cached.key == key:
+            ll, kept, inside = cached.ll, cached.kept, cached.inside
+            cur.replayed += 1
+        else:
+            if cached is not None:
+                print(f'  [replay] {fn.name} was saved for other points; computing it again', flush=True)
+            inside = np.all((Z >= 0) & (Z <= 1), axis=1)
+            ll = np.full(len(Z), -np.inf)
+            kept = [None]*len(Z)
+            idx = np.flatnonzero(inside)
+            if len(idx):
+                for j, (l, k) in zip(idx, pool.map(score, [Z[j] for j in idx], chunksize=1)):
+                    ll[j], kept[j] = l, k
+            tmp = fn.with_name(fn.name + '.tmp')
+            sc.save(tmp, sc.objdict(key=key, ll=ll, kept=kept, inside=inside))
+            os.replace(tmp, fn)
+            push(fn, f'{tag}/batches/{fn.name}')
+            cur.computed += 1
         for j in range(len(Z)):
             log.append((Z[j].copy(), ll[j], bool(inside[j]), kept[j]))
         return ll, kept
@@ -293,6 +342,7 @@ def run_smc(arm, seed, max_runs=None, samples=1000, moved=0.9999, max_moves=100)
                                  max_moves=max_moves, ckpt=ckpt, on_checkpoint=on_checkpoint)
         finally:
             guard.set()
+    sync_state()
     pts = sum((sc.load(fn) for fn in sorted(ckpt.glob('points_*.obj'))), [])
     res.wall_secs_this_session = T.toc(output=True)
     res.arm, res.seed, res.samples, res.ncpus, res.moved, res.max_moves, res.max_runs = arm, seed, samples, ncpus, moved, max_moves, max_runs
@@ -311,7 +361,9 @@ def run_smc(arm, seed, max_runs=None, samples=1000, moved=0.9999, max_moves=100)
         maxrss_mb=np.array([k['maxrss_mb'] if k else np.nan for k in ks]), error=np.array([k['error'] if k else '' for k in ks]))
     res.model_runs = int(res.points.inside.sum())
     assert len(pts) == res.runs, f'{len(pts)} logged points against {res.runs} runs'
+    res.batches_replayed, res.batches_computed = cur.replayed, cur.computed
     sc.save(here / f'smc_{tag}.obj', res)
+    push(here / f'smc_{tag}.obj', f'results/smc_{tag}.obj')
     P = res.points
     st = {s: int((P.status == s).sum()) for s in np.unique(P.status)}
     print(f'SMC arm {arm} seed {seed}: beta = {res.beta}, {res.runs:,} points ({res.model_runs:,} run; by status {st}; {P.reruns.sum():,} rerun at 4 substeps), '
