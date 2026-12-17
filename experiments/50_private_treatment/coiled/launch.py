@@ -127,7 +127,7 @@ def submit(a, units):
     if a.store_root:
         print(f'Bundle ({len(blob)/1e3:.0f} kB, {len(files)} files, commit {commit[:7]}) and units written to {inputs.root}; nothing submitted (--store-root)')
         return
-    cmd = [str(Path(sys.executable).parent / 'coiled'), 'batch', 'run', '--workspace', WORKSPACE, '--software', SOFTWARE, '--name', f'exp50-{a.run}-{commit[:7]}',
+    cmd = [str(Path(sys.executable).parent / 'coiled'), 'batch', 'run', '--workspace', WORKSPACE, '--software', SOFTWARE, '--name', f'tbsim-exp50-{a.run}-{commit[:7]}',
            '--vm-type', a.vm_type, '--ntasks', str(len(units)), '--max-workers', str(len(units)), '--no-task-on-scheduler', '--spot-policy', a.spot_policy,
            '--max-retries', str(a.max_retries), '--job-timeout', a.job_timeout, '--no-implicit-file-upload',
            '--tag', 'project=tbsim-ode-testing', '--tag', 'experiment=50', '--tag', f'run={a.run}',
