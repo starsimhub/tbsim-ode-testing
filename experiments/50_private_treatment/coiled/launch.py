@@ -14,8 +14,8 @@ where L is a shell function (zsh doesn't split a variable into words):
     L() { uv run --no-project --with coiled==1.135.6 --with adlfs==2026.8.0 --with azure-identity==1.27.0 --with sciris==3.7.0 --with pyyaml \
           python experiments/50_private_treatment/coiled/launch.py "$@"; }
 
-The storage account comes from COILED_STORAGE_ACCOUNT (never from code), the container from --container or EXP50_CONTAINER; the laptop signs in
-with `az login`. Code travels as a zip of committed files at HEAD; submit refuses if any of them has uncommitted changes.
+The storage account comes from COILED_STORAGE_ACCOUNT (never from code; Tess's project account is idmcoiledtryckman), the container from
+--container or EXP50_CONTAINER (default: outputs), under tbsim-ode-testing/exp50/<run>/; the laptop signs in with `az login`. Code travels as a zip of committed files at HEAD; submit refuses if any of them has uncommitted changes.
 """
 import io
 import os
@@ -33,6 +33,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 EXP = HERE.parent
 WORKSPACE = 'idm-coiled-idmad-r2'
+CONTAINER = 'outputs' # The project account's containers: inputs, outputs, checkpoints, archive (possibly write-once); everything goes in outputs
+PREFIX = 'tbsim-ode-testing/exp50' # This project's path in the container; a submission's files go under <PREFIX>/<run>/
 SOFTWARE = 'tbode-v4-784457c8-blob' # v4's lock file (starsim 784457c8, tbsim 1fa92cf) plus coiled and the Azure storage packages
 EXTRA = ['coiled==1.135.6', 'adlfs==2026.8.0', 'azure-identity==1.27.0', 'azure-storage-blob==12.31.1'] # As Daniel's tb-exp06 environment
 PRICES = {'Standard_F64als_v7': (3.872, 0.716), 'Standard_F32als_v7': (1.936, 0.358), 'Standard_E64as_v6': (4.651, 0.861)} # $/h on-demand, spot (westus2)
@@ -75,8 +77,8 @@ def store(a, sub=''):
     from store import Store
     if a.store_root: # A local folder, for tests on the laptop
         return Store(f'{a.store_root}/{a.run}' + (f'/{sub}' if sub else ''))
-    container = a.container or os.environ.get('EXP50_CONTAINER') or sys.exit('Give --container or set EXP50_CONTAINER')
-    return Store(f'az://{container}/{a.run}' + (f'/{sub}' if sub else ''))
+    container = a.container or os.environ.get('EXP50_CONTAINER') or CONTAINER
+    return Store(f'az://{container}/{PREFIX}/{a.run}' + (f'/{sub}' if sub else ''))
 
 
 def env(a):
@@ -130,7 +132,7 @@ def submit(a, units):
            '--max-retries', str(a.max_retries), '--job-timeout', a.job_timeout, '--no-implicit-file-upload',
            '--tag', 'project=tbsim-ode-testing', '--tag', 'experiment=50', '--tag', f'run={a.run}',
            '--env', f'COILED_STORAGE_ACCOUNT={os.environ["COILED_STORAGE_ACCOUNT"]}', '--env', f'EXP_CONTAINER={inputs.base.split("/")[0]}',
-           '--env', f'EXP_PREFIX={a.run}', '--env', f'EXP_COMMIT={commit}', '--env', f'NCPUS={a.ncpus or vcpus}', 'python', 'task.py']
+           '--env', f'EXP_PREFIX={PREFIX}/{a.run}', '--env', f'EXP_COMMIT={commit}', '--env', f'NCPUS={a.ncpus or vcpus}', 'python', 'task.py']
     out = subprocess.run(cmd, capture_output=True, text=True, cwd=HERE)
     cluster = re.search(r'Cluster ID:\s*(\d+)', out.stdout + out.stderr)
     record = dict(submitted=time.strftime('%Y-%m-%dT%H:%M:%S%z'), run=a.run, commit=commit, files=len(files), units=units, vm_type=a.vm_type,

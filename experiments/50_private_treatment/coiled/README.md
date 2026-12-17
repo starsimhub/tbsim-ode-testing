@@ -22,7 +22,7 @@ Each SMC run goes on its own Coiled VM, and all of them run at once, as one `coi
 
 ## Layout in the container
 
-`<run>/inputs/` holds `bundle.zip` and `units.json`. `<run>/runs/` holds:
+Everything goes in the project account's `outputs` container, under `tbsim-ode-testing/exp50/<run>/`. The account's `checkpoints` container is described as temporary and `archive` may be write-once, so neither is used. Under the run's folder, `inputs/` holds `bundle.zip` and `units.json`, and `runs/` holds:
 
 - `<tag>/ckpt/`: `state.obj` and `points_*.obj`;
 - `<tag>/batches/`;
