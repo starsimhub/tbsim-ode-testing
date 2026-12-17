@@ -62,7 +62,7 @@ def coverage_t(t, cov2010, cov2024):
     return np.interp(np.asarray(t, dtype=float), [tx_start_year, 2010.0, 2024.0], [0.0, cov2010, cov2024], left=0.0)
 
 
-def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=2041, p_scale=1.0, d_u=None):
+def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=2041, p_scale=1.0, d_u=None, pre1995=None):
     """
     The rates of v14's treatment as Starsim time series, on a grid of `grid` years from 1995 (the same grid whatever the step, so step halving
     doesn't change the inputs; Starsim reads them at mid-step, linear between grid points).
@@ -77,6 +77,10 @@ def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=
         p_scale (float): a factor on P, unnotified true-TB courses per notification (exp 48: τ(f)/0.45, with the true-TB share of unnotified courses taken from f)
         d_u (dict): {year: share of unnotified true-TB courses ending in TB death} (exp 50; linear between, constant outside). If given, those courses
             become tx_unnotified_death (TBTreatV12's `tx_unnotified_death`), and tx_unnotified holds the rest, so r_u should then be the share among them
+        pre1995 (dict): unnotified private treatment before notified treatment (exp 51), as dict(start=1980, rate=ρ₉₄, fade_end=2005): true-TB courses
+            per person with symptomatic TB per year, 0 at `start`, linear to `rate` at 1994 and held to 1995, then P (1 + od) θ + (1 − s) rate with
+            s = (t − 1995) ÷ (fade_end − 1995) (fading out while the notification-linked courses build up), and P (1 + od) θ after; on the same grid from `start`. p_scale doesn't apply to `rate`, and r_u and d_u
+            take their earliest values before their first year
 
     Returns:
         objdict: tx_rate (θ, ss.peryear), tx_unnotified (P (1 + od) θ, ss.peryear; × (1 − d_u) if d_u is given), r_unnotified (ss.timeseries),
@@ -88,6 +92,15 @@ def v14_schedules(cov2010, cov2024, f, u_pre, r2019, r2024, r_u, grid=1/24, end=
     cov = coverage_t(times, cov2010, cov2024)
     theta = -np.log1p(-cov)
     unn = p_scale*p_t(times, u_pre, r2019, r2024)*(1 + od_t(f, times))*theta
+    if pre1995 is not None:
+        pre = sc.mergedicts(dict(start=1980.0, fade_end=2005.0), pre1995)
+        early = np.round(np.arange(pre['start'], 1995 - grid/2, grid), 9)
+        early = early[early < tx_start_year]
+        times, theta = np.concatenate([early, times]), np.concatenate([np.zeros(len(early)), theta])
+        unn = np.concatenate([np.zeros(len(early)), unn])
+        rho = pre['rate']*np.clip((times - pre['start'])/(1994.0 - pre['start']), 0, 1)
+        s_fade = np.clip((times - 1995.0)/(pre['fade_end'] - 1995.0), 0, 1)
+        unn = unn + (1 - s_fade)*rho
     ts = lambda v: ss.timeseries({float(t): ss.peryear(float(x)) for t, x in zip(times, v)}, interpolation='linear')
     ry = np.array(sorted(r_u), dtype=float)
     rv = np.array([r_u[k] for k in sorted(r_u)], dtype=float)

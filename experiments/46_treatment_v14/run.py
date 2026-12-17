@@ -365,7 +365,8 @@ def run_targets(s, prog, closed, w=1.0):
              # Outputs
              prev_pt=prev_pt, odds_ratio=odds(prev_pt)/odds(notif_pt), eta_run=hid/(count(s.cure2, 2019, 2023) + count(s.relapse_enter, 2019, 2023) + hid),
              unnotified_share_2019=unn19/(unn19 + start19), notifications_2019=notif[2019], notifications_2015=notif[2015], notifications_2024=notif[2024],
-             od_2019=float(np.mean(s.od[inside(2019)])), back_share_2020=total(s.back, 2020)/total(s.first, 2020), prevalence_15plus_1995=p15(1995), prevalence_all_2020=s.prevalence[at(2020)])
+             od_2019=float(np.mean(s.od[inside(2019)])), reported_per_start_2019=count(reported, 2019, 2019)/start19 if start19 > 0 else np.nan,
+             back_share_2020=total(s.back, 2020)/total(s.first, 2020), prevalence_15plus_1995=p15(1995), prevalence_all_2020=s.prevalence[at(2020)])
     return v | prog
 
 
@@ -436,7 +437,7 @@ def _draw(x, h, substeps, keep, unnotified, bg_given=None):
             return res
         p_scale = (1 - x['x_u']*tx.f)/0.45 if 'x_u' in x else 1.0 # Exp 48: the true-TB share of unnotified courses from f, τ(f) = 1 − x_u f, against the review's 0.45
         sched = tbode4.v14_schedules(trend.tx_covg_2010, trend.tx_covg_2024, tx.f, tx.u_pre, tx.r2019, tx.r2024, sol.r_u, end=stop, p_scale=p_scale,
-                                     d_u=sol.get('d_u', None))
+                                     d_u=sol.get('d_u', None), pre1995=dict(rate=x['rho94']) if 'rho94' in x else None) # Exp 51 arm 3: unnotified treatment from 1980
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')
             sim2 = main_sim(nat, trend, tx, sol, sched, st.init, h, substeps, unnotified, split=x.get('split', False)).run()

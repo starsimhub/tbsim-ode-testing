@@ -1,0 +1,21 @@
+Coverage check, arm 3: 2000 prior draws; by status {'no_equilibrium': 1106, 'ok': 475, 'rejected': 419}
+  target                        data 95%   prior predictive 2.5–97.5%  share inside  inside the spread
+  prevalence             0.0025–0.0039           0.0000–0.1822                3.8%  yes
+  prop_asymptomatic      0.5837–0.7185           0.5434–0.7900               62.9%  yes
+  prev_to_inc            1.6062–2.7330           0.9723–2.4455               37.9%  partly
+  mort_to_inc            0.0875–0.1440           0.0557–0.2988               35.6%  yes
+  prev_to_notif          1.7656–2.8786           1.5454–9.3109               29.3%  yes
+  inc_ratio              0.6517–1.0105           0.4358–1.1175               70.7%  yes
+  mort_ratio             0.5783–0.9271           0.2759–0.9327               51.4%  yes
+  prev_2040_ratio        0.5556–1.1705           0.1250–1.2488               59.8%  yes
+  ProgressionY1          0.0435–0.0629           0.0077–0.1799               16.2%  yes
+  ProgressionRatio       0.5769–0.7620           0.2574–0.8508               36.6%  yes
+  notif_ratio            1.1673–1.7275           0.6539–2.5730               48.0%  yes
+  recorded_failure       0.0027–0.0090           0.0014–0.1085               12.2%  yes
+  relapse_12             0.0270–0.1350           0.0390–0.2979               50.9%  partly
+  eta                    0.0068–0.1002           0.0010–0.1225               79.6%  yes
+  notif_pt               0.1235–0.3046           0.0908–0.5916               52.6%  yes
+  inc_ratio_2005         0.6039–1.0000           0.4714–1.2891               59.8%  yes
+  mort_ratio_2005        0.4177–0.7147           0.3030–0.9434               52.4%  yes
+  draws meeting all 17 targets at once: 0 of 475 usable (for information; CONVENTIONS.md 8)
+  PASS (each target's own coverage)

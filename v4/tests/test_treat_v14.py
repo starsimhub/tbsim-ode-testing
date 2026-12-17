@@ -53,6 +53,30 @@ def test_u_and_p():
 
 
 
+def test_schedules_pre1995():
+    """ v14_schedules(pre1995=...) (exp 51): 0 to 1980, linear to ρ₉₄ in 1994, held to 1995, P (1 + od) θ + (1 − s) ρ₉₄ to 2005, unchanged after;
+    θ, P and the other functions are unchanged, and pre1995=None reproduces the default exactly """
+    args = (0.6, 0.8, 0.7, 0.55, 0.5, 0.4, {1995: 0.2, 2024: 0.3})
+    a, b = tbode4.v14_schedules(*args, end=2030, p_scale=0.8), tbode4.v14_schedules(*args, end=2030, p_scale=0.8, pre1995=dict(start=1980, rate=0.2, fade_end=2005))
+    c = tbode4.v14_schedules(*args, end=2030, p_scale=0.8, pre1995=None)
+    assert np.array_equal(a.times, c.times) and np.array_equal(a.unnotified(a.times), c.unnotified(c.times))
+    t = np.array([1975, 1980, 1987, 1994, 1994.5, 1995, 2000, 2005, 2010, 2025])
+    base = a.unnotified(t)
+    assert np.allclose(b.unnotified(t[:5]), [0, 0, 0.1, 0.2, 0.2], rtol=0, atol=1e-12)
+    assert np.allclose(b.unnotified(t[5:7]), [0.2 + base[5], 0.5*0.2 + base[6]], rtol=1e-12, atol=0)
+    z = tbode4.v14_schedules(*args, end=2030, p_scale=0.8, pre1995=dict(rate=0.0)) # ρ₉₄ = 0: the default's rates on a longer grid
+    assert np.allclose(z.unnotified(t), base, rtol=0, atol=0)
+    assert np.allclose(b.unnotified(t[7:]), base[7:], rtol=1e-12, atol=0)
+    vals = lambda ts: np.array([float(v.value) for v in ts.values])
+    g = np.array(b.tx_unnotified.times, dtype=float)
+    assert g[0] == 1980 and np.allclose(vals(b.tx_unnotified), b.unnotified(g), rtol=1e-12, atol=0)
+    tt = np.linspace(1995, 2030, 141)
+    for k in ['theta', 'od', 'p', 'u', 'coverage']:
+        assert np.array_equal(getattr(a, k)(tt), getattr(b, k)(tt)), k
+    d = tbode4.v14_schedules(*args, end=2030, pre1995=dict(rate=0.2), d_u={1995: 0.03, 2024: 0.05})
+    assert np.allclose(vals(d.tx_unnotified_death)/(vals(d.tx_unnotified) + vals(d.tx_unnotified_death) + 1e-300), np.interp(np.array(d.tx_unnotified.times, dtype=float), [1995, 2024], [0.03, 0.05])*(vals(d.tx_unnotified) > 0), atol=1e-12)
+
+
 def test_p_scale():
     """ v14_schedules(p_scale=k) multiplies the unnotified rate and P by k, and leaves θ, od, u and coverage unchanged (exp 48; r_u is passed through as given) """
     args = (0.6, 0.8, 0.7, 0.55, 0.5, 0.4, {1995: 0.2, 2024: 0.3})
