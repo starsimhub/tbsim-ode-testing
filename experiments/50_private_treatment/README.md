@@ -1,6 +1,6 @@
 # 50: how effective is unnotified private treatment? Recalibrating with weaker private treatment and targets for 2005
 
-**Status:** approved (user, 2026-12-16); stages 0 and 1 done; SMC running on Coiled.
+**Status:** done; findings in [SUMMARY.md](SUMMARY.md).
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7).
 **Run on:** the laptop for the build and its tests; zebra for the coverage check; Coiled for SMC.
 

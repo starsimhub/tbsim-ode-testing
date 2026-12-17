@@ -1,0 +1,6 @@
+arm,seeds_agree,capped_stages,targets_outside,share_20_below_best,log_evidence
+0,one seed,0,prev_to_notif,0.0,-9.44
+1,22 of 29,0,"prev_to_inc, prev_to_notif",0.0,-10.43 / -9.64
+2,one seed,0,"prev_to_inc, prev_to_notif",0.0,-10.96
+3,28 of 29,0,prev_to_notif,0.0,-11.90 / -10.97
+4,24 of 29,0,"prev_to_notif, mort_ratio, notif_ratio",0.0005,-10.75 / -11.26

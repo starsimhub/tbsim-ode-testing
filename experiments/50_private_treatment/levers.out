@@ -1,0 +1,73 @@
+Levers from arm 0's best point (log-likelihood 13.51; beta retuned so 15+ prevalence in 2020 stays at 313.0 per 100,000)
+Starting values: alpha 0.813, sigma 0.749, kappa 0.901, half_life 7.14, u_pre 0.58, zeta 0.116, tx_covg_2010_frac 0.628, sym_dead_frac 0.729, tx_covg_2024 0.484
+Data centres: prev_to_notif 2.25, inc_ratio_2005 0.79, mort_ratio_2005 0.546, relapse_12 0.068, eta 0.0352, recorded_failure 0.00522, notif_pt 0.154, notif_ratio 1.42
+            lever                 value status  beta  prev_to_notif  inc_ratio_2005  mort_ratio_2005  relapse_12     eta  recorded_failure  notif_pt  notif_ratio  loglik
+             best                  best     ok  19.4           2.81           0.697            0.428       0.113  0.0473           0.00482     0.152         1.43    13.5
+            alpha                   0.8     ok  19.3            2.8           0.702            0.432        0.12  0.0501            0.0051     0.158         1.43    13.2
+            alpha                  0.75     ok  18.6           2.79           0.722            0.446       0.149  0.0612           0.00623     0.184         1.45    9.72
+            alpha                   0.7     ok    18           2.77           0.743            0.462       0.178  0.0724           0.00736      0.21         1.47    3.32
+            alpha                  0.65     ok  17.3           2.76           0.766            0.478       0.208  0.0836           0.00849     0.235          1.5   -5.51
+            alpha                   0.6     ok  16.5           2.76           0.792            0.496       0.239  0.0948           0.00962      0.26         1.52   -16.4
+            sigma                   0.6     ok  19.5            2.8           0.692            0.428      0.0936  0.0755           0.00768     0.153         1.43    11.9
+            sigma                   0.8     ok  19.4           2.81           0.699            0.429       0.119  0.0376           0.00384     0.151         1.43    13.2
+            sigma                  0.95     ok  19.4           2.82           0.704            0.429       0.137 0.00937           0.00096      0.15         1.43    4.02
+            kappa                   0.6     ok  19.5           2.77           0.695            0.427       0.113   0.032            0.0195     0.159         1.42   -2.29
+            kappa                   0.8     ok  19.5           2.79           0.697            0.428       0.113  0.0422           0.00974     0.154         1.43    10.7
+            kappa                  0.95     ok  19.4           2.81           0.697            0.429       0.113  0.0497           0.00244     0.151         1.43    11.4
+        half_life                    24     ok  19.5           2.81             0.7            0.428      0.0481  0.0473           0.00482     0.154         1.45    14.6
+        half_life                    48     ok  19.7           2.83           0.694            0.423      0.0261  0.0473           0.00482     0.149         1.46      13
+        half_life                    96     ok  20.1           2.84           0.679            0.413      0.0136  0.0473           0.00482     0.134         1.46    9.39
+            u_pre                   0.3     ok    17           2.81           0.768            0.507       0.113  0.0472           0.00482     0.136         1.23    11.2
+            u_pre                  0.15     ok  16.1           2.82           0.791            0.534       0.113  0.0472           0.00481     0.129         1.19    8.73
+            u_pre                     0     ok  15.5           2.82           0.809            0.556       0.113  0.0472           0.00481     0.122         1.16    6.38
+             zeta                   0.5     ok  17.9            2.8           0.744            0.475       0.113  0.0472           0.00482     0.189         1.32    11.3
+             zeta                  0.75     ok  16.7            2.8           0.781            0.511       0.113  0.0472           0.00481     0.214         1.24    5.66
+             zeta                     1     ok  15.4           2.82           0.825            0.556       0.113  0.0472           0.00481     0.239         1.17   -3.28
+tx_covg_2010_frac                   0.5     ok  17.8           2.98            0.74            0.463       0.113  0.0472           0.00482     0.144          1.5    12.5
+tx_covg_2010_frac                  0.35     ok  15.6           3.24           0.801            0.514       0.113  0.0472           0.00481     0.134          1.6    7.08
+tx_covg_2010_frac                   0.2     ok  13.1           3.59           0.888            0.586       0.113  0.0472           0.00481     0.122         1.76   -4.82
+    sym_dead_frac                   0.3     ok  21.5           2.91           0.664             0.49       0.119  0.0496           0.00506     0.146         1.27   -1.74
+    sym_dead_frac                  0.15     ok  22.1           2.95           0.653            0.503       0.121  0.0504           0.00514     0.144         1.22   -8.77
+    sym_dead_frac                     0     ok  22.7              3           0.642            0.513       0.123  0.0512           0.00522     0.143         1.18   -15.8
+     tx_covg_2024                   0.6     ok  22.3           2.18            0.64            0.369       0.113  0.0473           0.00482     0.174         1.34    9.83
+     tx_covg_2024                   0.7     ok  24.5           1.82           0.596            0.326       0.113  0.0473           0.00483     0.192         1.26   -2.05
+     tx_covg_2024                   0.8     ok  26.4           1.56           0.553            0.287       0.113  0.0474           0.00483     0.209         1.17   -22.6
+            combo covg 0.6 + alpha 0.75     ok  21.6           2.15           0.666            0.387       0.149  0.0613           0.00624      0.21         1.37    4.03
+            combo covg 0.7 + alpha 0.70     ok  23.1           1.75           0.645            0.357       0.178  0.0725           0.00737     0.261         1.31   -18.5
+            combo covg 0.7 + alpha 0.65     ok  22.4           1.72            0.67            0.373       0.208  0.0837            0.0085     0.292         1.34   -30.4
+            combo covg 0.8 + alpha 0.60     ok  23.8           1.41           0.656            0.349       0.239  0.0949           0.00963     0.347         1.29   -69.3
+
+Largest changes in each target's log-likelihood term against the best point (top three per row)
+  alpha = 0.8: total -0.3; relapse_12 -0.3, eta -0.1, notif_pt -0.1
+  alpha = 0.75: total -3.8; notif_pt -1.8, relapse_12 -1.8, eta -0.5
+  alpha = 0.7: total -10.2; notif_pt -5.6, relapse_12 -3.6, recorded_failure -1.0
+  alpha = 0.65: total -19.0; notif_pt -11.1, relapse_12 -5.7, recorded_failure -1.9
+  alpha = 0.6: total -30.0; notif_pt -17.9, relapse_12 -8.0, recorded_failure -2.9
+  sigma = 0.6: total -1.6; recorded_failure -1.2, eta -1.1, mort_to_inc -0.1
+  sigma = 0.8: total -0.3; relapse_12 -0.3, recorded_failure -0.3, prev_to_inc -0.0
+  sigma = 0.95: total -9.5; recorded_failure -8.3, relapse_12 -1.2, prev_to_inc -0.1
+  kappa = 0.6: total -15.8; recorded_failure -16.2, notif_pt -0.1, mort_ratio_2005 -0.1
+  kappa = 0.8: total -2.9; recorded_failure -3.0, mort_ratio_2005 -0.0, mort_ratio -0.0
+  kappa = 0.95: total -2.1; recorded_failure -2.0, eta -0.1, prev_to_notif -0.0
+  half_life = 24: total +1.1; inc_ratio -0.1, prev_to_notif -0.0, prop_asymptomatic -0.0
+  half_life = 48: total -0.5; mort_ratio_2005 -0.2, inc_ratio -0.2, relapse_12 -0.1
+  half_life = 96: total -4.1; relapse_12 -2.4, notif_pt -0.8, mort_ratio_2005 -0.5
+  u_pre = 0.3: total -2.3; mort_ratio -2.2, notif_ratio -1.0, mort_to_inc -0.7
+  u_pre = 0.15: total -4.8; mort_ratio -2.9, notif_ratio -1.6, notif_pt -1.4
+  u_pre = 0.0: total -7.1; mort_ratio -3.4, notif_pt -2.3, notif_ratio -2.0
+  zeta = 0.5: total -2.3; notif_pt -2.4, mort_ratio -1.0, mort_to_inc -0.4
+  zeta = 0.75: total -7.8; notif_pt -6.4, mort_ratio -2.0, notif_ratio -0.9
+  zeta = 1.0: total -16.8; notif_pt -12.2, mort_ratio -3.2, notif_ratio -1.9
+  tx_covg_2010_frac = 0.5: total -1.0; prev_to_notif -1.0, mort_ratio -0.9, mort_to_inc -0.4
+  tx_covg_2010_frac = 0.35: total -6.4; prev_to_notif -2.7, mort_ratio -2.6, prev_2040_ratio -1.1
+  tx_covg_2010_frac = 0.2: total -18.3; prev_to_notif -5.4, mort_ratio -4.7, prev_2040_ratio -3.4
+  sym_dead_frac = 0.3: total -15.3; mort_to_inc -14.8, notif_ratio -0.6, prev_to_notif -0.6
+  sym_dead_frac = 0.15: total -22.3; mort_to_inc -20.4, notif_ratio -1.1, prev_to_notif -0.8
+  sym_dead_frac = 0.0: total -29.3; mort_to_inc -25.7, notif_ratio -1.8, prev_to_notif -1.1
+  tx_covg_2024 = 0.6: total -3.7; mort_ratio_2005 -2.5, prev_to_inc -1.0, mort_ratio -0.9
+  tx_covg_2024 = 0.7: total -15.6; mort_ratio_2005 -5.5, notif_pt -2.7, mort_ratio -2.3
+  tx_covg_2024 = 0.8: total -36.1; mort_ratio_2005 -9.4, notif_pt -5.5, mort_ratio -4.7
+  combo = covg 0.6 + alpha 0.75: total -9.5; notif_pt -5.7, relapse_12 -1.8, mort_ratio_2005 -1.6
+  combo = covg 0.7 + alpha 0.70: total -32.0; notif_pt -18.3, relapse_12 -3.6, mort_ratio_2005 -3.2
+  combo = covg 0.7 + alpha 0.65: total -43.9; notif_pt -28.5, relapse_12 -5.7, prev_to_inc -2.4
+  combo = covg 0.8 + alpha 0.60: total -82.8; notif_pt -51.5, relapse_12 -8.1, prev_to_notif -5.5

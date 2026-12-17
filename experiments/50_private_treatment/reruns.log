@@ -1,0 +1,29 @@
+  50/500 draws, 14 s
+  100/500 draws, 27 s
+  150/500 draws, 41 s
+  200/500 draws, 55 s
+  250/500 draws, 69 s
+  300/500 draws, 83 s
+  350/500 draws, 97 s
+  400/500 draws, 110 s
+  450/500 draws, 125 s
+  500/500 draws, 138 s
+500 of 500 draws ok
+True outcomes of a notified course (shares of starts, courses started 2019–2023; c = cure-track share; r_n = share returning to TB; unn_cured = share of private courses for people with TB cured), medians of 100 draws an arm
+           c complete_cure relapse hidden recorded_failure lost_not_cured    r_n unn_cured true_cures
+arm                                                                                                  
+exp49  0.846         0.811   0.086  0.026            0.006          0.012  0.134     0.750        NaN
+0      0.799         0.761   0.123  0.043            0.005          0.013  0.186     0.656      0.885
+1      0.830         0.796   0.106  0.023            0.005          0.012  0.150     0.484      0.905
+2      0.802         0.766   0.131  0.028            0.005          0.013  0.180     0.697      0.900
+3      0.784         0.750   0.137  0.037            0.006          0.013  0.196     0.675      0.890
+4      0.832         0.796   0.106  0.026            0.005          0.012  0.149     0.346      0.902
+
+Prevalence 15+ per 100,000 on 1 January, medians
+year   1995   2005   2015   2020
+arm                             
+0     733.0  582.0  365.0  323.0
+1     674.0  540.0  352.0  312.0
+2     719.0  564.0  359.0  308.0
+3     698.0  565.0  366.0  317.0
+4     620.0  519.0  360.0  317.0
