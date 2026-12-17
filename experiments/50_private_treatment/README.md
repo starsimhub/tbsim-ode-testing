@@ -1,8 +1,8 @@
 # 50: how effective is unnotified private treatment? Recalibrating with weaker private treatment and targets for 2005
 
-**Status:** approved (user, 2026-12-16); stages 0 and 1 done; SMC running on zebra.
+**Status:** approved (user, 2026-12-16); stages 0 and 1 done; SMC running on Coiled.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7).
-**Run on:** the laptop for the build and its tests; zebra for the coverage check and SMC.
+**Run on:** the laptop for the build and its tests; zebra for the coverage check; Coiled for SMC.
 
 ## Why this experiment
 
@@ -97,21 +97,15 @@ The cohort ODE (single-year age groups aged by cohort, 2-month steps, one RK4 su
 
 2,000 prior draws per arm. Each target's data interval should fall inside the prior predictive spread; the check passes on each target's own coverage (CONVENTIONS.md 8). How many targets the best draws miss is reported for information, not required to be zero: exp 46's 4,000 draws met no more than 11 of its 15 targets at once, yet exp 47's point fit and exp 49's posterior met them all. If an arm fails, it stops there and comes back to you.
 
-### Stage 2: SMC (zebra)
+### Stage 2: SMC (Coiled)
 
-Two seeds for the arms that could be adopted (1, 3 and 4), one seed for arm 0 (the comparison) and arm 2 (exploratory; a second seed follows if it looks promising) (user, 2026-12-16). Eight runs, two at a time on 75 workers each, with exp 49's memory and load guards:
+Two seeds for the arms that could be adopted (1, 3 and 4), and one seed each for arm 0 (the comparison) and arm 2 (exploratory; a second seed follows if it looks promising) (user, 2026-12-16). That's eight runs, all at once, each on its own Coiled VM: a 32-core `Standard_F32als_v7` with 32 workers. Each VM is a spot VM with on-demand fallback, as one `coiled batch run` job (user, 2026-12-16; [coiled/README.md](coiled/README.md)).
 
-1. arm 1, seeds 1 and 2;
-2. arm 3, seeds 1 and 2;
-3. arm 4, seeds 1 and 2;
-4. arm 0 seed 1, with arm 2 seed 1.
-
-- **Why two at a time:** SMC waits for each step's slowest points, so in exp 49 most workers sat idle at the end of each step (100 workers used 2–55 cores). Two runs on half the workers each should fill that time, about 9–10 hours in all, against about 13 one after another. After the first pair, the queue compares its model runs per minute with exp 49's seed 1 (one run on 150 workers). If the pair isn't at least 10% faster, the rest run one at a time on 150 workers.
-- **Memory:** 150 workers in all, as in exp 49 (at most 1.6 GB each).
-- **Pausing for other users of zebra** (user, 2026-12-16): a driver script (`run.py queue`, in tmux) runs the pairs in order.
-  - **Between pairs** (and between single runs, if it falls back to them): before starting each, it checks for a file named `PAUSE` in the experiment's folder. If the file is there, it waits until it's removed, then goes on.
-  - **Immediately:** stopping the tmux session stops everything. Each run saves after every stage, so rerunning `run.py queue` resumes each unfinished run from its last stage, losing at most one stage (about 10 minutes), and skips finished runs.
-  - **Records:** the driver logs every start, finish, pause and resume, with the time and zebra's load and free memory.
+- **Why Coiled:** zebra is shared, and its other users needed it.
+- **Smoke test:** a capped run on a 64-core VM ran 19.4 model runs per second, the same as exp 49 on 150 of zebra's workers. Memory stayed at least 69% free.
+- **Restarts:** each run saves its state after every stage, and each batch of likelihoods within a stage, to the project's blob storage. If Azure takes back a spot VM, Coiled restarts the task, up to 8 times, and the run resumes with at most one batch lost. A resumed run gives the same result as an unbroken one (checked on the laptop).
+- **Code:** each run uses the committed code at one commit, recorded in its results.
+- **Estimate:** about 3.5 hours; about $10 on Azure spot (about $55 if all on-demand), plus about 900 Coiled credits.
 
 ### What is reported
 

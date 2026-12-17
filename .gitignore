@@ -22,3 +22,6 @@ proposals/**/*.obj
 
 # Word lock files
 ~$*
+
+# Coiled launcher records and downloaded logs
+experiments/50_private_treatment/coiled/logs/
