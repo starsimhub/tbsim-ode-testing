@@ -30,6 +30,29 @@ Everything goes in the project account's `outputs` container, under `tbsim-ode-t
 - `logs/<tag>.log`;
 - `crash/`.
 
+## Spot VMs
+
+Spot VMs are Azure's spare machines, sold at about 18% of the on-demand price, which Azure can take back at short notice. A run that's taken back restarts automatically (`--max-retries`) and resumes from its checkpoints. Coiled credits (one per vCPU-hour) are the same either way.
+
+**What we've seen (2026-12-17):**
+
+- **Quota and capacity are different limits:**
+  - **Quota** is how many spot vCPUs Coiled's subscription (`IDM Research 2`) may run at once: 1,200 in westus2, shared by every user, and 350 in each other US region.
+  - **Capacity** is whether Azure has spare machines of the requested size, in that region, at that moment.
+  - Quota can be read with `az vm list-usage --location westus2 --subscription "IDM Research 2"`. Capacity can't be seen from our accounts: Azure refuses placement scores and eviction rates, and we can't see the subscription's VMs.
+- **Capacity changes quickly:**
+  - Exp 50's production job asked for 8 `F32als_v7` spot VMs at 00:43 UTC and got 2; the other 6 fell back to on-demand after 34 seconds, about $12.50 per hour instead of about $3. Spot quota wasn't the limit: 352–576 of 1,200 were in use that evening.
+  - A probe 25 minutes later got all 8 straight away.
+  - Coiled's logs don't say why a VM fell back. Each run's log records its VM's priority (`Spot`, or blank for on-demand).
+- **No spot VM has been taken back yet,** so automatic restart after a reclaim hasn't been seen on Coiled. Resuming is tested only on the laptop.
+- **Don't hold spot VMs idle to test them:** quota and capacity are shared. The probe was stopped after 3 minutes once it had its answer.
+
+**To try with the next real job** (user, 2026-12-17):
+
+1. **Several VM sizes,** e.g. `--vm-type Standard_F32als_v7 --vm-type Standard_F32als_v6 --vm-type Standard_D32als_v6`. Capacity is per size, so this widens the pool. Needs an option in `launch.py`, and a check that each size gives the same results and similar speed.
+2. **`--spot-policy spot`** (no fallback), logging the job's VM count every minute, to see whether Coiled keeps asking for missing spot VMs. Its documentation says retries after a capacity shortage work only on AWS, so on Azure the job may stay on the VMs it got first and run tasks in turns. The job timeout caps the wait.
+3. **Other regions,** if the workspace is set up for them; ask Tony or the MoTech - DAI team, or try a 2-core job with `--region westus3`. Each has 350 spot vCPUs of quota.
+
 ## Commands
 
 From the repo root, with `L` as defined in `launch.py`'s docstring:
