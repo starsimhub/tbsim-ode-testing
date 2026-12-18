@@ -42,13 +42,14 @@ def target_ll(k, x):
 #%% Posteriors
 
 def posterior(arm):
-    """ An arm's posterior (one seed): parameters on their own scales and on the prior's unit cube, outputs, log-likelihoods, each target's term """
+    """ An arm's posterior, its seeds pooled: parameters on their own scales and on the prior's unit cube, outputs, log-likelihoods, each target's term """
     sp = m.Space(arm)
-    r = sc.load(here / f'smc_arm{arm}_seed1.obj')
-    z = np.asarray(r.z)
+    runs = {s: sc.load(f) for s, f in ((int(f.stem.split('seed')[1]), f) for f in sorted(here.glob(f'smc_arm{arm}_seed*.obj')))}
+    z = np.concatenate([np.asarray(r.z) for r in runs.values()])
     X = [sp.from_unit(v) for v in z]
-    P = sc.objdict(arm=arm, names=sp.names, res=r, z=z, theta={k: np.array([x[k] for x in X]) for k in sp.names},
-                   outs=np.array([k['values'] for k in r.kept]), ll=np.asarray(r.loglik))
+    P = sc.objdict(arm=arm, names=sp.names, runs=runs, z=z, seed=np.concatenate([np.full(len(r.z), s) for s, r in runs.items()]),
+                   theta={k: np.array([x[k] for x in X]) for k in sp.names},
+                   outs=np.concatenate([np.array([k['values'] for k in r.kept]) for r in runs.values()]), ll=np.concatenate([np.asarray(r.loglik) for r in runs.values()]))
     P.out = {k: P.outs[:, keys.index(k)] for k in keys}
     P.terms = {k: np.array([target_ll(k, x) for x in P.out[k]]) for k in target_keys}
     return P
@@ -83,21 +84,38 @@ fmt3 = lambda q: f'{q[0]:.3g} ({q[1]:.3g}–{q[2]:.3g})'
 def tables():
     P = {a: posterior(a) for a in m.arms}
     P50 = posterior50()
-    L = ['Experiment 51: SMC on Coiled, one seed per arm; 1,000 draws each, moved=0.9999, max_moves=100']
+    L = ['Experiment 51: SMC on Coiled, one seed per arm (arm 3: two, pooled); 1,000 draws per seed, moved=0.9999, max_moves=100']
 
     # 1. Each run
     rows = []
     for a in m.arms:
-        r = P[a].res
+      for s, r in P[a].runs.items():
         st, pts = pd.DataFrame(r.stages), r.points
         best = float(np.nanmax(pts.loglik))
-        rows.append(dict(arm=a, stages=len(st), max_steps=int(st.moves.max()), capped_stages=int((st.moves >= r.max_moves).sum()),
+        rows.append(dict(arm=a, seed=s, stages=len(st), max_steps=int(st.moves.max()), capped_stages=int((st.moves >= r.max_moves).sum()),
                          median_acceptance=round(float(st.acceptance.median()), 3), points=r.runs, model_runs=r.model_runs, distinct=len(np.unique(r.z, axis=0)),
                          log_evidence=round(r.log_evidence, 2), best_loglik_any_point=round(best, 2), posterior_loglik_median=round(float(np.median(r.loglik)), 2),
                          share_20_below_best=float(np.mean(r.loglik < best - 20)), hours=round(r.secs/3600, 2), workers=r.ncpus))
-    conv = pd.DataFrame(rows).set_index('arm')
+    conv = pd.DataFrame(rows).set_index(['arm', 'seed'])
     conv.to_csv(here / 'summary_runs.csv')
     L += ['\n1. Each run', conv.T.to_string()]
+
+    # 1b. Agreement between seeds where an arm has two (exp 49's test: each seed's median inside the other's central 50%)
+    rows = []
+    for a in m.arms:
+        p = P[a]
+        if len(p.runs) < 2:
+            continue
+        for k in p.names:
+            x1, x2 = p.theta[k][p.seed == 1], p.theta[k][p.seed == 2]
+            qa, qb = np.percentile(x1, [25, 50, 75]), np.percentile(x2, [25, 50, 75])
+            rows.append(dict(arm=a, parameter=k, agree=bool(qb[0] <= qa[1] <= qb[2] and qa[0] <= qb[1] <= qa[2]),
+                             gap_sd=abs(qa[1] - qb[1])/np.std(p.theta[k]), median_1=qa[1], median_2=qb[1]))
+    ag = pd.DataFrame(rows)
+    ag.to_csv(here / 'summary_agreement.csv', index=False)
+    L += ['\n1b. Agreement between seeds (each median inside the other seed\'s central 50%)']
+    for a, g in ag.groupby('arm'):
+        L.append(f'  arm {a}: {int(g.agree.sum())} of {len(g)} agree; largest gap {g.gap_sd.max():.2f} SD ({g.loc[g.gap_sd.idxmax(), "parameter"]})')
 
     # 2. Targets by arm
     rows = []
@@ -156,9 +174,10 @@ def tables():
     for a in m.arms:
         p = P[a]
         outside = [k for k in target_keys if not interval(k)[0] <= np.median(p.out[k]) <= interval(k)[1]]
-        best = float(np.nanmax(p.res.points.loglik))
-        rows.append(dict(arm=a, capped_stages=int((pd.DataFrame(p.res.stages).moves >= p.res.max_moves).sum()), targets_outside=', '.join(outside) or 'none',
-                         share_20_below_best=float(np.mean(p.ll < best - 20)), log_evidence=round(p.res.log_evidence, 2), best_loglik=round(best, 2)))
+        R = list(p.runs.values())
+        best = max(float(np.nanmax(r.points.loglik)) for r in R)
+        rows.append(dict(arm=a, capped_stages=sum(int((pd.DataFrame(r.stages).moves >= r.max_moves).sum()) for r in R), targets_outside=', '.join(outside) or 'none',
+                         share_20_below_best=float(np.mean(p.ll < best - 20)), log_evidence=' / '.join(f'{r.log_evidence:.2f}' for r in R), best_loglik=round(best, 2)))
     cr = pd.DataFrame(rows).set_index('arm')
     cr.to_csv(here / 'summary_criteria.csv')
     L += ['\n5. Criteria (README, What would decide it)', cr.to_string()]
@@ -181,7 +200,7 @@ def tables():
     rw = pd.DataFrame(rows)
     rw.to_csv(here / 'summary_reweighting.csv', index=False)
     with pd.option_context('display.float_format', '{:.3g}'.format, 'display.width', 250):
-        L += ['\n6. Reweighting: posterior medians with the named targets\' likelihood taken out (importance weights 1/L; ESS = effective draws of 1,000). '
+        L += ['\n6. Reweighting: posterior medians with the named targets\' likelihood taken out (importance weights 1/L; ESS = effective draws of 1,000; arm 3 of 2,000). '
               'Rows "none" are the posteriors as run', rw.to_string(index=False)]
 
     # 7. Rank correlations with the quantities in tension, by arm
@@ -235,7 +254,9 @@ def outcome_row(q):
 
 
 def yearly(sr, years=range(1975, 2041)):
-    """ exp 49's yearly series, plus unnotified (private) courses for people with TB per 100,000 and the previously treated share of prevalent TB 15+ """
+    """ exp 49's yearly series, plus unnotified (private) courses for people with TB per 100,000, the previously treated share of prevalent TB 15+, and
+    treatment rates: courses started for people with TB per person with symptomatic TB per year (the unit of the model's notified rate θ and of ρ₉₄),
+    notified (public), unnotified (private) and both, each a year's starts ÷ the year's mean symptomatic share. Coverage, as the model's tx_covg, is 1 − e^(−rate) """
     rows = r49.yearly_series(sr, years=years)
     year, dt = sr.year, sr.dt
     for row in rows:
@@ -244,6 +265,10 @@ def yearly(sr, years=range(1975, 2041)):
         inside = (year >= y - 1e-9) & (year < y + 1 - 1e-9)
         row['unnotified'] = 1e5*float(sr.unnotified[inside].sum()/(inside.sum()*dt))
         row['prev_pt_15'] = float(sr.prev_pt_15[i])
+        sym = float(sr.sym[inside].mean())
+        row['rate_public'] = float(sr.tx_start[inside].sum()/(inside.sum()*sr.dt))/sym
+        row['rate_private'] = float(sr.unnotified[inside].sum()/(inside.sum()*sr.dt))/sym
+        row['rate_total'] = row['rate_public'] + row['rate_private']
     return rows
 
 
@@ -253,7 +278,7 @@ def reruns(n=100, seed=51):
     jobs = []
     for a in m.arms:
         sp = m.Space(a)
-        Z = sc.load(here / f'smc_arm{a}_seed1.obj').z
+        Z = posterior(a).z
         for i in rng.choice(len(Z), n, replace=False):
             jobs.append(((a, int(i)), sp.from_unit(Z[i]), dict(keep=True)))
     res = r46.run_jobs(jobs, n=m.ncpus, log_every=50)
@@ -297,6 +322,10 @@ def reruns_text():
             '\n\nUnnotified courses for people with TB per 100,000, medians\n' + med('unnotified', [1985, 1990, 1994, 1995, 2000, 2005, 2019]).round(0).to_string() +
             '\n\nPreviously treated share of prevalent TB 15+, medians (survey 2020: 0.265)\n' + med('prev_pt_15', [1995, 2005, 2020]).round(3).to_string() +
             '\n\nPrivate cures per reported notification, 2019, medians\n' + pc.round(3).to_string())
+    for part, lab, _ in cov_parts:
+        tr[f'cov_{part}'] = coverage(tr, part)
+        text += (f'\n\nTreatment coverage of symptomatic TB, {lab.lower()}: 1 − e^(−courses for people with TB per person with symptomatic TB per year), medians\n'
+                 + med(f'cov_{part}', [1985, 1990, 1994, 1996, 2000, 2005, 2010, 2015, 2019, 2024, 2030]).round(2).to_string())
     sc.savetext(here / 'reruns.out', text)
     print(text)
 
@@ -400,7 +429,7 @@ def fig_parameters():
 
 def fig_trajectories():
     """ Posterior trajectories by arm (median; 95% band for arms 0 and 3) with exp 50 arm 1's median, against the data and the targets, 1980–2041,
-    and unnotified private courses """
+    and treatment coverage """
     plt = plt_()
     tr = pd.read_csv(here / 'reruns_trajectories.csv')
     t50 = pd.read_csv(e50 / 'reruns_trajectories.csv')
@@ -425,11 +454,27 @@ def fig_trajectories():
                       mortality=[(d.mortality_all, 'mortality_all', '0.5', 'none', 'Data: every form and HIV status: WHO, 95%'),
                                  (d.pulmonary_scaled_mortality_hivneg, 'mortality_hivneg_pulm', 'k', 'k', 'Data: pulmonary-scaled, HIV-negative (targets use it): WHO, 95%')])
     panels = {'prev_15': 'Prevalence 15+ (1 Jan) per 100,000', 'incidence': 'Incidence per 100,000', 'mortality': 'TB mortality per 100,000',
-              'notifications': 'Reported notifications per 100,000', 'unnotified': 'Unnotified (private) courses for people with TB per 100,000',
+              'notifications': 'Reported notifications per 100,000', 'coverage': 'Treatment coverage of symptomatic TB (medians)',
               'prev_pt_15': 'Previously treated share of prevalent TB 15+ (1 Jan)'}
     band_arms = [0, 3]
     fig, axes = plt.subplots(3, 2, figsize=(15, 19))
     for ax, (key, title) in zip(axes.flat, panels.items()):
+        if key == 'coverage':
+            t = tr[tr.year >= 1980]
+            for a in m.arms:
+                for part, lab, ls in cov_parts:
+                    g = coverage(t[t.arm == a], part).groupby(t.year[t.arm == a]).median()
+                    ax.plot(g.index, g.values, color=arm_colours[a], lw=1.5, ls=ls)
+            from matplotlib.lines import Line2D
+            handles = [Line2D([], [], color=arm_colours[a], lw=2, label=f'arm {arm_names[a]}') for a in m.arms]
+            handles += [Line2D([], [], color='0.35', lw=1.5, ls=ls, label=lab) for _, lab, ls in cov_parts]
+            ax.axvline(1995, color='0.8', lw=0.8)
+            ax.set_title(title, fontsize=11)
+            ax.set_xlim(1980, 2041)
+            ax.set_ylim(0, 1)
+            ax.set_xlabel('Year')
+            ax.legend(handles=handles, fontsize=7, frameon=False, loc='upper left', bbox_to_anchor=(0, -0.11), ncol=2)
+            continue
         for a in m.arms:
             g = tr[(tr.arm == a) & (tr.year >= 1980)].groupby('year')[key]
             if a in band_arms:
@@ -470,6 +515,42 @@ def fig_trajectories():
                  'Dotted lines: 2005 and 2015, the ratio targets\' years', fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.975))
     fig.savefig(here / 'fig_trajectories.png', dpi=110)
+    plt.close(fig)
+
+
+cov_parts = [('total', 'Overall', '-'), ('public', 'Public (notified)', '--'), ('private', 'Private (unnotified)', ':')]
+
+
+def coverage(tr, part):
+    """ Coverage from a treatment rate, as the model's tx_covg: the chance that someone who stays symptomatic for a year starts a course in it """
+    return 1 - np.exp(-tr[f'rate_{part}'])
+
+
+def fig_coverage():
+    """ Public, private and overall treatment coverage of people with symptomatic TB by arm, 1980–2041 (median; 95% band for arms 0 and 3) """
+    plt = plt_()
+    tr = pd.read_csv(here / 'reruns_trajectories.csv')
+    tr = tr[tr.year >= 1980]
+    fig, axs = plt.subplots(1, 3, figsize=(16, 5.2), sharey=True)
+    for ax, (part, lab, _) in zip(axs, cov_parts):
+        for a in m.arms:
+            g = coverage(tr[tr.arm == a], part).groupby(tr.year[tr.arm == a])
+            if a in (0, 3):
+                ax.fill_between(g.median().index, g.quantile(0.025), g.quantile(0.975), color=arm_colours[a], alpha=0.13, lw=0, label=f'arm {a}: posterior 95%')
+            ax.plot(g.median().index, g.median(), color=arm_colours[a], lw=1.6, label=f'arm {arm_names[a]}: median')
+        ax.axvline(1995, color='0.8', lw=0.8)
+        ax.set_title(lab, fontsize=11)
+        ax.set_xlim(1980, 2041)
+        ax.set_ylim(0, 1)
+        ax.set_xlabel('Year')
+    axs[0].set_ylabel('Coverage')
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=8.5, frameon=False, loc='lower center', ncol=3)
+    fig.suptitle('Exp 51: treatment coverage of people with symptomatic TB by arm (100 draws an arm). Coverage = 1 − e^(−courses for people with TB per person with\n'
+                 'symptomatic TB per year), the model\'s scale for notified coverage: the chance that someone who stays symptomatic for a year starts a course in it.\n'
+                 'Private counts only courses for people with TB. Overall comes from the summed rates, so it is less than public + private. Grey line: 1995', fontsize=10)
+    fig.tight_layout(rect=(0, 0.09, 1, 0.9))
+    fig.savefig(here / 'fig_coverage.png', dpi=110)
     plt.close(fig)
 
 
@@ -606,6 +687,7 @@ def figures():
     fig_parameters()
     if (here / 'reruns_trajectories.csv').exists():
         fig_trajectories()
+        fig_coverage()
         fig_outcomes()
         fig_recorded(3)
 

@@ -2,4 +2,4 @@ arm,capped_stages,targets_outside,share_20_below_best,log_evidence,best_loglik
 0,0,"prev_to_inc, mort_ratio",0.0,-9.17,13.49
 1,0,"prev_to_inc, mort_ratio",0.0,-9.11,13.0
 2,0,prev_to_inc,0.0,-11.06,11.47
-3,0,prev_to_inc,0.0,-8.24,16.19
+3,0,prev_to_inc,0.0005,-8.24 / -7.33,16.19

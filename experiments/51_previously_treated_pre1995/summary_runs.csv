@@ -1,5 +1,6 @@
-arm,stages,max_steps,capped_stages,median_acceptance,points,model_runs,distinct,log_evidence,best_loglik_any_point,posterior_loglik_median,share_20_below_best,hours,workers
-0,9,38,0,0.233,320000,133722,999,-9.17,13.49,7.45,0.0,2.79,32
-1,9,38,0,0.233,319000,131962,1000,-9.11,13.0,6.8,0.0,2.65,32
-2,9,38,0,0.234,319000,128582,997,-11.06,11.47,6.11,0.0,2.61,32
-3,10,39,0,0.233,355000,148613,1000,-8.24,16.19,8.85,0.0,3.29,32
+arm,seed,stages,max_steps,capped_stages,median_acceptance,points,model_runs,distinct,log_evidence,best_loglik_any_point,posterior_loglik_median,share_20_below_best,hours,workers
+0,1,9,38,0,0.233,320000,133722,999,-9.17,13.49,7.45,0.0,2.79,32
+1,1,9,38,0,0.233,319000,131962,1000,-9.11,13.0,6.8,0.0,2.65,32
+2,1,9,38,0,0.234,319000,128582,997,-11.06,11.47,6.11,0.0,2.61,32
+3,1,10,39,0,0.233,355000,148613,1000,-8.24,16.19,8.85,0.0,3.29,32
+3,2,9,38,0,0.234,319000,130423,1000,-7.33,15.97,9.12,0.001,2.52,32

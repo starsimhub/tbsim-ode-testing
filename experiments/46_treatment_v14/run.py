@@ -328,9 +328,10 @@ def series(sim, share_flagged, sched):
     sym_s = np.stack([by_age(r.symptomatic, sex=sx)[0] for sx in tbode4.sexes], axis=1) # [time, sex, group]: the run's background death on treatment
     mid = year + dt/2
     first, back = incidence(sim, share_flagged)
+    # sym (the symptomatic share of the population) was added by exp 51 for its coverage figure; it adds an output only
     return sc.objdict(
         year=year, dt=dt, alive=alive/alive[0], prevalence=o.prevalence, prev_15=act15/pop_age[:, adult].sum(axis=1), prop_asy_15=asy[:, adult].sum(axis=1)/act15,
-        prev_pt_15=(asy_pt + sym_pt)[:, adult].sum(axis=1)/act15, first=first/alive, back=back/alive, deaths=per(o.mortality), tx_start=per(o.notifications),
+        prev_pt_15=(asy_pt + sym_pt)[:, adult].sum(axis=1)/act15, sym=sym.sum(axis=1)/alive, first=first/alive, back=back/alive, deaths=per(o.mortality), tx_start=per(o.notifications),
         tx_start_first=sum((np.asarray(r[k].values, dtype=float) for k in tb.tx_info.start), np.zeros(len(alive)))/alive,
         tx_start_pt=per(o.notifications_pt), hidden=per(o.hidden_failure), relapse_enter=per(o.relapse_enter), cure2=per(o.completed) - per(o.hidden_failure)
         - per(o.relapse_enter) - per(o.recorded_failure), unnotified=per(o.get('unnotified', np.zeros(len(alive)))),
