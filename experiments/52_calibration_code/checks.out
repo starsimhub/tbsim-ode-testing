@@ -1,0 +1,51 @@
+Experiment 52, build checks: tbode4.calib against experiment 51, on BMGF-L4P4Y4V07G
+tbsim {'version': '0.10.3', 'source': 'https://github.com/starsimhub/tbsim', 'commit': '1fa92cf888f8e644f38b3bf5f6923e34a301daf6'}, starsim {'version': '4.0.0rc7', 'source': 'https://github.com/starsimhub/starsim', 'commit': '784457c826fec6661dbeae60a226d999197ecd16'}
+
+1. Data files: the copies in tbode4/calib/data against the files exps 35, 46 and 49 read
+   outcome_schedule.csv     identical to experiments/35_treatment_outcomes/outcome_schedule.csv
+   outcomes_all_new.csv     identical to experiments/35_treatment_outcomes/outcomes_all_new.csv
+   notifications.csv        identical to experiments/49_smc_v14/data_notifications.csv
+   demography_pop.obj       identical to experiments/46_treatment_v14/demography_pop.obj
+   PASS
+
+2. Parameters: 5,000 random points of the unit cube per arm, through exp 51's Space and calib.Space
+   arm 0 (29 parameters): names same, keys same, largest absolute difference 0.0e+00
+   arm 1 (30 parameters): names same, keys same, largest absolute difference 0.0e+00
+   arm 2 (30 parameters): names same, keys same, largest absolute difference 0.0e+00
+   arm 3 (30 parameters): names same, keys same, largest absolute difference 0.0e+00
+   PASS
+
+3. Targets: the dict, each interval and centre, and the log-likelihood at saved points
+   keys and order: same (17 targets)
+   values, intervals and centres: same
+   log-likelihood at 5,000 saved points: largest absolute difference 0.0e+00
+   PASS
+
+4. Draws: points from exp 51's SMC runs (200 for arm 3, 60 for arms 0-2), through exp 51's score() and calib.score()
+   arm 0: 60 points {'no_equilibrium': 6, 'ok': 48, 'rejected': 6}
+      calib against exp 51 here: status, reasons and reruns all the same; largest difference over log-likelihood, targets, outputs, the deaths rule, mu_f and the force of infection 0.0e+00
+      calib against the values exp 51 saved (run on Coiled): log-likelihood 2.6e-13, targets and outputs (relative) 1.3e-14
+   arm 1: 60 points {'no_equilibrium': 6, 'ok': 48, 'rejected': 6}
+      calib against exp 51 here: status, reasons and reruns all the same; largest difference over log-likelihood, targets, outputs, the deaths rule, mu_f and the force of infection 0.0e+00
+      calib against the values exp 51 saved (run on Coiled): log-likelihood 2.0e-13, targets and outputs (relative) 3.1e-15
+   arm 2: 60 points {'no_equilibrium': 6, 'ok': 48, 'rejected': 6}
+      calib against exp 51 here: status, reasons and reruns all the same; largest difference over log-likelihood, targets, outputs, the deaths rule, mu_f and the force of infection 0.0e+00
+      calib against the values exp 51 saved (run on Coiled): log-likelihood 1.1e-13, targets and outputs (relative) 1.8e-15
+   arm 3: 200 points {'no_equilibrium': 20, 'ok': 160, 'rejected': 20}
+      calib against exp 51 here: status, reasons and reruns all the same; largest difference over log-likelihood, targets, outputs, the deaths rule, mu_f and the force of infection 0.0e+00
+      calib against the values exp 51 saved (run on Coiled): log-likelihood 2.3e-13, targets and outputs (relative) 1.5e-15
+   PASS
+
+5a. smc_staged: source outside the docstring identical to exp 49's
+5b. Short SMC runs through exp 51's run_smc() and calib.run_smc(), at the same seed and settings
+   production moves, one stage: arm 3, samples 60, max_runs 2000, moved 0.9999, max_moves 100
+      population: largest difference in the points 0.0e+00, in the log-likelihoods 0.0e+00 (the same points infinite: True)
+      1980 points and 833 model runs over 1 stage, against 1980, 833 and 1; log evidence differs by 0.0e+00; the 1,980 points kept are the same
+      PASS
+   faster moves, several stages: arm 3, samples 60, max_runs 1200, moved 0.9, max_moves 5
+      population: largest difference in the points 0.0e+00, in the log-likelihoods 0.0e+00 (the same points infinite: True)
+      1200 points and 715 model runs over 4 stages, against 1200, 715 and 4; log evidence differs by 0.0e+00; the 1,200 points kept are the same
+      PASS
+   PASS
+
+All checks: PASS

@@ -8,6 +8,9 @@ v4/**/*.json
 v4/**/*.obj
 v4/**/*.log
 
+# ... but tbode4's own data files are part of the package (WHO's schedules and notifications, and the cached population by age)
+!v4/tbode4/calib/data/**
+
 # General
 .venv/
 __pycache__/
