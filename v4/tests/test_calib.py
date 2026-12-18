@@ -127,8 +127,92 @@ def test_smc_staged(d=5, samples=200, seed=7, tmp=None):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def test_space_extra():
+    """ An experiment's extra parameters are appended, invert, and reach finalise() (exp 53) """
+
+    class Sub(calib.Space):
+        def __init__(self):
+            super().__init__(arm=3, extra=dict(v=('uniform', 0.0, 1.0), g=('log', 0.01, 1.0)))
+
+        def finalise(self, x):
+            x['derived'] = 2*x['v']
+            return x
+
+    sp = Sub()
+    assert sp.names[:30] == list(calib.Space(3).names) and sp.names[30:] == ['v', 'g'] and len(sp.names) == 32
+    rng = np.random.default_rng(2)
+    for z in rng.random((20, len(sp.names))):
+        x = sp.from_unit(z)
+        assert np.allclose(sp.to_unit(x), z, atol=1e-6), 'to_unit should invert from_unit with extra parameters'
+        assert x['derived'] == 2*x['v'], 'finalise() should run'
+        assert 0.01 <= x['g'] <= 1.0
+    mid = sp.from_unit(np.full(len(sp.names), 0.5))
+    assert np.isclose(mid['g'], np.sqrt(0.01*1.0)), 'a log parameter should be geometric at the midpoint'
+    assert calib.Space(3).extra == {} and 'derived' not in calib.Space(3).from_unit(np.full(30, 0.5)), 'the base class is unchanged'
+
+
+def test_mu_f_limit():
+    """ mu_f drawn below its limit never breaks the deaths rule, and the limit is exactly binding (exp 53) """
+    import tbode4
+    sp = calib.Space(3)
+    w = tbode4.phase_lengths(0.5, 1/6, calib.model.h0)
+    rng = np.random.default_rng(3)
+    for z in rng.random((200, len(sp.names))):
+        x = sp.from_unit(z)
+        nat, trend, tx = calib.to_pars(x)
+        lim = calib.mu_f_limit(trend, tx.c, x['u_mu'])
+        for v, expected in [(0.5, True), (1.0, True), (1.02, False)]:
+            m = max(float(tbode4.tb_death_on_treatment(tx.c, tx.mu0, v*lim, h, w, 0.005).max()/calib.sym_dead_at(trend, y))
+                    for y in calib.model.knots for h in [0.05, 0.5])
+            assert (m <= 1 + 1e-9) == expected, f'the rule at v = {v} should {"hold" if expected else "break"}'
+        assert abs(max(float(tbode4.tb_death_on_treatment(tx.c, tx.mu0, lim, 0.05, w, 0.005).max()/calib.sym_dead_at(trend, y))
+                       for y in calib.model.knots) - 1) < 1e-9, 'the limit should be exactly binding'
+
+
+def test_given_values():
+    """ Giving solve() mu_f and h reproduces solving for them, to the last bit (exp 53) """
+    sp = calib.Space(3)
+    bg = {int(y): 0.0045 for y in calib.model.years}
+    for z in np.random.default_rng(4).random((5, len(sp.names))):
+        x = sp.from_unit(z)
+        nat, trend, tx = calib.to_pars(x)
+        a = calib.model.solve(nat, trend, tx, bg, calib.model.h0)
+        if a.reasons:
+            continue
+        tx2 = sc.objdict(tx); tx2.mu_f, tx2.h_knots = dict(a.mu_f), dict(a.h)
+        b = calib.model.solve(nat, trend, tx2, bg, calib.model.h0)
+        assert a.closed == b.closed and a.r_u == b.r_u and a.r_rel == b.r_rel, 'given values should change nothing'
+
+
+def test_dirichlet():
+    """ The Dirichlet kind: the density, its marginals, and set_targets keeping one value per component (exp 53) """
+    from scipy.special import gammaln
+    alpha = (1846.6, 10.8, 88.2, 54.4)
+    keys = ('recorded_success', 'recorded_failure', 'recorded_died', 'recorded_lost')
+    t = dict(kind='dirichlet', keys=keys, alpha=alpha)
+    rng = np.random.default_rng(5)
+    for x in rng.dirichlet(np.ones(4), size=50):
+        closed = gammaln(sum(alpha)) - sum(gammaln(a) for a in alpha) + sum((a - 1)*np.log(xi) for a, xi in zip(alpha, x))
+        assert np.isclose(calib.target_ll(t, x), closed, atol=1e-8), 'the density should match the closed form'
+    assert calib.target_ll(t, [0.4]*4) == calib.target_ll(t, [0.25]*4), 'the value should be renormalised'
+    assert not np.isfinite(calib.target_ll(t, [0.5, 0.5, 0.0, 0.0])), 'a zero share should be impossible'
+    m = calib.dirichlet_marginals(t)['recorded_failure']
+    assert np.isclose(m['a'], alpha[1]) and np.isclose(m['b'], sum(alpha) - alpha[1])
+    v = dict(zip(keys, [0.92, 0.01, 0.04, 0.03]))
+    assert np.isclose(calib.loglik(v, {'o': t}), calib.target_ll(t, [v[k] for k in keys])), 'loglik should assemble the keys'
+    try:
+        kept = calib.set_targets({'o': t, 'prevalence': calib.targets['prevalence']})
+        assert kept[:5] == list(keys) + ['prevalence'], 'a Dirichlet is kept as its components'
+    finally:
+        calib.set_targets(calib.targets)
+
+
 if __name__ == '__main__':
     test_space()
+    test_space_extra()
+    test_mu_f_limit()
+    test_given_values()
+    test_dirichlet()
     test_pars_reference()
     test_targets()
     test_draw()

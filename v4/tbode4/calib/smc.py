@@ -22,7 +22,7 @@ from .pars import Space
 from .targets import targets, target_keys, loglik, adjust, targets_used, _set_used
 from . import model as md
 
-__all__ = ['output_keys', 'keys', 'Space', 'score', 'smc_staged', 'run_smc', 'set_arm', 'set_targets', 'arm', 'space']
+__all__ = ['output_keys', 'keys', 'Space', 'score', 'smc_staged', 'run_smc', 'set_arm', 'set_space', 'set_targets', 'arm', 'space']
 
 # Reported alongside the targets for every point
 output_keys = ['prev_pt', 'odds_ratio', 'eta_run', 'unnotified_share_2019', 'notifications_2015', 'notifications_2019', 'notifications_2024',
@@ -40,14 +40,23 @@ def set_arm(a):
     return space
 
 
+def set_space(sp):
+    """ Set the parameter space `score()` draws from, for an experiment that adds parameters. Call it before a pool is forked """
+    global space
+    space = sp
+    return space
+
+
 def set_targets(tg):
     """
     Replace the targets every draw and SMC point is scored against, for an experiment that changes them, and return the keys `score()` keeps.
-    Call it at import, before a pool is forked, so its workers inherit the change
+    A Dirichlet target is kept as its component values, since each point holds one number per key. Call it at import, before a pool is forked,
+    so its workers inherit the change
     """
     global keys
     _set_used(tg)
-    keys = list(tg) + [k for k in output_keys if k not in tg]
+    kept = [kk for k, tt in tg.items() for kk in (list(tt['keys']) if tt['kind'] == 'dirichlet' else [k])]
+    keys = kept + [k for k in output_keys if k not in kept]
     return keys
 
 

@@ -15,7 +15,7 @@ import numpy as np
 import sciris as sc
 from scipy import stats
 
-__all__ = ['targets', 'target_keys', 'interval', 'centre', 'loglik', 'target_titles', 'adjust', 'targets_used']
+__all__ = ['targets', 'target_keys', 'interval', 'centre', 'loglik', 'target_ll', 'dirichlet_marginals', 'target_titles', 'adjust', 'targets_used']
 
 # Means and data sigmas are tb_LAI_TPT's (hm_common.calibration_sigmas, real_targets.csv); the five means marked below are exp 37's recomputed
 # values for pulmonary, HIV-negative TB (experiments/37_notif2019_coverage_bound/targets.csv)
@@ -54,6 +54,8 @@ target_titles = dict( # Plain titles for figures, with each target's years; trea
 def interval(t, p=0.95):
     """ A target's central interval, by default 95% """
     lo, hi = (1 - p)/2, (1 + p)/2
+    if t['kind'] == 'dirichlet': # Per key, from the Beta marginals
+        return {k: interval(m, p) for k, m in dirichlet_marginals(t).items()}
     if t['kind'] == 'binomial':
         dist = stats.beta(t['x'] + 1, t['n'] - t['x'] + 1)
     elif t['kind'] == 'beta':
@@ -64,7 +66,10 @@ def interval(t, p=0.95):
 
 
 def centre(t):
-    """ A target's central value: the observed share, the Beta median, or the lognormal's mean """
+    """ A target's central value: the observed share, the Beta median, or the lognormal's mean; for a Dirichlet, one per key """
+    if t['kind'] == 'dirichlet':
+        a = np.asarray(t['alpha'], dtype=float)
+        return dict(zip(t['keys'], a/a.sum()))
     if t['kind'] == 'binomial':
         return t['x']/t['n']
     if t['kind'] == 'beta':
@@ -72,8 +77,27 @@ def centre(t):
     return t['mean']
 
 
+def _dirichlet_ll(t, xv):
+    """
+    A Dirichlet target's log-likelihood at the model's shares `xv`, in the order of t['keys'] (exp 53). The shares are renormalised to sum to 1,
+    which they do already up to rounding, since SciPy requires it exactly. alpha = (effective cohort) x (the observed shares).
+    """
+    xv = np.asarray(xv, dtype=float)
+    if not np.all(np.isfinite(xv)) or np.any(xv <= 0):
+        return -np.inf
+    return float(stats.dirichlet.logpdf(xv/xv.sum(), t['alpha']))
+
+
+def dirichlet_marginals(t):
+    """ A Dirichlet target's Beta marginals, one per key: Beta(alpha_k, alpha_0 - alpha_k) """
+    a = np.asarray(t['alpha'], dtype=float)
+    return {k: dict(kind='beta', a=float(ak), b=float(a.sum() - ak)) for k, ak in zip(t['keys'], a)}
+
+
 def target_ll(t, x):
-    """ One target's log-likelihood term at the model's value x """
+    """ One target's log-likelihood term at the model's value x (a sequence over t['keys'] for a Dirichlet target) """
+    if t['kind'] == 'dirichlet':
+        return _dirichlet_ll(t, x)
     if not np.isfinite(x) or x <= 0 or ('max' in t and x > t['max']):
         return -np.inf
     if t['kind'] == 'binomial':
@@ -100,6 +124,12 @@ def loglik(v, tg=None):
     """ The log-likelihood of a draw's target values (-inf if any is missing or impossible). tg: the targets to use (default: those in use) """
     total = 0.0
     for k, t in (_used[0] if tg is None else tg).items():
+        if t['kind'] == 'dirichlet': # Exp 53: several of the draw's values at once, named by t['keys']
+            ll = _dirichlet_ll(t, [v.get(kk, np.nan) for kk in t['keys']])
+            if not np.isfinite(ll):
+                return -np.inf
+            total += ll
+            continue
         x = v.get(k, np.nan)
         if not np.isfinite(x) or x <= 0 or ('max' in t and x > t['max']):
             return -np.inf

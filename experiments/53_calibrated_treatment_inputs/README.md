@@ -1,6 +1,6 @@
 # 53: narrow priors in place of the solved and fixed treatment inputs
 
-**Status:** design, awaiting approval.
+**Status:** built; stage 0's checks pass (`checks.out`). Stages 1 and 2 to run.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
@@ -13,7 +13,7 @@ CONVENTIONS.md 9 records this as deliberate — they stay solved or fixed in the
 Calibrating these inputs also retires two open decisions rather than settling them (user, 2026-12-18):
 
 - **The died share the solves reproduce.** Today a single number, 3.88%, must be hit exactly by every draw, so the choice between it and a recent window (2019–2023: 4.41%) sets μ_f for every draw and drives the rejections. With WHO's shares entering a likelihood instead, the data's sampling uncertainty is carried through rather than a point value imposed, and a draw that sits a little away from them is merely less likely rather than rejected.
-- **The solves-twice bias.** Inverting the shares needs `bg`, the background death rate of people with symptomatic TB, which depends on their ages in the run, so a draw estimates it from the frozen start before running. Exp 49 found that solving once rather than twice moves relapse within 12 months by 0.3–0.6% at half the draws checked, and log-likelihoods by at most 0.12. With μ_f and h calibrated there is no inversion, so `bg` no longer sets them.
+- **The solves-twice bias.** Inverting the shares needs `bg`, the background death rate of people with symptomatic TB, which depends on their ages in the run, so a draw estimates it from the frozen start before running. Exp 49 found that solving once rather than twice moves relapse within 12 months by 0.3–0.6% at half the draws checked, and log-likelihoods by at most 0.12. With μ_f and h calibrated there is no inversion, so `bg` no longer sets them — though it is still an input to the run through the closed form's return shares (below), so the bias shrinks rather than vanishing.
 
 ## Questions
 
@@ -93,9 +93,13 @@ An absolute prior would not have worked. The limit is built from three calibrate
 
 The likelihood needs the split into success, failed, died and lost that a draw implies. Calibrating μ_f and h removes the inversion that produced those shares from the data; it does not remove the need to predict them. The prediction comes from the closed form, which solves the same competing exits the run's treatment compartments implement — cure, TB death, background death, loss, completion — exactly in continuous time for one cohort. Formula and run therefore agree, up to the ODE's step and up to `bg` being one average per year rather than each person's age-specific rate.
 
-Reading the shares from the run instead, as CONVENTIONS.md 9 anticipates, would need two additions: an output for background deaths on treatment, which the run does not record (it records TB deaths on treatment by track, losses three ways, failures and completions), and cohort tracking, since WHO's shares are of people who *started* in a year while the run's flows are dated by the event and spread over about a year after each start. It would also inherit the solver's discretisation, which the formula does not.
+Reading the shares from the run instead, as CONVENTIONS.md 9 anticipates, would need two additions (and would not remove `bg` from the run's own inputs, below): an output for background deaths on treatment, which the run does not record (it records TB deaths on treatment by track, losses three ways, failures and completions), and cohort tracking, since WHO's shares are of people who *started* in a year while the run's flows are dated by the event and spread over about a year after each start. It would also inherit the solver's discretisation, which the formula does not.
 
-**`bg` comes from the run.** With μ_f and h calibrated, nothing feeds back into `bg`: it is needed only to score a finished draw. So it is computed from the run's own distribution of symptomatic TB by age and sex against WPP's death rates, in one pass, with no estimate from the frozen start and no second solve. Exp 46 already computes this as `checks.bg_run` and reports it as a check; exp 53 promotes it to the value used. That is what CONVENTIONS.md 9 asks for — "the estimate of background death above is no longer needed" — so no amendment is needed.
+**`bg` is still estimated before the run, and the solves-twice bias shrinks rather than disappears.** The closed form does not only produce targets: `solve()` also builds the shares of treated people who return to TB (`r_n`, `r_u`, `r_rel`, `d_u`), which `v14_schedules()` turns into the sim's inputs. `bg` is one of the competing exits in those shares, so it is needed before the run and must still come from the frozen start. What calibrating μ_f and h does remove is the inversion: `bg` no longer sets μ_f and h, so it can no longer propagate through them into deaths, prevalence and every target.
+
+What remains should be small. At exp 51's best arm-3 draw the frozen-start estimate runs above the run's own `bg` by 3% in 1999 rising to 18% in 2023 (median 15% over all years), but `bg` acts only over a 6-month course: at 0.0047 per year it removes about 0.24% of a cohort, so a 15% error moves the predicted died share by about 0.035 percentage points, against an observed 4.41% and a Dirichlet standard error of about 0.43 points. Stage 0 measures this rather than assuming it, by running three posterior points with the frozen-start `bg` and with a second pass using the run's own (exp 46's `bg_given=`). If the second pass matters it can be adopted, at twice the per-draw cost.
+
+CONVENTIONS.md 9 anticipates that "a run's died share then comes from its own deaths, and the estimate of background death above is no longer needed". That needs the run-based outcome counting set aside above, not just calibrated μ_f and h, so this experiment does not reach it and the convention's wording stands as written.
 
 ### What stays
 
@@ -115,12 +119,13 @@ Exp 51's arm 3 (30 parameters) is the reference, already run; it is not rerun.
 
 ### Stages
 
-0. **Build and checks** (laptop), before anything is run:
+0. **Build and checks** (laptop, `checks.py`, done; output in `checks.out`), before anything is calibrated:
    - the Dirichlet density against a closed-form check at known shares, and its failed marginal against the `recorded_failure` target it replaces;
-   - the deaths rule holds in all three phases for every one of 100,000 prior draws, confirming that phase 1 binds and that v's closed-form limit is exact;
-   - at exp 51's arm 3 best point, with μ_f and h set to the values the solves give there, arm 1 reproduces exp 51's targets and outputs — a draw that only renames solved values as parameters must change nothing;
-   - step halving at three posterior points: monthly against 2-month steps, largest relative difference over the targets (standard 0.1%);
-   - `v4/tests/test_calib.py` extended to the new parameters and likelihood.
+   - the deaths rule holds in all three phases for every one of 100,000 prior draws, confirming that phase 1 in 2024 binds and that v's closed-form limit is exact;
+   - a draw that only renames the solved values as parameters changes nothing, at three points from exp 51's arm 3 posterior;
+   - step halving at the same points: 2-month against 1-month steps, largest relative difference over the targets (standard 0.1%);
+   - what a second pass for `bg` would change at those points: the frozen-start estimate against the run's own, over every target;
+   - `v4/tests/test_calib.py` extended to the new parameters and likelihood (63 tests).
 1. **Coverage check** (laptop): 2,000 prior draws per arm; each target's data interval against the prior predictive spread (CONVENTIONS.md 8). This matters more than usual here, since the priors on μ_f and h are new.
 2. **SMC** (Coiled): arms 1 and 2, one seed each, then a second seed for whichever is adopted, at `samples=1000, moved=0.9999, max_moves=100`. Budget agreed from `launch.py plan` before submitting.
 

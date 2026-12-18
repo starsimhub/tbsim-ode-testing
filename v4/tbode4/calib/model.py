@@ -46,6 +46,7 @@ foi_h_max, substeps_fast = 0.5, 4 # Rerun at four RK4 substeps above this force 
 beta_max = 200           # tbsim bounds beta at 50 (proposal 08)
 knots = [1999, 2003, 2014, 2023, 2024] # h and mu_f are solved here: WHO's lost-share knots, and the TB death rate's last
 window = [2019, 2020, 2021, 2022, 2023] # Recorded failure, relapse by 12 months and eta: courses started in these years
+lost_knots = [1999, 2003, 2014]          # Exp 53: the lost share is a target in these cohort years, pinning h's three earlier knots
 years = np.arange(1995, 2042)
 ss.solvers.Engine.group_bytes = 2e9
 
@@ -151,15 +152,24 @@ def solve(nat, trend, tx, bg, h):
     h (loss to follow-up) and mu_f (TB death on a failing course) at the knot years, the deaths rule, the shares of notified and unnotified
     courses that return to TB by year (r_n, r_u, r_rel), and the closed-form treatment targets. bg: the background death rate of people with
     symptomatic TB, {year: rate}
+
+    With `tx.mu_f` and `tx.h_knots` given (exp 53), h and mu_f are those values rather than solved from WHO's died and lost shares, and the
+    deaths rule is checked but should never fire, since mu_f is drawn below its limit (`mu_f_limit`).
     """
     widths = phase_lengths(0.5, 1/6, h)
     q = q_phases(tx.psi, widths)
     sol = sc.objdict(widths=widths, q=q, h={}, mu_f={}, reasons=set(), rule={})
+    given = 'mu_f' in tx and 'h_knots' in tx
     for y in knots:
-        r = solve_v13(tx.c, tx.mu0, d_share, ell(y), tx.sigma, tx.kappa, widths, q, bg=bg[y])
-        sol.h[y], sol.mu_f[y] = r.h, r.mu_f
-        sol.reasons.update(s for s in r.reason.split(', ') if s)
-        m = tb_death_on_treatment(tx.c, tx.mu0, r.mu_f, r.h, widths, bg[y])
+        if given: # Exp 53: calibrated, with h linear between its knots and held outside them
+            interp = lambda d: float(np.interp(y, sorted(d), [d[k] for k in sorted(d)]))
+            sol.h[y] = interp(tx.h_knots)
+            sol.mu_f[y] = interp(tx.mu_f) if isinstance(tx.mu_f, dict) else float(tx.mu_f)
+        else:
+            r = solve_v13(tx.c, tx.mu0, d_share, ell(y), tx.sigma, tx.kappa, widths, q, bg=bg[y])
+            sol.h[y], sol.mu_f[y] = r.h, r.mu_f
+            sol.reasons.update(s for s in r.reason.split(', ') if s)
+        m = tb_death_on_treatment(tx.c, tx.mu0, sol.mu_f[y], sol.h[y], widths, bg[y])
         sol.rule[y] = float(m.max()/sym_dead_at(trend, y))
         if sol.rule[y] > 1:
             sol.reasons.add('deaths rule')
@@ -180,6 +190,9 @@ def solve(nat, trend, tx, bg, h):
     sol.closed = dict(recorded_failure=float(np.mean([v.recorded_failure for v in o])), relapse_12=float(np.mean([v.relapse_12 for v in o])),
                       eta=float(np.sum([v.hidden for v in o])/np.sum([v.success for v in o])), F=float(np.mean([v.F for v in o])),
                       died_solved=float(np.mean([v.died for v in o])))
+    # Exp 53: the rest of WHO's four recorded shares over the window (they sum to 1 with recorded_failure), and the lost share at the early knots
+    sol.closed.update({f'recorded_{k}': float(np.mean([v[k] for v in o])) for k in ('success', 'died', 'lost')})
+    sol.closed.update({f'lost_{y}': float(shares[y].lost) for y in lost_knots})
     sol.shares = shares
     return sol
 
@@ -298,6 +311,7 @@ def run_targets(s, prog, closed, w=1.0):
              prev_2040_ratio=p15(2040)/p15(2020), notif_ratio=notif[2024]/notif[2015] if notif[2015] > 0 else np.nan,
              inc_ratio_2005=inc[2015]/inc[2005], mort_ratio_2005=deaths[2015]/deaths[2005],
              recorded_failure=closed['recorded_failure'], relapse_12=closed['relapse_12'], eta=closed['eta'], notif_pt=notif_pt,
+             **{k: closed[k] for k in closed if k.startswith('recorded_') and k != 'recorded_failure' or k.startswith('lost_')}, # Exp 53
              # Outputs
              prev_pt=prev_pt, odds_ratio=odds(prev_pt)/odds(notif_pt), eta_run=hid/(count(s.cure2, 2019, 2023) + count(s.relapse_enter, 2019, 2023) + hid),
              unnotified_share_2019=unn19/(unn19 + start19), notifications_2019=notif[2019], notifications_2015=notif[2015], notifications_2024=notif[2024],
@@ -377,8 +391,9 @@ def _draw(x, h, substeps, keep, unnotified, bg_given=None):
             res.secs = time.perf_counter() - t0
             return res
         p_scale = (1 - x['x_u']*tx.f)/0.45 if 'x_u' in x else 1.0 # The true-TB share of unnotified courses from f, tau(f) = 1 - x_u f, against the review's 0.45 (exp 48)
+        xp = dict(x_priv=tx.x_priv) if 'x_priv' in tx else {} # Exp 53, arm 2: the sectors' odds ratio calibrated
         sched = v14_schedules(trend.tx_covg_2010, trend.tx_covg_2024, tx.f, tx.u_pre, tx.r2019, tx.r2024, sol.r_u, end=stop, p_scale=p_scale,
-                              d_u=sol.get('d_u', None), pre1995=dict(rate=x['rho94']) if 'rho94' in x else None) # Arm 3: unnotified private treatment from 1980
+                              d_u=sol.get('d_u', None), pre1995=dict(rate=x['rho94']) if 'rho94' in x else None, **xp) # Arm 3: unnotified private treatment from 1980
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')
             sim2 = main_sim(nat, trend, tx, sol, sched, st.init, h, substeps, unnotified, split=x.get('split', False)).run()

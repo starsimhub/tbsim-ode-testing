@@ -17,7 +17,7 @@ import numpy as np
 import sciris as sc
 from scipy import stats
 
-__all__ = ['nat_prior', 'tx_prior', 'arm_prior', 'widened', 'u_pre_top', 'x_u', 'Space', 'to_pars', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at']
+__all__ = ['nat_prior', 'tx_prior', 'arm_prior', 'widened', 'u_pre_top', 'x_u', 'Space', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at']
 
 # Natural history and coverage: (low, high, log-uniform?). Exp 24's priors, with over_detection's U(0, 0.5) (exp 36) and tx_covg_2024's
 # U(0.30, 0.95) (exp 37). v14 computes over-detection from f and sets efficacy and relapse itself, so the last four are fixed, not calibrated
@@ -81,18 +81,26 @@ def tau(f):
 
 class Space:
     """
-    An arm's parameters on the unit cube. `names` lists them in order: the 29 common parameters, then the arm's own if it has one.
-    `from_unit(z)` maps a point of the cube to the parameter dict `to_pars()` and `draw()` take.
+    An arm's parameters on the unit cube. `names` lists them in order: the 29 common parameters, the arm's own if it has one, then any an
+    experiment adds through `extra`. `from_unit(z)` maps a point of the cube to the parameter dict `to_pars()` and `draw()` take.
 
     Arms (exp 51): 0 none; 1 the false-positive factor r; 2 the recording factor q; 3 unnotified private treatment before 1995 (rho94).
+
+    An experiment subclasses this to add parameters: pass `extra` as {name: (kind, lo, hi)} with kind 'uniform' or 'log', and override
+    `finalise()` for any value derived from them (exp 53).
     """
 
-    def __init__(self, arm=3):
+    def __init__(self, arm=3, extra=None):
         if arm not in [0, 1, 2, 3]:
             errormsg = f'Arm must be 0, 1, 2 or 3, not {arm}'
             raise ValueError(errormsg)
         self.arm = arm
-        self.names = list(names) + ([arm_prior[arm][0]] if arm in arm_prior else [])
+        self.extra = sc.objdict(extra or {})
+        self.names = list(names) + ([arm_prior[arm][0]] if arm in arm_prior else []) + list(self.extra)
+
+    def finalise(self, x):
+        """ Values derived from `extra`'s parameters; a subclass overrides it, and the default adds nothing """
+        return x
 
     def __repr__(self):
         return f'Space(arm={self.arm}): {len(self.names)} parameters'
@@ -123,7 +131,9 @@ class Space:
         if self.arm in arm_prior:
             k, lo, hi = arm_prior[self.arm]
             x[k] = float(lo + u[k]*(hi - lo))
-        return x
+        for k, (kind, a, b) in self.extra.items():
+            x[k] = float(np.exp(np.log(a) + u[k]*(np.log(b) - np.log(a))) if kind == 'log' else a + u[k]*(b - a))
+        return self.finalise(x)
 
     def to_unit(self, x):
         """ A parameter dict -> its point on the unit cube (the inverse of from_unit, for named starting points) """
@@ -138,6 +148,9 @@ class Space:
                 z.append((v - a)/(b - a) if kind == 'uniform' else stats.beta(a, b).cdf(v) if kind == 'beta'
                          else stats.beta(a, b).cdf(v/u_pre_top) if kind == 'scaled_beta'
                          else stats.truncnorm(-a/b, np.inf, loc=a, scale=b).cdf(v))
+            elif k in self.extra:
+                kind, lo, hi = self.extra[k]
+                z.append((np.log(v) - np.log(lo))/(np.log(hi) - np.log(lo)) if kind == 'log' else (v - lo)/(hi - lo))
             else:
                 _, lo, hi = arm_prior[self.arm]
                 z.append((v - lo)/(hi - lo))
@@ -174,7 +187,24 @@ def to_pars(x):
     tx = sc.objdict(c=x['alpha']*e, sigma=x['sigma'], kappa=x['kappa'], psi=x['psi'], half_life=x['half_life']/12, mu0=x['u_mu']*trend.sym_dead_2024,
                     rr_treat=pi + x['omega']*(1 - pi), f=x['f'], u_pre=x['u_pre'], r2019=x['r2019'], r2024=x['r2024'], zeta=x['zeta'],
                     unn_death=bool(x.get('unn_death', False)), delta=float(x.get('delta', 0.0)))
+    if 'v_mu' in x: # Exp 53: mu_f calibrated as a fraction v of the deaths rule's limit, which phase 1 in the binding year (2024) sets
+        tx.mu_f = mu_f_limit(trend, tx.c, x['u_mu'])*x['v_mu']
+    elif 'mu_f_knots' in x: # mu_f given by year instead, which only exp 53's check that given values reproduce solved ones uses
+        tx.mu_f = {int(k): float(v) for k, v in x['mu_f_knots'].items()}
+    if 'h_knots' in x: # Exp 53: loss to follow-up calibrated at the knot years instead of solved
+        tx.h_knots = {int(k): float(v) for k, v in x['h_knots'].items()}
+    if 'x_priv' in x: # Exp 53, arm 2: the sectors' clinically diagnosed shares freed through their odds ratio
+        tx.x_priv = float(x['x_priv'])
     return nat, trend, tx
+
+
+def mu_f_limit(trend, c, u_mu):
+    """
+    The largest TB death rate on a failing course the deaths rule allows (exp 53). The rule is that the TB death hazard on treatment, averaged
+    over the two tracks, never exceeds `sym_dead` in the year the course starts. Phase 1 binds, its average being mu_0 + (1 - c) mu_f against
+    pi_k mu_f in phases 2 and 3 with pi_3 < pi_2 < 1 - c; `sym_dead` falls over time, so the binding year is 2024, where mu_0 = u_mu sym_dead_2024.
+    """
+    return float(trend.sym_dead_2024*(1 - u_mu)/(1 - c))
 
 
 def zeta_at(tx, y):

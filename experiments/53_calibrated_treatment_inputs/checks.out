@@ -1,0 +1,25 @@
+Exp 53, stage 0
+
+Space: arm 1 35 parameters, arm 2 37; targets 20
+
+1. The Dirichlet likelihood
+  Dirichlet against the closed form, 2,000 random share vectors: largest absolute difference 1.819e-12
+  Failed marginal Beta(10.8, 1989.2) against the old Beta(11, 2034): means 0.00542 and 0.00538, standard deviations 0.00164 and 0.00162, largest log-density difference over the old target's central 99% (0.21-1.04%) 0.112
+  Renormalising: a vector scaled by 2 scores the same, difference 0.000e+00
+
+2. The deaths rule over prior draws
+  The rule's margin is free of the background death rate: spread over bg = 0, 0.005, 0.05 is 0.000e+00
+  100,000 prior draws x 5 knots x 3 phases: largest margin 0.9999999632, at year 2024 phase 1
+  Rule never exceeded: True
+
+3. Given values against solved, at 3 points from exp 51 arm 3 (log-likelihood [-2.72, 8.85, 14.57])
+  point 0: 35 targets, largest relative difference 0.000e+00, log-likelihood difference 0.000e+00
+  point 1: 35 targets, largest relative difference 0.000e+00, log-likelihood difference 0.000e+00
+  point 2: 35 targets, largest relative difference 0.000e+00, log-likelihood difference 0.000e+00
+
+4-5. Step halving, and a second pass for the background death rate
+  point 0: halving the step moves targets by at most 0.056% (notifications_2015; log-likelihood 0.007); a second pass for bg by at most 1.471% (recorded_died; log-likelihood 0.002)
+  point 1: halving the step moves targets by at most 0.050% (notifications_2015; log-likelihood 0.004); a second pass for bg by at most 0.433% (recorded_died; log-likelihood 0.000)
+  point 2: halving the step moves targets by at most 0.060% (back_share_2020; log-likelihood 0.001); a second pass for bg by at most 0.994% (recorded_died; log-likelihood 0.000)
+
+Total 56 s
