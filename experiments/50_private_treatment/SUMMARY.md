@@ -59,7 +59,7 @@ Posterior medians (95% intervals in [summary.out](summary.out)), seeds pooled. E
 | Coverage 2010 ÷ 2024 | | 0.75 | 0.59 | 0.65 | 0.64 | 0.67 | 0.72 |
 | Private cures per notification, before 2015 | | 0.87 | 0.44 | 0.32 | 0.35 | 0.29 | 0.13 |
 
-Private cures per notification is P × (1 − r_n)(1 − ζ): unnotified private courses for people with TB per notification (P), times the share of them cured. It is computed at 100 rerun draws per arm (200 for exp 49) ([private.out](private.out)).
+Private cures per notification is P × (1 − r_n)(1 − ζ): unnotified private courses for people with TB per notification (P), times the share of them cured. It is computed at 100 rerun draws per arm (200 for exp 49) ([private.out](private.out)). In arms 1–4, which have TB deaths on private treatment, the share cured is (1 − r_n − d_u)(1 − ζ), with d_u about 3.6%; the values here and in fig_outcomes leave d_u out, so they overstate private cures by about 4–5% of their value (exp 51's analysis).
 
 ![Posterior of each target by arm, against exp 49's and the data](fig_targets.png)
 

@@ -1,0 +1,4 @@
+2026-12-17 23:13:58 UTC  arm3_seed9_test: cluster 2591377 starting, VMs {'pending': 1} ['?']
+2026-12-17 23:18:58 UTC  arm3_seed9_test: cluster 2591377 ready, VMs {'started': 1} ['?']
+2026-12-17 23:23:58 UTC  arm3_seed9_test: done
+2026-12-17 23:23:58 UTC  every run has its result

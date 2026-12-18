@@ -1,6 +1,6 @@
 # 51: the previously treated share, wider priors, and treatment before 1995
 
-**Status:** approved (user, 2026-12-17); stages 0 and 1 passed (stage0.out, coverage_arm*.out); stage 2 awaiting its budget.
+**Status:** done (2026-12-18); findings in [SUMMARY.md](SUMMARY.md).
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 

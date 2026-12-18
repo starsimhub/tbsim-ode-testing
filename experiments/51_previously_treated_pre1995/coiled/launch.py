@@ -48,6 +48,7 @@ BUNDLE = ['v4/tbode4', 'experiments/24_treatment_calibration/calib.py', 'experim
 UNITS = dict( # README, stage 2; smoke: one short capped run per VM size, the same points on each (tag ends in _test, as run.py's tag_of())
     smoke=[dict(arm=3, seed=9, max_runs=5000, tag='arm3_seed9_test')],
     production=[dict(arm=a, seed=1, tag=f'arm{a}_seed1') for a in [0, 1, 2, 3]],
+    seed2=[dict(arm=3, seed=2, tag='arm3_seed2')], # The adopted arm's second seed (user, 2026-12-18)
 )
 vcpus_of = lambda vm: int(re.search(r'(\d+)', vm.split('_')[1]).group(1))
 

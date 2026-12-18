@@ -173,6 +173,7 @@ Reuse what is useful, but check it against current tbsim first.
   - the run script(s)
   - outputs, including the raw results behind every figure (e.g. per-seed time series and ODE runs, saved with `sc.save`), so figures can be redrawn without rerunning
   - `SUMMARY.md`, written after running: the findings, with the relevant figures embedded where they're discussed (`![alt](fig.png)` and a one-line caption), not only linked (user, 2026-12-17)
+  - **every calibration's SUMMARY includes a figure of true treatment outcomes against WHO's recorded outcomes by cohort year** for the adopted or leading posterior (user, 2026-12-18): recorded success, failure, death and loss to follow-up split into their true outcomes, and a notified against a private course for someone with TB. Reference: exp 51's `analysis.py`, `fig_recorded()` (from exp 49's `fig_outcomes()`)
 - After each experiment, update `README.md`, keeping its three parts distinct and without repeating results:
   - **the consistency table:** each row's status, with headline numbers only;
   - **the Plan:** what to do next, in order, naming the row each step moves forward, plus open decisions. No "Done" summaries of experiments;
