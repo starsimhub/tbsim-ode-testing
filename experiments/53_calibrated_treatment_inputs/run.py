@@ -6,6 +6,7 @@ Exp 53: calibrating the treatment inputs that are solved or fixed today.
 
 Stage 0's checks are in checks.py. Stage 1 (coverage) runs on the laptop; stage 2 (SMC) on Coiled, one run per VM.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ import exp53
 from tbode4 import calib
 
 here = Path(__file__).resolve().parent
-ncpus = 4
+ncpus = int(os.environ.get('EXP53_NCPUS') or 4) # The laptop's limit; a Coiled VM sets its own
 
 
 def flat_targets(tg=None):
@@ -79,15 +80,23 @@ def coverage(arm, n=2000, seed=50):
 
 #%% Stage 2: SMC (Coiled)
 
-def tag_of(arm, seed, max_runs=None):
-    """ The name of one SMC run, which names its checkpoints and its result file """
-    return f'arm{arm}_seed{seed}' + (f'_max{max_runs}' if max_runs else '')
+def tag_of(arm, seed, max_runs=None, samples=None):
+    """ The name of one SMC run, which names its checkpoints and its result file; a short test run is marked """
+    return f'arm{arm}_seed{seed}' + ('' if max_runs is None and samples in (None, 1000) else '_test')
 
 
-def smc(arm, seed, max_runs=None, samples=1000, store=None):
-    """ One SMC run of an arm, checkpointed after every stage (tbode4.calib.run_smc) """
+def smc(arm, seed, max_runs=None, samples=None, store=None):
+    """
+    One SMC run of an arm, checkpointed after every stage and mirrored to blob storage (tbode4.calib.run_smc). On a Coiled VM the launcher sets
+    EXP53_STORE (the store's root), EXP53_NCPUS and EXP53_SAMPLES
+    """
     exp53.set_up(arm)
-    return calib.run_smc(here, tag_of(arm, seed, max_runs), rand_seed=seed, arm=None, samples=samples, max_runs=max_runs, ncpus=ncpus)
+    samples = int(samples or os.environ.get('EXP53_SAMPLES') or 1000)
+    if store is None and os.environ.get('EXP53_STORE'):
+        sys.path.insert(0, str(here / 'coiled'))
+        from store import Store
+        store = Store(os.environ['EXP53_STORE'])
+    return calib.run_smc(here, tag_of(arm, seed, max_runs, samples), rand_seed=seed, arm=None, samples=samples, max_runs=max_runs, ncpus=ncpus, store=store)
 
 
 def main():
