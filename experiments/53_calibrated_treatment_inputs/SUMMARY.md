@@ -77,7 +77,7 @@ Of a notified course started in 2019–2023, arm 1 has 78.1% truly cured (70.5�
 | Died of TB | 0.040 | 0.040 |
 | Returns to TB after the course (r_n) | 0.179 | 0.139 |
 
-## The two arms are hard to separate
+## The two arms are hard to separate; arm 2 is adopted
 
 Arm 2 adds narrow priors on the clinically diagnosed shares' odds ratio between the private and public sectors, U(3.5, 6.8) where exp 51 fixed the shares at 0.65 and 0.30 (an odds ratio of 4.33), and on x_u, the clinically diagnosed share of unnotified private courses, U(0.84, 1.0) where exp 51 fixed 0.92.
 
@@ -87,6 +87,8 @@ Arm 2 adds narrow priors on the clinically diagnosed shares' odds ratio between 
 - **It buys a little on the target it was meant to**: Notif_Ratio, the 2024 ÷ 2015 ratio of reported notifications, which the model under-predicts, rises from 1.27 (1.09–1.50) in arm 1 to 1.32 (1.14–1.54) in arm 2, against a target of 1.42 (1.17–1.73).
 
 Arm 2's other effect is to shift several weakly identified parameters: the relapse half-life down by a quarter of its prior range, the recent-to-remote latent rate down by 0.19, and the reinfection-after-cure share down by 0.16. None is well determined in either arm.
+
+**Arm 2 is adopted** (user, 2026-12-19), to carry the evidence review's uncertainty on both inputs rather than fix them at single values. Nothing argues against it: adding the two parameters leaves every target's posterior predictive the same width to within a few per cent, so the uncertainty is carried without loosening the fit; arm 2 is equal or closer on every target it moves; and it costs 30% more compute (4.5 against 3.4 hours). The one thing to watch is the sector odds ratio's mild upward pull against the review's upper bound of 6.8. If exp 55's reparameterisation of treatment coverage does not relieve it, that bound should be revisited rather than left to truncate the posterior.
 
 ## Burden before 2010 is no better, and slightly worse
 
@@ -122,6 +124,6 @@ The figure's other two panels show the model's two standing shortfalls, neither 
 
 **Left open:**
 
-- **Which arm to adopt**, and the second seed that follows it. The evidence does not separate them.
+- **A second seed for arm 2**, as exp 51 ran for its adopted arm, to confirm the posterior is not seed-dependent.
 - **Recorded failure's time trend**, which no version of the model can produce.
 - **Prev_to_inc** and **burden before 2010**, both already on the plan (exp 54 and the incidence-definition item).
