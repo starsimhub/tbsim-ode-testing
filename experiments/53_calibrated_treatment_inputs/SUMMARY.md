@@ -92,7 +92,7 @@ Arm 2's other effect is to shift several weakly identified parameters: the relap
 
 ![trajectories](fig_trajectories.png)
 
-*Posterior burden trajectories by arm against WHO's estimates, 1995–2041.*
+*The standing trajectories figure (CLAUDE.md): posterior medians and 95% bands by arm over 1980–2041, with exp 51 arm 3's medians dashed, against WHO's 95% bounds on every year (grey: every form and HIV status; black: pulmonary-scaled, HIV-negative, which the targets use), the national survey's points, and each target's 95% interval in red.*
 
 Per 100,000, posterior medians against WHO's pulmonary-scaled HIV-negative series:
 
@@ -109,6 +109,8 @@ Per 100,000, posterior medians against WHO's pulmonary-scaled HIV-negative serie
 Mortality in 2000 runs **1.7 times WHO's** in arm 1, against 1.5 times in exp 51. Freeing μ_f and h does not help here and marginally hurts, which is consistent with the cause lying elsewhere: the model's TB death rate falls linearly between 1995 and 2024, and `Mort_to_inc` is the only target anchoring the level. Both are exp 54's subject.
 
 Prevalence 15+ in 2020 is 315 (arm 1) and 305 (arm 2) per 100,000 against the survey's 310, as in exp 51.
+
+The figure's other two panels show the model's two standing shortfalls, neither of them exp 53's subject, and neither changed by it. **Treatment coverage of symptomatic TB dips** after 2015 — overall 0.59 (arm 1) and 0.64 (arm 2) in 2015, falling to 0.58 and 0.57 by 2024 — because the unnotified share drops steeply while notified coverage rises on its own line; exp 55 reparameterises that. **The previously treated share of prevalent TB 15+ in 2020** is 0.107 and 0.110 against the national survey's 0.265; it is not a target, and closing it is held until drug resistance is added.
 
 ## What this settles, and what it leaves
 

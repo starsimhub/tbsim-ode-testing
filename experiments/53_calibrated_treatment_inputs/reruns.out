@@ -91,3 +91,27 @@ arm
 1     132.0  122.0  102.0  81.0  59.0  42.0
 2     129.0  116.0   96.0  76.0  55.0  39.0
   WHO, every form / pulmonary-scaled HIV-negative: 2000: 98 / 60; 2005: 65 / 39; 2010: 47 / 28; 2015: 32 / 21
+
+Previously treated share of prevalent TB 15+ (survey 2020: 0.265; not a target)
+year   1995   2005   2020
+arm                      
+1     0.083  0.082  0.107
+2     0.104  0.104  0.110
+
+Treatment coverage of symptomatic TB, overall: 1 - e^(-courses for people with TB per person with symptomatic TB per year)
+year   1995   2005   2015   2024   2040
+arm                                    
+1     0.246  0.394  0.592  0.576  0.576
+2     0.311  0.421  0.635  0.565  0.565
+
+Treatment coverage of symptomatic TB, public (notified): 1 - e^(-courses for people with TB per person with symptomatic TB per year)
+year   1995   2005   2015   2024   2040
+arm                                    
+1     0.013  0.268  0.452  0.542  0.543
+2     0.012  0.257  0.436  0.539  0.539
+
+Treatment coverage of symptomatic TB, private (unnotified): 1 - e^(-courses for people with TB per person with symptomatic TB per year)
+year   1995   2005   2015   2024   2040
+arm                                    
+1     0.235  0.157  0.263  0.057  0.057
+2     0.302  0.206  0.337  0.048  0.048

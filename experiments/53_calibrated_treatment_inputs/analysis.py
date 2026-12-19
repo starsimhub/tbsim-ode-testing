@@ -1,7 +1,8 @@
 """
 Exp 53's analysis (README, "What is reported"): each run's convergence, every target's posterior predictive against its interval, the
 parameters against exp 51's arm 3 and against their priors, WHO's four recorded outcome shares for every cohort year 1999-2023 against the
-model's, mu_f and h by year against exp 51's solved values, the posterior on v, and burden trajectories.
+model's, mu_f and h by year against exp 51's solved values, the posterior on v, and the standing trajectories figure (CLAUDE.md), which
+draws six panels over 1980-2041 against the data and the targets, with exp 51 arm 3's medians.
 
 Usage, from the repo root with PYTHONPATH=v4:
     python experiments/53_calibrated_treatment_inputs/analysis.py tables    # runs, targets, parameters, the deaths rule (seconds)
@@ -243,11 +244,15 @@ def outcome_row(q):
 
 
 def yearly(sr, years=range(1975, 2041)):
-    """ exp 49's yearly series, plus private courses for people with TB per 100,000 and treatment rates (exp 51's) """
+    """ exp 49's yearly series, plus the previously treated share of prevalent TB 15+, private courses for people with TB per 100,000, and
+    treatment rates (exp 51's): courses started for people with TB per person with symptomatic TB per year, notified (public), unnotified
+    (private) and both. Coverage, as the model's tx_covg, is 1 - e^(-rate) """
     rows = calib.model.yearly_series(sr, years=years)
     for row in rows:
         y = row['year']
+        i = int(np.argmin(np.abs(sr.year - y)))
         inside = (sr.year >= y - 1e-9) & (sr.year < y + 1 - 1e-9)
+        row['prev_pt_15'] = float(sr.prev_pt_15[i])
         sym = float(sr.sym[inside].mean())
         row['unnotified'] = 1e5*float(sr.unnotified[inside].sum()/(inside.sum()*sr.dt))
         row['rate_public'] = float(sr.tx_start[inside].sum()/(inside.sum()*sr.dt))/sym
@@ -335,7 +340,13 @@ def reruns_text():
           '\nIncidence per 100,000\n' + med('incidence', [1990, 1995, 2000, 2005, 2010, 2015]).round(0).to_string(),
           '  WHO, every form / pulmonary-scaled HIV-negative: ' + who('incidence_all', 'pulmonary_scaled_incidence_hivneg'),
           '\nTB mortality per 100,000\n' + med('mortality', [1990, 1995, 2000, 2005, 2010, 2015]).round(0).to_string(),
-          '  WHO, every form / pulmonary-scaled HIV-negative: ' + who('mortality_all', 'pulmonary_scaled_mortality_hivneg')]
+          '  WHO, every form / pulmonary-scaled HIV-negative: ' + who('mortality_all', 'pulmonary_scaled_mortality_hivneg'),
+          '\nPreviously treated share of prevalent TB 15+ (survey 2020: 0.265; not a target)\n'
+          + med('prev_pt_15', [1995, 2005, 2020]).round(3).to_string()]
+    for part, lab, _ in cov_parts:
+        tr[f'cov_{part}'] = coverage(tr, part)
+        L += [f'\nTreatment coverage of symptomatic TB, {lab.lower()}: 1 - e^(-courses for people with TB per person with symptomatic TB per year)\n'
+              + med(f'cov_{part}', [1995, 2005, 2015, 2024, 2040]).round(3).to_string()]
     text = '\n'.join(L)
     sc.savetext(here / 'reruns.out', text)
     print(text)
@@ -589,33 +600,100 @@ def fig_recorded(arm=1):
     pd.DataFrame(rows).to_csv(here / f'recorded_arm{arm}.csv', index=False)
 
 
+cov_parts = [('total', 'Overall', '-'), ('public', 'Public (notified)', '--'), ('private', 'Private (unnotified)', ':')]
+
+
+def coverage(tr, part):
+    """ Coverage from a treatment rate, as the model's tx_covg: the chance that someone who stays symptomatic for a year starts a course in it """
+    return 1 - np.exp(-tr[f'rate_{part}'])
+
+
 def fig_trajectories():
-    """ Posterior burden trajectories against WHO's, 1995 on """
+    """ Posterior trajectories by arm (median and 95% band) with exp 51 arm 3's median, against the data and the targets, 1980-2041, and
+    treatment coverage. Laid out as exps 49-51's: six panels, WHO's 95% bounds on every year, and each target's interval in red """
     plt = plt_()
+    from matplotlib.lines import Line2D
     tr = pd.read_csv(here / 'reruns_trajectories.csv')
+    t51 = pd.read_csv(e51 / 'reruns_trajectories.csv')
+    t51 = t51[t51.arm == 3]
+    e37 = here.parent / '37_notif2019_coverage_bound'
     d = _data37().loc[2000:2024]
-    panels = {'prev_15': 'Prevalence 15+ (1 Jan)', 'incidence': 'Incidence', 'notifications': 'Reported notifications', 'mortality': 'TB mortality'}
-    who_series = dict(incidence=[(d.incidence_all, 'Data, every form and HIV status'), (d.pulmonary_scaled_incidence_hivneg, 'Data: pulmonary-scaled, HIV-negative')],
-                      mortality=[(d.mortality_all, 'Data, every form and HIV status'), (d.pulmonary_scaled_mortality_hivneg, 'Data: pulmonary-scaled, HIV-negative')])
-    t = tr[(tr.year >= 1995) & (tr.year <= 2041)]
-    fig, axes = plt.subplots(2, 2, figsize=(14, 9))
+    wb = pd.read_csv(e37 / 'who_bounds.csv', index_col='year').loc[2000:2024]
+    nd = calib.notification_data()
+    p_pulm = float((d.pulmonary_scaled_incidence_hivneg/d.incidence_hivneg).dropna().iloc[0])
+    prev15 = 310.296 # The survey's 15+ prevalence, 2020
+    iv = lambda k: (calib.centre(targets[k]), *calib.interval(targets[k]))
+    _, lo, hi = iv('prevalence')
+    r40, pn, nr = iv('prev_2040_ratio'), iv('prev_to_notif'), iv('notif_ratio')
+    n15 = nd.notifications_pulm_ret[2015]
+    red = '#c0392b'
+    bars = {'prev_15': [(2020, prev15, lo*1e5, hi*1e5, 'Target: prevalence 2020, 95%', 's'),
+                        (2040, r40[0]*prev15, r40[1]*prev15, r40[2]*prev15, "Target: prevalence 2040 / 2020 (an anchor, not data), 95%, x 2020's survey value", 'D')],
+            'notifications': [(2019, prev15/pn[0], prev15/pn[2], prev15/pn[1], 'Target: Prev_to_Notif, 95%: survey prevalence / the ratio (2019)', 's'),
+                              (2024.4, nr[0]*n15, nr[1]*n15, nr[2]*n15, "Target: Notif_Ratio 2024 / 2015, 95%: x 2015's notifications", 'D')]}
+    who_series = dict(incidence=[(d.incidence_all, 'incidence_all', '0.5', 'none', 'Data: every form and HIV status: WHO, 95%'),
+                                 (d.pulmonary_scaled_incidence_hivneg, 'incidence_hivneg_pulm', 'k', 'k', 'Data: pulmonary-scaled, HIV-negative (targets use it): WHO, 95%')],
+                      mortality=[(d.mortality_all, 'mortality_all', '0.5', 'none', 'Data: every form and HIV status: WHO, 95%'),
+                                 (d.pulmonary_scaled_mortality_hivneg, 'mortality_hivneg_pulm', 'k', 'k', 'Data: pulmonary-scaled, HIV-negative (targets use it): WHO, 95%')])
+    panels = {'prev_15': 'Prevalence 15+ (1 Jan) per 100,000', 'incidence': 'Incidence per 100,000', 'mortality': 'TB mortality per 100,000',
+              'notifications': 'Reported notifications per 100,000', 'coverage': 'Treatment coverage of symptomatic TB (medians)',
+              'prev_pt_15': 'Previously treated share of prevalent TB 15+ (1 Jan)'}
+    fig, axes = plt.subplots(3, 2, figsize=(15, 19))
     for ax, (key, title) in zip(axes.flat, panels.items()):
+        if key == 'coverage':
+            s = tr[tr.year >= 1980]
+            for a in arms:
+                for part, lab, ls in cov_parts:
+                    g = coverage(s[s.arm == a], part).groupby(s.year[s.arm == a]).median()
+                    ax.plot(g.index, g.values, color=arm_colours[a], lw=1.5, ls=ls)
+            handles = [Line2D([], [], color=arm_colours[a], lw=2, label=f'arm {arm_names[a]}') for a in arms]
+            handles += [Line2D([], [], color='0.35', lw=1.5, ls=ls, label=lab) for _, lab, ls in cov_parts]
+            ax.axvline(1995, color='0.8', lw=0.8)
+            ax.set_title(title, fontsize=11)
+            ax.set_xlim(1980, 2041)
+            ax.set_ylim(0, 1)
+            ax.set_xlabel('Year')
+            ax.legend(handles=handles, fontsize=7, frameon=False, loc='upper left', bbox_to_anchor=(0, -0.11), ncol=2)
+            continue
         for a in arms:
-            g = t[t.arm == a].groupby('year')[key]
-            q1, md, q2 = g.quantile(0.025), g.median(), g.quantile(0.975)
-            ax.fill_between(q1.index, q1, q2, color=arm_colours[a], alpha=0.18, lw=0)
-            ax.plot(md.index, md, color=arm_colours[a], lw=1.6, label=f'arm {arm_names[a]}, median and 95%')
-        for s, lab in who_series.get(key, []):
-            ax.plot(s.index, s, 'k', ls=':' if 'every form' in lab else '-', lw=1.3, label=lab)
+            g = tr[(tr.arm == a) & (tr.year >= 1980)].groupby('year')[key]
+            ax.fill_between(g.median().index, g.quantile(0.025), g.quantile(0.975), color=arm_colours[a], alpha=0.13, lw=0, label=f'arm {a}: posterior 95%')
+            ax.plot(g.median().index, g.median(), color=arm_colours[a], lw=1.5, label=f'arm {arm_names[a]}: median')
+        if key in t51:
+            g = t51[t51.year >= 1980].groupby('year')[key]
+            ax.plot(g.median().index, g.median(), color=e51_colour, lw=1.5, ls='--', label=f'{e51_label}: median')
         if key == 'prev_15':
-            ax.plot([2020], [310.296], 'ks', ms=7, label="Survey prevalence 15+, 2020")
+            ax.plot([2020], [prev15], 'o', color='k', ms=4, label='Data: national survey, 15+, 2020')
+        if key == 'prev_pt_15':
+            ax.plot([2020], [0.265], 'o', color='k', ms=5, label='Data: national survey, 2020 (26.5%), not a target')
+        for j, (y, col, c, mfc, lab) in enumerate(who_series.get(key, [])):
+            y = y.dropna()
+            ax.errorbar(y.index + (-0.15 if j == 0 else 0.15), y.values, yerr=[y.values - wb[f'{col}_lo'][y.index].values, wb[f'{col}_hi'][y.index].values - y.values],
+                        fmt='o', color=c, mfc=mfc, ms=3.5, capsize=2, lw=0.8, label=lab)
+        if key == 'incidence':
+            v = p_pulm*d.incidence_all[2020]
+            ax.errorbar([2020.45], [v], yerr=[[v - wb.incidence_all_pulm_lo[2020]], [wb.incidence_all_pulm_hi[2020] - v]], fmt='o', color='#7b3294', ms=4.5, capsize=2, lw=0.9,
+                        label='Data: pulmonary-scaled, HIV included, 2020 (Prev_to_Inc): WHO, 95%')
+        if key in ('incidence', 'mortality'):
+            for yr in [2005, 2015]:
+                ax.axvline(yr, color='0.7', lw=0.8, ls=':')
+        if key == 'notifications':
+            ax.plot(nd.index, nd.notifications_all, 'o', mfc='none', color='0.5', ms=3.5, label='Data: every form, new and relapse')
+            ax.plot(nd.index, nd.notifications_pulm, 'o', mfc='none', color='k', ms=3.5, label='Data: pulmonary, new and relapse')
+            ax.plot(nd.index, nd.notifications_pulm_ret, 'o', color='k', ms=3.5, label='Data: pulmonary, with other previously treated (Prev_to_Notif, Notif_Ratio)')
+        for x, y, blo, bhi, lab, mk in bars.get(key, []):
+            ax.errorbar([x], [y], yerr=[[y - blo], [bhi - y]], fmt=mk, color=red, mfc='none', ms=7, mew=1.3, capsize=4, lw=1.3, label=lab)
+        ax.axvline(1995, color='0.8', lw=0.8)
         ax.set_title(title, fontsize=11)
-        ax.set_ylabel('Per 100,000')
-        ax.grid(alpha=0.3)
-        ax.legend(fontsize=8, frameon=False)
-    fig.suptitle("Exp 53: posterior burden trajectories by arm against WHO's estimates, 1995-2041", fontsize=12)
-    fig.tight_layout()
-    fig.savefig(here / 'fig_trajectories.png', dpi=120)
+        ax.set_xlim(1980, 2041)
+        ax.set_ylim(bottom=0)
+        ax.set_xlabel('Year')
+        ax.legend(fontsize=7, frameon=False, loc='upper left', bbox_to_anchor=(0, -0.11), ncol=2)
+    fig.suptitle("Exp 53: posterior trajectories by arm (100 draws an arm) and exp 51 arm 3's, 1980-2041. Grey line: 1995, when notified treatment starts\n"
+                 "WHO's 95% bounds on every year. Red: the targets' 95% intervals; for a ratio, the interval it implies with its other term at the data value. "
+                 "Dotted lines: 2005 and 2015, the ratio targets' years", fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.975))
+    fig.savefig(here / 'fig_trajectories.png', dpi=110)
     plt.close(fig)
 
 

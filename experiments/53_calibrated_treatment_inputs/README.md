@@ -137,4 +137,6 @@ Exp 51's arm 3 (30 parameters) is the reference, already run; it is not rerun.
 - Every target's posterior predictive against its interval, and WHO's four outcome shares **for every cohort year 1999–2023** against the model's — four of those years are targets and the rest are predictions. This includes the figure of true against recorded treatment outcomes that every calibration carries (CLAUDE.md, Conventions).
 - μ_f, h and the died share the model implies, by year, against the solved values and against WHO's.
 - The posterior on v, μ_f as a fraction of the deaths rule's limit, against its U(0, 1) prior, and the rejection rates that remain against exp 49's and exp 51's — the question of whether freeing these inputs opens up part of the parameter space.
-- Burden trajectories against WHO's, 1995 on, as in exps 50 and 51.
+- The standing trajectories figure (CLAUDE.md), drawn as in exps 49-51: prevalence 15+, incidence, TB mortality, reported notifications, treatment coverage and the
+  previously treated share of prevalent TB 15+ over 1980-2041, each arm's median and 95% band, with exp 51 arm 3's medians, WHO's 95% bounds, the survey points and
+  each target's 95% interval.
