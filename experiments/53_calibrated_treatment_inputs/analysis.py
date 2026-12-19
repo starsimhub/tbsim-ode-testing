@@ -61,7 +61,8 @@ def posterior(arm):
                    outs=np.concatenate([np.array([k['values'] for k in r.kept]) for r in runs.values()]),
                    ll=np.concatenate([np.asarray(r.loglik) for r in runs.values()]),
                    rule=np.concatenate([np.array([np.max(k['rule']) for k in r.kept]) for r in runs.values()]),
-                   mu_f=np.concatenate([np.array([k['mu_f'][-1] for k in r.kept]) for r in runs.values()]))
+                   mu_f=np.concatenate([np.array([k['mu_f'][-1] for k in r.kept]) for r in runs.values()]),
+                   seed=np.concatenate([np.full(len(r.z), s) for s, r in runs.items()]))
     P.out = {k: P.outs[:, keys.index(k)] for k in keys}
     P.terms = {k: np.array([calib.target_ll(targets[k], _vals(P, k)[i]) for i in range(len(z))]) for k in targets}
     return P
@@ -97,8 +98,10 @@ def posterior51():
 def tables():
     P = {a: posterior(a) for a in arms}
     P51 = posterior51()
-    L = [f'Experiment 53: SMC on Coiled, one seed an arm; 1,000 draws a seed, moved=0.9999, max_moves=100. {len(P[1].names)} parameters in arm 1, '
-         f'{len(P[2].names)} in arm 2, {len(targets)} targets']
+    seeds = {a: len(P[a].runs) for a in arms}
+    L = [f'Experiment 53: SMC on Coiled; 1,000 draws a seed, moved=0.9999, max_moves=100. {len(P[1].names)} parameters in arm 1, '
+         f'{len(P[2].names)} in arm 2, {len(targets)} targets. Seeds: ' + ', '.join(f'arm {a}: {n}' for a, n in seeds.items()) +
+         '. Arm 2 is the adopted one (user, 2026-12-19), so it has the second seed']
 
     # 1. Each run, with exp 51's arm 3 for comparison
     rows = []
@@ -117,6 +120,29 @@ def tables():
     conv.to_csv(here / 'summary_runs.csv')
     L += ['', '1. Each run. Log evidence is comparable between arms 1 and 2 (same likelihood) but not with exp 51 (one target became four);',
           '   exp 51\'s two seeds of one arm differ by 0.91, which is the scale of its Monte Carlo error', conv.to_string()]
+
+    # 1b. Agreement between an arm's seeds, where it has two (exp 49's test: each seed's median inside the other's central 50%)
+    rows = []
+    for a in arms:
+        p = P[a]
+        seeds = sorted(set(p.seed.tolist()))
+        if len(seeds) < 2:
+            continue
+        for k in p.names:
+            x1, x2 = p.theta[k][p.seed == seeds[0]], p.theta[k][p.seed == seeds[1]]
+            qa, qb = np.percentile(x1, [25, 50, 75]), np.percentile(x2, [25, 50, 75])
+            ok = bool(qb[0] <= qa[1] <= qb[2] and qa[0] <= qb[1] <= qa[2])
+            rows.append(dict(arm=a, parameter=k, agree=ok, gap_sd=round(abs(qa[1] - qb[1])/np.std(p.theta[k]), 3),
+                             median_1=round(qa[1], 4), median_2=round(qb[1], 4)))
+    if rows:
+        ag = pd.DataFrame(rows)
+        ag.to_csv(here / 'summary_agreement.csv', index=False)
+        L += ['', "1b. Agreement between an arm's two seeds (exp 49's test: each seed's median inside the other seed's central 50%)"]
+        for a in sorted(set(ag.arm)):
+            g = ag[ag.arm == a]
+            bad = g[~g.agree]
+            L.append(f'  arm {a}: {int(g.agree.sum())} of {len(g)} parameters agree' +
+                     ('; disagree: ' + ', '.join(f'{r.parameter} ({r.gap_sd:.2f} SD apart)' for r in bad.itertuples()) if len(bad) else ''))
 
     # 2. Targets: the posterior predictive against the data
     rows = []
