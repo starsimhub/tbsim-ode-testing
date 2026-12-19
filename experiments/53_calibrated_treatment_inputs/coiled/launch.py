@@ -46,7 +46,7 @@ BUNDLE = ['v4/tbode4', 'experiments/53_calibrated_treatment_inputs/*.py', 'exper
 UNITS = dict( # README, stage 2; smoke: one short capped run per VM size, the same points on each (tag ends in _test, as run.py's tag_of())
     smoke=[dict(arm=1, seed=9, max_runs=5000, tag='arm1_seed9_test')],
     production=[dict(arm=a, seed=1, tag=f'arm{a}_seed1') for a in [1, 2]],
-    # A `seed2` unit is added once an arm is adopted, as exp 51 did: [dict(arm=<adopted>, seed=2, tag='arm<adopted>_seed2')]
+    seed2=[dict(arm=2, seed=2, tag='arm2_seed2')], # Arm 2 is the adopted one (user, 2026-12-19); its second seed, as exp 51 ran for its adopted arm
 )
 vcpus_of = lambda vm: int(re.search(r'(\d+)', vm.split('_')[1]).group(1))
 
