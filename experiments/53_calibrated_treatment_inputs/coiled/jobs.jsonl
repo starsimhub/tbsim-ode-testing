@@ -1,0 +1,1 @@
+{"submitted": "2026-12-18T17:33:41-0800", "run": "smoke-f32v7", "unit": 0, "tag": "arm1_seed9_test", "commit": "8c58f89bb9a958b6af13d07510f98e48d280c670", "files": 25, "vm_type": ["Standard_F32als_v7"], "spot_policy": "spot", "job_timeout": "12 hours", "max_retries": 8, "cluster_id": "2597464", "returncode": 0}

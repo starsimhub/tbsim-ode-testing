@@ -106,7 +106,7 @@ def plan(a, units):
     ncpus = a.ncpus or vcpus
     hours = []
     for u in units:
-        runs = min(u.get("max_runs") or 1e9, 150000)*(0.4 if u.get('max_runs') else 1) # Capped runs: ~40% of points fall outside the prior
+        runs = min(u.get("max_runs") or 1e9, 150000)*(0.28 if u.get("max_runs") else 1) # Points become model runs only when they fall inside the prior: 28% of them in exp 53's smoke run
         hours.append(runs*a.sec_per_draw/(ncpus*a.efficiency)/3600 + 0.1) # + start-up: VM, environment, numba compile
     od, spot = (1.936*vcpus/32, 0.358*vcpus/32) # $/h for an F32als_v7 per 32 vCPUs (PRICES), as an estimate for every size given
     print(f'{len(units)} run{"s" if len(units) > 1 else ""}, one job each, on any of {", ".join(a.vm_type)} ({vcpus} vCPU, {ncpus} workers), {a.spot_policy}, '

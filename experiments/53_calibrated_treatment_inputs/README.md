@@ -1,6 +1,6 @@
 # 53: narrow priors in place of the solved and fixed treatment inputs
 
-**Status:** built; stage 0's checks pass (`checks.out`). Stages 1 and 2 to run.
+**Status:** built; stages 0 and 1 pass (`checks.out`, `coverage_arm1.out`, `coverage_arm2.out`), and a smoke run has gone end to end on Coiled. Stage 2's production runs to come.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
@@ -128,6 +128,8 @@ Exp 51's arm 3 (30 parameters) is the reference, already run; it is not rerun.
    - `v4/tests/test_calib.py` extended to the new parameters and likelihood (63 tests).
 1. **Coverage check** (laptop): 2,000 prior draws per arm; each target's data interval against the prior predictive spread (CONVENTIONS.md 8). This matters more than usual here, since the priors on μ_f and h are new.
 2. **SMC** (Coiled): arms 1 and 2, one seed each, then a second seed for whichever is adopted, at `samples=1000, moved=0.9999, max_moves=100`. Budget agreed from `launch.py plan` before submitting.
+
+   A smoke run (arm 1, seed 9, capped at 5,000 points, one `Standard_F32als_v7` spot VM with 32 workers) checked the whole path and measured the cost: 5,000 points, of which 1,412 needed a model run, in 123 s, or **2.79 worker-seconds per model run** against exp 51's 2.2-2.6 on the same hardware. Exp 51's runs took 319,000-355,000 points and 9-10 stages, so a production run here is about 3.5-4.5 hours.
 
 ## What is reported
 

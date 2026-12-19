@@ -1,0 +1,77 @@
+
+=== task 0 (arm1_seed9_test) on coiled-dask-idm-coifd-2597464-worker-spotUBHCPS, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-19 01:35:39 UTC
+Rebuilding font cache, please be patient...
+Font cache rebuilt in folder: /opt/coiled/cache/matplotlib
+
+Note: rebuilding the font cache only happens once on first import.
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Store az://outputs/tbsim-ode-testing/exp53/smoke-f32v7/runs: 0 checkpoint files and 0 batches pulled for arm1_seed9_test
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  [memory] 79% free at 0.1 min; 0 points so far
+  Compiled the compartmental solvers with Numba in 32.5 s
+  Compiled the compartmental solvers with Numba in 31.9 s
+  Compiled the compartmental solvers with Numba in 32.0 s
+  Compiled the compartmental solvers with Numba in 32.5 s
+  Compiled the compartmental solvers with Numba in 32.5 s
+  Compiled the compartmental solvers with Numba in 32.4 s
+  Compiled the compartmental solvers with Numba in 32.8 s
+  Compiled the compartmental solvers with Numba in 33.1 s
+  Compiled the compartmental solvers with Numba in 33.4 s
+  Compiled the compartmental solvers with Numba in 32.8 s
+  Compiled the compartmental solvers with Numba in 33.0 s
+  Compiled the compartmental solvers with Numba in 33.9 s
+  Compiled the compartmental solvers with Numba in 33.9 s
+  Compiled the compartmental solvers with Numba in 34.3 s
+  Compiled the compartmental solvers with Numba in 33.8 s
+  Compiled the compartmental solvers with Numba in 34.4 s
+  Compiled the compartmental solvers with Numba in 35.6 s
+  Compiled the compartmental solvers with Numba in 35.6 s
+  Compiled the compartmental solvers with Numba in 35.9 s
+  Compiled the compartmental solvers with Numba in 38.5 s
+  Compiled the compartmental solvers with Numba in 38.6 s
+  Compiled the compartmental solvers with Numba in 37.6 s
+  Compiled the compartmental solvers with Numba in 40.8 s
+  Compiled the compartmental solvers with Numba in 41.3 s
+  Compiled the compartmental solvers with Numba in 41.6 s
+  Compiled the compartmental solvers with Numba in 41.6 s
+  Compiled the compartmental solvers with Numba in 41.7 s
+  Compiled the compartmental solvers with Numba in 41.7 s
+  Compiled the compartmental solvers with Numba in 41.8 s
+  Compiled the compartmental solvers with Numba in 42.8 s
+  Compiled the compartmental solvers with Numba in 43.2 s
+  Compiled the compartmental solvers with Numba in 44.1 s
+  [memory] 75% free at 1.1 min; 0 points so far
+SMC: β = 0.004109, 4 steps of the population, 8% of proposals accepted, 5000 runs, 122.9 s
+SMC arm1_seed9_test: beta = 0.004108578594083114, 5,000 points (1,412 run; by status {'no_equilibrium': 603, 'ok': 809, 'outside': 3588}; 79 rerun at 4 substeps), 1 stages, log evidence -3.133, 2.1 min on 32 workers (this session 2.1 min)
+=== exit code 0, end 2026-12-19 01:40:29 UTC
