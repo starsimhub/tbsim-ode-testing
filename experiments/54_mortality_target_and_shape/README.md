@@ -29,37 +29,41 @@ Both act on the same part of the model, so they are tested together rather than 
 
 ### Change 1: Mort_to_Prev in place of Mort_to_Inc
 
-**The target.** WHO's HIV-negative TB deaths in 2020, pulmonary-scaled, ÷ the survey's 15+ prevalence:
+**The target.** WHO's HIV-negative TB deaths over 2019-2021, pulmonary-scaled and averaged, ÷ the survey's 15+ prevalence:
 
-> Mort_to_Prev = p × 21.03 ÷ 310.296 = 15.77 ÷ 310.296 = **0.0508 per year**, log-Normal σ = 0.120
+> Mort_to_Prev = p × 22.21 ÷ 310.296 = 16.66 ÷ 310.296 = **0.0537 per year**, log-Normal σ = 0.128
 
-with p = 0.750, the pulmonary share of new and relapse notifications (CONVENTIONS.md 11). The 95% interval is 0.0402-0.0643. The model's counterpart is all-ages TB deaths over calendar 2020 per 100,000 of the whole population ÷ 15+ prevalence on 1 January 2020 per 100,000 aged 15+ — the same mixture of denominators as in the data, and the same convention as Prev_to_Inc.
+with p = 0.750, the pulmonary share of new and relapse notifications (CONVENTIONS.md 11). The 95% interval is 0.0418-0.0690. The model's counterpart is mean all-ages TB deaths over calendar 2019, 2020 and 2021 per 100,000 of the whole population ÷ 15+ prevalence on 1 January 2020 per 100,000 aged 15+ — the same mixture of denominators as in the data, and the same convention as Prev_to_Inc.
+
+**Why the three-year mean and not a single year.** 2019-2021 is the survey's field period, so the denominator already averages over it. It also keeps the target off WHO's COVID wobble: India's HIV-negative TB mortality is 7.7% below a straight line through 2019 and 2021 in 2020, where the three-year mean is 2.6% below the same line. The σ comes from averaging WHO's bounds over the three years, not from dividing a single year's by √3: the bounds are systematic and shared across years, not independent annual noise, so averaging buys accuracy rather than precision. It is slightly wider than 2020's 0.120 because 2019's bounds are wider.
+
+**Prev_to_Inc is left at 2020 and needs no equivalent change.** WHO's incidence for India shows no 2020 dip: all-forms incidence is 0.8% below a straight line through 2019 and 2021, and HIV-negative incidence 0.6%, against mortality's 7.7%. The prevalence target, Prev_to_Notif (2019 notifications) and the mortality and incidence ratios (2005, 2015, 2024) read no single COVID year either, so after this change no target in the set does.
 
 Four choices in that definition, each with its alternative:
 
-- **2020, the survey's year** — see "Which year the level is anchored at" below.
+- **The survey's field period, 2019-2021** — see "Which years the mortality level is measured over" below.
 - **HIV-negative deaths, as Mort_to_Inc uses.** Prev_to_Inc keeps HIV-positive TB in its incidence, to match a survey denominator that does not exclude it. HIV-positive TB is 6.7% of TB deaths in 2020 against about 3% of incidence, so either choice sits inside σ.
 - **σ = 0.120, the mortality estimate's own log-SD** from WHO's 95% bounds. Taken with the prevalence target, which already carries the survey's uncertainty, this makes the pair behave like independent targets on prevalence and on mortality. Combining the two uncertainties in quadrature (0.166) would count the survey's twice; it is reported as a sensitivity, not used. The survey's prevalence now enters four targets (prevalence, Prev_to_Inc, Prev_to_Notif and this one), and the σ choice is what keeps it from being weighted four times.
-- **Mort_to_Inc is removed, not kept alongside.** Mort_to_Prev at 2020, Mort_Ratio (2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005) pin the whole mortality series between them. Keeping both would fit mortality to prevalence and to incidence at once, which is the tension this experiment is meant to resolve.
+- **Mort_to_Inc is removed, not kept alongside.** Mort_to_Prev over 2019-2021, Mort_Ratio (2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005) pin the whole mortality series between them. Keeping both would fit mortality to prevalence and to incidence at once, which is the tension this experiment is meant to resolve.
 
 The target count stays at 20 (17 of CONVENTIONS.md 11 as exp 53 left them, with `recorded_failure` replaced by the Dirichlet and three lost-share targets).
 
-#### Which year the mortality level is measured at
+#### Which years the mortality level is measured over
 
-Three targets carry mortality. Mort_Ratio (deaths 2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005) say only how mortality changed; neither says how large it is. The target replaced here is the one that sets the size, and it sits at 2024. Mort_to_Prev sets the size at 2020 instead, the year of the prevalence it is measured against, as Prev_to_Inc and Prev_to_Notif do. The model's mortality is a smooth curve from a two-parameter rate trend, so a size fixed at 2020 fixes it at 2015 and 2024 as well, through the ratios.
+Three targets carry mortality. Mort_Ratio (deaths 2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005) say only how mortality changed; neither says how large it is. The target replaced here is the one that sets the size, and it does so at 2024. Mort_to_Prev sets the size over the survey's field period instead, as the prevalence it is measured against is. The model's mortality is a smooth curve from a two-parameter rate trend, so a size fixed over 2019-2021 fixes it at 2015 and 2024 as well, through the ratios.
 
-**The size target is not moved to 2024 to match the ratios' years,** although that is possible — mortality in 2024 over the same survey prevalence. It would make the target weaker, because the model's mortality falls faster than the data's over 2020-2024:
+**The size target is not moved to 2024 to match the ratios' years,** although that is possible — mortality in 2024 over the same survey prevalence. It would make the target weaker, because the model's mortality falls faster than the data's after 2020:
 
-| Size measured at | Data (95%) | Exp 53 arm 2 predicts | Gap |
+| Size measured over | Data (95%) | Exp 53 arm 2 predicts | Gap |
 |---|---|---|---|
-| 2020, over prevalence 2020 | 0.0508 (0.0402-0.0643) | 0.0910 (0.0642-0.1181) | 1.79x; the intervals meet at a point |
+| 2019-2021, over prevalence 2020 | 0.0537 (0.0418-0.0690) | 0.0909 (0.0640-0.1182) | 1.69x; the intervals barely overlap |
 | 2024, over prevalence 2020 | 0.0500 (0.0394-0.0634) | 0.0709 (0.0502-0.0982) | 1.42x; the intervals overlap broadly |
 
-A 2024 size target would fold part of the error into the 2020-2024 trend, which Mort_Ratio already fits, so the size and trend targets would overlap instead of dividing the work. This experiment tests the size, so the size target is kept clean.
+A 2024 size target would fold part of the error into the 2020-2024 trend, which Mort_Ratio already fits, so the size and trend targets would overlap instead of dividing the work. This experiment tests the size, so the size target is kept clear of the trend.
 
-**The ratios are not re-hinged at 2020 either,** which would make 2020 both the size year and a ratio year. WHO's HIV-negative mortality for India dips in 2020 and recovers (per 100,000: 28.3 in 2015, 23.2 in 2019, 21.0 in 2020, 22.4 in 2021, 20.7 in 2024), so mortality 2024 ÷ 2020 is 0.983 — near enough to no change, an artefact of the dip rather than a fact about the trend — against 0.732 for 2024 ÷ 2015. The rest of the decline would then sit in a single 2020 ÷ 2005 ratio spanning fifteen years. It would also break the pairing with the incidence ratios, which use the same years, and change three targets where this experiment changes one. A size target uses 2020 once; ratios hinged there would inherit the dip twice.
+**The ratios are not re-hinged on the survey window either,** which would make the same years serve as the size year and a ratio endpoint. WHO's HIV-negative mortality for India dips in 2020 and recovers (per 100,000: 28.3 in 2015, 23.2 in 2019, 21.0 in 2020, 22.4 in 2021, 20.7 in 2024), so mortality 2024 ÷ 2020 is 0.983 — near enough to no change, an artefact of the dip rather than a fact about the trend — against 0.732 for 2024 ÷ 2015. The rest of the decline would then sit in a single ratio spanning fifteen years. It would also break the pairing with the incidence ratios, which use the same years, and change three targets where this experiment changes one.
 
-**Two alternatives inside the survey window, reported and not used:** 2019, as Prev_to_Notif uses, gives 0.0560 (sigma 0.138); the 2019-2021 mean, matching the survey's field period, gives 0.0537 (sigma 0.128). Both are within sigma of 2020's 0.0508, and the model's own value is the same at all three to 0.001, so the choice does not change what the experiment tests. WHO's 2020 dip is 9%, far milder than the 32% fall in notifications that moved Prev_to_Notif's year to 2019 (CONVENTIONS.md 11), and the model has no disruption to match either way.
+**The model's denominator stays 15+ prevalence on 1 January 2020,** the form the survey's other three uses take (the prevalence target, Prev_to_Inc and Prev_to_Notif). Averaging it over the window instead would change the model's value by under 1%: its 15+ prevalence runs 310, 304 and 298 per 100,000 over 2019-2021.
 
 ### Change 2: an exponential fall in `sym_dead`
 
@@ -108,12 +112,12 @@ Everything else of exp 53's adopted arm 2: the model, the 37 parameters and thei
    - step halving under the exponential shape at three posterior points: 2-month against 1-month steps, largest relative difference over the targets (standard 0.1%);
    - the new target derived from WHO's files, with the 2019-2021 and quadrature-σ alternatives reported alongside;
    - `v4/tests/test_calib.py` extended to the new target and schedule.
-1. **Coverage check** (laptop): 2,000 prior draws per target set, each target's data interval against the prior predictive spread (CONVENTIONS.md 8). The question that matters here is whether Mort_to_Prev is reachable at all. An indicative check on exp 53's existing prior draws — using Mort_to_Inc ÷ Prev_to_Inc as a proxy, which mixes 2024 and 2020 and so is approximate — says it is: 30% of usable prior draws fall below the data value and 18% inside its 95% interval. Stage 1 computes it properly.
+1. **Coverage check** (laptop): 2,000 prior draws per target set, each target's data interval against the prior predictive spread (CONVENTIONS.md 8). The question that matters here is whether Mort_to_Prev is reachable at all. An indicative check on exp 53's existing prior draws — using Mort_to_Inc ÷ Prev_to_Inc as a proxy, which mixes 2024 and 2020 and so is approximate — says it is: 30% of usable prior draws fall below the data value and 20% inside its 95% interval. Stage 1 computes it properly.
 2. **SMC** (Coiled): arms 1, 2 and 3, one seed each, then a second seed for whichever is adopted. At exp 53's measured 2.79 worker-seconds per model run, about 4.5 hours a run on one 32-vCPU spot VM. Budget agreed from `launch.py plan` before submitting.
 
 ## What this is up against
 
-Mort_to_Prev is a strong pull, not a re-weighting. Exp 53 arm 2's posterior predictive for it is 0.091 per year (95% 0.064-0.118) against the data's 0.0508 (0.0402-0.0643): the two intervals meet at a point. Meeting the target means close to halving TB mortality relative to prevalence, and since prevalence is pinned by the survey, that is a fall in mortality.
+Mort_to_Prev is a strong pull, not a re-weighting. Exp 53 arm 2's posterior predictive for it is 0.0909 per year (95% 0.0640-0.1182) against the data's 0.0537 (0.0418-0.0690): the two intervals barely overlap. Meeting the target means cutting TB mortality by about 40% relative to prevalence, and since prevalence is pinned by the survey, that is a fall in mortality.
 
 The reason to expect the model can do it coherently, rather than by distorting something else, is that `sym_dead` is both a death rate and an exit from symptomatic TB. Lowering it removes deaths and lengthens symptomatic episodes at the same time, which raises prevalence relative to incidence — so the same move that fixes the mortality level should push Prev_to_Inc up from 1.61 toward 2.10. If that is what happens, the two standing misses have one cause. If instead prevalence is held down by compensating changes elsewhere (faster self-cure, higher treatment coverage) while Prev_to_Inc stays put, then the mortality level and the incidence level are separate problems, and the incidence definition — the next item on the Plan — is the place to look.
 
