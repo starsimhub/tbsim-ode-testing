@@ -17,7 +17,8 @@ import numpy as np
 import sciris as sc
 from scipy import stats
 
-__all__ = ['nat_prior', 'tx_prior', 'arm_prior', 'widened', 'u_pre_top', 'x_u', 'Space', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at']
+__all__ = ['nat_prior', 'tx_prior', 'arm_prior', 'widened', 'u_pre_top', 'x_u', 'x_pub', 'calibrated_prior', 'h_knot_years', 'Space',
+           'SpaceCalibrated', 'x_priv_from_or', 'or_from_x_priv', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at']
 
 # Natural history and coverage: (low, high, log-uniform?). Exp 24's priors, with over_detection's U(0, 0.5) (exp 36) and tx_covg_2024's
 # U(0.30, 0.95) (exp 37). v14 computes over-detection from f and sets efficacy and relapse itself, so the last four are fixed, not calibrated
@@ -72,6 +73,32 @@ widened = sc.objdict(pi=(0.1, 1.0), sym_dead_1995=(0.1, 1.0), zeta=(0.2, 1.0), r
 arm_prior = {1: ('r', 0.0, 2.0), 2: ('q', 0.5, 1.0), 3: ('rho94', 0.0, 0.5)}
 
 names = nat_names + list(tx_prior) # The 29 common parameters, in order
+
+
+# The treatment inputs calibrated rather than solved, adopted from `experiments/53_calibrated_treatment_inputs` (user, 2026-12-19): mu_f as a
+# fraction v of the deaths rule's limit, loss to follow-up at four knot years, and the two inputs exp 53's arm 2 freed. As (kind, lo, hi)
+x_pub = 0.30  # The public sector's clinically diagnosed share, held fixed; only the sectors' ratio is identified, since f absorbs the level
+h_knot_years = [1999, 2003, 2014, 2023]
+calibrated_prior = sc.objdict(
+    v_mu      = ('uniform', 0.0, 1.0),  # mu_f = v x mu_f_limit(), so the deaths rule holds by construction and no draw is rejected for it
+    h1999     = ('log', 0.158, 1.42),   # Loss to follow-up at the knot years, the solved values divided and multiplied by 3. Log scales: they
+    h2003     = ('log', 0.049, 0.44),   # span more than an order of magnitude. Deliberately generous, since the lost-share targets set h and
+    h2014     = ('log', 0.039, 0.35),   # the priors only have to avoid binding. No monotonicity is imposed: the targets impose the fall
+    h2023     = ('log', 0.013, 0.12),
+    or_sector = ('uniform', 3.5, 6.8),  # The clinically diagnosed odds ratio between sectors (the review's range; 4.33 at v14's fixed shares)
+    x_u       = ('uniform', 0.84, 1.0), # The clinically diagnosed share of unnotified private courses (the review's 0-16% confirmed)
+)
+
+
+def x_priv_from_or(r, pub=x_pub):
+    """ The private sector's clinically diagnosed share from its odds ratio against the public sector's """
+    o = r*pub/(1 - pub)
+    return float(o/(1 + o))
+
+
+def or_from_x_priv(priv, pub=x_pub):
+    """ The odds ratio the two shares give (4.33 at v14's fixed 0.30 and 0.65) """
+    return float((priv/(1 - priv))/(pub/(1 - pub)))
 
 
 def tau(f):
@@ -155,6 +182,29 @@ class Space:
                 _, lo, hi = arm_prior[self.arm]
                 z.append((v - lo)/(hi - lo))
         return np.clip(np.array(z, dtype=float), 1e-6, 1 - 1e-6)
+
+
+class SpaceCalibrated(Space):
+    """
+    The adopted parameter space (user, 2026-12-19; `experiments/53_calibrated_treatment_inputs`): an arm's parameters plus the treatment
+    inputs that used to be solved from WHO's recorded outcomes before each run, or held fixed.
+
+    With `extra`, an experiment adds its own parameters on top, as it would to `Space`. 37 parameters at arm 3, against `Space(3)`'s 30.
+    """
+
+    def __init__(self, arm=3, extra=None):
+        both = sc.objdict(calibrated_prior)
+        both.update(sc.objdict(extra or {}))
+        super().__init__(arm=arm, extra=both)
+
+    def __repr__(self):
+        return f'SpaceCalibrated(arm={self.arm}): {len(self.names)} parameters'
+
+    def finalise(self, x):
+        """ h as a dict over its knot years, and the private sector's clinically diagnosed share from the calibrated odds ratio """
+        x['h_knots'] = {y: x[f'h{y}'] for y in h_knot_years}
+        x['x_priv'] = x_priv_from_or(x['or_sector'])
+        return x
 
 
 def nat_to_pars(theta):

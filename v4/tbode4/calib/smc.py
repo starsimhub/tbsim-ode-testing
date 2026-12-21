@@ -18,11 +18,11 @@ import sciris as sc
 import starsim as ss
 
 from .. import save_versions, versions
-from .pars import Space
+from .pars import Space, SpaceCalibrated
 from .targets import targets, target_keys, loglik, adjust, targets_used, _set_used
 from . import model as md
 
-__all__ = ['output_keys', 'keys', 'Space', 'score', 'smc_staged', 'run_smc', 'set_arm', 'set_space', 'set_targets', 'arm', 'space']
+__all__ = ['output_keys', 'keys', 'Space', 'score', 'smc_staged', 'run_smc', 'set_arm', 'set_space', 'set_targets', 'use_calibrated_inputs', 'arm', 'space']
 
 # Reported alongside the targets for every point
 output_keys = ['prev_pt', 'odds_ratio', 'eta_run', 'unnotified_share_2019', 'notifications_2015', 'notifications_2019', 'notifications_2024',
@@ -45,6 +45,19 @@ def set_space(sp):
     global space
     space = sp
     return space
+
+
+def use_calibrated_inputs(arm=3, n=None, extra=None, targets=None):
+    """
+    Install the adopted model (user, 2026-12-19; exp 53's arm 2): the treatment inputs that used to be solved or fixed become parameters, and
+    WHO's recorded outcomes enter as a Dirichlet plus three lost-share targets. Call it before a pool is forked, so its workers inherit it.
+
+    An experiment adds its own parameters through `extra`, as it would to `Space`, and its own target changes through `targets`, a set the
+    adopted outcome targets are then added to. Returns the space and the keys `score()` keeps.
+    """
+    sp = set_space(SpaceCalibrated(arm=arm, extra=extra))
+    kept = set_targets(md.targets_calibrated(n=n if n is not None else md.n_eff, base=targets))
+    return sc.objdict(space=sp, kept=kept)
 
 
 def set_targets(tg):

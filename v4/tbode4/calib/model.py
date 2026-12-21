@@ -29,11 +29,11 @@ from .. import (WPP, age_edges, sexes, tb_states, wpp_edges, ode_demographics, s
                 phase_lengths, q_phases, solve_v13, tb_death_on_treatment, outcome_shares_v12, returns_notified, v14_schedules, tx_outputs, treat)
 from .. import fastode as fo
 from .pars import to_pars, zeta_at, sym_dead_at
-from .targets import loglik
+from .targets import loglik, targets
 
 __all__ = ['start', 'stop', 'h0', 'knots', 'window', 'years', 'draw', 'series', 'run_targets', 'solve', 'frozen_sim', 'main_sim', 'incidence',
            'population_by_age', 'untreated_equilibrium', 'progression', 'yearly_series', 'who_outcomes', 'notification_data', 'outcome_parts',
-           'run_jobs', 'free_memory', 'memory_guard']
+           'run_jobs', 'free_memory', 'memory_guard', 'n_eff', 'who_shares', 'who_lost', 'targets_calibrated']
 
 here = sc.thispath(__file__)
 datadir = here / 'data'
@@ -469,6 +469,43 @@ def who_outcomes(years=window, yearly=False):
     if yearly:
         return df
     return {k: float(df[k].mean()) for k in ['died', 'lost', 'failed', 'success']}
+
+
+#%% The likelihood on WHO's recorded outcomes (adopted from exp 53)
+
+n_eff = 2000.0 # The effective cohort behind every outcome target: what `recorded_failure`, Beta(11, 2034), already assumed
+
+
+def who_shares(years=window):
+    """ WHO's four recorded shares averaged over cohorts started in `years`, adjusted to the all-new-case basis (exp 35), in the model's keys """
+    import pandas as pd
+    s = pd.read_csv(datadir / 'outcomes_all_new.csv').set_index('year').loc[list(years), ['died_adj', 'lost_adj', 'failed_adj']].mean()
+    return dict(recorded_success=float(1 - s.sum()), recorded_failure=float(s.failed_adj), recorded_died=float(s.died_adj),
+                recorded_lost=float(s.lost_adj))
+
+
+def who_lost(year):
+    """ WHO's recorded lost share of cohorts started in `year`, on the same basis """
+    import pandas as pd
+    return float(pd.read_csv(datadir / 'outcomes_all_new.csv').set_index('year').loc[year, 'lost_adj'])
+
+
+def targets_calibrated(n=n_eff, base=None):
+    """
+    The adopted target set (user, 2026-12-19; exp 53): the 16 of `targets` that stay, a Dirichlet on WHO's four recorded shares over cohorts
+    started 2019-2023, and a Beta on the lost share at each of h's three earlier knots, all at an effective cohort of `n`.
+
+    `recorded_failure` goes, since the Dirichlet's failed component replaces it: Beta(11, 2034) against a marginal of Beta(10.8, 1989.2), the
+    same target to three decimal places. `base` overrides the set the 16 come from, for an experiment that also changes one of them.
+    """
+    tg = {k: v for k, v in (base if base is not None else targets).items() if k != 'recorded_failure'}
+    sh = who_shares()
+    keys = ('recorded_success', 'recorded_failure', 'recorded_died', 'recorded_lost')
+    tg['recorded_outcomes'] = dict(kind='dirichlet', keys=keys, alpha=tuple(n*sh[k] for k in keys))
+    for y in lost_knots:
+        q = who_lost(y)
+        tg[f'lost_{y}'] = dict(kind='beta', a=n*q, b=n*(1 - q))
+    return tg
 
 
 #%% Running draws in a pool

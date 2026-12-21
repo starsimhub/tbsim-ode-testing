@@ -207,8 +207,48 @@ def test_dirichlet():
         calib.set_targets(calib.targets)
 
 
+def test_calibrated_inputs():
+    """ The adopted model (exp 53's arm 2): 37 parameters, the four outcome targets, and the deaths rule holding by construction """
+    sp = calib.SpaceCalibrated(3)
+    assert len(sp.names) == 37, 'arm 3 plus the seven calibrated treatment inputs'
+    assert sp.names[-7:] == ['v_mu', 'h1999', 'h2003', 'h2014', 'h2023', 'or_sector', 'x_u'], 'the added parameters, in order'
+    rng = np.random.default_rng(3)
+    for _ in range(20):
+        x = sp.from_unit(rng.random(len(sp.names)))
+        assert set(x['h_knots']) == {1999, 2003, 2014, 2023}, 'h is finalised as a dict over its knot years'
+        assert 0.6 < x['x_priv'] < 0.75, "the private sector's share follows from the odds ratio"
+        nat, trend, tx = calib.to_pars(x)
+        limit = calib.mu_f_limit(trend, tx.c, x['u_mu'])
+        assert np.isclose(tx.mu_f, x['v_mu']*limit), 'mu_f is its fraction of the deaths rule limit'
+        assert tx.mu_f <= limit + 1e-12, 'the deaths rule holds by construction'
+    assert np.isclose(calib.or_from_x_priv(0.65), 4.3333333333333330), "v14's fixed shares give the review's 4.33"
+    assert np.isclose(calib.x_priv_from_or(calib.or_from_x_priv(0.65)), 0.65), 'the two maps are inverses'
+
+
+def test_calibrated_targets():
+    """ The adopted target set: 20 targets, with the Dirichlet's failed marginal reproducing the `recorded_failure` it replaces """
+    tg = calib.model.targets_calibrated()
+    assert len(tg) == 20 and 'recorded_failure' not in tg, 'recorded_failure gives way to the Dirichlet and three lost-share targets'
+    assert [k for k in tg if k.startswith('lost_')] == ['lost_1999', 'lost_2003', 'lost_2014']
+    d = tg['recorded_outcomes']
+    assert d['kind'] == 'dirichlet' and np.isclose(sum(d['alpha']), calib.model.n_eff), 'the alphas sum to the effective cohort'
+    m = calib.dirichlet_marginals(d)['recorded_failure']
+    old = calib.targets['recorded_failure']
+    lo, hi = calib.interval(m)
+    lo0, hi0 = calib.interval(old)
+    assert abs(lo - lo0) < 5e-4 and abs(hi - hi0) < 5e-4, 'the failed marginal matches Beta(11, 2034) to three decimals'
+    try:
+        got = calib.use_calibrated_inputs()
+        assert len(got.space.names) == 37 and 'recorded_died' in got.kept, 'the installer sets both the space and the targets'
+    finally:
+        calib.set_space(calib.Space(3))
+        calib.set_targets(calib.targets)
+
+
 if __name__ == '__main__':
     test_space()
+    test_calibrated_inputs()
+    test_calibrated_targets()
     test_space_extra()
     test_mu_f_limit()
     test_given_values()
