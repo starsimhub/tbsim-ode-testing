@@ -37,12 +37,29 @@ with p = 0.750, the pulmonary share of new and relapse notifications (CONVENTION
 
 Four choices in that definition, each with its alternative:
 
-- **2020, for consistency with Prev_to_Inc,** which pairs the same survey prevalence with 2020 incidence. The survey ran 2019-2021; its three-year mean gives 0.0537, 6% higher, which is reported as a check and not used. WHO's India mortality estimates dip in 2020 and recover in 2021, so no COVID correction is attempted — the model has no disruption (CONVENTIONS.md 11).
+- **2020, the survey's year** — see "Which year the level is anchored at" below.
 - **HIV-negative deaths, as Mort_to_Inc uses.** Prev_to_Inc keeps HIV-positive TB in its incidence, to match a survey denominator that does not exclude it. HIV-positive TB is 6.7% of TB deaths in 2020 against about 3% of incidence, so either choice sits inside σ.
 - **σ = 0.120, the mortality estimate's own log-SD** from WHO's 95% bounds. Taken with the prevalence target, which already carries the survey's uncertainty, this makes the pair behave like independent targets on prevalence and on mortality. Combining the two uncertainties in quadrature (0.166) would count the survey's twice; it is reported as a sensitivity, not used. The survey's prevalence now enters four targets (prevalence, Prev_to_Inc, Prev_to_Notif and this one), and the σ choice is what keeps it from being weighted four times.
 - **Mort_to_Inc is removed, not kept alongside.** Mort_to_Prev at 2020, Mort_Ratio (2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005) pin the whole mortality series between them. Keeping both would fit mortality to prevalence and to incidence at once, which is the tension this experiment is meant to resolve.
 
 The target count stays at 20 (17 of CONVENTIONS.md 11 as exp 53 left them, with `recorded_failure` replaced by the Dirichlet and three lost-share targets).
+
+#### Which year the level is anchored at
+
+The mortality targets are a level and a trend. The trend is Mort_Ratio (deaths 2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005), which chain 2005 to 2024 and are matched to the incidence ratios at the same years. The level is the target replaced here, which sits at one end of that chain, so moving it to 2020 takes the anchor off the chain.
+
+**That is deliberate, because putting it back on the chain weakens it.** The alternative anchor is mortality in 2024 over the same survey prevalence, which keeps the level at the chain's end:
+
+| Anchor | Data (95%) | Exp 53 arm 2 predicts | Gap |
+|---|---|---|---|
+| Mortality 2020 ÷ prevalence 2020 | 0.0508 (0.0402-0.0643) | 0.0910 (0.0642-0.1181) | 1.79x; the intervals meet at a point |
+| Mortality 2024 ÷ prevalence 2020 | 0.0500 (0.0394-0.0634) | 0.0709 (0.0502-0.0982) | 1.42x; the intervals overlap broadly |
+
+The gap shrinks at a 2024 anchor because the model's mortality falls faster than the data's over 2020-2024, so that anchor folds part of the level error into a trend Mort_Ratio already fits. The level target and the trend targets would then overlap instead of dividing the work between them. This experiment is a test of the level, so the level target is kept clean and the ratios carry the trend.
+
+**The survey's year is the natural anchor for a level.** Prev_to_Inc pairs the survey's prevalence with 2020 incidence and Prev_to_Notif with 2019 notifications, so Mort_to_Prev joins that family rather than the mortality chain: levels anchored at the survey, trends by the 2005/2015/2024 ratios. Mortality at 2024 stays constrained, by the 2020 level and the two ratios acting on a smooth two-parameter rate trend.
+
+**Two alternatives inside the survey window, both reported and neither used:** 2019, as Prev_to_Notif uses, gives 0.0560 (sigma 0.138); the 2019-2021 mean, matching the survey's field period, gives 0.0537 (sigma 0.128). Both are within sigma of 2020's 0.0508, and the model's own value is the same at all three to 0.001, so the choice does not change what the experiment tests. No COVID correction is attempted: WHO's India mortality dips 9% in 2020 and recovers in 2021, far milder than the 32% fall in notifications that moved Prev_to_Notif's year to 2019 (CONVENTIONS.md 11), and the model has no disruption.
 
 ### Change 2: an exponential fall in `sym_dead`
 
