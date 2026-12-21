@@ -1,6 +1,6 @@
 # 54: a mortality ÷ prevalence target, and the shape of the fall in the TB death rate
 
-**Status:** built; stage 0 passes (`checks.out`). Stage 1 (coverage) and stage 2 (SMC) to come.
+**Status:** stages 0 and 1 pass (`checks.out`, `coverage_arm1.out`, `coverage_arm2.out`). Stage 2 (SMC on Coiled) to come.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
@@ -114,7 +114,7 @@ Everything else of exp 53's adopted arm 2: the model, the 37 parameters and thei
    - step halving under the exponential shape at three posterior points: 2-month against 1-month steps, largest relative difference over the targets (standard 0.1%);
    - the new target derived from WHO's files, with the 2019-2021 and quadrature-σ alternatives reported alongside;
    - `v4/tests/test_calib.py` extended to the new target and schedule.
-1. **Coverage check** (laptop): 2,000 prior draws per target set, each target's data interval against the prior predictive spread (CONVENTIONS.md 8). The question that matters here is whether Mort_to_Prev is reachable at all. An indicative check on exp 53's existing prior draws — using Mort_to_Inc ÷ Prev_to_Inc as a proxy, which mixes 2024 and 2020 and so is approximate — says it is: 30% of usable prior draws fall below the data value and 27% inside its 95% interval. Stage 1 computes it properly.
+1. **Coverage check** (laptop, done; `coverage_arm1.out` and `coverage_arm2.out`): 2,000 prior draws per target set, each target's data interval against the prior predictive spread (CONVENTIONS.md 8). Arms 1 and 3 share a target set and arm 2 shares exp 53 arm 2's, so two runs cover all four cells. Both pass, with 872 and 875 draws usable (the rest have no untreated equilibrium). **Mort_to_Prev is comfortably reachable:** its prior predictive runs 0.0287-0.2532 against a data interval of 0.0384-0.0751, with 33.0% of usable draws inside it — better covered than the Mort_to_Inc it replaces (25.8%) and than most of the set. `prev_to_inc` and `relapse_12` overlap their intervals without spanning them, as in exps 51 and 53. No draw meets all 23 at once, as in every run since exp 46 (CONVENTIONS.md 8).
 2. **SMC** (Coiled): arms 1, 2 and 3, one seed each, then a second seed for whichever is adopted. At exp 53's measured 2.79 worker-seconds per model run, about 4.5 hours a run on one 32-vCPU spot VM. Budget agreed from `launch.py plan` before submitting.
 
 ## What this is up against

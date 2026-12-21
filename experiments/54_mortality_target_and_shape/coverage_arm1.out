@@ -1,0 +1,27 @@
+Coverage check, arm 1: 2000 prior draws; by status {'no_equilibrium': 1128, 'ok': 872}
+  target                            data 95%     prior predictive 2.5-97.5%  share inside  inside the spread
+  prevalence                0.0025-0.0039             0.0000-0.1833                 5.7%  yes
+  prop_asymptomatic         0.5837-0.7185             0.5345-0.7882                65.3%  yes
+  prev_to_inc               1.6062-2.7330             0.9963-2.5895                38.4%  partly
+  prev_to_notif             1.7656-2.8786             1.5422-8.7873                29.2%  yes
+  inc_ratio                 0.6517-1.0105             0.4122-1.1082                68.8%  yes
+  mort_ratio                0.5783-0.9271             0.2254-0.9537                48.3%  yes
+  prev_2040_ratio           0.5556-1.1705             0.1225-1.2450                59.4%  yes
+  ProgressionY1             0.0435-0.0629             0.0087-0.1651                14.9%  yes
+  ProgressionRatio          0.5769-0.7620             0.2521-0.8496                33.4%  yes
+  notif_ratio               1.1673-1.7275             0.5845-2.5198                46.9%  yes
+  relapse_12                0.0270-0.1350             0.0322-0.2825                49.2%  partly
+  eta                       0.0068-0.1002             0.0011-0.1271                78.7%  yes
+  notif_pt                  0.1235-0.3046             0.0825-0.6036                51.3%  yes
+  inc_ratio_2005            0.6039-1.0000             0.4363-1.2127                59.4%  yes
+  mort_ratio_2005           0.4177-0.7147             0.2884-0.9328                52.9%  yes
+  mort_to_prev              0.0384-0.0751             0.0287-0.2532                33.0%  yes
+  recorded_success          0.9112-0.9345             0.7792-0.9541                17.5%  yes
+  recorded_failure          0.0027-0.0091             0.0016-0.1155                15.5%  yes
+  recorded_died             0.0356-0.0535             0.0108-0.1585                17.3%  yes
+  recorded_lost             0.0205-0.0347             0.0113-0.0608                39.6%  yes
+  lost_1999                 0.1960-0.2320             0.0769-0.4755                 8.4%  yes
+  lost_2003                 0.0608-0.0834             0.0243-0.1805                13.0%  yes
+  lost_2014                 0.0472-0.0674             0.0194-0.1472                15.8%  yes
+  draws meeting all 23 targets at once: 0 of 872 usable (for information; CONVENTIONS.md 8)
+  PASS (each target's own coverage)
