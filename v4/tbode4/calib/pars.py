@@ -18,7 +18,7 @@ import sciris as sc
 from scipy import stats
 
 __all__ = ['nat_prior', 'tx_prior', 'arm_prior', 'widened', 'u_pre_top', 'x_u', 'x_pub', 'calibrated_prior', 'h_knot_years', 'Space',
-           'SpaceCalibrated', 'x_priv_from_or', 'or_from_x_priv', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at']
+           'SpaceCalibrated', 'x_priv_from_or', 'or_from_x_priv', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at', 'sym_dead_knots']
 
 # Natural history and coverage: (low, high, log-uniform?). Exp 24's priors, with over_detection's U(0, 0.5) (exp 36) and tx_covg_2024's
 # U(0.30, 0.95) (exp 37). v14 computes over-detection from f and sets efficacy and relapse itself, so the last four are fixed, not calibrated
@@ -226,6 +226,7 @@ def nat_to_pars(theta):
         efficacy_2024  = t['efficacy_1995'] + t['efficacy_frac']*(0.95 - t['efficacy_1995']), # tb_LAI_TPT's EFF_CEIL
         p_relapse      = t['p_relapse'],
         over_detection = t['over_detection'],
+        sym_dead_shape = 'linear', # Exp 54's option; `to_pars` overrides it from the parameter dict
     )
     return nat, trend
 
@@ -233,6 +234,7 @@ def nat_to_pars(theta):
 def to_pars(x):
     """ A parameter dict -> the natural history, the trend and v14's treatment values (efficacy, p_relapse and over_detection are unused) """
     nat, trend = nat_to_pars([x[k] if k in x else nat_fixed[k] for k in all_nat_names])
+    trend.sym_dead_shape = str(x.get('sym_dead_shape', 'linear')) # Exp 54: the path of sym_dead's fall between its two calibrated levels
     pi = nat['rr_reinfection_treat']
     tx = sc.objdict(c=x['alpha']*e, sigma=x['sigma'], kappa=x['kappa'], psi=x['psi'], half_life=x['half_life']/12, mu0=x['u_mu']*trend.sym_dead_2024,
                     rr_treat=pi + x['omega']*(1 - pi), f=x['f'], u_pre=x['u_pre'], r2019=x['r2019'], r2024=x['r2024'], zeta=x['zeta'],
@@ -263,6 +265,29 @@ def zeta_at(tx, y):
     return float(np.interp(y, [2015.0, 2019.0], [pre, tx.zeta]))
 
 
+def sym_dead_knots(trend):
+    """
+    The knots of `sym_dead`'s fall from its 1995 value to its 2024 value, to be read with linear interpolation and held constant outside.
+
+    `trend.sym_dead_shape` picks the path between the two, which are calibrated either way (exp 54):
+
+    - 'linear' (the default): the two endpoints, as v14 has it.
+    - 'exponential': a constant proportional rate lambda = ln(1995 value / 2024 value) / 29, given as yearly knots, since Starsim's
+      `ss.timeseries` interpolates by step, linearly or by a cosine, not exponentially. The chord's error within a year is about lambda^2/8,
+      under 0.03% of the level at the posterior's lambda.
+    """
+    a, b = float(trend.sym_dead_1995), float(trend.sym_dead_2024)
+    shape = trend.get('sym_dead_shape', 'linear')
+    if shape == 'linear':
+        return {1995.0: a, 2024.0: b}
+    if shape == 'exponential':
+        lam = np.log(a/b)/29.0 if b > 0 and a > b else 0.0
+        return {float(y): float(a*np.exp(-lam*(y - 1995))) for y in range(1995, 2025)}
+    errormsg = f"sym_dead_shape is 'linear' or 'exponential', not {shape!r}"
+    raise ValueError(errormsg)
+
+
 def sym_dead_at(trend, y):
-    """ The TB death rate of symptomatic TB in year y: linear from its 1995 value to its 2024 value, constant outside """
-    return float(np.interp(y, [1995.0, 2024.0], [trend.sym_dead_1995, trend.sym_dead_2024]))
+    """ The TB death rate of symptomatic TB in year y, from `sym_dead_knots`: constant before 1995 and after 2024 """
+    k = sym_dead_knots(trend)
+    return float(np.interp(y, sorted(k), [k[j] for j in sorted(k)]))

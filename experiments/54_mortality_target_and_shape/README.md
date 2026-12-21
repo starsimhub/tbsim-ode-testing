@@ -1,6 +1,6 @@
 # 54: a mortality ÷ prevalence target, and the shape of the fall in the TB death rate
 
-**Status:** design, awaiting approval. Nothing built or run.
+**Status:** built; stage 0 passes (`checks.out`). Stage 1 (coverage) and stage 2 (SMC) to come.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
@@ -71,7 +71,7 @@ A 2024 size target would fold part of the error into the 2020-2024 trend, which 
 
 **Same two parameters, same endpoints, different path.** `sym_dead` is calibrated as a 1995 level and `frac`, the fraction of the way from that level down to 0.05 reached by 2024 (`sym_dead_2024 = sym_dead_1995 − frac × (sym_dead_1995 − 0.05)`), constant outside 1995-2024. Only the interpolation between the two changes, from linear to exponential at a constant proportional rate λ = ln(`sym_dead_1995` ÷ `sym_dead_2024`) ÷ 29.
 
-**Implementation.** The same `ss.timeseries`, with yearly knots over 1995-2024 at the exponential values and linear interpolation between them; Starsim's `timeseries` offers step, linear and cosine, not exponential. The chord's error within a year is about λ²/8, under 0.03% of the level at the posterior's λ. `tbode4.calib.pars.sym_dead_at()`, which the deaths rule and the frozen start read, changes with it, so the schedule and the rule stay consistent.
+**Implementation.** The same `ss.timeseries`, with yearly knots over 1995-2024 at the exponential values and linear interpolation between them; Starsim's `timeseries` offers step, linear and cosine, not exponential. The chord's error within a year is about λ²/8, measured at 0.015-0.035% of the level across exp 53's posterior (stage 0), well inside the 0.1% standard that step halving is held to. `tbode4.calib.pars.sym_dead_at()`, which the deaths rule and the frozen start read, changes with it, so the schedule and the rule stay consistent.
 
 **The deaths rule and μ_f's parameterisation carry over unchanged.** `sym_dead` still falls monotonically, so 2024 is still its minimum over the window and phase 1 in 2024 still binds; μ_f stays a fraction v of `sym_dead_2024` × (1 − u_μ) ÷ (1 − c), and no draw is rejected (exp 53). Stage 0 rechecks this rather than assuming it.
 
@@ -107,7 +107,7 @@ Everything else of exp 53's adopted arm 2: the model, the 37 parameters and thei
 
 ### Stages
 
-0. **Build and checks** (laptop, `checks.py`), before anything is calibrated:
+0. **Build and checks** (laptop, `checks.py`, done; output in `checks.out`), before anything is calibrated:
    - with both options off, a draw reproduces exp 53's arm 2 exactly, at three points from its posterior;
    - the exponential schedule: the sim's `sym_dead` by year against the closed form, and `sym_dead_at()` against both, with the yearly-knot approximation's largest error;
    - the deaths rule holds in all three phases for 100,000 prior draws under the exponential shape, confirming that 2024 still binds;

@@ -28,7 +28,7 @@ import starsim as ss
 from .. import (WPP, age_edges, sexes, tb_states, wpp_edges, ode_demographics, settled_start, progression_targets, TBTreat, TBTreatV12,
                 phase_lengths, q_phases, solve_v13, tb_death_on_treatment, outcome_shares_v12, returns_notified, v14_schedules, tx_outputs, treat)
 from .. import fastode as fo
-from .pars import to_pars, zeta_at, sym_dead_at
+from .pars import to_pars, zeta_at, sym_dead_at, sym_dead_knots
 from .targets import loglik, targets
 
 __all__ = ['start', 'stop', 'h0', 'knots', 'window', 'years', 'draw', 'series', 'run_targets', 'solve', 'frozen_sim', 'main_sim', 'incidence',
@@ -204,7 +204,7 @@ def main_sim(nat, trend, tx, sol, sched, init, h, substeps, unnotified=True, spl
     """
     nat = {k: v for k, v in nat.items() if k not in ['sym_dead', 'mu']}
     nat['rr_reinfection_treat'] = tx.rr_treat
-    sym_dead = ss.peryear(ss.timeseries({1995.0: trend.sym_dead_1995, 2024.0: trend.sym_dead_2024}, interpolation='linear'))
+    sym_dead = ss.peryear(ss.timeseries(sym_dead_knots(trend), interpolation='linear')) # Exp 54: yearly knots when the fall is exponential
     extra = dict(tx_unnotified=sched.tx_unnotified, r_unnotified=sched.r_unnotified) if unnotified else {}
     if unnotified and sched.get('tx_unnotified_death', None) is not None: # Exp 50
         extra['tx_unnotified_death'] = sched.tx_unnotified_death
@@ -298,7 +298,7 @@ def run_targets(s, prog, closed, w=1.0):
     reported = (1 + s.od)*s.tx_start
     counted = s.first - (1 - w)*s.back
     inc = {y: total(counted, y) for y in [2005, 2015, 2020, 2024]}
-    deaths = {y: total(s.deaths, y) for y in [2005, 2015, 2024]}
+    deaths = {y: total(s.deaths, y) for y in [2005, 2015, 2019, 2020, 2021, 2024]}
     notif = {y: total(reported, y) for y in [2015, 2019, 2024]}
     p15 = lambda y: s.prev_15[at(y)]
     hid = count(s.hidden, 2019, 2023)
@@ -307,6 +307,9 @@ def run_targets(s, prog, closed, w=1.0):
     odds = lambda x: x/(1 - x)
     unn19, start19 = count(s.unnotified, 2019, 2019), count(s.tx_start, 2019, 2019)
     v = dict(prevalence=p15(2020), prop_asymptomatic=s.prop_asy_15[at(2020)], prev_to_inc=p15(2020)/inc[2020], mort_to_inc=deaths[2024]/inc[2024],
+             # Exp 54: TB deaths per prevalent case per year, over the survey's field period. Always computed; a target only where an
+             # experiment makes it one, and reported alongside mort_to_inc otherwise
+             mort_to_prev=np.mean([deaths[y] for y in [2019, 2020, 2021]])/p15(2020),
              prev_to_notif=p15(2020)/notif[2019] if notif[2019] > 0 else np.nan, inc_ratio=inc[2024]/inc[2015], mort_ratio=deaths[2024]/deaths[2015],
              prev_2040_ratio=p15(2040)/p15(2020), notif_ratio=notif[2024]/notif[2015] if notif[2015] > 0 else np.nan,
              inc_ratio_2005=inc[2015]/inc[2005], mort_ratio_2005=deaths[2015]/deaths[2005],

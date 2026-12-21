@@ -1,0 +1,36 @@
+Exp 54, stage 0
+
+Arm 1: mortality target mort_to_prev, sym_dead falls linear; 37 parameters, 20 targets
+Arm 2: mortality target mort_to_inc, sym_dead falls exponential; 37 parameters, 20 targets
+Arm 3: mortality target mort_to_prev, sym_dead falls exponential; 37 parameters, 20 targets
+
+1. Both options off reproduce exp 53 arm 2, at 3 points from its posterior (log-likelihood [14.63, 28.89, 35.83])
+  point 0 (log-likelihood 14.629): 36 targets, largest relative difference 0.000e+00
+  point 1 (log-likelihood 28.894): 36 targets, largest relative difference 0.000e+00
+  point 2 (log-likelihood 35.834): 36 targets, largest relative difference 0.000e+00
+
+2. The exponential schedule against its closed form
+  point 0: lambda 0.0529/yr, exact at every knot (0.00e+00), largest chord error between knots 0.0350%, constant outside 1995-2024 (0.0e+00), rate 2024/2015 0.6212
+  point 1: lambda 0.0345/yr, exact at every knot (0.00e+00), largest chord error between knots 0.0149%, constant outside 1995-2024 (2.2e-16), rate 2024/2015 0.7329
+  point 2: lambda 0.0382/yr, exact at every knot (0.00e+00), largest chord error between knots 0.0182%, constant outside 1995-2024 (0.0e+00), rate 2024/2015 0.7091
+
+3. The deaths rule under the exponential shape, over 100,000 prior draws
+  100000 of 100000 prior draws usable; the rule is satisfied in every one (largest margin -4.490e-08, must be <= 0)
+  the binding year is 2024 in 100000 of 100000 (100.0%); by year {2024: 100000}
+
+4. Step halving under the exponential shape
+  point 0: halving the step moves targets by at most 0.050% (notifications_2015); log-likelihood by 0.009  [standard 0.1%]
+  point 1: halving the step moves targets by at most 0.056% (notifications_2015); log-likelihood by 0.006  [standard 0.1%]
+  point 2: halving the step moves targets by at most 0.056% (notifications_2015); log-likelihood by 0.001  [standard 0.1%]
+
+5. The new target from WHO's files
+  2019-2021 (adopted)  mortality 16.66 per 100,000   target 0.05368 /yr, sigma 0.1715 (WHO 0.1281 + survey 0.1140), 95% 0.03835-0.07512
+  2019                 mortality 17.38 per 100,000   target 0.05603 /yr, sigma 0.1787 (WHO 0.1376 + survey 0.1140), 95% 0.03947-0.07952
+  2020                 mortality 15.77 per 100,000   target 0.05083 /yr, sigma 0.1654 (WHO 0.1199 + survey 0.1140), 95% 0.03676-0.07029
+  2024                 mortality 15.51 per 100,000   target 0.04997 /yr, sigma 0.1665 (WHO 0.1214 + survey 0.1140), 95% 0.03606-0.06925
+  2020 against a straight line through 2019 and 2021, HIV-negative mortality: -7.7%
+  2020 against a straight line through 2019 and 2021, HIV-negative incidence: -0.6%
+  the same for the three-year mean of mortality: -2.6%
+  p = 0.7499; it cancels in Mort_to_Inc and both mortality ratios, but not in Mort_to_Prev
+
+Total 58 s
