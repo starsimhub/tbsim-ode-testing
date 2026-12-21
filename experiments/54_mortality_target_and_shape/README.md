@@ -44,22 +44,22 @@ Four choices in that definition, each with its alternative:
 
 The target count stays at 20 (17 of CONVENTIONS.md 11 as exp 53 left them, with `recorded_failure` replaced by the Dirichlet and three lost-share targets).
 
-#### Which year the level is anchored at
+#### Which year the mortality level is measured at
 
-The mortality targets are a level and a trend. The trend is Mort_Ratio (deaths 2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005), which chain 2005 to 2024 and are matched to the incidence ratios at the same years. The level is the target replaced here, which sits at one end of that chain, so moving it to 2020 takes the anchor off the chain.
+Three targets carry mortality. Mort_Ratio (deaths 2024 ÷ 2015) and Mort_Ratio_2005 (2015 ÷ 2005) say only how mortality changed; neither says how large it is. The target replaced here is the one that sets the size, and it sits at 2024. Mort_to_Prev sets the size at 2020 instead, the year of the prevalence it is measured against, as Prev_to_Inc and Prev_to_Notif do. The model's mortality is a smooth curve from a two-parameter rate trend, so a size fixed at 2020 fixes it at 2015 and 2024 as well, through the ratios.
 
-**That is deliberate, because putting it back on the chain weakens it.** The alternative anchor is mortality in 2024 over the same survey prevalence, which keeps the level at the chain's end:
+**The size target is not moved to 2024 to match the ratios' years,** although that is possible — mortality in 2024 over the same survey prevalence. It would make the target weaker, because the model's mortality falls faster than the data's over 2020-2024:
 
-| Anchor | Data (95%) | Exp 53 arm 2 predicts | Gap |
+| Size measured at | Data (95%) | Exp 53 arm 2 predicts | Gap |
 |---|---|---|---|
-| Mortality 2020 ÷ prevalence 2020 | 0.0508 (0.0402-0.0643) | 0.0910 (0.0642-0.1181) | 1.79x; the intervals meet at a point |
-| Mortality 2024 ÷ prevalence 2020 | 0.0500 (0.0394-0.0634) | 0.0709 (0.0502-0.0982) | 1.42x; the intervals overlap broadly |
+| 2020, over prevalence 2020 | 0.0508 (0.0402-0.0643) | 0.0910 (0.0642-0.1181) | 1.79x; the intervals meet at a point |
+| 2024, over prevalence 2020 | 0.0500 (0.0394-0.0634) | 0.0709 (0.0502-0.0982) | 1.42x; the intervals overlap broadly |
 
-The gap shrinks at a 2024 anchor because the model's mortality falls faster than the data's over 2020-2024, so that anchor folds part of the level error into a trend Mort_Ratio already fits. The level target and the trend targets would then overlap instead of dividing the work between them. This experiment is a test of the level, so the level target is kept clean and the ratios carry the trend.
+A 2024 size target would fold part of the error into the 2020-2024 trend, which Mort_Ratio already fits, so the size and trend targets would overlap instead of dividing the work. This experiment tests the size, so the size target is kept clean.
 
-**The survey's year is the natural anchor for a level.** Prev_to_Inc pairs the survey's prevalence with 2020 incidence and Prev_to_Notif with 2019 notifications, so Mort_to_Prev joins that family rather than the mortality chain: levels anchored at the survey, trends by the 2005/2015/2024 ratios. Mortality at 2024 stays constrained, by the 2020 level and the two ratios acting on a smooth two-parameter rate trend.
+**The ratios are not re-hinged at 2020 either,** which would make 2020 both the size year and a ratio year. WHO's HIV-negative mortality for India dips in 2020 and recovers (per 100,000: 28.3 in 2015, 23.2 in 2019, 21.0 in 2020, 22.4 in 2021, 20.7 in 2024), so mortality 2024 ÷ 2020 is 0.983 — near enough to no change, an artefact of the dip rather than a fact about the trend — against 0.732 for 2024 ÷ 2015. The rest of the decline would then sit in a single 2020 ÷ 2005 ratio spanning fifteen years. It would also break the pairing with the incidence ratios, which use the same years, and change three targets where this experiment changes one. A size target uses 2020 once; ratios hinged there would inherit the dip twice.
 
-**Two alternatives inside the survey window, both reported and neither used:** 2019, as Prev_to_Notif uses, gives 0.0560 (sigma 0.138); the 2019-2021 mean, matching the survey's field period, gives 0.0537 (sigma 0.128). Both are within sigma of 2020's 0.0508, and the model's own value is the same at all three to 0.001, so the choice does not change what the experiment tests. No COVID correction is attempted: WHO's India mortality dips 9% in 2020 and recovers in 2021, far milder than the 32% fall in notifications that moved Prev_to_Notif's year to 2019 (CONVENTIONS.md 11), and the model has no disruption.
+**Two alternatives inside the survey window, reported and not used:** 2019, as Prev_to_Notif uses, gives 0.0560 (sigma 0.138); the 2019-2021 mean, matching the survey's field period, gives 0.0537 (sigma 0.128). Both are within sigma of 2020's 0.0508, and the model's own value is the same at all three to 0.001, so the choice does not change what the experiment tests. WHO's 2020 dip is 9%, far milder than the 32% fall in notifications that moved Prev_to_Notif's year to 2019 (CONVENTIONS.md 11), and the model has no disruption to match either way.
 
 ### Change 2: an exponential fall in `sym_dead`
 
