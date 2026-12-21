@@ -41,11 +41,13 @@ PRICES = {'Standard_F64als_v7': (3.872, 0.716), 'Standard_F32als_v7': (1.936, 0.
 
 # What a run needs: tbode4 (the calibration and its data, since exp 52) and exp 53's own code. Everything else travelled only because exps 46-51
 # imported each other by path.
-BUNDLE = ['v4/tbode4', 'experiments/54_mortality_target_and_shape/*.py', 'experiments/54_mortality_target_and_shape/coiled/*.py']
+BUNDLE = ['v4/tbode4', 'experiments/54_mortality_target_and_shape/*.py', 'experiments/54_mortality_target_and_shape/targets.csv',
+          'experiments/54_mortality_target_and_shape/coiled/*.py'] # targets.csv too: WHO's own files are in ../data, outside the repo
 
 UNITS = dict( # README, stage 2; smoke: one short capped run per VM size, the same points on each (tag ends in _test, as run.py's tag_of())
     smoke=[dict(arm=1, seed=9, max_runs=5000, tag='arm1_seed9_test')],
     production=[dict(arm=a, seed=1, tag=f'arm{a}_seed1') for a in [1, 2, 3]], # The three new cells; exp 53's arm 2 is the fourth, already run
+    rerun13=[dict(arm=a, seed=1, tag=f'arm{a}_seed1') for a in [1, 3]], # Arms 1 and 3 again after targets.csv joined the bundle; arm 2 was unaffected
     seed2=[dict(arm=1, seed=2, tag='arm1_seed2')], # Placeholder: the second seed goes to whichever arm is adopted, so set `arm` before using it
 )
 vcpus_of = lambda vm: int(re.search(r'(\d+)', vm.split('_')[1]).group(1))

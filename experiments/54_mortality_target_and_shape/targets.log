@@ -1,0 +1,9 @@
+p = 0.7499; the survey: 310.296 per 100,000 aged 15+ from 77 cases (sigma 0.1140)
+Mort_to_Prev by window (the first is adopted):
+                    years  mortality  mortality_lo  mortality_hi  central   sigma  sigma_who
+window                                                                                      
+2019-2021  2019 2020 2021   16.65582      12.76728      21.09765  0.05368  0.1715    0.12813
+2019                 2019   17.38469      13.06551      22.40573  0.05603  0.1787    0.13759
+2020                 2020   15.77268      12.29734      19.67575  0.05083  0.1654    0.11990
+2024                 2024   15.50586      12.04288      19.38233  0.04997  0.1665    0.12140
+2020 against a straight line through 2019 and 2021: mortality -7.7%, incidence -0.6%, the three-year mean of mortality -2.6%

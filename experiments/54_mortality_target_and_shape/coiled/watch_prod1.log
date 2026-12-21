@@ -1,0 +1,11 @@
+2026-12-21 16:54:16 UTC  arm1_seed1: cluster 2610165 scaling, VMs {'starting': 1} ['?']
+2026-12-21 16:54:16 UTC  arm2_seed1: cluster 2610166 scaling, VMs {'starting': 1} ['?']
+2026-12-21 16:54:17 UTC  arm3_seed1: cluster 2610167 scaling, VMs {'pending': 1} ['?']
+2026-12-21 16:59:17 UTC  arm1_seed1: cluster 2610165 stopped, VMs {'stopped': 1} ['?']
+2026-12-21 16:59:17 UTC  arm1_seed1: job ended without a result; resubmitting (Standard_F32als_v7, Standard_F32als_v6, spot)
+2026-12-21 16:59:17 UTC  arm1_seed1: HEAD is 5c918c7, not the run's d34379c; not resubmitting
+Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10592b4d0>
+Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x106ed46d0>, 1614980.733979625)])']
+connector: <aiohttp.connector.TCPConnector object at 0x10592b610>

@@ -28,9 +28,8 @@ Arm 3: mortality target mort_to_prev, sym_dead falls exponential; 37 parameters,
   2019                 mortality 17.38 per 100,000   target 0.05603 /yr, sigma 0.1787 (WHO 0.1376 + survey 0.1140), 95% 0.03947-0.07952
   2020                 mortality 15.77 per 100,000   target 0.05083 /yr, sigma 0.1654 (WHO 0.1199 + survey 0.1140), 95% 0.03676-0.07029
   2024                 mortality 15.51 per 100,000   target 0.04997 /yr, sigma 0.1665 (WHO 0.1214 + survey 0.1140), 95% 0.03606-0.06925
-  2020 against a straight line through 2019 and 2021, HIV-negative mortality: -7.7%
-  2020 against a straight line through 2019 and 2021, HIV-negative incidence: -0.6%
-  the same for the three-year mean of mortality: -2.6%
+  targets.csv against a fresh derivation from WHO's files: largest difference 0.00e+00
+  2020 against a straight line through 2019 and 2021: mortality -7.7%, incidence -0.6%, the three-year mean of mortality -2.6%
   p = 0.7499; it cancels in Mort_to_Inc and both mortality ratios, but not in Mort_to_Prev
 
-Total 58 s
+Total 57 s

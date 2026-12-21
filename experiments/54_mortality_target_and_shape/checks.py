@@ -113,24 +113,29 @@ def check_steps(log, zs):
 
 
 def check_target(log):
-    """ 5. The new target from WHO's files, with the alternatives the README records """
+    """ 5. The stored target against a fresh derivation from WHO's files, with the alternatives the README records """
+    df = exp54.stored()
     rows = []
-    for lab, yrs in [('2019-2021 (adopted)', exp54.survey_years), ('2019', [2019]), ('2020', [2020]), ('2024', [2024])]:
-        t, info = exp54.mort_to_prev(yrs)
+    for lab in df.index:
+        t, info = exp54.mort_to_prev(lab)
         lo, hi = calib.interval(t)
-        rows.append(dict(window=lab, mortality=info.mortality, central=t['mean'], sigma=t['sigma'], lo=lo, hi=hi, sigma_who=info.sigma_who))
-        log(f'  {lab:20s} mortality {info.mortality:5.2f} per 100,000   target {t["mean"]:.5f} /yr, sigma {t["sigma"]:.4f} '
-            f'(WHO {info.sigma_who:.4f} + survey {1/np.sqrt(77):.4f}), 95% {lo:.5f}-{hi:.5f}')
-    b, _, pop = exp54._india()
-    mh = b.e_mort_exc_tbhiv_num/pop
-    ih = (b.e_inc_num - b.e_inc_tbhiv_num)/pop
-    for nm, s in [('mortality', mh), ('incidence', ih)]:
-        off = s[2020]/((s[2019] + s[2021])/2) - 1
-        log(f'  2020 against a straight line through 2019 and 2021, HIV-negative {nm}: {100*off:+.1f}%')
-    off3 = mh.loc[2019:2021].mean()/((mh[2019] + mh[2021])/2) - 1
-    log(f'  the same for the three-year mean of mortality: {100*off3:+.1f}%')
-    log(f'  p = {exp54.p_pulm():.4f}; it cancels in Mort_to_Inc and both mortality ratios, but not in Mort_to_Prev')
-    return rows
+        rows.append(dict(window=lab, mortality=float(info.mortality), central=t['mean'], sigma=t['sigma'], lo=lo, hi=hi,
+                         sigma_who=float(info.sigma_who)))
+        mark = ' (adopted)' if lab == exp54.default_window else ''
+        log(f'  {lab + mark:20s} mortality {info.mortality:5.2f} per 100,000   target {t["mean"]:.5f} /yr, sigma {t["sigma"]:.4f} '
+            f'(WHO {info.sigma_who:.4f} + survey {info.sigma_survey:.4f}), 95% {lo:.5f}-{hi:.5f}')
+    try: # WHO's files are in ../data, outside the repo, so they are here but not on a Coiled VM: check the stored table against them
+        import targets as derive_targets
+        fresh = derive_targets.derive()
+        worst = float(np.abs(fresh[['central', 'sigma', 'mortality']].to_numpy() - df[['central', 'sigma', 'mortality']].to_numpy()).max())
+        log(f'  targets.csv against a fresh derivation from WHO\'s files: largest difference {worst:.2e}')
+        log(f'  2020 against a straight line through 2019 and 2021: mortality {100*fresh.attrs["dip_mortality"]:+.1f}%, '
+            f'incidence {100*fresh.attrs["dip_incidence"]:+.1f}%, the three-year mean of mortality {100*fresh.attrs["dip_mortality_mean"]:+.1f}%')
+        log(f'  p = {fresh.p.iloc[0]:.4f}; it cancels in Mort_to_Inc and both mortality ratios, but not in Mort_to_Prev')
+    except FileNotFoundError:
+        worst = np.nan
+        log("  WHO's own files are not here, so the stored table is taken as it stands")
+    return sc.objdict(rows=rows, fresh_vs_stored=worst)
 
 
 def main():
