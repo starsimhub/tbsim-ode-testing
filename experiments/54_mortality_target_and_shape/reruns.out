@@ -1,0 +1,111 @@
+5. Both mortality quantities for all four cells, from the rerun draws: median (95%). * = the target that cell fits;
+   the other line is that cell's prediction of the target it does not fit
+                                                 data          data_95 exp 53 arm 2: Mort_to_Inc, linear in: 0 1: Mort_to_Prev, linear fall in: 1 2: Mort_to_Inc, exponential fall in: 2 3: Mort_to_Prev, exponential fall in: 3
+quantity                                                                                                                                                                                                                        
+TB mortality 2019-2021 / prevalence 15+ 2020  0.05368  0.03835-0.07512              0.0909 (0.064-0.118)    no     0.0771 (0.0612-0.0953) *    no             0.085 (0.0665-0.114)    no          0.0702 (0.0565-0.0861) *   yes
+TB mortality 2024 / incidence 2024             0.1122    0.08749-0.144            0.123 (0.0995-0.152) *   yes         0.115 (0.0833-0.148)   yes            0.118 (0.102-0.149) *   yes              0.106 (0.0754-0.145)   yes
+
+6. TB mortality per 100,000, posterior median, against WHO's pulmonary-scaled HIV-negative estimate and its 95% bounds.
+   "ok" = the median is inside the bounds; otherwise the ratio of the median to WHO's central estimate
+       who     who_95 exp 53 arm 2: Mort_to_Inc, linear 1: Mort_to_Prev, linear fall 2: Mort_to_Inc, exponential fall 3: Mort_to_Prev, exponential fall
+year                                                                                                                                                   
+2005  38.8  29.2-49.9                        72.4 x1.86                   61.3 x1.58                       66.8 x1.72                        56.1 x1.44
+2015  21.2  15.9-27.2                        37.5 x1.77                   29.9 x1.41                       32.9 x1.55                        28.3 x1.34
+2020  15.8  12.3-19.7                        28.1 x1.78                   22.9 x1.45                       25.1 x1.59                        21.3 x1.35
+2024  15.5  12.0-19.4                        22.2 x1.43                      18.7 ok                       20.6 x1.33                           17.1 ok
+
+7. WHO's four recorded shares by cohort year against the model's (posterior medians of the rerun draws), to confirm that
+   exp 53's treatment fit is unchanged. Four years are targets; the other 21 are predictions
+            role  died arm 1  died arm 2  died arm 3  died WHO  lost arm 1  lost arm 2  lost arm 3  lost WHO
+year                                                                                                        
+1999      target      0.0379      0.0394      0.0385    0.0308      0.2099      0.2157      0.2092    0.2030
+2000  prediction      0.0385      0.0399      0.0391    0.0318      0.1770      0.1824      0.1778    0.1530
+2001  prediction      0.0391      0.0405      0.0397    0.0357      0.1425      0.1472      0.1445    0.1330
+2002  prediction      0.0398      0.0411      0.0403    0.0405      0.1076      0.1106      0.1097    0.0962
+2003      target      0.0404      0.0418      0.0410    0.0463      0.0699      0.0718      0.0732    0.0681
+2004  prediction      0.0404      0.0418      0.0410    0.0381      0.0688      0.0704      0.0718    0.0694
+2005  prediction      0.0404      0.0418      0.0410    0.0385      0.0677      0.0692      0.0703    0.0730
+2006  prediction      0.0404      0.0418      0.0410    0.0392      0.0661      0.0677      0.0689    0.0691
+2007  prediction      0.0404      0.0418      0.0410    0.0382      0.0647      0.0664      0.0677    0.0632
+2008  prediction      0.0404      0.0418      0.0410    0.0378      0.0632      0.0652      0.0660    0.0593
+2009  prediction      0.0404      0.0418      0.0410    0.0380      0.0622      0.0637      0.0642    0.0567
+2010  prediction      0.0404      0.0418      0.0410    0.0362      0.0611      0.0625      0.0625    0.0558
+2011  prediction      0.0404      0.0418      0.0410    0.0357      0.0598      0.0611      0.0611    0.0544
+2012  prediction      0.0404      0.0419      0.0411    0.0395      0.0588      0.0596      0.0596    0.0592
+2013  prediction      0.0405      0.0419      0.0411    0.0413      0.0577      0.0583      0.0578    0.0569
+2014      target      0.0405      0.0419      0.0412    0.0422      0.0569      0.0569      0.0562    0.0569
+2015  prediction      0.0406      0.0420      0.0413    0.0428      0.0525      0.0525      0.0524    0.0527
+2016  prediction      0.0406      0.0421      0.0414    0.0487      0.0479      0.0483      0.0484    0.0517
+2017  prediction      0.0407      0.0422      0.0415    0.0378      0.0438      0.0438      0.0444    0.0451
+2018  prediction      0.0407      0.0422      0.0416    0.0383      0.0397      0.0396      0.0401    0.0425
+2019      target      0.0408      0.0423      0.0417    0.0419      0.0354      0.0352      0.0360    0.0388
+2020      target      0.0409      0.0424      0.0418    0.0471      0.0307      0.0308      0.0317    0.0322
+2021      target      0.0409      0.0424      0.0419    0.0489      0.0264      0.0263      0.0275    0.0272
+2022      target      0.0409      0.0425      0.0420    0.0430      0.0220      0.0217      0.0233    0.0213
+2023      target      0.0410      0.0425      0.0420    0.0396      0.0174      0.0173      0.0193    0.0164
+
+8. True outcomes of a notified course (shares of starts, courses started 2019-2023), medians
+         c complete_cure relapse hidden recorded_failure lost_not_cured died_tb true_cures    r_n unn_cured
+arm                                                                                                        
+1    0.804         0.769   0.103  0.042            0.006          0.013   0.038      0.882  0.175     0.418
+2    0.834         0.798   0.101  0.028            0.006          0.012   0.040      0.898  0.144     0.317
+3    0.823         0.792   0.110  0.021            0.005          0.012   0.039      0.904  0.154     0.415
+
+9. Burden, medians of the rerun draws. Arm 0 is exp 53 arm 2
+Prevalence 15+ per 100,000 on 1 January
+year   1995   2005   2015   2020
+arm                             
+0     576.0  474.0  338.0  304.0
+1     595.0  481.0  333.0  307.0
+2     411.0  392.0  316.0  299.0
+3     432.0  396.0  332.0  307.0
+
+Incidence per 100,000
+year   1990   1995   2000   2005   2010   2015
+arm                                           
+0     362.0  334.0  309.0  285.0  249.0  215.0
+1     329.0  308.0  284.0  258.0  224.0  193.0
+2     271.0  258.0  250.0  244.0  223.0  195.0
+3     253.0  234.0  222.0  224.0  212.0  192.0
+  WHO, every form / pulmonary-scaled HIV-negative: 2000: 321 / 208; 2005: 311 / 216; 2010: 276 / 194; 2015: 236 / 170
+
+TB mortality per 100,000
+year   1990   1995  2000  2005  2010  2015
+arm                                       
+0     123.0  110.0  90.0  72.0  53.0  37.0
+1     109.0   96.0  77.0  61.0  43.0  30.0
+2     120.0  110.0  87.0  67.0  47.0  33.0
+3     105.0   93.0  73.0  56.0  40.0  28.0
+  WHO, every form / pulmonary-scaled HIV-negative: 2000: 98 / 60; 2005: 65 / 39; 2010: 47 / 28; 2015: 32 / 21
+
+Previously treated share of prevalent TB 15+ (survey 2020: 0.265; not a target)
+year   1995   2005   2020
+arm                      
+0     0.107  0.102  0.102
+1     0.130  0.123  0.116
+2     0.097  0.100  0.114
+3     0.107  0.108  0.110
+
+Treatment coverage of symptomatic TB, overall: 1 - e^(-courses for people with TB per person with symptomatic TB per year)
+year   1995   2005   2015   2024   2040
+arm                                    
+0     0.314  0.385  0.607  0.573  0.573
+1     0.341  0.413  0.612  0.557  0.557
+2     0.306  0.439  0.653  0.592  0.592
+3     0.306  0.401  0.611  0.558  0.558
+
+Treatment coverage of symptomatic TB, public (notified): 1 - e^(-courses for people with TB per person with symptomatic TB per year)
+year   1995   2005   2015   2024   2040
+arm                                    
+0     0.011  0.240  0.421  0.543  0.543
+1     0.012  0.255  0.437  0.538  0.538
+2     0.014  0.286  0.465  0.567  0.567
+3     0.013  0.268  0.439  0.547  0.547
+
+Treatment coverage of symptomatic TB, private (unnotified): 1 - e^(-courses for people with TB per person with symptomatic TB per year)
+year   1995   2005   2015   2024   2040
+arm                                    
+0     0.307  0.188  0.322  0.041  0.041
+1     0.333  0.199  0.307  0.030  0.030
+2     0.296  0.214  0.325  0.049  0.049
+3     0.298  0.179  0.275  0.024  0.024

@@ -1,0 +1,6 @@
+run,seed,parameters,stages,max_steps,median_acceptance,points,model_runs,rejected,no_equilibrium,distinct,log_evidence,best_loglik,posterior_loglik_median,share_20_below_best,hours
+exp 53 arm 2,1,37,12,39,0.234,425000,177694,0,1006,996,4.66,36.64,28.9,0.002,4.47
+exp 53 arm 2,2,37,12,38,0.234,424000,171619,0,996,998,4.46,36.74,29.06,0.0,3.34
+arm 1,1,37,12,39,0.234,425000,174149,0,987,999,0.77,33.78,26.1,0.001,3.42
+arm 2,1,37,12,39,0.234,425000,166100,0,963,1000,6.3,36.49,29.86,0.001,3.24
+arm 3,1,37,12,39,0.234,425000,173042,0,1028,1000,3.88,36.3,29.26,0.0,3.41

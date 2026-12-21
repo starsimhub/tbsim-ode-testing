@@ -1,0 +1,5 @@
+year,who,who_95,"exp 53 arm 2: Mort_to_Inc, linear","1: Mort_to_Prev, linear fall","2: Mort_to_Inc, exponential fall","3: Mort_to_Prev, exponential fall"
+2005,38.8,29.2-49.9,72.4 x1.86,61.3 x1.58,66.8 x1.72,56.1 x1.44
+2015,21.2,15.9-27.2,37.5 x1.77,29.9 x1.41,32.9 x1.55,28.3 x1.34
+2020,15.8,12.3-19.7,28.1 x1.78,22.9 x1.45,25.1 x1.59,21.3 x1.35
+2024,15.5,12.0-19.4,22.2 x1.43,18.7 ok,20.6 x1.33,17.1 ok

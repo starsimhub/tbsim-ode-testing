@@ -1,0 +1,320 @@
+exit code 1
+kernel log, last lines:
+
+in mort_to_prev
+    m, lo, hi = who_mortality(years)
+                ~~~~~~~~~~~~~^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 47, in who_mortality
+    b, _, pop = _india()
+                ~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 31, in _india
+    b = pd.read_csv(datadir / 'TB_burden_countries_2026-03-26.csv')
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/batch/data/TB_burden_countries_2026-03-26.csv'
+=== exit code 1, end 2026-12-21 16:55:12 UTC
+
+=== task 0 (arm1_seed1) on coiled-dask-idm-coifd-2610165-worker-spot67MLHP, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-21 16:55:13 UTC
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Traceback (most recent call last):
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 115, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 108, in main
+    smc(int(sys.argv[2]), int(sys.argv[3]), max_runs=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 94, in smc
+    exp54.set_up(arm)
+    ~~~~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 110, in set_up
+    kept = calib.set_targets(targets54(arm))
+                             ~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 91, in targets54
+    tg['mort_to_prev'] = mort_to_prev()[0]
+                         ~~~~~~~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 60, in mort_to_prev
+    m, lo, hi = who_mortality(years)
+                ~~~~~~~~~~~~~^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 47, in who_mortality
+    b, _, pop = _india()
+                ~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 31, in _india
+    b = pd.read_csv(datadir / 'TB_burden_countries_2026-03-26.csv')
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/batch/data/TB_burden_countries_2026-03-26.csv'
+=== exit code 1, end 2026-12-21 16:55:14 UTC
+
+=== task 0 (arm1_seed1) on coiled-dask-idm-coifd-2610165-worker-spot67MLHP, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-21 16:55:15 UTC
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Traceback (most recent call last):
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 115, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 108, in main
+    smc(int(sys.argv[2]), int(sys.argv[3]), max_runs=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 94, in smc
+    exp54.set_up(arm)
+    ~~~~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 110, in set_up
+    kept = calib.set_targets(targets54(arm))
+                             ~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 91, in targets54
+    tg['mort_to_prev'] = mort_to_prev()[0]
+                         ~~~~~~~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 60, in mort_to_prev
+    m, lo, hi = who_mortality(years)
+                ~~~~~~~~~~~~~^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 47, in who_mortality
+    b, _, pop = _india()
+                ~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 31, in _india
+    b = pd.read_csv(datadir / 'TB_burden_countries_2026-03-26.csv')
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/batch/data/TB_burden_countries_2026-03-26.csv'
+=== exit code 1, end 2026-12-21 16:55:16 UTC
+
+=== task 0 (arm1_seed1) on coiled-dask-idm-coifd-2610165-worker-spot67MLHP, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-21 16:55:17 UTC
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Traceback (most recent call last):
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 115, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 108, in main
+    smc(int(sys.argv[2]), int(sys.argv[3]), max_runs=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 94, in smc
+    exp54.set_up(arm)
+    ~~~~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 110, in set_up
+    kept = calib.set_targets(targets54(arm))
+                             ~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 91, in targets54
+    tg['mort_to_prev'] = mort_to_prev()[0]
+                         ~~~~~~~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 60, in mort_to_prev
+    m, lo, hi = who_mortality(years)
+                ~~~~~~~~~~~~~^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 47, in who_mortality
+    b, _, pop = _india()
+                ~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 31, in _india
+    b = pd.read_csv(datadir / 'TB_burden_countries_2026-03-26.csv')
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/batch/data/TB_burden_countries_2026-03-26.csv'
+=== exit code 1, end 2026-12-21 16:55:19 UTC
+
+=== task 0 (arm1_seed1) on coiled-dask-idm-coifd-2610165-worker-spot67MLHP, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-21 16:55:20 UTC
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Traceback (most recent call last):
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 115, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 108, in main
+    smc(int(sys.argv[2]), int(sys.argv[3]), max_runs=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 94, in smc
+    exp54.set_up(arm)
+    ~~~~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 110, in set_up
+    kept = calib.set_targets(targets54(arm))
+                             ~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 91, in targets54
+    tg['mort_to_prev'] = mort_to_prev()[0]
+                         ~~~~~~~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 60, in mort_to_prev
+    m, lo, hi = who_mortality(years)
+                ~~~~~~~~~~~~~^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 47, in who_mortality
+    b, _, pop = _india()
+                ~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 31, in _india
+    b = pd.read_csv(datadir / 'TB_burden_countries_2026-03-26.csv')
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/batch/data/TB_burden_countries_2026-03-26.csv'
+=== exit code 1, end 2026-12-21 16:55:21 UTC
+
+=== task 0 (arm1_seed1) on coiled-dask-idm-coifd-2610165-worker-spot67MLHP, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-21 16:55:22 UTC
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Traceback (most recent call last):
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 115, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 108, in main
+    smc(int(sys.argv[2]), int(sys.argv[3]), max_runs=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 94, in smc
+    exp54.set_up(arm)
+    ~~~~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 110, in set_up
+    kept = calib.set_targets(targets54(arm))
+                             ~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 91, in targets54
+    tg['mort_to_prev'] = mort_to_prev()[0]
+                         ~~~~~~~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 60, in mort_to_prev
+    m, lo, hi = who_mortality(years)
+                ~~~~~~~~~~~~~^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 47, in who_mortality
+    b, _, pop = _india()
+                ~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 31, in _india
+    b = pd.read_csv(datadir / 'TB_burden_countries_2026-03-26.csv')
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/batch/data/TB_burden_countries_2026-03-26.csv'
+=== exit code 1, end 2026-12-21 16:55:23 UTC
+
+=== task 0 (arm1_seed1) on coiled-dask-idm-coifd-2610165-worker-spot67MLHP, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-21 16:55:24 UTC
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Traceback (most recent call last):
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 115, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 108, in main
+    smc(int(sys.argv[2]), int(sys.argv[3]), max_runs=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/run.py", line 94, in smc
+    exp54.set_up(arm)
+    ~~~~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 110, in set_up
+    kept = calib.set_targets(targets54(arm))
+                             ~~~~~~~~~^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 91, in targets54
+    tg['mort_to_prev'] = mort_to_prev()[0]
+                         ~~~~~~~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 60, in mort_to_prev
+    m, lo, hi = who_mortality(years)
+                ~~~~~~~~~~~~~^^^^^^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 47, in who_mortality
+    b, _, pop = _india()
+                ~~~~~~^^
+  File "/scratch/batch/bundle/experiments/54_mortality_target_and_shape/exp54.py", line 31, in _india
+    b = pd.read_csv(datadir / 'TB_burden_countries_2026-03-26.csv')
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/coiled/env/lib/python3.13/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/batch/data/TB_burden_countries_2026-03-26.csv'
+=== exit code 1, end 2026-12-21 16:55:26 UTC
