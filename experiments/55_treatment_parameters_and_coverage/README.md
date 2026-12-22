@@ -34,7 +34,9 @@ Does parameterising total coverage and the unnotified share of it, in place of n
 with the knots
 
 - **T:** 0 at 1980, T₁₉₉₄, T₂₀₁₀, T₂₀₂₄, linear between, constant after. Three parameters, each a fraction of the next, so total coverage cannot fall.
-- **u:** 1 to the end of 1994 — before notification every course is unnotified, by definition — falling linearly to u₂₀₀₄, held to 2015 (the drug-sales evidence has it roughly constant over 2004–2015; [private_sector_notes.md](../../methods/treatment/private_sector_notes.md)), then linearly to u₂₀₂₄, constant after. Two parameters.
+- **u:** 1 to the end of 1994 — before notification every course is unnotified, by definition — falling linearly to u₂₀₀₄, held to 2015, then linearly to u₂₀₂₄, constant after. Two parameters.
+
+The shoulder in u sits at **2004** because that is where the evidence on the private share begins: the review's prior on u comes from drug sales, which are roughly constant over 2004–2015 ([private_sector_notes.md](../../methods/treatment/private_sector_notes.md)). A straight line from 1994 to 2015 instead would have u still falling across that stretch, against the one piece of evidence there is about it, and would cost nothing in parameters either way — both shapes need two. Before 2004 nothing measures u, so it is interpolated from the definitional u = 1 at the end of 1994.
 
 That is five parameters where there are now six (`tx_covg_2024`, `tx_covg_2010_frac`, `u_pre`, `r2019`, `r2024`, `rho94`), and it removes both dips by construction:
 
@@ -45,7 +47,7 @@ That is five parameters where there are now six (`tx_covg_2024`, `tx_covg_2010_f
 
 **What it might buy.** Notifications now rise for two reasons rather than one — T rising and u falling — so Notif_Ratio (1.30 against 1.42) and Prev_to_Notif (2.76 against 2.25) can both improve without the model treating every extra notification as extra treatment, which is what makes burden fall too fast (the standing tension, [exp 24](../24_treatment_calibration/SUMMARY.md) onward).
 
-**What it assumes.** Monotone total coverage. That is the point — the dip is the artefact being removed — but it is an assumption, not a result, and the SUMMARY will say so. It also fixes the shoulder in u at 2004, where the current model has it at 2015.
+**What it assumes.** Monotone total coverage, imposed through the fractions rather than by rejecting draws. This is an assumption about India's history, not something the data establish: no target observes total coverage, only notifications, so leaving T's knots free would not test the assumption — it would let a weakly informed combination of priors reproduce the artefact the change exists to remove. The assumption is defensible (total TB treatment, public and private, plausibly did not fall over 1994–2024) and the dip being removed is demonstrably an artefact of adding two separately written schedules. It is also checkable after the fact: **the two fractions' posteriors are reported against their U(0, 1) priors**, as exp 54 did for v and for the 0.05 endpoint of the death rate. If either piles up near 1, so that T is flat between knots, that is the data pushing against the constraint and the assumption should be reconsidered.
 
 ### Arms
 
@@ -59,6 +61,7 @@ That is five parameters where there are now six (`tx_covg_2024`, `tx_covg_2010_f
 - every target's posterior predictive against its interval, in both arms;
 - **coverage by year — notified, unnotified and total — with the dips named explicitly:** total coverage 2019 ÷ 2015 and private coverage 2005 ÷ 1994, which are 0.87 and 0.59 in the reference and should be ≥ 1 in arm 1;
 - the parameters shared by both arms, to see whether anything moved;
+- **how hard monotone coverage binds:** T's two fractions against their U(0, 1) priors;
 - seed agreement (exp 54 managed 33 of 37).
 
 ### Considered and rejected
@@ -101,7 +104,6 @@ Everything else of exp 54's arm 3: the model, every other parameter and prior, t
 
 The dips the change removes are small compared with the gap it is aimed at: total coverage falls 13% over 2015–2019, where Notif_Ratio is 8% below its data value and Prev_to_Notif 23% above. The honest expectation is that the shape change removes the artefacts and moves the two notification quantities part of the way, not that it closes them. If it does not move them at all, the cause is elsewhere — over-detection's trend, or the private share series s(t) — and that belongs with the incidence work rather than here.
 
-## Decisions wanted
+## Decisions settled
 
-1. **The shoulder in u at 2004.** The drug-sales evidence has the private share roughly flat over 2004–2015, which is why u is held constant there, but the exact year is a judgement. The alternative is a straight line from 1994 to 2015, one knot fewer.
-2. **Monotone total coverage.** Imposing it is what removes the dip, but it is an assumption about history rather than something the data say. The alternative is to leave T's knots free and report whether the dip returns.
+Both of the design's open questions were settled on the recommendations above (user, 2026-12-22): the shoulder in u stays at **2004**, where the drug-sales evidence begins and at no cost in parameters; and **monotone total coverage is imposed**, through fractions so that no draw is rejected, with how hard it binds reported so the assumption stays checkable.
