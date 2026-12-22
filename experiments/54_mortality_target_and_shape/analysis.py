@@ -122,8 +122,10 @@ def posterior53():
 def tables():
     P = {a: posterior(a) for a in arms}
     P53 = posterior53()
+    seeds = {a: len(P[a].runs) for a in arms}
     L = [f'Experiment 54: SMC on Coiled; 1,000 draws a seed, moved=0.9999, max_moves=100. {len(P[1].names)} parameters, '
-         f'{len(targets_of[1])} targets in every arm. One seed an arm.',
+         f'{len(targets_of[1])} targets in every arm. Seeds: ' + ', '.join(f'arm {a}: {n}' for a, n in seeds.items()) +
+         '. Arm 3 is the adopted one, so it has the second seed.',
          'The 2x2: the mortality target (Mort_to_Inc or Mort_to_Prev) by the fall in the TB death rate (linear or exponential).',
          "Exp 53's arm 2 is the fourth cell (Mort_to_Inc, linear); its two seeds are pooled here."]
 
@@ -149,6 +151,29 @@ def tables():
     ev['exp 53 arm 2'] = float(np.mean([r.log_evidence for r in P53.runs.values()]))
     L += ['', f"   Mort_to_Inc column: exponential (arm 2) {ev['arm 2']:.2f} - linear (exp 53 arm 2) {ev['exp 53 arm 2']:.2f} = {ev['arm 2'] - ev['exp 53 arm 2']:+.2f}",
           f"   Mort_to_Prev column: exponential (arm 3) {ev['arm 3']:.2f} - linear (arm 1) {ev['arm 1']:.2f} = {ev['arm 3'] - ev['arm 1']:+.2f}"]
+
+    # 1b. Agreement between an arm's seeds, where it has two (exp 49's test: each seed's median inside the other's central 50%)
+    rows = []
+    for a in arms:
+        p = P[a]
+        ss = sorted(set(p.seed.tolist()))
+        if len(ss) < 2:
+            continue
+        for k in p.names:
+            x1, x2 = p.theta[k][p.seed == ss[0]], p.theta[k][p.seed == ss[1]]
+            qa, qb = np.percentile(x1, [25, 50, 75]), np.percentile(x2, [25, 50, 75])
+            ok = bool(qb[0] <= qa[1] <= qb[2] and qa[0] <= qb[1] <= qa[2])
+            rows.append(dict(arm=a, parameter=k, agree=ok, gap_sd=round(abs(qa[1] - qb[1])/np.std(p.theta[k]), 3),
+                             median_1=round(qa[1], 4), median_2=round(qb[1], 4)))
+    if rows:
+        ag = pd.DataFrame(rows)
+        ag.to_csv(here / 'summary_agreement.csv', index=False)
+        L += ['', "1b. Agreement between an arm's two seeds (exp 49's test: each seed's median inside the other seed's central 50%)"]
+        for a in sorted(set(ag.arm)):
+            g = ag[ag.arm == a]
+            bad = g[~g.agree]
+            L.append(f'  arm {a}: {int(g.agree.sum())} of {len(g)} parameters agree' +
+                     ('; disagree: ' + ', '.join(f'{r.parameter} ({r.gap_sd:.2f} SD apart)' for r in bad.itertuples()) if len(bad) else ''))
 
     # 2. Targets: the posterior predictive against the data
     rows = []

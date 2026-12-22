@@ -1,0 +1,46 @@
+exit code 3
+kernel log, last lines:
+
+
+=== task 0 (arm3_seed2) on coiled-dask-idm-coifd-2612149-worker-spotU7PYNA, {'vmSize': 'Standard_F32als_v7', 'priority': 'Spot', 'location': 'westus2', 'zone': ''}, 32 workers, start 2026-12-22 01:52:39 UTC
+Rebuilding font cache, please be patient...
+Font cache rebuilt in folder: /opt/coiled/cache/matplotlib
+
+Note: rebuilding the font cache only happens once on first import.
+Starsim backend: Numba, NOT COMPILED (the compartmental solvers, the agent solver, the draws), so the first runs are slow: run "starsim init compile" or ss.compile()
+Store az://outputs/tbsim-ode-testing/exp54/seed2/runs: 0 checkpoint files and 0 batches pulled for arm3_seed2
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  Compiling the compartmental solvers with Numba, estimated time: 60-150 s
+  [memory] 80% free at 0.1 min; 0 points so far
+Memory guard: free memory 30% < 30%; stopping
+=== exit code 3, end 2026-12-22 01:55:55 UTC

@@ -2,4 +2,4 @@ cell,shape,sym_dead_1995,sym_dead_2005,sym_dead_2015,sym_dead_2024,rate_2024_ove
 exp 53 arm 2,linear,0.477,0.376,0.273,0.179,0.663,0.728
 arm 1,linear,0.425,0.334,0.244,0.163,0.676,0.735
 arm 2,exponential,0.652,0.408,0.255,0.168,0.663,0.633
-arm 3,exponential,0.563,0.345,0.21,0.135,0.647,0.617
+arm 3,exponential,0.55,0.337,0.206,0.133,0.65,0.62

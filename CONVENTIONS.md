@@ -329,6 +329,6 @@ B(t) is the share of a cohort, all latent at t = 0, that has ever reached asympt
 
 **Pitfall:** the model's treatment starts include restarts after a failed course, which WHO's new-and-relapse notifications leave out.
 
-**Open:** mortality still runs above WHO's before 2024 (1.44 times its central estimate at 2005 and 1.35 at 2020, inside the bounds only at 2024; exp 54), Mort_Ratio stays low (0.613 against 0.732, inside its interval), and the model's notifications fall while the data's rise.
+**Open:** mortality still runs above WHO's at 2005 and 2020 (1.38 times its central estimate at 2005 and 1.30 at 2020, inside the bounds at 2015 and 2024; exp 54), Mort_Ratio stays low (0.619 against 0.732, inside its interval), and the model's notifications fall while the data's rise.
 
 **Evidence:** [exp 36](experiments/36_pulmonary_hivneg_targets/SUMMARY.md) (pulmonary, HIV-negative targets); [exp 37](experiments/37_notif2019_coverage_bound/SUMMARY.md) (2019 notifications, the coverage prior, agents at the posterior); [exp 54](experiments/54_mortality_target_and_shape/SUMMARY.md) (Mort_to_Prev, and the exponential fall in the TB death rate).
