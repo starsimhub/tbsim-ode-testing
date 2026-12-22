@@ -11,7 +11,8 @@ One calibration draw: parameters in, every target out.
 3. **The solves:** the loss-to-follow-up rate h and the TB death rate on a failing course mu_f at five knot years, chosen to reproduce WHO's
    died and lost shares of recorded outcomes, given the background death rate of people with symptomatic TB (`solve()`). A draw is rejected if
    TB death on treatment would exceed TB death from untreated symptomatic TB (the deaths rule).
-4. **The run:** 1950-2041 as `tbode4.TBTreatV12` with v14's schedules of notified and unnotified private treatment (`main_sim()`), on India's
+4. **The run:** `main_sim()`, 1950-2041 as `tbode4.TBTreatV12`, with v14's schedules of notified and unnotified private treatment - or, where a
+   draw carries exp 55's parameters (`tbode4.calib.total_coverage`), its single curve of total coverage and unnotified share - on India's
    WPP demography, single-year age groups aged by cohort, 2-month steps and one RK4 substep (CONVENTIONS.md 8 and 10).
 5. **The outputs:** per-step series (`series()`), then every target and reported output (`run_targets()`).
 
@@ -33,7 +34,8 @@ from .targets import loglik, targets
 
 __all__ = ['start', 'stop', 'h0', 'knots', 'window', 'years', 'draw', 'series', 'run_targets', 'solve', 'frozen_sim', 'main_sim', 'incidence',
            'population_by_age', 'untreated_equilibrium', 'progression', 'yearly_series', 'who_outcomes', 'notification_data', 'outcome_parts',
-           'run_jobs', 'free_memory', 'memory_guard', 'n_eff', 'who_shares', 'who_lost', 'targets_calibrated']
+           'run_jobs', 'free_memory', 'memory_guard', 'n_eff', 'who_shares', 'who_lost', 'targets_calibrated', 'mort_to_prev',
+           'mort_to_prev_window', 'targets_adopted']
 
 here = sc.thispath(__file__)
 datadir = here / 'data'
@@ -395,8 +397,10 @@ def _draw(x, h, substeps, keep, unnotified, bg_given=None):
             return res
         p_scale = (1 - x['x_u']*tx.f)/0.45 if 'x_u' in x else 1.0 # The true-TB share of unnotified courses from f, tau(f) = 1 - x_u f, against the review's 0.45 (exp 48)
         xp = dict(x_priv=tx.x_priv) if 'x_priv' in tx else {} # Exp 53, arm 2: the sectors' odds ratio calibrated
-        sched = v14_schedules(trend.tx_covg_2010, trend.tx_covg_2024, tx.f, tx.u_pre, tx.r2019, tx.r2024, sol.r_u, end=stop, p_scale=p_scale,
-                              d_u=sol.get('d_u', None), pre1995=dict(rate=x['rho94']) if 'rho94' in x else None, **xp) # Arm 3: unnotified private treatment from 1980
+        cov = dict(total=trend.total) if trend.get('total') is not None else \
+            dict(cov2010=trend.tx_covg_2010, cov2024=trend.tx_covg_2024, u_pre=tx.u_pre, r2019=tx.r2019, r2024=tx.r2024,
+                 pre1995=dict(rate=x['rho94']) if 'rho94' in x else None) # Exp 55's single schedule, or v14's two with arm 3's pre-1995 rate
+        sched = v14_schedules(f=tx.f, r_u=sol.r_u, end=stop, p_scale=p_scale, d_u=sol.get('d_u', None), **cov, **xp)
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')
             sim2 = main_sim(nat, trend, tx, sol, sched, st.init, h, substeps, unnotified, split=x.get('split', False)).run()
@@ -491,6 +495,31 @@ def who_lost(year):
     """ WHO's recorded lost share of cohorts started in `year`, on the same basis """
     import pandas as pd
     return float(pd.read_csv(datadir / 'outcomes_all_new.csv').set_index('year').loc[year, 'lost_adj'])
+
+
+mort_to_prev_window = '2019-2021' # The survey's field period, which the adopted target averages TB mortality over (exp 54)
+
+
+def mort_to_prev(window=mort_to_prev_window):
+    """
+    The adopted mortality target (user, 2026-12-21; exp 54): WHO's pulmonary-scaled HIV-negative TB deaths, averaged over the prevalence
+    survey's field period, per prevalent case aged 15+ per year. Its sigma covers both terms of the ratio - WHO's own bounds on the averaged
+    mortality, and the survey's sampling error - since the pulmonary share does not cancel here, unlike in Mort_to_Inc.
+
+    The values are read from data/mort_to_prev.csv, which exp 54's `targets.py` derives from WHO's files; those sit outside the repo, so the
+    derived table is what travels. Returns the target and the row it came from.
+    """
+    import pandas as pd
+    r = pd.read_csv(datadir / 'mort_to_prev.csv').set_index('window').loc[window]
+    return dict(kind='lognormal', mean=float(r.central), sigma=float(r.sigma)), sc.objdict(r.to_dict())
+
+
+def targets_adopted(n=n_eff, base=None, window=mort_to_prev_window):
+    """ The adopted 20 targets (exp 54's arm 3): `targets_calibrated()` with Mort_to_Prev in place of Mort_to_Inc """
+    tg = dict(base if base is not None else targets)
+    tg.pop('mort_to_inc')
+    tg['mort_to_prev'] = mort_to_prev(window)[0]
+    return targets_calibrated(n=n, base=tg)
 
 
 def targets_calibrated(n=n_eff, base=None):

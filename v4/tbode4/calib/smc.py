@@ -22,7 +22,8 @@ from .pars import Space, SpaceCalibrated
 from .targets import targets, target_keys, loglik, adjust, targets_used, _set_used
 from . import model as md
 
-__all__ = ['output_keys', 'keys', 'Space', 'score', 'smc_staged', 'run_smc', 'set_arm', 'set_space', 'set_targets', 'use_calibrated_inputs', 'arm', 'space']
+__all__ = ['output_keys', 'keys', 'Space', 'score', 'smc_staged', 'run_smc', 'set_arm', 'set_space', 'set_targets', 'use_calibrated_inputs',
+           'use_adopted', 'arm', 'space']
 
 # Reported alongside the targets for every point
 output_keys = ['prev_pt', 'odds_ratio', 'eta_run', 'unnotified_share_2019', 'notifications_2015', 'notifications_2019', 'notifications_2024',
@@ -57,6 +58,20 @@ def use_calibrated_inputs(arm=3, n=None, extra=None, targets=None):
     """
     sp = set_space(SpaceCalibrated(arm=arm, extra=extra))
     kept = set_targets(md.targets_calibrated(n=n if n is not None else md.n_eff, base=targets))
+    return sc.objdict(space=sp, kept=kept)
+
+
+def use_adopted(arm=3, n=None, extra=None, drop=None, targets=None, window=None):
+    """
+    Install the adopted model (user, 2026-12-21; exp 54's arm 3): `use_calibrated_inputs()` with the untreated TB death rate falling
+    exponentially rather than linearly between its two calibrated levels, and Mort_to_Prev in place of Mort_to_Inc. 37 parameters, 20 targets.
+    Call it before a pool is forked, so its workers inherit it.
+
+    An experiment adds its own parameters through `extra` and leaves some out through `drop`, as it would to `Space`, and changes targets
+    through `targets`, a set the adopted mortality and outcome targets are then added to. Returns the space and the keys `score()` keeps.
+    """
+    sp = set_space(SpaceCalibrated(arm=arm, extra=extra, drop=drop, shape='exponential'))
+    kept = set_targets(md.targets_adopted(n=n if n is not None else md.n_eff, base=targets, window=window or md.mort_to_prev_window))
     return sc.objdict(space=sp, kept=kept)
 
 

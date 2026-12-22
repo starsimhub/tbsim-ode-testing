@@ -1,6 +1,6 @@
 # 55: the shape of treatment coverage over time
 
-**Status:** designed, not run. Awaiting approval.
+**Status:** stages 0 and 1 run; the SMC run awaits a budget. Design approved by the user, 2026-12-22.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
@@ -38,6 +38,18 @@ with the knots
 
 The shoulder in u sits at **2004** because that is where the evidence on the private share begins: the review's prior on u comes from drug sales, which are roughly constant over 2004–2015 ([private_sector_notes.md](../../methods/treatment/private_sector_notes.md)). A straight line from 1994 to 2015 instead would have u still falling across that stretch, against the one piece of evidence there is about it, and would cost nothing in parameters either way — both shapes need two. Before 2004 nothing measures u, so it is interpolated from the definitional u = 1 at the end of 1994.
 
+**The five parameters and their priors.** Each is the same quantity as one it stands in for, and keeps that parameter's prior where there is one.
+
+| Parameter | Prior | What it is |
+|---|---|---|
+| `tx_total_2024` | U(0.30, 0.95) | T₂₀₂₄, total coverage in 2024; `tx_covg_2024`'s prior, moved from notified coverage to the whole curve |
+| `tx_total_2010_frac` | U(0, 1) | T₂₀₁₀ ÷ T₂₀₂₄ |
+| `tx_total_1994_frac` | U(0, 1) | T₁₉₉₄ ÷ T₂₀₁₀ |
+| `u2004` | 0.7 × Beta(2, 2) | u over 2004–2015; `u_pre`'s prior, for the same quantity |
+| `u2024_frac` | U(0, 0.7) | u₂₀₂₄ ÷ u₂₀₀₄, over the support `r2019` × `r2024` had |
+
+**How the schedule enters the model.** T counts courses as the sources count them, so notified courses include the over-detected ones and unnotified courses are the drug-sales review's count. With R = −ln(1 − T) the rate behind T, the two relations v14 already uses are unchanged: notified courses for people who really have TB start at θ = (1 − u) R ÷ (1 + od), and unnotified ones at p_scale u R, where od(t) is over-detection and p_scale = τ(f) ÷ 0.45 is the true-TB share of unnotified courses. One consequence: private treatment before 1995 is now scaled by p_scale with the rest of the curve, where ρ₉₄ was exempt from it, so T₁₉₉₄ is a rate of courses rather than of courses for people who really have TB.
+
 That is five parameters where there are now six (`tx_covg_2024`, `tx_covg_2010_frac`, `u_pre`, `r2019`, `r2024`, `rho94`), and it removes both dips by construction:
 
 - **after 2015,** a course moving from unnotified to notified is a fall in u at fixed T, which raises notifications without lowering total coverage — the mechanism private notification actually describes;
@@ -63,6 +75,12 @@ That is five parameters where there are now six (`tx_covg_2024`, `tx_covg_2010_f
 - the parameters shared by both arms, to see whether anything moved;
 - **how hard monotone coverage binds:** T's two fractions against their U(0, 1) priors;
 - seed agreement (exp 54 managed 33 of 37).
+
+### Where the code lives
+
+The schedule is in `tbode4` — `coverage_total_t()`, `u_single_t()` and `v14_schedules(total=)`, with `calib.total_coverage()` building it from a draw — behind the presence of its five parameters, so a draw without them runs v14's two schedules unchanged. `exp55.py` holds only the priors, the installer and the map from exp 54's parameters to their equivalents here.
+
+Exp 54's arm 3 is now the adopted model, so its two changes moved out of that experiment's `exp54.py` and into `tbode4.calib.use_adopted()`, with the Mort_to_Prev table in `tbode4/calib/data/`, as exp 53's arm 2 moved into `use_calibrated_inputs()` (CLAUDE.md: an experiment holds only its own changes). Exp 54's own files are untouched and still rerun.
 
 ### Considered and rejected
 

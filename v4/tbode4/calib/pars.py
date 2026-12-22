@@ -12,13 +12,18 @@ There are 29 parameters common to every arm, plus one per arm that has one:
 
 Six priors widened for exp 51 (`widened`), `beta`'s log-uniform 2–60 (CONVENTIONS.md 8) and u_pre's 0.7 x Beta(2, 2) are applied here, over the
 narrower priors exps 46–49 used; `w` (the share of returns after unnotified private treatment counted as incidence) is fixed at 1, as from exp 48.
+
+`total_coverage()` is exp 55's option, off unless its five parameters are there: one curve of total treatment coverage and one unnotified share
+of it (`tbode4.coverage_total_t`, `tbode4.u_single_t`) in place of notified coverage, the unnotified share's three parameters and the separate
+rate of private treatment before 1995 (`total_replaces`). A `Space` leaves those six out with `drop=`.
 """
 import numpy as np
 import sciris as sc
 from scipy import stats
 
 __all__ = ['nat_prior', 'tx_prior', 'arm_prior', 'widened', 'u_pre_top', 'x_u', 'x_pub', 'calibrated_prior', 'h_knot_years', 'Space',
-           'SpaceCalibrated', 'x_priv_from_or', 'or_from_x_priv', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at', 'sym_dead_knots']
+           'SpaceCalibrated', 'x_priv_from_or', 'or_from_x_priv', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at',
+           'sym_dead_knots', 'total_coverage', 'ppf', 'cdf']
 
 # Natural history and coverage: (low, high, log-uniform?). Exp 24's priors, with over_detection's U(0, 0.5) (exp 36) and tx_covg_2024's
 # U(0.30, 0.95) (exp 37). v14 computes over-detection from f and sets efficacy and relapse itself, so the last four are fixed, not calibrated
@@ -106,6 +111,39 @@ def tau(f):
     return 1 - x_u*f
 
 
+def ppf(kind, a, b, u):
+    """ A prior's quantile function: 'uniform' U(a, b), 'log' log-uniform (a, b), 'beta' Beta(a, b), 'scaled_beta' `u_pre_top` x Beta(a, b),
+    'truncnorm' Normal(a, b) truncated at 0 """
+    if kind == 'uniform':
+        return float(a + u*(b - a))
+    if kind == 'log':
+        return float(np.exp(np.log(a) + u*(np.log(b) - np.log(a))))
+    if kind == 'beta':
+        return float(stats.beta(a, b).ppf(u))
+    if kind == 'scaled_beta':
+        return float(u_pre_top*stats.beta(a, b).ppf(u))
+    if kind == 'truncnorm':
+        return float(stats.truncnorm(-a/b, np.inf, loc=a, scale=b).ppf(u))
+    errormsg = f'Unknown prior kind {kind!r}'
+    raise ValueError(errormsg)
+
+
+def cdf(kind, a, b, v):
+    """ The inverse of `ppf`: a value's place on the unit cube """
+    if kind == 'uniform':
+        return float((v - a)/(b - a))
+    if kind == 'log':
+        return float((np.log(v) - np.log(a))/(np.log(b) - np.log(a)))
+    if kind == 'beta':
+        return float(stats.beta(a, b).cdf(v))
+    if kind == 'scaled_beta':
+        return float(stats.beta(a, b).cdf(v/u_pre_top))
+    if kind == 'truncnorm':
+        return float(stats.truncnorm(-a/b, np.inf, loc=a, scale=b).cdf(v))
+    errormsg = f'Unknown prior kind {kind!r}'
+    raise ValueError(errormsg)
+
+
 class Space:
     """
     An arm's parameters on the unit cube. `names` lists them in order: the 29 common parameters, the arm's own if it has one, then any an
@@ -113,17 +151,23 @@ class Space:
 
     Arms (exp 51): 0 none; 1 the false-positive factor r; 2 the recording factor q; 3 unnotified private treatment before 1995 (rho94).
 
-    An experiment subclasses this to add parameters: pass `extra` as {name: (kind, lo, hi)} with kind 'uniform' or 'log', and override
-    `finalise()` for any value derived from them (exp 53).
+    An experiment subclasses this to add parameters: pass `extra` as {name: (kind, lo, hi)}, with any kind `ppf()` takes, and override
+    `finalise()` for any value derived from them (exp 53). `drop` leaves parameters out, for one that replaces them (exp 55); `to_pars()` must
+    then do without them.
     """
 
-    def __init__(self, arm=3, extra=None):
+    def __init__(self, arm=3, extra=None, drop=None):
         if arm not in [0, 1, 2, 3]:
             errormsg = f'Arm must be 0, 1, 2 or 3, not {arm}'
             raise ValueError(errormsg)
         self.arm = arm
         self.extra = sc.objdict(extra or {})
-        self.names = list(names) + ([arm_prior[arm][0]] if arm in arm_prior else []) + list(self.extra)
+        self.drop = list(drop or [])
+        self.names = [k for k in list(names) + ([arm_prior[arm][0]] if arm in arm_prior else []) + list(self.extra) if k not in self.drop]
+        missing = [k for k in self.drop if k not in list(names) + [v[0] for v in arm_prior.values()]]
+        if missing:
+            errormsg = f'Cannot drop {missing}: not parameters of this space'
+            raise ValueError(errormsg)
 
     def finalise(self, x):
         """ Values derived from `extra`'s parameters; a subclass overrides it, and the default adds nothing """
@@ -141,25 +185,20 @@ class Space:
         u = dict(zip(self.names, z))
         x = {}
         for k in nat_names:
-            lo, hi, log = nat_prior[k]
-            x[k] = float(np.exp(np.log(lo) + u[k]*(np.log(hi) - np.log(lo))) if log else lo + u[k]*(hi - lo))
+            if k in u:
+                lo, hi, log = nat_prior[k]
+                x[k] = ppf('log' if log else 'uniform', lo, hi, u[k])
         for k, (kind, a, b) in tx_prior.items():
-            if kind == 'uniform':
-                x[k] = float(a + u[k]*(b - a))
-            elif kind == 'beta':
-                x[k] = float(stats.beta(a, b).ppf(u[k]))
-            elif kind == 'scaled_beta':
-                x[k] = float(u_pre_top*stats.beta(a, b).ppf(u[k]))
-            else: # Normal(a, b) truncated at 0
-                x[k] = float(stats.truncnorm(-a/b, np.inf, loc=a, scale=b).ppf(u[k]))
+            if k in u:
+                x[k] = ppf(kind, a, b, u[k])
         x['split'] = True      # Returns after unnotified private treatment split into relapse and staying symptomatic (exp 47)
         x['x_u'] = x_u         # The true-TB share of unnotified courses from f (exp 48)
         x['unn_death'] = True  # TB deaths on unnotified private treatment (exp 50)
-        if self.arm in arm_prior:
+        if self.arm in arm_prior and arm_prior[self.arm][0] in u:
             k, lo, hi = arm_prior[self.arm]
-            x[k] = float(lo + u[k]*(hi - lo))
+            x[k] = ppf('uniform', lo, hi, u[k])
         for k, (kind, a, b) in self.extra.items():
-            x[k] = float(np.exp(np.log(a) + u[k]*(np.log(b) - np.log(a))) if kind == 'log' else a + u[k]*(b - a))
+            x[k] = ppf(kind, a, b, u[k])
         return self.finalise(x)
 
     def to_unit(self, x):
@@ -172,12 +211,10 @@ class Space:
                 z.append((np.log(v) - np.log(lo))/(np.log(hi) - np.log(lo)) if log else (v - lo)/(hi - lo))
             elif k in tx_prior:
                 kind, a, b = tx_prior[k]
-                z.append((v - a)/(b - a) if kind == 'uniform' else stats.beta(a, b).cdf(v) if kind == 'beta'
-                         else stats.beta(a, b).cdf(v/u_pre_top) if kind == 'scaled_beta'
-                         else stats.truncnorm(-a/b, np.inf, loc=a, scale=b).cdf(v))
+                z.append(cdf(kind, a, b, v))
             elif k in self.extra:
                 kind, lo, hi = self.extra[k]
-                z.append((np.log(v) - np.log(lo))/(np.log(hi) - np.log(lo)) if kind == 'log' else (v - lo)/(hi - lo))
+                z.append(cdf(kind, lo, hi, v))
             else:
                 _, lo, hi = arm_prior[self.arm]
                 z.append((v - lo)/(hi - lo))
@@ -189,21 +226,26 @@ class SpaceCalibrated(Space):
     The adopted parameter space (user, 2026-12-19; `experiments/53_calibrated_treatment_inputs`): an arm's parameters plus the treatment
     inputs that used to be solved from WHO's recorded outcomes before each run, or held fixed.
 
-    With `extra`, an experiment adds its own parameters on top, as it would to `Space`. 37 parameters at arm 3, against `Space(3)`'s 30.
+    With `extra`, an experiment adds its own parameters on top, as it would to `Space`, and with `drop` it leaves some out. 37 parameters at
+    arm 3, against `Space(3)`'s 30. `shape` is the path of the untreated TB death rate's fall between its two calibrated levels (`sym_dead_knots`):
+    'linear' as exp 53 ran it, 'exponential' in the adopted model (exp 54's arm 3). Neither is a parameter.
     """
 
-    def __init__(self, arm=3, extra=None):
+    def __init__(self, arm=3, extra=None, drop=None, shape='linear'):
         both = sc.objdict(calibrated_prior)
         both.update(sc.objdict(extra or {}))
-        super().__init__(arm=arm, extra=both)
+        super().__init__(arm=arm, extra=both, drop=drop)
+        self.shape = str(shape)
 
     def __repr__(self):
-        return f'SpaceCalibrated(arm={self.arm}): {len(self.names)} parameters'
+        return f'SpaceCalibrated(arm={self.arm}, {self.shape}): {len(self.names)} parameters'
 
     def finalise(self, x):
-        """ h as a dict over its knot years, and the private sector's clinically diagnosed share from the calibrated odds ratio """
+        """ h as a dict over its knot years, the private sector's clinically diagnosed share from the calibrated odds ratio, and the path of
+        the TB death rate's fall """
         x['h_knots'] = {y: x[f'h{y}'] for y in h_knot_years}
         x['x_priv'] = x_priv_from_or(x['or_sector'])
+        x['sym_dead_shape'] = self.shape
         return x
 
 
@@ -227,17 +269,40 @@ def nat_to_pars(theta):
         p_relapse      = t['p_relapse'],
         over_detection = t['over_detection'],
         sym_dead_shape = 'linear', # Exp 54's option; `to_pars` overrides it from the parameter dict
+        total          = None,     # Exp 55's option; `to_pars` fills it in when the single coverage schedule's parameters are there
     )
     return nat, trend
 
 
+total_names = ['tx_total_2024', 'tx_total_2010_frac', 'tx_total_1994_frac', 'u2004', 'u2024_frac'] # Exp 55's five, in order
+total_replaces = ['tx_covg_2024', 'tx_covg_2010_frac', 'u_pre', 'r2019', 'r2024', 'rho94']                # The six they stand in for
+
+
+def total_coverage(x):
+    """
+    Exp 55's single treatment schedule, from the five parameters in `total_names`, as `v14_schedules(total=)` takes it: total coverage at the
+    three knots and the unnotified share at its two. Each knot of total coverage is a fraction of the next, so coverage cannot fall, and the
+    unnotified share in 2024 is a fraction of its level over 2004-2015. None if the parameters are not there.
+    """
+    if 'tx_total_2024' not in x:
+        return None
+    t2024 = float(x['tx_total_2024'])
+    t2010 = float(x['tx_total_2010_frac'])*t2024
+    return sc.objdict(t1994=float(x['tx_total_1994_frac'])*t2010, t2010=t2010, t2024=t2024, u2004=float(x['u2004']),
+                      u2024=float(x['u2024_frac'])*float(x['u2004']))
+
+
 def to_pars(x):
     """ A parameter dict -> the natural history, the trend and v14's treatment values (efficacy, p_relapse and over_detection are unused) """
-    nat, trend = nat_to_pars([x[k] if k in x else nat_fixed[k] for k in all_nat_names])
+    total = total_coverage(x)
+    gone = dict(nat_fixed, **({k: 0.0 for k in total_replaces} if total is not None else {})) # The six the single schedule replaces are unused
+    nat, trend = nat_to_pars([x[k] if k in x else gone[k] for k in all_nat_names])
     trend.sym_dead_shape = str(x.get('sym_dead_shape', 'linear')) # Exp 54: the path of sym_dead's fall between its two calibrated levels
+    trend.total = total                                           # Exp 55: the single coverage schedule, or None for v14's two
     pi = nat['rr_reinfection_treat']
+    get = lambda k: x[k] if total is None else x.get(k, gone[k])
     tx = sc.objdict(c=x['alpha']*e, sigma=x['sigma'], kappa=x['kappa'], psi=x['psi'], half_life=x['half_life']/12, mu0=x['u_mu']*trend.sym_dead_2024,
-                    rr_treat=pi + x['omega']*(1 - pi), f=x['f'], u_pre=x['u_pre'], r2019=x['r2019'], r2024=x['r2024'], zeta=x['zeta'],
+                    rr_treat=pi + x['omega']*(1 - pi), f=x['f'], u_pre=get('u_pre'), r2019=get('r2019'), r2024=get('r2024'), zeta=x['zeta'],
                     unn_death=bool(x.get('unn_death', False)), delta=float(x.get('delta', 0.0)))
     if 'v_mu' in x: # Exp 53: mu_f calibrated as a fraction v of the deaths rule's limit, which phase 1 in the binding year (2024) sets
         tx.mu_f = mu_f_limit(trend, tx.c, x['u_mu'])*x['v_mu']

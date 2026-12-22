@@ -44,6 +44,7 @@ target_keys = list(targets)
 target_titles = dict( # Plain titles for figures, with each target's years; treatment targets are over courses started 2019-2023
     prevalence='Prevalence, 15+, 2020', prop_asymptomatic='Asymptomatic share of prevalent TB, 15+, 2020',
     prev_to_inc='Prevalence 2020 / incidence 2020', mort_to_inc='TB mortality 2024 / incidence 2024',
+    mort_to_prev='TB mortality 2019-2021 / prevalence 15+ 2020',
     prev_to_notif='Prevalence 2020 / notifications 2019', inc_ratio='Incidence 2024 / 2015', mort_ratio='TB mortality 2024 / 2015',
     prev_2040_ratio='Prevalence 2040 / 2020', ProgressionY1='Progression within 1 year', ProgressionRatio='Progression 1 year / 10 years',
     notif_ratio='Notifications 2024 / 2015', recorded_failure='Recorded failure, share of courses', relapse_12='Relapse within 12 months of cure',

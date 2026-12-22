@@ -225,6 +225,60 @@ def test_calibrated_inputs():
     assert np.isclose(calib.x_priv_from_or(calib.or_from_x_priv(0.65)), 0.65), 'the two maps are inverses'
 
 
+def test_adopted():
+    """ The adopted model (exp 54's arm 3): exp 53's arm 2 with an exponential fall in the TB death rate and Mort_to_Prev for Mort_to_Inc """
+    sp = calib.SpaceCalibrated(3, shape='exponential')
+    assert len(sp.names) == 37 and sp.shape == 'exponential'
+    x = sp.from_unit(np.full(len(sp.names), 0.5))
+    nat, trend, tx = calib.to_pars(x)
+    assert trend.sym_dead_shape == 'exponential' and trend.total is None, 'the shape is fixed, and the single coverage schedule is off'
+    k = calib.sym_dead_knots(trend)
+    lam = np.log(trend.sym_dead_1995/trend.sym_dead_2024)/29
+    assert np.allclose([k[float(y)] for y in range(1995, 2025)], trend.sym_dead_1995*np.exp(-lam*(np.arange(1995, 2025) - 1995)))
+    assert calib.SpaceCalibrated(3).from_unit(np.full(37, 0.5))['sym_dead_shape'] == 'linear', 'exp 53 keeps the linear fall'
+    t, row = calib.model.mort_to_prev()
+    assert t['kind'] == 'lognormal' and 0.04 < t['mean'] < 0.07 and 0.1 < t['sigma'] < 0.25 and row.years
+    tg = calib.model.targets_adopted()
+    assert len(tg) == 20 and 'mort_to_inc' not in tg and tg['mort_to_prev'] == t
+    try:
+        got = calib.use_adopted()
+        assert len(got.space.names) == 37 and got.space.shape == 'exponential' and 'mort_to_prev' in calib.targets_used()
+    finally:
+        calib.set_space(calib.Space(3))
+        calib.set_targets(calib.targets)
+
+
+def test_drop_and_total_coverage():
+    """ Exp 55: dropping six parameters for the five of the single coverage schedule, and the schedule's own shape """
+    import tbode4
+    extra = dict(tx_total_2024=('uniform', 0.30, 0.95), tx_total_2010_frac=('uniform', 0.0, 1.0), tx_total_1994_frac=('uniform', 0.0, 1.0),
+                 u2004=('scaled_beta', 2.0, 2.0), u2024_frac=('uniform', 0.0, 0.7))
+    sp = calib.SpaceCalibrated(3, extra=extra, drop=calib.pars.total_replaces, shape='exponential')
+    assert len(sp.names) == 36 and sp.names[-5:] == list(extra), 'five parameters in place of six'
+    assert not set(calib.pars.total_replaces) & set(sp.names), 'the six they replace are gone'
+    rng = np.random.default_rng(6)
+    for z in rng.random((20, len(sp.names))):
+        x = sp.from_unit(z)
+        assert np.allclose(sp.to_unit(x), z, atol=1e-6), 'to_unit should invert from_unit with parameters dropped'
+        assert 0 <= x['u2004'] <= calib.pars.u_pre_top, "u2004 keeps u_pre's prior"
+        tt = calib.total_coverage(x)
+        assert 0 <= tt.t1994 <= tt.t2010 <= tt.t2024 <= 1 and 0 <= tt.u2024 <= tt.u2004, 'coverage cannot fall, and the unnotified share cannot rise'
+        nat, trend, tx = calib.to_pars(x)
+        assert trend.total == tt and not np.isnan(tx.mu_f), 'the schedule reaches the trend, and the rest of the model still builds'
+        # The schedule itself: the knots, and v14's relations between notified and unnotified courses
+        t = np.array([1980.0, 1990.0, 1994.0, 2000.0, 2004.0, 2010.0, 2015.0, 2019.0, 2024.0, 2041.0])
+        T, u = tbode4.coverage_total_t(t, tt.t1994, tt.t2010, tt.t2024), tbode4.u_single_t(t, tt.u2004, tt.u2024)
+        assert T[0] == 0 and np.isclose(T[2], tt.t1994) and np.isclose(T[5], tt.t2010) and np.isclose(T[8], tt.t2024) and T[9] == T[8]
+        assert u[0] == 1 and np.isclose(u[4], tt.u2004) and np.isclose(u[6], tt.u2004) and np.isclose(u[8], tt.u2024) and u[9] == u[8]
+        assert np.all(np.diff(T) >= -1e-12) and np.all(np.diff(u) <= 1e-12), 'total coverage never falls and the unnotified share never rises'
+        s = tbode4.v14_schedules(f=x['f'], r_u={1995: 0.2}, p_scale=0.8, x_priv=x['x_priv'], total=tt)
+        th, un, od = s.theta(t), s.unnotified(t), s.od(t)
+        assert np.allclose(th[:3], 0), 'nothing is notified before 1995'
+        R = -np.log1p(-T)
+        assert np.allclose((1 + od)*th, (1 - u)*R) and np.allclose(un, 0.8*u*R), "v14's relations hold under the single schedule"
+    assert calib.total_coverage(calib.SpaceCalibrated(3).from_unit(np.full(37, 0.5))) is None, 'the option is off without its parameters'
+
+
 def test_calibrated_targets():
     """ The adopted target set: 20 targets, with the Dirichlet's failed marginal reproducing the `recorded_failure` it replaces """
     tg = calib.model.targets_calibrated()
@@ -248,6 +302,8 @@ def test_calibrated_targets():
 if __name__ == '__main__':
     test_space()
     test_calibrated_inputs()
+    test_adopted()
+    test_drop_and_total_coverage()
     test_calibrated_targets()
     test_space_extra()
     test_mu_f_limit()

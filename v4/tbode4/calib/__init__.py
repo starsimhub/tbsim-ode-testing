@@ -4,9 +4,11 @@ The main version of the treatment calibration: the model per draw, the priors, t
 This is v14's treatment model on Starsim's cohort-aging ODE, calibrated by SMC (CONVENTIONS.md 8 and 9). Exps 46-51 built it in their own
 folders; this package is where it is developed from exp 52 on, so each experiment holds only its own changes.
 
-- **The adopted model** (user, 2026-12-19; `experiments/53_calibrated_treatment_inputs`, arm 2) is `use_calibrated_inputs()`: exp 51's arm 3
-  plus the seven treatment inputs that used to be solved from WHO's recorded outcomes before each run, or held fixed, and a Dirichlet on those
-  outcomes with three lost-share targets in place of `recorded_failure`. 37 parameters, 20 targets.
+- **The adopted model** (user, 2026-12-21; `experiments/54_mortality_target_and_shape`, arm 3) is `use_adopted()`: exp 53's arm 2 with the
+  untreated TB death rate falling exponentially rather than linearly, and a TB mortality / prevalence target in place of Mort_to_Inc.
+  37 parameters, 20 targets.
+- **Exp 53's arm 2** is `use_calibrated_inputs()`: exp 51's arm 3 plus the seven treatment inputs that used to be solved from WHO's recorded
+  outcomes before each run, or held fixed, and a Dirichlet on those outcomes with three lost-share targets in place of `recorded_failure`.
 - **Exp 51's model** is `Space(arm=3)` with `targets` as they stand: 30 parameters, 17 targets. `Space(arm=0)` drops unnotified private
   treatment before 1995. These stay the default, so exps 46-53 reproduce unchanged.
 
