@@ -48,7 +48,7 @@ UNITS = dict( # README, stage 2; smoke: one short capped run per VM size, the sa
     smoke=[dict(arm=1, seed=9, max_runs=5000, tag='arm1_seed9_test')],
     production=[dict(arm=a, seed=1, tag=f'arm{a}_seed1') for a in [1, 2, 3]], # The three new cells; exp 53's arm 2 is the fourth, already run
     rerun13=[dict(arm=a, seed=1, tag=f'arm{a}_seed1') for a in [1, 3]], # Arms 1 and 3 again after targets.csv joined the bundle; arm 2 was unaffected
-    seed2=[dict(arm=1, seed=2, tag='arm1_seed2')], # Placeholder: the second seed goes to whichever arm is adopted, so set `arm` before using it
+    seed2=[dict(arm=3, seed=2, tag='arm3_seed2')], # The second seed of the adopted arm (3: Mort_to_Prev, exponential fall)
 )
 vcpus_of = lambda vm: int(re.search(r'(\d+)', vm.split('_')[1]).group(1))
 
