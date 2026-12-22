@@ -1,0 +1,2 @@
+2026-12-22 23:20:12 UTC  seed1: cluster 2616347 scaling, VMs {'pending': 1} ['?']
+2026-12-22 23:25:12 UTC  seed1: cluster 2616347 ready, VMs {'started': 1} ['?']

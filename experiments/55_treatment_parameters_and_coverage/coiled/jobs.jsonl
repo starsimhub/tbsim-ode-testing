@@ -1,0 +1,1 @@
+{"submitted": "2026-12-22T15:19:54-0800", "run": "prod1", "unit": 0, "tag": "seed1", "commit": "b1bb4770d1f8292f828dd598c11f543f17071d23", "files": 26, "vm_type": ["Standard_F32als_v7", "Standard_F32als_v6"], "spot_policy": "spot", "job_timeout": "12 hours", "max_retries": 8, "cluster_id": "2616347", "returncode": 0}
