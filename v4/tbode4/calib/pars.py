@@ -23,7 +23,7 @@ from scipy import stats
 
 __all__ = ['nat_prior', 'tx_prior', 'arm_prior', 'widened', 'u_pre_top', 'x_u', 'x_pub', 'calibrated_prior', 'h_knot_years', 'Space',
            'SpaceCalibrated', 'x_priv_from_or', 'or_from_x_priv', 'to_pars', 'mu_f_limit', 'nat_to_pars', 'tau', 'zeta_at', 'sym_dead_at',
-           'sym_dead_knots', 'total_coverage', 'ppf', 'cdf']
+           'sym_dead_knots', 'total_coverage', 'true_coverage', 'ppf', 'cdf']
 
 # Natural history and coverage: (low, high, log-uniform?). Exp 24's priors, with over_detection's U(0, 0.5) (exp 36) and tx_covg_2024's
 # U(0.30, 0.95) (exp 37). v14 computes over-detection from f and sets efficacy and relapse itself, so the last four are fixed, not calibrated
@@ -270,6 +270,7 @@ def nat_to_pars(theta):
         over_detection = t['over_detection'],
         sym_dead_shape = 'linear', # Exp 54's option; `to_pars` overrides it from the parameter dict
         total          = None,     # Exp 55's option; `to_pars` fills it in when the single coverage schedule's parameters are there
+        true           = None,     # Exp 55 arm 2's option; `to_pars` fills it in when the two total-coverage knots are there
     )
     return nat, trend
 
@@ -292,13 +293,32 @@ def total_coverage(x):
                       u2024=float(x['u2024_frac'])*float(x['u2004']))
 
 
+true_names = ['tx_true_2024', 'tx_true_2010_frac']          # Exp 55 arm 2's two, in order
+true_replaces = ['tx_covg_2024', 'tx_covg_2010_frac']       # The two they stand in for
+
+
+def true_coverage(x):
+    """
+    Exp 55 arm 2's coverage knots, from the two parameters in `true_names`, as `v14_schedules(total_true=)` takes them: the annual coverage of
+    symptomatic TB by courses of every kind that reach people who really have TB, in 2010 and 2024. The 2010 value is a fraction of the 2024
+    one, so total coverage cannot fall. None if the parameters are not there.
+    """
+    if 'tx_true_2024' not in x:
+        return None
+    t2024 = float(x['tx_true_2024'])
+    return sc.objdict(t2010=float(x['tx_true_2010_frac'])*t2024, t2024=t2024)
+
+
 def to_pars(x):
     """ A parameter dict -> the natural history, the trend and v14's treatment values (efficacy, p_relapse and over_detection are unused) """
-    total = total_coverage(x)
-    gone = dict(nat_fixed, **({k: 0.0 for k in total_replaces} if total is not None else {})) # The six the single schedule replaces are unused
+    total, true = total_coverage(x), true_coverage(x)
+    gone = dict(nat_fixed) # The parameters a coverage option replaces are unused, and read as 0 by exp 24's map
+    gone.update({k: 0.0 for k in total_replaces} if total is not None else {})
+    gone.update({k: 0.0 for k in true_replaces} if true is not None else {})
     nat, trend = nat_to_pars([x[k] if k in x else gone[k] for k in all_nat_names])
     trend.sym_dead_shape = str(x.get('sym_dead_shape', 'linear')) # Exp 54: the path of sym_dead's fall between its two calibrated levels
     trend.total = total                                           # Exp 55: the single coverage schedule, or None for v14's two
+    trend.true = true                                             # Exp 55 arm 2: total coverage at v14's two knots, or None
     pi = nat['rr_reinfection_treat']
     get = lambda k: x[k] if total is None else x.get(k, gone[k])
     tx = sc.objdict(c=x['alpha']*e, sigma=x['sigma'], kappa=x['kappa'], psi=x['psi'], half_life=x['half_life']/12, mu0=x['u_mu']*trend.sym_dead_2024,

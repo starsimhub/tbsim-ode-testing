@@ -397,9 +397,11 @@ def _draw(x, h, substeps, keep, unnotified, bg_given=None):
             return res
         p_scale = (1 - x['x_u']*tx.f)/0.45 if 'x_u' in x else 1.0 # The true-TB share of unnotified courses from f, tau(f) = 1 - x_u f, against the review's 0.45 (exp 48)
         xp = dict(x_priv=tx.x_priv) if 'x_priv' in tx else {} # Exp 53, arm 2: the sectors' odds ratio calibrated
-        cov = dict(total=trend.total) if trend.get('total') is not None else \
-            dict(cov2010=trend.tx_covg_2010, cov2024=trend.tx_covg_2024, u_pre=tx.u_pre, r2019=tx.r2019, r2024=tx.r2024,
-                 pre1995=dict(rate=x['rho94']) if 'rho94' in x else None) # Exp 55's single schedule, or v14's two with arm 3's pre-1995 rate
+        if trend.get('total') is not None: # Exp 55 arm 1: one total-coverage curve and one unnotified share, in place of all three schedules
+            cov = dict(total=trend.total)
+        else: # v14's two schedules with arm 3's pre-1995 rate; under exp 55 arm 2 the two knots name total coverage, and nothing else changes
+            cov = dict(u_pre=tx.u_pre, r2019=tx.r2019, r2024=tx.r2024, pre1995=dict(rate=x['rho94']) if 'rho94' in x else None)
+            cov.update(dict(total_true=trend.true) if trend.get('true') is not None else dict(cov2010=trend.tx_covg_2010, cov2024=trend.tx_covg_2024))
         sched = v14_schedules(f=tx.f, r_u=sol.r_u, end=stop, p_scale=p_scale, d_u=sol.get('d_u', None), **cov, **xp)
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')

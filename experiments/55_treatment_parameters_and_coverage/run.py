@@ -1,12 +1,16 @@
 """
-Exp 55: one curve of total treatment coverage and one unnotified share of it, in place of notified coverage, the unnotified share's three
-parameters and the separate rate of private treatment before 1995.
+Exp 55's two arms (README), each a different way to write treatment coverage over time:
 
-    PYTHONPATH=v4:experiments/55_treatment_parameters_and_coverage v4/.venv/bin/python experiments/55_treatment_parameters_and_coverage/run.py coverage [n]
-    PYTHONPATH=v4:experiments/55_treatment_parameters_and_coverage v4/.venv/bin/python experiments/55_treatment_parameters_and_coverage/run.py smc SEED [max_runs]
+- **arm 1:** one curve of total coverage and one unnotified share of it, in place of notified coverage, the unnotified share's three parameters
+  and the separate rate of private treatment before 1995;
+- **arm 2:** the two calibrated coverage knots name total coverage rather than notified coverage, and nothing else changes.
 
-Stage 0's checks are in checks.py. Stage 1 (coverage) runs on the laptop; stage 2 (SMC) on Coiled, one run per VM. The experiment has one new
-arm, so neither stage takes an arm; exp 54's arm 3 is the reference and is read from its own results.
+    .../run.py coverage [n] [arm]
+    .../run.py smc SEED [max_runs] [arm]
+
+with PYTHONPATH=v4:experiments/55_treatment_parameters_and_coverage. Stage 0's checks are in checks.py (arm 1) and checks2.py (arm 2). Stage 1
+(coverage) runs on the laptop; stage 2 (SMC) on Coiled, one run per VM. Exp 54's arm 3 is the reference and is read from its own results.
+Arm 1's outputs keep their plain names; arm 2's carry an `_arm2` suffix.
 """
 import os
 import sys
@@ -37,10 +41,16 @@ def flat_targets(tg=None):
 
 #%% Stage 1: coverage check (laptop)
 
-def coverage(n=2000, seed=50):
+def set_up(arm):
+    """ Install an arm's space and the 20 adopted targets, and give the suffix its outputs carry """
+    got = exp55.set_up() if arm == 1 else exp55.set_up2()
+    return got.space, ('' if arm == 1 else f'_arm{arm}')
+
+
+def coverage(n=2000, seed=50, arm=1):
     """ n prior draws (README, stage 1): each target's data interval against the prior predictive spread, and draws meeting every target """
-    sp = exp55.set_up().space
-    rng = np.random.default_rng(55000 + seed)
+    sp, sfx = set_up(arm)
+    rng = np.random.default_rng(55000 + seed + 1000*(arm - 1))
     Z = rng.random((n, len(sp.names)))
     jobs = [(i, sp.from_unit(Z[i]), {}) for i in range(n)]
     tbode4.save_versions(here, 'v4')
@@ -53,11 +63,11 @@ def coverage(n=2000, seed=50):
         row.update({k: t.get(k, np.nan) for k in keys})
         rows.append(row)
     df = pd.DataFrame(rows)
-    df.to_csv(here / 'coverage.csv', index=False)
-    sc.save(here / 'coverage.obj', sc.objdict(z=Z, df=df, names=sp.names))
+    df.to_csv(here / f'coverage{sfx}.csv', index=False)
+    sc.save(here / f'coverage{sfx}.obj', sc.objdict(z=Z, df=df, names=sp.names))
     ok = df[df.status == 'ok']
     flat = flat_targets()
-    L = [f'Coverage check: {n} prior draws; by status {df.status.value_counts().to_dict()}',
+    L = [f'Coverage check, arm {arm}: {n} prior draws; by status {df.status.value_counts().to_dict()}',
          f'  {"target":<22} {"data 95%":>19}  {"prior predictive 2.5-97.5%":>29}  {"share inside":>12}  inside the spread']
     inside_all = np.ones(len(ok), dtype=bool)
     fails = []
@@ -75,38 +85,39 @@ def coverage(n=2000, seed=50):
     L.append(f'  draws meeting all {len(flat)} targets at once: {int(inside_all.sum())} of {len(ok)} usable (for information; CONVENTIONS.md 8)')
     L.append(f'  {"PASS" if not fails else "FAIL"}' + (f': no draw in the interval of {fails}' if fails else '') + " (each target's own coverage)")
     text = '\n'.join(L)
-    sc.savetext(here / 'coverage.out', text)
+    sc.savetext(here / f'coverage{sfx}.out', text)
     print(text)
     return not fails
 
 
 #%% Stage 2: SMC (Coiled)
 
-def tag_of(seed, max_runs=None, samples=None):
+def tag_of(seed, max_runs=None, samples=None, arm=1):
     """ The name of one SMC run, which names its checkpoints and its result file; a short test run is marked """
-    return f'seed{seed}' + ('' if max_runs is None and samples in (None, 1000) else '_test')
+    return ('' if arm == 1 else f'arm{arm}_') + f'seed{seed}' + ('' if max_runs is None and samples in (None, 1000) else '_test')
 
 
-def smc(seed, max_runs=None, samples=None, store=None):
+def smc(seed, max_runs=None, samples=None, store=None, arm=1):
     """
     One SMC run, checkpointed after every stage and mirrored to blob storage (tbode4.calib.run_smc). On a Coiled VM the launcher sets
-    EXP55_STORE (the store's root), EXP55_NCPUS and EXP55_SAMPLES
+    EXP55_STORE (the store's root), EXP55_NCPUS, EXP55_SAMPLES and EXP55_ARM
     """
-    exp55.set_up()
+    set_up(arm)
     samples = int(samples or os.environ.get('EXP55_SAMPLES') or 1000)
     if store is None and os.environ.get('EXP55_STORE'):
         sys.path.insert(0, str(here / 'coiled'))
         from store import Store
         store = Store(os.environ['EXP55_STORE'])
-    return calib.run_smc(here, tag_of(seed, max_runs, samples), rand_seed=seed, arm=None, samples=samples, max_runs=max_runs, ncpus=ncpus, store=store)
+    return calib.run_smc(here, tag_of(seed, max_runs, samples, arm), rand_seed=seed, arm=None, samples=samples, max_runs=max_runs, ncpus=ncpus,
+                         store=store)
 
 
 def main():
     cmd = sys.argv[1]
     if cmd == 'coverage':
-        return 0 if coverage(int(sys.argv[2]) if len(sys.argv) > 2 else 2000) else 1
+        return 0 if coverage(int(sys.argv[2]) if len(sys.argv) > 2 else 2000, arm=int(sys.argv[3]) if len(sys.argv) > 3 else 1) else 1
     if cmd == 'smc':
-        smc(int(sys.argv[2]), max_runs=int(sys.argv[3]) if len(sys.argv) > 3 else None)
+        smc(int(sys.argv[2]), max_runs=int(sys.argv[3]) if len(sys.argv) > 3 else None, arm=int(sys.argv[4]) if len(sys.argv) > 4 else 1)
         return 0
     errormsg = f'Unknown command {cmd!r}: expected coverage or smc'
     raise ValueError(errormsg)

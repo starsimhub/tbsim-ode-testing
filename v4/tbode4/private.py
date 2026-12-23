@@ -91,7 +91,7 @@ def u_single_t(t, u2004, u2024, shoulder=total_knots.shoulder):
 
 
 def v14_schedules(cov2010=None, cov2024=None, f=None, u_pre=None, r2019=None, r2024=None, r_u=None, grid=1/24, end=2041, p_scale=1.0, d_u=None,
-                  pre1995=None, x_priv=x_priv, total=None):
+                  pre1995=None, x_priv=x_priv, total=None, total_true=None):
     """
     The rates of v14's treatment as Starsim time series, on a grid of `grid` years from 1995 (the same grid whatever the step, so step halving
     doesn't change the inputs; Starsim reads them at mid-step, linear between grid points).
@@ -117,12 +117,21 @@ def v14_schedules(cov2010=None, cov2024=None, f=None, u_pre=None, r2019=None, r2
             unnotified share u(t) (`u_single_t`) splits it, so (1 − u) R courses are notified and u R are not. Over-detection then gives the
             notified rate of courses for people who really have TB, θ = (1 − u) R ÷ (1 + od), and p_scale the unnotified one, p_scale u R — the
             same two relations as above, since p_scale P (1 + od) θ = p_scale u R with P = u ÷ (1 − u). The grid then runs from 1980
+        total_true (dict): exp 55 arm 2's reparameterisation, as dict(t2010=, t2024=), which replaces `cov2010` and `cov2024` and leaves every
+            other argument alone. The knots then name C, the annual coverage of symptomatic TB by courses of every kind that reach people who
+            really have TB, on the shape `coverage_t` gives notified coverage, and the notified rate is derived at each grid point:
+            theta = -ln(1 - C) / [1 + p_scale P (1 + od)], so that theta + p_scale P (1 + od) theta is the rate behind C. Total coverage then
+            cannot fall between 1995 and the last knot, whatever u does. `pre1995` is added on top as before and sits outside C, so the whole
+            curve is monotone only once it has faded out
 
     Returns:
         objdict: tx_rate (θ, ss.peryear), tx_unnotified (P (1 + od) θ, ss.peryear; × (1 − d_u) if d_u is given), r_unnotified (ss.timeseries),
         tx_unnotified_death (P (1 + od) θ d_u, or None), and functions of time
         theta, unnotified, od, p, u, coverage
     """
+    if total is not None and total_true is not None:
+        errormsg = "The single schedule (`total`) and arm 2's reparameterisation (`total_true`) are two ways to set the same knots: give one"
+        raise ValueError(errormsg)
     if total is not None:
         if pre1995 is not None:
             errormsg = "The single schedule carries pre-1995 private treatment in its own u = 1 end, so `total` and `pre1995` cannot both be given"
@@ -137,9 +146,13 @@ def v14_schedules(cov2010=None, cov2024=None, f=None, u_pre=None, r2019=None, r2
     else:
         times = np.round(np.arange(1995, end + grid/2, grid), 9)
         times = np.concatenate([[tx_start_year], times])
-        cov = coverage_t(times, cov2010, cov2024)
-        theta = -np.log1p(-cov)
-        unn = p_scale*p_t(times, u_pre, r2019, r2024)*(1 + od_t(f, times, x_priv=x_priv))*theta
+        mult = p_scale*p_t(times, u_pre, r2019, r2024)*(1 + od_t(f, times, x_priv=x_priv)) # Unnotified true-TB courses per notified one
+        if total_true is None:
+            theta = -np.log1p(-coverage_t(times, cov2010, cov2024))
+        else: # Exp 55 arm 2: the knots name total coverage, and the notified rate is what the unnotified courses leave of it
+            tr = sc.objdict(total_true)
+            theta = -np.log1p(-coverage_t(times, tr.t2010, tr.t2024))/(1 + mult)
+        unn = mult*theta
     if pre1995 is not None:
         pre = sc.mergedicts(dict(start=1980.0, fade_end=2005.0), pre1995)
         early = np.round(np.arange(pre['start'], 1995 - grid/2, grid), 9)
@@ -164,6 +177,12 @@ def v14_schedules(cov2010=None, cov2024=None, f=None, u_pre=None, r2019=None, r2
         theta_of = lambda t: (1 - u_of(t))*r_of(t)/(1 + od_t(f, t, x_priv=x_priv))
         fns = dict(theta=theta_of, p=lambda t: p_scale*u_of(t)/(1 - u_of(t)), u=u_of, coverage=lambda t: -np.expm1(-theta_of(t)),
                    total=lambda t: coverage_total_t(t, tt.t1994, tt.t2010, tt.t2024))
+    elif total_true is not None: # Exp 55 arm 2: `total` is the curve the knots name, `coverage` the notified part derived from it
+        tr = sc.objdict(total_true)
+        mult_of = lambda t: p_scale*p_t(t, u_pre, r2019, r2024)*(1 + od_t(f, t, x_priv=x_priv))
+        theta_of = lambda t: -np.log1p(-coverage_t(t, tr.t2010, tr.t2024))/(1 + mult_of(t))
+        fns = dict(theta=theta_of, p=lambda t: p_scale*p_t(t, u_pre, r2019, r2024), u=lambda t: u_t(t, u_pre, r2019, r2024),
+                   coverage=lambda t: -np.expm1(-theta_of(t)), total=lambda t: coverage_t(t, tr.t2010, tr.t2024))
     else:
         fns = dict(theta=lambda t: -np.log1p(-coverage_t(t, cov2010, cov2024)), p=lambda t: p_scale*p_t(t, u_pre, r2019, r2024),
                    u=lambda t: u_t(t, u_pre, r2019, r2024), coverage=lambda t: coverage_t(t, cov2010, cov2024), total=None)

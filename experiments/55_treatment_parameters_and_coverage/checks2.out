@@ -1,0 +1,51 @@
+Exp 55 arm 2, stage 0: 37 parameters (2 replaced by 2), 20 targets
+
+1. The option off reproduces exp 54 arm 3, at 3 points from its posterior (log-likelihood [17.14, 29.26, 34.99])
+  point 0 (log-likelihood 17.137): status ok, 36 kept values, largest relative difference 8.882e-16
+  point 1 (log-likelihood 29.256): status ok, 36 kept values, largest relative difference 1.110e-15
+  point 2 (log-likelihood 34.989): status ok, 36 kept values, largest relative difference 5.551e-16
+
+2. The schedule against its closed form, over 100,000 prior draws
+  100,000 prior draws: total coverage at its two knots against the closed form, largest difference 0.00e+00
+  5,000 draws with the whole schedule built:
+    total coverage falls somewhere from 2005 on in 0 of 5,000 (it cannot: the 2010 knot is a fraction of the 2024 one)
+    the derived notified rate is negative or above the total in 0 of 5,000 (it cannot: it is the total over 1 + a positive multiplier), so no draw is refused
+    total coverage falls somewhere over 1995-2005 in 2893 of 5,000: pre-1995 private treatment fades out there and sits outside the knots, which is the dip arm 1 showed is not an artefact
+    notified coverage falls somewhere in 5000 of 5,000 draws, by at most 0.0241% of its peak in one grid step and 1.665% from peak to trough within a draw: it is derived, so it gives way where over-detection rises faster than the total
+
+3. The same model, differently shaped
+  over 200 prior draws, from 2005 on: unnotified = p_scale P (1 + od) theta to 0.00e+00, and notified + unnotified is the curve the knots name to 3.33e-16
+  point 0: equivalent values tx_true_2024 0.4477, tx_true_2010_frac 1.0002  [clipped: ['tx_true_2010_frac']]
+    at the shared knots: notified 2010 1.639e-01%, unnotified 2010 1.639e-01%, notified 2024 0.000e+00%, unnotified 2024 0.000e+00%
+    1995-2005: notified    5.730%, unnotified    2.645%   (pre-1995 private treatment fading out, outside the knots)
+    2005-2010: notified    2.645%, unnotified    2.645%   (coverage interpolated as a total)
+    2010-2015: notified    9.297%, unnotified    9.297%   (the same, between the knots)
+    2015-2019: notified    9.297%, unnotified    9.297%   (u falling, so notifications take a larger share of the total)
+    2019-2024: notified    1.830%, unnotified    1.830%   (the same)
+    2024-2041: notified    0.000%, unnotified    0.000%   (constant total, with over-detection still drifting)
+  point 1: equivalent values tx_true_2024 0.6141, tx_true_2010_frac 0.9368
+    at the shared knots: notified 2010 0.000e+00%, unnotified 2010 2.397e-14%, notified 2024 1.212e-14%, unnotified 2024 3.814e-14%
+    1995-2005: notified    9.662%, unnotified    4.792%   (pre-1995 private treatment fading out, outside the knots)
+    2005-2010: notified    4.792%, unnotified    4.792%   (coverage interpolated as a total)
+    2010-2015: notified   10.637%, unnotified   10.637%   (the same, between the knots)
+    2015-2019: notified   10.637%, unnotified   10.637%   (u falling, so notifications take a larger share of the total)
+    2019-2024: notified    6.968%, unnotified    6.968%   (the same)
+    2024-2041: notified    0.003%, unnotified    0.003%   (constant total, with over-detection still drifting)
+  point 2: equivalent values tx_true_2024 0.6083, tx_true_2010_frac 0.9584
+    at the shared knots: notified 2010 0.000e+00%, unnotified 2010 0.000e+00%, notified 2024 1.210e-14%, unnotified 2024 1.782e-14%
+    1995-2005: notified   13.962%, unnotified    6.900%   (pre-1995 private treatment fading out, outside the knots)
+    2005-2010: notified    6.900%, unnotified    6.900%   (coverage interpolated as a total)
+    2010-2015: notified   17.632%, unnotified   17.632%   (the same, between the knots)
+    2015-2019: notified   17.632%, unnotified   17.632%   (u falling, so notifications take a larger share of the total)
+    2019-2024: notified   13.798%, unnotified   13.798%   (the same)
+    2024-2041: notified    0.002%, unnotified    0.002%   (constant total, with over-detection still drifting)
+
+4. The deaths rule, over 100,000 prior draws
+  100,000 of 100,000 prior draws usable; the rule holds in every one (largest margin -2.715e-06, must be <= 0)
+
+5. Step halving
+  point 0: halving the step moves targets by at most 0.048% (notifications_2015); log-likelihood by 0.013  [standard 0.1%]
+  point 1: halving the step moves targets by at most 0.047% (notifications_2015); log-likelihood by 0.012  [standard 0.1%]
+  point 2: halving the step moves targets by at most 0.048% (notifications_2015); log-likelihood by 0.009  [standard 0.1%]
+
+Total 122 s

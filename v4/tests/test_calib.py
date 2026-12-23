@@ -7,6 +7,7 @@ make_calib_reference.py and say in the experiment what moved.
 """
 import shutil
 import numpy as np
+import pytest
 import sciris as sc
 import starsim as ss
 from tbode4 import calib
@@ -279,6 +280,39 @@ def test_drop_and_total_coverage():
     assert calib.total_coverage(calib.SpaceCalibrated(3).from_unit(np.full(37, 0.5))) is None, 'the option is off without its parameters'
 
 
+def test_true_coverage():
+    """ Exp 55 arm 2: the two coverage knots name total coverage, and the notified rate is derived from it """
+    import tbode4
+    extra = dict(tx_true_2024=('uniform', 0.30, 0.95), tx_true_2010_frac=('uniform', 0.0, 1.0))
+    sp = calib.SpaceCalibrated(3, extra=extra, drop=calib.pars.true_replaces, shape='exponential')
+    assert len(sp.names) == 37 and sp.names[-2:] == list(extra), 'two parameters in place of two'
+    assert not set(calib.pars.true_replaces) & set(sp.names), 'the two they replace are gone'
+    t = np.array([1990.0, 2005.0, 2010.0, 2015.0, 2019.0, 2024.0, 2041.0])
+    rng = np.random.default_rng(7)
+    for z in rng.random((20, len(sp.names))):
+        x = sp.from_unit(z)
+        assert np.allclose(sp.to_unit(x), z, atol=1e-6), 'to_unit should invert from_unit with parameters dropped'
+        tr = calib.true_coverage(x)
+        assert 0 <= tr.t2010 <= tr.t2024 <= 1, 'total coverage cannot fall between the knots'
+        nat, trend, tx = calib.to_pars(x)
+        assert trend.true == tr and trend.total is None and not np.isnan(tx.mu_f), 'arm 2 reaches the trend, and arm 1 stays off'
+        p_scale = 0.8
+        s = tbode4.v14_schedules(f=x['f'], r_u={1995: 0.2}, p_scale=p_scale, x_priv=x['x_priv'], u_pre=x['u_pre'], r2019=x['r2019'],
+                                 r2024=x['r2024'], total_true=tr)
+        th, un, u, od = s.theta(t), s.unnotified(t), s.u(t), s.od(t)
+        assert th[0] == 0 and un[0] == 0, 'nothing is treated before 1995 without a pre-1995 rate'
+        assert np.allclose(th + un, -np.log1p(-tbode4.private.coverage_t(t, tr.t2010, tr.t2024))), 'the knots name the total'
+        assert np.allclose(un, p_scale*(u/(1 - u))*(1 + od)*th), "v14's relation between the two rates is untouched"
+        assert np.all(th[1:] > 0) and np.all(th <= th + un), 'from 1995 the derived notified rate is positive and never exceeds the total'
+        grid = np.round(np.arange(1995, 2041.001, 1/24), 9)
+        tot = s.theta(grid) + s.unnotified(grid)
+        assert np.all(np.diff(tot) >= -1e-12), 'total coverage never falls, whatever the unnotified share does'
+    assert calib.true_coverage(calib.SpaceCalibrated(3).from_unit(np.full(37, 0.5))) is None, 'the option is off without its parameters'
+    with pytest.raises(ValueError):
+        tbode4.v14_schedules(f=0.5, r_u={1995: 0.2}, total=dict(t1994=0.1, t2010=0.3, t2024=0.5, u2004=0.4, u2024=0.1),
+                             total_true=dict(t2010=0.3, t2024=0.5))
+
+
 def test_calibrated_targets():
     """ The adopted target set: 20 targets, with the Dirichlet's failed marginal reproducing the `recorded_failure` it replaces """
     tg = calib.model.targets_calibrated()
@@ -304,6 +338,7 @@ if __name__ == '__main__':
     test_calibrated_inputs()
     test_adopted()
     test_drop_and_total_coverage()
+    test_true_coverage()
     test_calibrated_targets()
     test_space_extra()
     test_mu_f_limit()
