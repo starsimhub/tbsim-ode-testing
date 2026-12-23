@@ -1,6 +1,6 @@
 # 55: the shape of treatment coverage over time
 
-**Status:** **arm 1 run** — its findings are in [SUMMARY.md](SUMMARY.md); not adopted. **Arm 2 designed, awaiting approval.** Arm 1's design approved by the user, 2026-12-22.
+**Status:** **arm 1 run** — its findings are in [SUMMARY.md](SUMMARY.md); not adopted. **Arm 2 built, with stages 0 and 1 passed** ([checks2.out](checks2.out), [coverage_arm2.out](coverage_arm2.out)); its SMC run is not submitted. Both arms' designs approved by the user, 2026-12-22.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
@@ -171,7 +171,7 @@ Each arm runs the same three stages. Arm 1's are done.
    - the deaths rule is untouched, so no draw is rejected by it that was not before;
    - step halving at three posterior points, 2-month against 1-month steps (standard 0.1%);
    - `v4/tests/test_calib.py` extended to the new parameterisation.
-1. **Coverage check** (laptop): 2,000 prior draws, each target's interval against the prior predictive spread. The quantity to watch is the **implied prior on notified coverage in 2024**, which is now derived: moving the prior from notified to total coverage thinned the top of it in arm 1 (implied 0.22–0.87 against U(0.30, 0.95)) and with it the lower tail of Prev_to_Notif. Pre-registered: if the check fails on that target, the upper bound on `tx_true_2024` goes to 0.99 and stage 1 is rerun before any SMC.
+1. **Coverage check** (laptop): 2,000 prior draws, each target's interval against the prior predictive spread, with `run.py implied` reporting the **implied prior on notified coverage in 2024**, which is now derived. Pre-registered: if the check fails on that target, the upper bound on `tx_true_2024` goes to 0.99 and stage 1 is rerun before any SMC. It did not fire — the implied prior is 0.16–0.95 with median 0.59 against the adopted U(0.30, 0.95)'s 0.625, and Prev_to_Notif has full coverage, where arm 1's narrower implied prior (0.22–0.87, median 0.50) left it partial.
 2. **SMC** (Coiled): arm 2, one seed, then a second if it is adopted. About 3.5 hours on one 32-vCPU spot VM, roughly $1 on spot. Budget agreed from `launch.py plan` before submitting.
 
 ## What this is up against

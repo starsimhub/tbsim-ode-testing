@@ -46,8 +46,11 @@ BUNDLE = ['v4/tbode4', 'experiments/55_treatment_parameters_and_coverage/*.py',
 
 UNITS = dict( # README, stage 2; smoke: one short capped run (tag ends in _test, as run.py's tag_of())
     smoke=[dict(seed=9, max_runs=5000, tag='seed9_test')],
-    production=[dict(seed=1, tag='seed1')], # The one new arm: the single coverage schedule
-    seed2=[dict(seed=2, tag='seed2')],      # A second seed, if the arm is adopted
+    production=[dict(seed=1, tag='seed1')],                   # Arm 1: the single coverage schedule
+    seed2=[dict(seed=2, tag='seed2')],                        # A second seed for arm 1, if it is adopted
+    arm2=[dict(seed=1, tag='arm2_seed1', arm=2)],             # Arm 2: total coverage at the adopted knots
+    arm2_seed2=[dict(seed=2, tag='arm2_seed2', arm=2)],       # A second seed for arm 2, if it is adopted
+    arm2_smoke=[dict(seed=9, max_runs=5000, tag='arm2_seed9_test', arm=2)],
 )
 vcpus_of = lambda vm: int(re.search(r'(\d+)', vm.split('_')[1]).group(1))
 

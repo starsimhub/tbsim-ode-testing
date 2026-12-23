@@ -1,0 +1,8 @@
+Implied priors, arm 2, 5,000 draws: annual coverage of symptomatic TB in 2010 and 2024, by notified courses and by courses of every kind, for people who really have TB.
+The adopted model puts U(0.30, 0.95) on notified coverage in 2024
+       notified_2010  notified_2024  total_2010  total_2024
+0.000          0.000          0.158       0.000       0.300
+0.025          0.007          0.284       0.014       0.316
+0.500          0.164          0.593       0.279       0.635
+0.975          0.603          0.918       0.778       0.934
+1.000          0.872          0.947       0.934       0.950

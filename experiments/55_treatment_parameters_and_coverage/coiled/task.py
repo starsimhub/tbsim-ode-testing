@@ -52,6 +52,7 @@ def main():
     store = Store(f'{top}/runs')
     ncpus = int(os.environ.get('NCPUS') or os.cpu_count())
     env = dict(os.environ, PYTHONPATH=f'v4:{root / REL}', EXP55_NCPUS=str(ncpus), EXP55_SAMPLES=str(unit.get('samples', 1000)), # run.py imports exp55
+               EXP55_ARM=str(unit.get('arm', 1)),
                EXP55_STORE=store.root, TBODE_REPO_COMMIT=os.environ.get('EXP_COMMIT', ''), MPLBACKEND='agg', SCIRIS_BACKEND='agg', PYTHONUNBUFFERED='1')
     cmd = [sys.executable, '-X', 'faulthandler', f'{REL}/run.py', 'smc', str(unit['seed'])] + ([str(unit['max_runs'])] if unit.get('max_runs') else [])
     log = root.parent / f'{tag}.log'

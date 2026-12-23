@@ -6,6 +6,7 @@ Exp 55's two arms (README), each a different way to write treatment coverage ove
 - **arm 2:** the two calibrated coverage knots name total coverage rather than notified coverage, and nothing else changes.
 
     .../run.py coverage [n] [arm]
+    .../run.py implied [arm]
     .../run.py smc SEED [max_runs] [arm]
 
 with PYTHONPATH=v4:experiments/55_treatment_parameters_and_coverage. Stage 0's checks are in checks.py (arm 1) and checks2.py (arm 2). Stage 1
@@ -90,6 +91,31 @@ def coverage(n=2000, seed=50, arm=1):
     return not fails
 
 
+def implied_coverage(arm=2, n=5000, seed=51):
+    """
+    What an arm's priors imply for the quantities they no longer name directly (README, stage 1). Arm 2's two parameters name total coverage,
+    so notified coverage is derived: the check is that its implied prior still spans the U(0.30, 0.95) the adopted model puts on it.
+    """
+    sp, sfx = set_up(arm)
+    rng = np.random.default_rng(56000 + seed)
+    rows = []
+    for z in rng.random((n, len(sp.names))):
+        x = sp.from_unit(z)
+        s = exp55.rates_of(x, [2010.0, 2024.0])
+        rows.append(dict(notified_2010=s.coverage[0], notified_2024=s.coverage[1],
+                         total_2010=-np.expm1(-(s.theta[0] + s.unnotified[0])), total_2024=-np.expm1(-(s.theta[1] + s.unnotified[1]))))
+    df = pd.DataFrame(rows)
+    df.to_csv(here / f'coverage_implied{sfx}.csv', index=False)
+    q = df.quantile([0, 0.025, 0.5, 0.975, 1]).round(3)
+    head = (f'Implied priors, arm {arm}, {n:,} draws: annual coverage of symptomatic TB in 2010 and 2024, by notified courses and by '
+            'courses of every kind, for people who really have TB.\n'
+            'The adopted model puts U(0.30, 0.95) on notified coverage in 2024')
+    text = head + '\n' + q.to_string()
+    sc.savetext(here / f'coverage_implied{sfx}.out', text)
+    print(text)
+    return df
+
+
 #%% Stage 2: SMC (Coiled)
 
 def tag_of(seed, max_runs=None, samples=None, arm=1):
@@ -97,11 +123,12 @@ def tag_of(seed, max_runs=None, samples=None, arm=1):
     return ('' if arm == 1 else f'arm{arm}_') + f'seed{seed}' + ('' if max_runs is None and samples in (None, 1000) else '_test')
 
 
-def smc(seed, max_runs=None, samples=None, store=None, arm=1):
+def smc(seed, max_runs=None, samples=None, store=None, arm=None):
     """
     One SMC run, checkpointed after every stage and mirrored to blob storage (tbode4.calib.run_smc). On a Coiled VM the launcher sets
     EXP55_STORE (the store's root), EXP55_NCPUS, EXP55_SAMPLES and EXP55_ARM
     """
+    arm = int(arm or os.environ.get('EXP55_ARM') or 1)
     set_up(arm)
     samples = int(samples or os.environ.get('EXP55_SAMPLES') or 1000)
     if store is None and os.environ.get('EXP55_STORE'):
@@ -116,10 +143,13 @@ def main():
     cmd = sys.argv[1]
     if cmd == 'coverage':
         return 0 if coverage(int(sys.argv[2]) if len(sys.argv) > 2 else 2000, arm=int(sys.argv[3]) if len(sys.argv) > 3 else 1) else 1
-    if cmd == 'smc':
-        smc(int(sys.argv[2]), max_runs=int(sys.argv[3]) if len(sys.argv) > 3 else None, arm=int(sys.argv[4]) if len(sys.argv) > 4 else 1)
+    if cmd == 'implied':
+        implied_coverage(arm=int(sys.argv[2]) if len(sys.argv) > 2 else 2)
         return 0
-    errormsg = f'Unknown command {cmd!r}: expected coverage or smc'
+    if cmd == 'smc':
+        smc(int(sys.argv[2]), max_runs=int(sys.argv[3]) if len(sys.argv) > 3 else None, arm=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+        return 0
+    errormsg = f'Unknown command {cmd!r}: expected coverage, implied or smc'
     raise ValueError(errormsg)
 
 
