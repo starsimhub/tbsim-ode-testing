@@ -16,6 +16,21 @@ arm
 arm 1                                        1.021           0.24                   0.608             0.88                 1.071
 exp 54 arm 3 (two schedules)                 0.907           0.87                   0.607             0.85                 0.941
 
+5c. The fall and rise in private coverage, and whether freeing the two fractions could remove it. u(t) is held flat over
+    2004-2015 in both arms, so private coverage = u x total rises there whenever total coverage does, whatever shape the total
+    curve has. Private coverage by year (medians) and its rise from 2005 to 2015
+                              y1994  trough_year  trough  y2005  y2015  rise_2015_over_2005  share_rising
+arm                                                                                                      
+arm 1                         0.290         2004   0.154  0.160  0.203                1.229           1.0
+exp 54 arm 3 (two schedules)  0.297         2004   0.166  0.167  0.277                1.635           1.0
+
+5d. What the data want of total coverage once the monotone constraint is lifted: every draw of exp 54's arm 3 mapped to the
+    fractions it implies, with no clipping (exp55.equivalent), and total coverage read off the resulting curve. The last column is
+    the share wanting coverage to fall over 2010-2024, for contrast: that is where the constraint binds, not over 2005-2015
+                              T_2005  T_2015  ratio_2015_over_2005  share_2015_at_or_below_2005  share_2010_above_2024
+posterior                                                                                                             
+exp 54 arm 3 (two schedules)   0.592   0.695                 1.169                        0.022                   0.31
+
 6. WHO's four recorded shares by cohort year against the model's (posterior medians), to confirm that the treatment fit is
    unchanged. Six cohort years are fitted; the other 19 are predictions
             role  died arm 1  died WHO  lost arm 1  lost WHO

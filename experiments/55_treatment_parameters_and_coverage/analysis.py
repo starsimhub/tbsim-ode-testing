@@ -1,7 +1,8 @@
 """
 Exp 55's analysis (README, "Arms"): the run's convergence and log evidence against exp 54's arm 3, every target's posterior predictive against
 its interval in both arms, treatment coverage by year with the two dips named, the parameters the arms share, how hard monotone total coverage
-binds, the standing trajectories figure and the treatment-outcomes figure (CLAUDE.md).
+binds, whether lifting that constraint could remove the fall and rise in private coverage, the standing trajectories figure and the
+treatment-outcomes figure (CLAUDE.md).
 
 Arm 1 is the single coverage schedule; exp 54's arm 3, the adopted model, is the reference and is loaded from its folder. Both have the same
 20 targets, so their log evidence compares directly.
@@ -9,6 +10,7 @@ Arm 1 is the single coverage schedule; exp 54's arm 3, the adopted model, is the
 Usage, from the repo root with PYTHONPATH=v4:
     python experiments/55_treatment_parameters_and_coverage/analysis.py tables   # runs, targets, parameters, the monotone constraint (seconds)
     python experiments/55_treatment_parameters_and_coverage/analysis.py reruns   # 100 posterior draws, rerun with their series (minutes)
+    python experiments/55_treatment_parameters_and_coverage/analysis.py text     # the reruns' tables again, from the saved CSVs (seconds)
     python experiments/55_treatment_parameters_and_coverage/analysis.py figures  # every figure, from the saved outputs
 """
 import sys
@@ -363,6 +365,35 @@ def reruns_text():
     dp.to_csv(here / 'summary_dips.csv')
     L += ['', '5b. The two dips the change is meant to remove: total coverage 2019 / 2015 and private coverage 2005 / 1994 (medians), with the',
           '    share of draws in which each falls. Both should be at or above 1 in arm 1', dp.to_string()]
+
+    # 5c. Would freeing the two fractions remove the fall and rise in private coverage?
+    rows = []
+    for a, lab in cells.items():
+        pr = allt[allt.arm == a].pivot_table(index='draw', columns='year', values='cov_private')
+        med = pr.median()
+        yrs = [y for y in med.index if 1994 <= y <= 2015]
+        trough = int(min(yrs, key=lambda y: med[y]))
+        rows.append(dict(arm=lab, y1994=round(float(med[1994]), 3), trough_year=trough, trough=round(float(med[trough]), 3),
+                         y2005=round(float(med[2005]), 3), y2015=round(float(med[2015]), 3),
+                         rise_2015_over_2005=round(float((pr[2015]/pr[2005]).median()), 3), share_rising=round(float((pr[2015] > pr[2005]).mean()), 3)))
+    pv = pd.DataFrame(rows).set_index('arm')
+    pv.to_csv(here / 'summary_private_rise.csv')
+    L += ['', "5c. The fall and rise in private coverage, and whether freeing the two fractions could remove it. u(t) is held flat over",
+          '    2004-2015 in both arms, so private coverage = u x total rises there whenever total coverage does, whatever shape the total',
+          '    curve has. Private coverage by year (medians) and its rise from 2005 to 2015', pv.to_string()]
+    eq = equivalents(posterior54())
+    t2010 = eq.tx_total_2010_frac*eq.tx_total_2024
+    t1994 = eq.tx_total_1994_frac*t2010
+    tot = lambda y: np.array([tbode4.coverage_total_t(y, a, b, c) for a, b, c in zip(t1994, t2010, eq.tx_total_2024)])
+    t05, t15 = tot(2005.0), tot(2015.0)
+    fr = pd.DataFrame([dict(posterior=ref_label, T_2005=round(float(np.median(t05)), 3), T_2015=round(float(np.median(t15)), 3),
+                            ratio_2015_over_2005=round(float(np.median(t15/t05)), 3), share_2015_at_or_below_2005=round(float(np.mean(t15 <= t05)), 3),
+                            share_2010_above_2024=round(float(np.mean(eq.tx_total_2010_frac > 1)), 3))]).set_index('posterior')
+    fr.to_csv(here / 'summary_free_fractions.csv')
+    L += ['', "5d. What the data want of total coverage once the monotone constraint is lifted: every draw of exp 54's arm 3 mapped to the",
+          '    fractions it implies, with no clipping (exp55.equivalent), and total coverage read off the resulting curve. The last column is',
+          '    the share wanting coverage to fall over 2010-2024, for contrast: that is where the constraint binds, not over 2005-2015',
+          fr.to_string()]
 
     # 6. WHO's four shares by cohort year against the model's
     wy = calib.model.who_outcomes(years=who_years, yearly=True)
@@ -789,4 +820,4 @@ def figures():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'tables'
-    {'tables': tables, 'reruns': lambda: reruns(int(sys.argv[2]) if len(sys.argv) > 2 else 100), 'figures': figures}[cmd]()
+    {'tables': tables, 'reruns': lambda: reruns(int(sys.argv[2]) if len(sys.argv) > 2 else 100), 'text': reruns_text, 'figures': figures}[cmd]()
