@@ -178,6 +178,18 @@ def tables():
     L += ['', '2. Every target: the posterior predictive, median (95%), against the data interval. "in": is the posterior median inside it.',
           '   Notif_Ratio and Prev_to_Notif are the two the shape change is aimed at', tg.to_string()]
 
+    # 2b. Where the fit moved: each target's log-likelihood term, median over the posterior
+    rows = []
+    for k in targets:
+        a, b = float(np.median(P.terms[k])), float(np.median(R.terms[k]))
+        rows.append(dict(target=titles.get(k, k), arm_1=round(a, 2), reference=round(b, 2), change=round(a - b, 2)))
+    tm = pd.DataFrame(rows).sort_values('change').set_index('target')
+    tm.to_csv(here / 'summary_terms.csv')
+    L += ['', "2b. Where the fit moved: each target's log-likelihood term at the posterior median. A negative change means arm 1 fits that",
+          '    target less well. These do not add up to the log evidence, which also carries the prior volume, but they show whether the',
+          f'    difference sits in one target or is spread. Totals: arm 1 {tm.arm_1.sum():.2f}, reference {tm.reference.sum():.2f}',
+          tm.to_string()]
+
     # 3. Parameters, arm 1 against the reference
     rows = []
     for k in list(dict.fromkeys(P.names + R.names)):
@@ -242,20 +254,17 @@ def shares_by_year(q, years=who_years):
 
 
 def outcome_row(q):
-    """ One draw's true outcomes of a notified course over the window, and of an unnotified private course for someone with TB (exp 51's) """
-    from tbode4.treat import outcome_shares_v12
+    """ One draw's true outcomes of a notified course over the courses started in the window, and of an unnotified private course for someone
+    with TB (exp 51's, as exp 54 computes it) """
     sol, x = q.solves, q.x
     _, _, tx = calib.to_pars(x)
-    widths = tbode4.phase_lengths(0.5, 1/6, calib.model.h0)
-    qk = tbode4.q_phases(tx.psi, widths)
-    kx = np.array(calib.model.knots, dtype=float)
-    at = lambda kn, y: float(np.interp(y, kx, [kn[k] for k in calib.model.knots]))
-    o = [outcome_shares_v12(tx.c, tx.mu0, at(sol.mu_f, y), at(sol.h, y), qk, widths, tx.sigma, tx.kappa, bg=sol.bg[y], half_life=tx.half_life)
-         for y in calib.model.window]
-    row = {k: float(np.mean([v[k] for v in o])) for k in o[0] if isinstance(o[0][k], float)}
-    row['true_cures'] = row['complete_cure'] + row['lost_cured']
+    o = list(shares_by_year(q, calib.model.window).values())
+    keys_o = ['complete_cure', 'complete_fail', 'relapse', 'hidden', 'recorded_failure', 'died_tb', 'died_bg', 'lost', 'lost_cured', 'success',
+              'relapse_12', 'true_cures']
+    row = {k: float(np.mean([v[k] for v in o])) for k in keys_o}
+    row['lost_not_cured'] = row['lost'] - row['lost_cured']
     r_n = np.array([tbode4.returns_notified(v) for v in o])
-    d = np.array([sol.d_u[y] if sol.get('d_u') else 0.0 for y in calib.model.window])
+    d = np.array([v.died_tb for v in o])
     rel = np.array([v.relapse for v in o])
     z = x['zeta']
     row.update(r_n=float(r_n.mean()), c=tx.c, zeta=z, tau=1 - x['x_u']*x['f'], unn_died=float(d.mean()), unn_relapse=float(rel.mean()),
@@ -561,9 +570,9 @@ def fig_coverage():
     ax.set_xlabel('Fraction of the next knot')
     ax.set_yticks([])
     ax.legend(fontsize=8, frameon=False, loc='upper left')
-    fig.suptitle('Exp 55: treatment coverage under one total-coverage curve against exp 54 arm 3\'s two schedules.\n'
-                 'Dotted vertical line: 2015, where the unnotified share starts to fall. Bottom right: the two fractions that make total '
-                 'coverage monotone, against their U(0, 1) priors and against the values exp 54 arm 3 implies', fontsize=11)
+    fig.suptitle("Exp 55: treatment coverage under one total-coverage curve against exp 54 arm 3's two schedules\n"
+                 'Dotted vertical line: 2015, where the unnotified share starts to fall. Bottom right: the two fractions\n'
+                 'that make total coverage monotone, against their U(0, 1) priors and the values exp 54 arm 3 implies', fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(here / 'fig_coverage.png', dpi=120)
     plt.close(fig)

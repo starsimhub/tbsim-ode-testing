@@ -1,6 +1,6 @@
 # 55: the shape of treatment coverage over time
 
-**Status:** stages 0 and 1 run; the SMC run awaits a budget. Design approved by the user, 2026-12-22.
+**Status:** run; the findings are in [SUMMARY.md](SUMMARY.md). Design approved by the user, 2026-12-22.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
