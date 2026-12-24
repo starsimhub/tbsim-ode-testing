@@ -98,7 +98,7 @@ Both arms passed stage 0 ([checks.out](checks.out), [checks2.out](checks2.out)) 
 |---|---|---|
 | Option off reproduces exp 54 arm 3 | to 1e-15 over 36 kept values | to 1e-15 |
 | Knots exact, over 100,000 prior draws | 0.00 | 0.00 |
-| Total coverage never falls from the first knot | 0 of 5,000 draws fall | 0 of 5,000 |
+| Total coverage never falls | 0 of 5,000 draws fall, from 1980 | 0 of 5,000, from 2005 (before that the fading pre-1995 rate can still pull it down, in 2,893 of 5,000 prior draws; at the posterior median it rises) |
 | Draws refused by the new map | none | none (θ positive and ≤ the total in all 5,000) |
 | v14's relations between notified and unnotified | hold to 7e-16 | hold to 0.00 and 3e-16 |
 | Deaths rule, 100,000 prior draws | holds in all | holds in all |
