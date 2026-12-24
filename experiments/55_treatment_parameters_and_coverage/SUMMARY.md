@@ -1,7 +1,7 @@
 # 55: the shape of treatment coverage over time — findings
 
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), calibration code `tbode4.calib`.
-**Runs:** each arm's stage 0 and coverage check on the laptop; one SMC run each on Coiled (1,000 draws, `moved=0.9999`, 12 stages, ~425,000 points, ~3.4 h on one 32-vCPU spot VM).
+**Runs:** each arm's stage 0 and coverage check on the laptop; SMC on Coiled (1,000 draws, `moved=0.9999`, 12 stages, ~425,000 points, ~3.4 h on one 32-vCPU spot VM) — two seeds for arm 2, one for arm 1, against the reference's two.
 
 ## What was tried
 
@@ -21,16 +21,16 @@ The designs and priors are in [README.md](README.md).
 | | **arm 2** (adopted knots) | arm 1 (one curve) | exp 54 arm 3 (two schedules) | data |
 |---|---|---|---|---|
 | Parameters | 37 | 36 | 37 | — |
-| **Log evidence** | **3.91** | 2.23 | **3.89** (mean of two seeds) | — |
-| Total coverage 2019 ÷ 2015 | **1.028** (falls in **0%** of draws) | 1.021 (24%) | 0.907 (87%) | not observed |
-| Total coverage 2024 ÷ 2015 | **1.053** | 1.071 | 0.941 | not observed |
-| Private coverage 2005 ÷ 1994 | 0.532 (falls in 88%) | 0.608 (88%) | 0.607 (85%) | not observed |
-| Notif_Ratio (2024 ÷ 2015) | 1.27 (1.08–1.53) | 1.31 (1.12–1.55) | 1.30 (1.12–1.53) | 1.42 (1.17–1.73) |
-| Prev_to_Notif (2019) | 2.72 (2.19–3.28) | 2.81 (2.35–3.49) | 2.75 (2.26–3.36) | 2.25 (1.77–2.88) |
+| **Log evidence, by seed** | **3.91, 5.03** | 2.23 | **3.88, 3.90** | — |
+| Total coverage 2019 ÷ 2015 | **1.026** (falls in **0%** of draws) | 1.021 (24%) | 0.907 (87%) | not observed |
+| Total coverage 2024 ÷ 2015 | **1.052** | 1.071 | 0.941 | not observed |
+| Private coverage 2005 ÷ 1994 | 0.437 (falls in 93%) | 0.608 (88%) | 0.607 (85%) | not observed |
+| Notif_Ratio (2024 ÷ 2015) | 1.29 (1.10–1.56) | 1.31 (1.12–1.55) | 1.30 (1.12–1.53) | 1.42 (1.17–1.73) |
+| Prev_to_Notif (2019) | 2.72 (2.23–3.30) | 2.81 (2.35–3.49) | 2.75 (2.26–3.36) | 2.25 (1.77–2.88) |
 
-Two seeds of the same arm have differed by 0.2 to 0.9 in past experiments ([exp 53](../53_calibrated_treatment_inputs/SUMMARY.md)), and the reference's two here differ by 0.02, so arm 2's +0.02 is a tie and arm 1's −1.66 is a real loss — and arm 1 has one parameter *fewer*, so its gap is a loss of fit, not a penalty for complexity. **Every target's posterior median is inside its 95% interval in all three** ([summary_targets.csv](summary_targets.csv)).
+Arm 2's lower seed matches the reference and its higher one exceeds it; arm 1 sits 1.66 below, with one parameter *fewer*, so its gap is a loss of fit and not a penalty for complexity. Judge the size of these gaps against Monte Carlo noise: two seeds of the same arm differed by 0.2 and 0.9 in [exp 53](../53_calibrated_treatment_inputs/SUMMARY.md), the reference's two here differ by 0.02, and **arm 2's two differ by 1.12** — so arm 2's advantage over the reference is not established, but neither is any loss, and arm 1's deficit is larger than any seed gap seen. **Every target's posterior median is inside its 95% interval in all three** ([summary_targets.csv](summary_targets.csv)).
 
-The README's adoption criterion for arm 2 was every target met and log evidence within 1.0 of 3.89. Both hold, so **arm 2 is recommended for adoption**, subject to the second seed noted at the end.
+The README's adoption criterion for arm 2 was every target met and log evidence within 1.0 of the reference's 3.89. Both hold on either seed, so **arm 2 is recommended for adoption**.
 
 ## 1. Arm 2 makes total coverage rise, and it costs nothing
 
@@ -42,9 +42,9 @@ Total coverage of symptomatic TB by year, posterior medians ([summary_coverage.c
 
 | | 1994 | 2000 | 2005 | 2010 | 2015 | 2019 | 2024 |
 |---|---|---|---|---|---|---|---|
-| **arm 2, total** | 0.243 | 0.279 | 0.337 | 0.483 | 0.496 | 0.511 | 0.528 |
-| arm 2, notified | 0 | 0.123 | 0.242 | 0.354 | 0.383 | 0.474 | 0.503 |
-| arm 2, unnotified | 0.243 | 0.178 | 0.126 | 0.197 | 0.191 | 0.069 | 0.042 |
+| **arm 2, total** | 0.286 | 0.294 | 0.337 | 0.484 | 0.508 | 0.527 | 0.536 |
+| arm 2, notified | 0 | 0.126 | 0.250 | 0.370 | 0.393 | 0.483 | 0.515 |
+| arm 2, unnotified | 0.286 | 0.195 | 0.125 | 0.195 | 0.188 | 0.076 | 0.042 |
 | **arm 1, total** | 0.290 | 0.382 | 0.469 | 0.542 | 0.561 | 0.575 | 0.597 |
 | arm 1, notified | 0 | 0.189 | 0.352 | 0.413 | 0.437 | 0.489 | 0.563 |
 | arm 1, unnotified | 0.290 | 0.230 | 0.160 | 0.193 | 0.203 | 0.136 | 0.047 |
@@ -54,7 +54,7 @@ Total coverage of symptomatic TB by year, posterior medians ([summary_coverage.c
 
 **Arm 2 is the only arm that removes the dip in the quantity that matters.** The curve it constrains is the rate of courses reaching people who really have TB, so its total coverage rises through 2024 in **every draw**. Arm 1 constrains courses as the sources count them, over-detected ones included, and because over-detection and the true-TB share of unnotified courses both move with time, its true-TB total still falls over 2015–2019 in 24% of draws — the caveat its stage 0 raised, now measured in the posterior.
 
-**Why the constraint is free in arm 2's coordinates and expensive in arm 1's.** Both arms forbid something a large share of the reference posterior wants: mapped onto arm 2's scale, **40% of that posterior has total true-TB coverage higher in 2010 than in 2024** ([summary_monotone.csv](summary_monotone.csv)). Cutting that away costs arm 2 nothing because the constraint is imposed by a change of coordinates, not by rejecting draws — the prior is uniform over the allowed region, so no prior mass is spent on the forbidden one. Arm 1 imposes the same kind of constraint the same way, but it also rewrites u(t), the pre-1995 rate and the whole 1995–2010 coverage path, and those changes are what it pays for. The evidence confirms it directly: arm 2 reaches a best log-likelihood of 36.21 against the reference's 36.30 and 36.39 (two seeds, so within noise), while arm 1 reaches only 35.62 ([summary_runs.csv](summary_runs.csv)).
+**Why the constraint is free in arm 2's coordinates and expensive in arm 1's.** Both arms forbid something a large share of the reference posterior wants: mapped onto arm 2's scale, **40% of that posterior has total true-TB coverage higher in 2010 than in 2024** ([summary_monotone.csv](summary_monotone.csv)). Cutting that away costs arm 2 nothing because the constraint is imposed by a change of coordinates, not by rejecting draws — the prior is uniform over the allowed region, so no prior mass is spent on the forbidden one. Arm 1 imposes the same kind of constraint the same way, but it also rewrites u(t), the pre-1995 rate and the whole 1995–2010 coverage path, and those changes are what it pays for. The evidence confirms it directly: arm 2's two seeds reach a best log-likelihood of 36.21 and 36.34 against the reference's 36.30 and 36.39, while arm 1 reaches only 35.62 ([summary_runs.csv](summary_runs.csv)).
 
 The constraint does bind in arm 2. Its one fraction, total coverage 2010 ÷ 2024, has a U(0, 1) prior but a posterior median of 0.928 with 63% of its weight above 0.9, where a flat posterior would put 10%. The data would prefer the fall; they are close to indifferent about not having it.
 
@@ -74,13 +74,14 @@ Notifications were the point: Notif_Ratio (1.30 against the data's 1.42) and Pre
 
 *Each target's posterior predictive in the two arms and exp 54 arm 3, with the data's 95% interval shaded. The three are near-identical on every panel.*
 
-At the posterior median both arms give up about 1.1 of log-likelihood against the reference, spread over many targets rather than concentrated ([summary_terms.csv](summary_terms.csv)); arm 2 loses most on Mort_Ratio (−0.43), Mort_to_Prev (−0.37) and Notif_Ratio (−0.28), and gains on Prev_to_Inc (+0.19), Mort_Ratio_2005 (+0.18) and Prev_to_Notif (+0.12). That arm 2 nonetheless ties on the evidence, and nearly ties on the best fit, means its posterior is simply more spread out than the reference's: its median draw fits a little less well, its best draw as well, and its average over the prior the same. The log evidence is the statistic the arms are judged on, since all three share the likelihood.
+At the posterior median both arms give up about 1 of log-likelihood against the reference, spread over many targets rather than concentrated ([summary_terms.csv](summary_terms.csv)); arm 2 loses most on Mort_Ratio (−0.63), Mort_to_Prev (−0.33) and the previously treated share of notifications (−0.15), and gains on Prev_to_Inc (+0.21), Mort_Ratio_2005 (+0.18) and Prev_to_Notif (+0.14). That arm 2 nonetheless ties on the evidence, and nearly ties on the best fit, means its posterior is simply more spread out than the reference's: its median draw fits a little less well, its best draw as well, and its average over the prior the same. The log evidence is the statistic the arms are judged on, since all three share the likelihood.
 
 ## 4. Everything else is unchanged, but the posterior does move
 
-- **Burden is within a few per cent** ([reruns.out](reruns.out)): arm 2's prevalence 15+ in 2020 is 299 per 100,000 against the reference's 305, incidence in 2015 189 against 196, TB mortality in 2015 29 against 27. Notifications in 2024 are 110 against 119, the one visible difference — arm 2 runs a little less treatment overall.
+- **Burden is within a few per cent** ([reruns.out](reruns.out)): arm 2's incidence in 2015 is 195 per 100,000 against the reference's 196, TB mortality in 2015 30 against 27. Notifications in 2024 are 110 against 119, the one visible difference — arm 2 runs a little less treatment overall.
 - **The treatment fit is untouched** ([fig_shares_by_year.png](fig_shares_by_year.png)): WHO's four recorded shares by cohort year track as they did, and the true outcomes of a notified course are the same to within a percentage point in both arms.
-- **The shared parameters move more under arm 2 than under arm 1** ([summary_parameters.csv](summary_parameters.csv), [fig_parameters.png](fig_parameters.png)): over the 35 they share with the reference, arm 2's medians shift by 0.31 pooled SD on average and up to 1.08 (`r2024`, the unnotified share's 2024 ratio; then `k_latent` 7.7 against 5.4, `inf_asy` 0.33 against 0.27, `pi` 0.22 against 0.30), against arm 1's 0.15 and 0.60. Adopting arm 2 therefore changes the posterior, not only the bookkeeping. For scale, the reference's own two seeds disagree by up to 1.12 SD on one parameter, so the largest of these shifts is within single-seed Monte Carlo noise.
+- **The shared parameters move a little more under arm 2 than under arm 1, and not much** ([summary_shift.csv](summary_shift.csv), [summary_parameters.csv](summary_parameters.csv), [fig_parameters.png](fig_parameters.png)): over the 35 they share with the reference, arm 2's medians shift by 0.26 pooled SD on average and at most 0.78 (`r2024`, the unnotified share's 2024 ratio, 0.56 against 0.36; then `or_sector` 0.68 SD and `u_pre` 0.56), against arm 1's 0.18 and 0.61. Every other parameter of the natural history sits within half a pooled SD of the reference.
+- **Arm 2's two seeds agree on 32 of 37 parameters, the reference's on 33** ([summary_agreement_2.csv](summary_agreement_2.csv), [summary_agreement_0.csv](summary_agreement_0.csv)), by exp 49's test: each seed's median inside the other's central 50%. Arm 2 disagrees on `k_latent` (7.72 against 3.36, a gap of 1.46 pooled SD), `inf_asy` (1.41), `or_sector` (1.03), `inf_non` (0.90) and `psi` (0.54); the reference on `x_u` (1.13), `omega` (1.10), `asy_sym` (0.94) and `sym_asy` (0.90). So neither posterior is fully converged in the same places, and arm 2's disagreements fall on the progression and latency parameters rather than on treatment. Its log evidence is also less settled: 1.12 between seeds, against the reference's 0.02.
 
 ![Posterior trajectories](fig_trajectories.png)
 
@@ -118,12 +119,12 @@ Two findings survive beyond the choice of arm. The 1994–2005 dip in **private*
 
 Neither arm moved Notif_Ratio or Prev_to_Notif, so the model's notifications after 2015 remain too low and rise too slowly relative to prevalence. That is the next thing to look at, and it is not the shape of coverage.
 
-**Before adopting arm 2, run its second seed.** Exp 49's convergence test is agreement between two seeds on every parameter, the reference has two, and arm 2's largest parameter shift (1.08 SD) is the size of a single-seed difference. The adoption decision itself does not hang on it — Monte Carlo noise in the log evidence has never exceeded 0.9, nowhere near the 1.0 criterion, and the gap to beat is 0.02 — but arm 2 would become the base for every later experiment, and the shift in `r2024` and `k_latent` should be confirmed rather than assumed.
+**Arm 2's second seed changed the reading of its posterior, not the decision.** Read from seed 1 alone, arm 2 appeared to shift `k_latent` from the reference's 5.4 to 7.7; seed 2 puts it at 3.4, the pooled median is 5.3, and the apparent shift was Monte Carlo noise. The same correction applies to the average shift across the shared parameters, 0.26 pooled SD rather than 0.31. What the second seed does leave is a caution: arm 2's seeds disagree on 1.12 of log evidence and on five parameters, so its posterior is less settled than the reference's, and a third seed would be worth running if a later experiment turns on `k_latent`, `inf_asy` or `or_sector`.
 
 ## Files
 
 - `exp55.py` — both arms' priors, installers and the maps from exp 54's parameters to their equivalents. The schedules themselves are in `tbode4`: arm 1 `coverage_total_t`, `u_single_t`, `v14_schedules(total=)`, `calib.total_coverage`; arm 2 `v14_schedules(total_true=)`, `calib.true_coverage`.
 - `checks.py` → `checks.out`, `checks.obj`; `checks2.py` → `checks2.out`, `checks2.obj` — stage 0 for arms 1 and 2.
 - `run.py coverage [arm]` → `coverage*.out`, `coverage*.csv`, `coverage*.obj`; `run.py implied` → `coverage_implied_arm2.out` — stage 1.
-- `run.py smc` → `smc_seed1.obj`, `smc_arm2_seed1.obj` — stage 2, run on Coiled through `coiled/` (jobs `tbsim-exp55-prod1-seed1-b1bb477` and `tbsim-exp55-arm2-arm2_seed1-561da0f`; their logs, and the expected startup memory-guard note, are in `coiled/logs/`).
+- `run.py smc` → `smc_seed1.obj` (arm 1), `smc_arm2_seed1.obj`, `smc_arm2_seed2.obj` — stage 2, run on Coiled through `coiled/` (jobs `tbsim-exp55-prod1-seed1-b1bb477`, `tbsim-exp55-arm2-arm2_seed1-561da0f` and `tbsim-exp55-arm2b-arm2_seed2-288cdf7`; their logs, and the expected startup memory-guard note, are in `coiled/logs/`).
 - `analysis.py tables | reruns <arm> [n] | text | figures` → `summary*.csv`, `summary.out`, `reruns*.csv`, `reruns.out`, `fig_*.png`. `text` redraws the reruns' tables from the saved CSVs.

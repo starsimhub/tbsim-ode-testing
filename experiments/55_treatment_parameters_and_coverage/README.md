@@ -1,6 +1,6 @@
 # 55: the shape of treatment coverage over time
 
-**Status:** **arm 1 run** — its findings are in [SUMMARY.md](SUMMARY.md); not adopted. **Arm 2 built, with stages 0 and 1 passed** ([checks2.out](checks2.out), [coverage_arm2.out](coverage_arm2.out)); its SMC run is not submitted. Both arms' designs approved by the user, 2026-12-22.
+**Status:** **both arms run** — arm 1 on one seed, arm 2 on two. The findings are in [SUMMARY.md](SUMMARY.md): arm 1 is not adopted, arm 2 is recommended. Both arms' designs approved by the user, 2026-12-22.
 **Track:** v4 (`v4/.venv`; tbsim `origin/v4` @ `1fa92cf`, starsim `origin/v4` @ `784457c8`, 4.0.0rc7), with the calibration code in `tbode4.calib` ([exp 52](../52_calibration_code/SUMMARY.md)).
 **Run on:** the laptop for the build, its tests and the coverage check; Coiled for SMC.
 
@@ -106,7 +106,7 @@ Note that this curve is **not** arm 1's T. Arm 1 parameterised courses as the so
 | 1 | **the single T(t) and u(t)** | 36 | yes, run |
 | 2 | **total coverage at the adopted knots,** everything else as adopted | 37 | yes |
 
-**Both arms share the same 20 targets,** so log evidence compares them directly, against the 0.20 of seed noise exp 53 measured. Also reported:
+**Both arms share the same 20 targets,** so log evidence compares them directly, against the 0.2–0.9 of seed noise exps 51 and 53 measured. Also reported:
 
 - every target's posterior predictive against its interval, in both arms;
 - **coverage by year — notified, unnotified and total — with the dips named explicitly:** total coverage 2019 ÷ 2015 and private coverage 2005 ÷ 1994, which are 0.87 and 0.59 in the reference and should be ≥ 1 in arm 1;
@@ -159,7 +159,7 @@ Each arm runs the same three stages. Arm 1's are done.
    - step halving at three posterior points, 2-month against 1-month steps, largest relative difference over the targets (standard 0.1%);
    - `v4/tests/test_calib.py` extended to the new parameterisation.
 1. **Coverage check** (laptop): 2,000 prior draws, each target's data interval against the prior predictive spread (CONVENTIONS.md 8). The targets are unchanged, so this is a check on the priors: whether the new parameterisation of coverage still spans every target the old one did, Notif_Ratio and Prev_to_Notif in particular.
-2. **SMC** (Coiled): arm 1, one seed, then a second if it is adopted. At exp 54's cost, about 3.5 hours a run on one 32-vCPU spot VM. Budget agreed from `launch.py plan` before submitting.
+2. **SMC** (Coiled): arm 1, one seed, and a second only if it is adopted. At exp 54's cost, about 3.5 hours a run on one 32-vCPU spot VM. Budget agreed from `launch.py plan` before submitting.
 
 **Arm 2.**
 
@@ -172,7 +172,7 @@ Each arm runs the same three stages. Arm 1's are done.
    - step halving at three posterior points, 2-month against 1-month steps (standard 0.1%);
    - `v4/tests/test_calib.py` extended to the new parameterisation.
 1. **Coverage check** (laptop): 2,000 prior draws, each target's interval against the prior predictive spread, with `run.py implied` reporting the **implied prior on notified coverage in 2024**, which is now derived. Pre-registered: if the check fails on that target, the upper bound on `tx_true_2024` goes to 0.99 and stage 1 is rerun before any SMC. It did not fire — the implied prior is 0.16–0.95 with median 0.59 against the adopted U(0.30, 0.95)'s 0.625, and Prev_to_Notif has full coverage, where arm 1's narrower implied prior (0.22–0.87, median 0.50) left it partial.
-2. **SMC** (Coiled): arm 2, one seed, then a second if it is adopted. About 3.5 hours on one 32-vCPU spot VM, roughly $1 on spot. Budget agreed from `launch.py plan` before submitting.
+2. **SMC** (Coiled): arm 2, one seed, then a second before adopting it, since it would become the base for every later experiment. About 3.5 hours a run on one 32-vCPU spot VM, roughly $1 on spot. Budget agreed from `launch.py plan` before submitting.
 
 ## What this is up against
 
