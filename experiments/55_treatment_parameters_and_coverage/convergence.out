@@ -1,0 +1,36 @@
+1. Seed-to-seed agreement in each target's posterior predictive: the median of each seed's draws, the gap between them as a
+   percentage of the value, and as a fraction of the pooled 95% width. The parameters disagree; the question is whether the
+   predictions do
+
+   arm 2: total coverage at the adopted knots: median gap 1.32% of the value, 0.020 of the 95% width; widest three:
+     TB mortality 2024 / 2015                            0.599    0.582    2.9%  0.115
+     Notifications 2024 / 2015                            1.27     1.32    3.9%  0.111
+     Incidence 2015 / 2005                                0.83    0.852    2.7%  0.081
+
+   exp 54 arm 3 (two schedules): median gap 1.47% of the value, 0.042 of the 95% width; widest three:
+     Hidden failure among apparent successes            0.0257    0.035   30.9%  0.132
+     Lost to follow-up, courses started 2003            0.0739   0.0713    3.5%  0.115
+     Asymptomatic share of prevalent TB, 15+, 2020        0.65    0.662    1.9%  0.112
+
+2. Arm 2's five disagreeing parameters: each one's strongest partner in the space, and whether each seed covers the whole of
+   the pooled posterior or only a segment of it. A seed exploring a segment would have a narrow interval and its median outside
+   the other seed's 95%
+
+parameter   partner  corr  gap_sd  seed1_median  seed2_median  seed1_width_of_pooled  seed2_width_of_pooled  each_median_in_other_95  pooled_of_prior
+  inf_non   inf_asy  0.48    0.90          0.30          0.21                   0.95                   0.91                     True             0.87
+  inf_asy  k_latent  0.94    1.41          0.33          0.19                   0.88                   0.77                     True             0.59
+ k_latent   inf_asy  0.94    1.46          7.72          3.36                   0.82                   0.72                     True             0.88
+      psi or_sector  0.21    0.54          2.64          2.50                   0.86                   1.08                     True             0.57
+or_sector  k_latent  0.31    1.03          5.59          4.72                   0.95                   0.90                     True             0.92
+
+3. Share of posterior weight within 5% of a prior bound, where it exceeds 0.15. A posterior flat at the bound gives 0.05, so a
+   larger share means the prior, not the data, is setting the limit
+
+                                       arm         parameter  at_lower  at_upper  width_of_prior
+arm 2: total coverage at the adopted knots tx_true_2010_frac      0.00      0.36            0.26
+arm 2: total coverage at the adopted knots                 f      0.00      0.25            0.41
+              exp 54 arm 3 (two schedules)                 f      0.00      0.25            0.43
+arm 2: total coverage at the adopted knots                pi      0.15      0.00            0.53
+arm 2: total coverage at the adopted knots           asy_non      0.18      0.00            0.51
+
+   Arm 2: 19 of 37 parameters keep more than 80% of their prior's width; median 0.80.

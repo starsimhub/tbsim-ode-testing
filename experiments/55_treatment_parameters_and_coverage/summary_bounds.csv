@@ -1,0 +1,75 @@
+arm,parameter,at_lower,at_upper,width_of_prior
+arm 2: total coverage at the adopted knots,beta,0.0,0.0,0.3410066453276961
+arm 2: total coverage at the adopted knots,trans_asymp,0.0365,0.0405,0.9355724533306705
+arm 2: total coverage at the adopted knots,pi,0.1545,0.0,0.5303493295935333
+arm 2: total coverage at the adopted knots,inf_cle,0.0535,0.0195,0.909774349144481
+arm 2: total coverage at the adopted knots,inf_non,0.0095,0.0265,0.8684013312547062
+arm 2: total coverage at the adopted knots,inf_asy,0.0,0.0015,0.5909994820707429
+arm 2: total coverage at the adopted knots,k_latent,0.009,0.0295,0.880222264503748
+arm 2: total coverage at the adopted knots,phi,0.0185,0.0225,0.8786036412994942
+arm 2: total coverage at the adopted knots,non_rec,0.0775,0.0225,0.9293464348537152
+arm 2: total coverage at the adopted knots,non_asy,0.019,0.0395,0.9019811272455115
+arm 2: total coverage at the adopted knots,asy_non,0.1755,0.0,0.5078828229699155
+arm 2: total coverage at the adopted knots,asy_sym,0.0345,0.005,0.8190831084117689
+arm 2: total coverage at the adopted knots,sym_asy,0.031,0.025,0.9059225676548115
+arm 2: total coverage at the adopted knots,sym_dead_1995,0.011,0.0015,0.7354883465340549
+arm 2: total coverage at the adopted knots,sym_dead_frac,0.001,0.0,0.6287871103417677
+arm 2: total coverage at the adopted knots,alpha,0.0,0.0285,0.46135192688788385
+arm 2: total coverage at the adopted knots,sigma,0.0055,0.0485,0.8490789840100944
+arm 2: total coverage at the adopted knots,kappa,0.0,0.014,0.32138012671982996
+arm 2: total coverage at the adopted knots,psi,0.001,0.004,0.5668474937274152
+arm 2: total coverage at the adopted knots,half_life,0.018,0.05,0.9124483416566476
+arm 2: total coverage at the adopted knots,omega,0.03,0.0455,0.9360696381882432
+arm 2: total coverage at the adopted knots,u_mu,0.0595,0.0035,0.8016455565626348
+arm 2: total coverage at the adopted knots,f,0.0,0.253,0.40989385284385677
+arm 2: total coverage at the adopted knots,u_pre,0.002,0.004,0.6380035993443536
+arm 2: total coverage at the adopted knots,r2019,0.0625,0.0235,0.9224223229045547
+arm 2: total coverage at the adopted knots,r2024,0.0325,0.0455,0.9375099994657368
+arm 2: total coverage at the adopted knots,zeta,0.0465,0.014,0.8696625716258882
+arm 2: total coverage at the adopted knots,rho94,0.0125,0.0825,0.8723973582206168
+arm 2: total coverage at the adopted knots,v_mu,0.0,0.1175,0.49611583180509833
+arm 2: total coverage at the adopted knots,h1999,0.0,0.0,0.07241418944761548
+arm 2: total coverage at the adopted knots,h2003,0.0,0.0,0.11609797539641631
+arm 2: total coverage at the adopted knots,h2014,0.0,0.0,0.13721360909427455
+arm 2: total coverage at the adopted knots,h2023,0.021,0.0,0.3579061845548944
+arm 2: total coverage at the adopted knots,or_sector,0.028,0.035,0.9227016564987062
+arm 2: total coverage at the adopted knots,x_u,0.0275,0.045,0.9253692003693577
+arm 2: total coverage at the adopted knots,tx_true_2024,0.0,0.0,0.33113407335013056
+arm 2: total coverage at the adopted knots,tx_true_2010_frac,0.0,0.3565,0.26434459117048303
+exp 54 arm 3 (two schedules),beta,0.0,0.0,0.3339273288653859
+exp 54 arm 3 (two schedules),trans_asymp,0.029,0.053,0.9311022710138585
+exp 54 arm 3 (two schedules),pi,0.0825,0.0,0.5556195854460417
+exp 54 arm 3 (two schedules),inf_cle,0.0325,0.0355,0.9268773092514155
+exp 54 arm 3 (two schedules),inf_non,0.0025,0.0415,0.8112692919939782
+exp 54 arm 3 (two schedules),inf_asy,0.0,0.0,0.5851251025595244
+exp 54 arm 3 (two schedules),k_latent,0.001,0.0085,0.7789788538121628
+exp 54 arm 3 (two schedules),phi,0.035,0.0175,0.8943093701724858
+exp 54 arm 3 (two schedules),non_rec,0.126,0.0035,0.7460762697004306
+exp 54 arm 3 (two schedules),non_asy,0.019,0.057,0.9137973990443994
+exp 54 arm 3 (two schedules),asy_non,0.1455,0.0,0.6014531344815649
+exp 54 arm 3 (two schedules),asy_sym,0.014,0.0045,0.7883551488864845
+exp 54 arm 3 (two schedules),sym_asy,0.018,0.057,0.916213636440364
+exp 54 arm 3 (two schedules),sym_dead_1995,0.0,0.0015,0.6717337515177499
+exp 54 arm 3 (two schedules),sym_dead_frac,0.0,0.0,0.30959522671992656
+exp 54 arm 3 (two schedules),tx_covg_2024,0.0,0.0,0.31488598002853513
+exp 54 arm 3 (two schedules),tx_covg_2010_frac,0.0,0.0095,0.40976069105820423
+exp 54 arm 3 (two schedules),alpha,0.0,0.03,0.5012244501362579
+exp 54 arm 3 (two schedules),sigma,0.012,0.0665,0.8774450523934462
+exp 54 arm 3 (two schedules),kappa,0.0,0.0195,0.380324835702411
+exp 54 arm 3 (two schedules),psi,0.0035,0.001,0.575834111638236
+exp 54 arm 3 (two schedules),half_life,0.0095,0.0695,0.8531663260809758
+exp 54 arm 3 (two schedules),omega,0.0425,0.0305,0.9332746734391285
+exp 54 arm 3 (two schedules),u_mu,0.0715,0.0015,0.7629646401355603
+exp 54 arm 3 (two schedules),f,0.0,0.2475,0.4307090731806214
+exp 54 arm 3 (two schedules),u_pre,0.0,0.011,0.6141091022489686
+exp 54 arm 3 (two schedules),r2019,0.0545,0.0165,0.9077591356508671
+exp 54 arm 3 (two schedules),r2024,0.061,0.0145,0.9144292897929422
+exp 54 arm 3 (two schedules),zeta,0.066,0.0015,0.7663240113010297
+exp 54 arm 3 (two schedules),rho94,0.008,0.094,0.8495126076753529
+exp 54 arm 3 (two schedules),v_mu,0.0,0.1445,0.4392687624558158
+exp 54 arm 3 (two schedules),h1999,0.0,0.0,0.0713330917791692
+exp 54 arm 3 (two schedules),h2003,0.0,0.0,0.12422068280297678
+exp 54 arm 3 (two schedules),h2014,0.0,0.0,0.1358042683868354
+exp 54 arm 3 (two schedules),h2023,0.013,0.0,0.33340871971188757
+exp 54 arm 3 (two schedules),or_sector,0.0115,0.056,0.8869869451715722
+exp 54 arm 3 (two schedules),x_u,0.0315,0.0455,0.9361931924617037

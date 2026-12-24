@@ -14,6 +14,7 @@ Usage, from the repo root with PYTHONPATH=v4:
     python experiments/55_treatment_parameters_and_coverage/analysis.py tables     # runs, targets, parameters, the monotone constraint (seconds)
     python experiments/55_treatment_parameters_and_coverage/analysis.py reruns 2   # 100 posterior draws of that arm, rerun with their series (minutes)
     python experiments/55_treatment_parameters_and_coverage/analysis.py text       # the reruns' tables again, from the saved CSVs (seconds)
+    python experiments/55_treatment_parameters_and_coverage/analysis.py convergence # what the seeds of one arm do and do not agree on
     python experiments/55_treatment_parameters_and_coverage/analysis.py figures    # every figure, from the saved outputs
 """
 import sys
@@ -874,6 +875,80 @@ def fig_trajectories():
     plt.close(fig)
 
 
+#%% Convergence: what the seeds of one arm do and do not agree on
+
+def convergence():
+    """ Whether the seed-to-seed disagreement in the parameters reaches the predictions, where it sits, and whether any prior bound cuts the
+    posterior off. Writes summary_predictive.csv, summary_ridge.csv and summary_bounds.csv """
+    A = posteriors()
+    cells = [(2, arm2_label), (0, ref_label)]
+
+    # 1. Do the seeds agree on each target's prediction?
+    rows = []
+    for key, lab in cells:
+        P = A[key]
+        for k in targets:
+            if targets[k]['kind'] == 'dirichlet':
+                continue
+            v = np.asarray(_vals(P, k), dtype=float)
+            m = {int(x): np.median(v[P.seed == x]) for x in np.unique(P.seed)}
+            a, b = m[min(m)], m[max(m)]
+            q = np.percentile(v, [2.5, 97.5])
+            rows.append(dict(arm=lab, target=titles.get(k, k), seed1=a, seed2=b, gap_pct=100*abs(a - b)/((a + b)/2), gap_of_95width=abs(a - b)/(q[1] - q[0])))
+    pred = pd.DataFrame(rows)
+    pred.to_csv(here/'summary_predictive.csv', index=False)
+    print('1. Seed-to-seed agreement in each target\'s posterior predictive: the median of each seed\'s draws, the gap between them as a\n'
+          '   percentage of the value, and as a fraction of the pooled 95% width. The parameters disagree; the question is whether the\n'
+          '   predictions do')
+    for key, lab in cells:
+        t = pred[pred.arm == lab].sort_values('gap_of_95width', ascending=False)
+        print(f'\n   {lab}: median gap {t.gap_pct.median():.2f}% of the value, {t.gap_of_95width.median():.3f} of the 95% width; widest three:')
+        for _, r in t.head(3).iterrows():
+            print(f'     {r.target:48s} {r.seed1:8.3g} {r.seed2:8.3g}  {r.gap_pct:5.1f}%  {r.gap_of_95width:.3f}')
+
+    # 2. Where the disagreement sits: the ridge, and whether each seed covers it
+    P, sp = A[2], A[2].space
+    dis = pd.read_csv(here/'summary_agreement_2.csv')
+    bad = list(dis.loc[~dis.agree.astype(bool), 'parameter'])
+    M = np.column_stack([np.asarray(P.theta[n]) for n in sp.names])
+    C = np.corrcoef(M.T)
+    rows = []
+    for n in bad:
+        i = sp.names.index(n)
+        o = [j for j in np.argsort(-np.abs(C[i])) if j != i][0]
+        v = np.asarray(P.theta[n]); lo, hi = _prior_range(sp, n)
+        q = {int(x): np.percentile(v[P.seed == x], [2.5, 50, 97.5]) for x in np.unique(P.seed)}
+        a, b = q[min(q)], q[max(q)]
+        pool = np.percentile(v, [2.5, 97.5])
+        rows.append(dict(parameter=n, partner=sp.names[o], corr=C[i, o], gap_sd=float(dis.loc[dis.parameter == n, 'gap_sd'].iloc[0]),
+                         seed1_median=a[1], seed2_median=b[1], seed1_width_of_pooled=(a[2] - a[0])/(pool[1] - pool[0]),
+                         seed2_width_of_pooled=(b[2] - b[0])/(pool[1] - pool[0]),
+                         each_median_in_other_95=bool(a[0] <= b[1] <= a[2] and b[0] <= a[1] <= b[2]), pooled_of_prior=(pool[1] - pool[0])/(hi - lo)))
+    ridge = pd.DataFrame(rows)
+    ridge.to_csv(here/'summary_ridge.csv', index=False)
+    print('\n2. Arm 2\'s five disagreeing parameters: each one\'s strongest partner in the space, and whether each seed covers the whole of\n'
+          '   the pooled posterior or only a segment of it. A seed exploring a segment would have a narrow interval and its median outside\n'
+          '   the other seed\'s 95%\n')
+    print(ridge.to_string(index=False, float_format=lambda x: f'{x:.2f}'))
+
+    # 3. Does any prior bound cut the posterior off?
+    rows = []
+    for key, lab in cells:
+        P, sp = A[key], A[key].space
+        for n in sp.names:
+            v = np.asarray(P.theta[n]); lo, hi = _prior_range(sp, n); w = hi - lo
+            rows.append(dict(arm=lab, parameter=n, at_lower=np.mean(v < lo + 0.05*w), at_upper=np.mean(v > hi - 0.05*w),
+                             width_of_prior=(np.percentile(v, 97.5) - np.percentile(v, 2.5))/w))
+    b = pd.DataFrame(rows)
+    b.to_csv(here/'summary_bounds.csv', index=False)
+    print('\n3. Share of posterior weight within 5% of a prior bound, where it exceeds 0.15. A posterior flat at the bound gives 0.05, so a\n'
+          '   larger share means the prior, not the data, is setting the limit\n')
+    print(b[b[['at_lower', 'at_upper']].max(axis=1) > 0.15].sort_values('at_upper', ascending=False).to_string(index=False, float_format=lambda x: f'{x:.2f}'))
+    a2 = b[b.arm == arm2_label]
+    print(f'\n   Arm 2: {int((a2.width_of_prior > 0.8).sum())} of {len(a2)} parameters keep more than 80% of their prior\'s width; median {a2.width_of_prior.median():.2f}.')
+    return sc.objdict(predictive=pred, ridge=ridge, bounds=b)
+
+
 def figures():
     for f in [fig_targets, fig_parameters, fig_coverage, fig_shares_by_year, fig_recorded, fig_trajectories]:
         f()
@@ -883,4 +958,4 @@ def figures():
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'tables'
     arg = lambda i, d: int(sys.argv[i]) if len(sys.argv) > i else d # reruns <arm> [n]
-    {'tables': tables, 'reruns': lambda: reruns(n=arg(3, 100), arm=arg(2, 2)), 'text': reruns_text, 'figures': figures}[cmd]()
+    {'tables': tables, 'reruns': lambda: reruns(n=arg(3, 100), arm=arg(2, 2)), 'text': reruns_text, 'convergence': convergence, 'figures': figures}[cmd]()
