@@ -1,17 +1,20 @@
 """
-Exp 55's analysis (README, "Arms"): the run's convergence and log evidence against exp 54's arm 3, every target's posterior predictive against
-its interval in both arms, treatment coverage by year with the two dips named, the parameters the arms share, how hard monotone total coverage
-binds, whether lifting that constraint could remove the fall and rise in private coverage, the standing trajectories figure and the
-treatment-outcomes figure (CLAUDE.md).
+Exp 55's analysis (README, "Arms"): each run's convergence and log evidence, every target's posterior predictive against its interval in all
+three arms, treatment coverage by year with the two dips named, the parameters the arms share, how hard monotone total coverage binds, whether
+lifting that constraint could remove the fall and rise in private coverage, the standing trajectories figure and the treatment-outcomes figure
+(CLAUDE.md).
 
-Arm 1 is the single coverage schedule; exp 54's arm 3, the adopted model, is the reference and is loaded from its folder. Both have the same
-20 targets, so their log evidence compares directly.
+Three arms, all with the same 20 targets, so their log evidence compares directly:
+
+    arm 1   one total-coverage curve and one unnotified share, in place of all three of the adopted model's schedules (5 parameters for 6)
+    arm 2   the adopted model with its two coverage knots naming total true-TB coverage instead of notified coverage (6 for 6)
+    ref     exp 54's arm 3, the adopted model, loaded from its own folder
 
 Usage, from the repo root with PYTHONPATH=v4:
-    python experiments/55_treatment_parameters_and_coverage/analysis.py tables   # runs, targets, parameters, the monotone constraint (seconds)
-    python experiments/55_treatment_parameters_and_coverage/analysis.py reruns   # 100 posterior draws, rerun with their series (minutes)
-    python experiments/55_treatment_parameters_and_coverage/analysis.py text     # the reruns' tables again, from the saved CSVs (seconds)
-    python experiments/55_treatment_parameters_and_coverage/analysis.py figures  # every figure, from the saved outputs
+    python experiments/55_treatment_parameters_and_coverage/analysis.py tables     # runs, targets, parameters, the monotone constraint (seconds)
+    python experiments/55_treatment_parameters_and_coverage/analysis.py reruns 2   # 100 posterior draws of that arm, rerun with their series (minutes)
+    python experiments/55_treatment_parameters_and_coverage/analysis.py text       # the reruns' tables again, from the saved CSVs (seconds)
+    python experiments/55_treatment_parameters_and_coverage/analysis.py figures    # every figure, from the saved outputs
 """
 import sys
 import numpy as np
@@ -26,7 +29,10 @@ import exp55 # noqa: E402
 
 e54 = here.parent / '54_mortality_target_and_shape'
 arm_colour, arm_label = '#1f77b4', 'arm 1: one total-coverage curve'
+arm2_colour, arm2_label = '#d62728', 'arm 2: total coverage at the adopted knots'
 ref_colour, ref_label = '0.45', 'exp 54 arm 3 (two schedules)'
+# Each arm's key in the rerun frames, its label, colour and line style. Arm 0 is the reference, read from exp 54's own reruns.
+ARMS = {2: (arm2_label, arm2_colour, '-'), 1: (arm_label, arm_colour, '-.'), 0: (ref_label, ref_colour, '--')}
 targets = calib.model.targets_adopted() # The 20 adopted targets, shared by both arms
 titles = dict(calib.target_titles)
 titles.update({f'lost_{y}': f'Lost to follow-up, courses started {y}' for y in calib.model.lost_knots},
@@ -78,6 +84,16 @@ def posterior():
     return _load(sorted(f for f in here.glob('smc_seed*.obj') if 'test' not in f.stem), exp55.space55())
 
 
+def posterior2():
+    """ Arm 2's posterior, every seed pooled """
+    return _load(sorted(f for f in here.glob('smc_arm2_seed*.obj') if 'test' not in f.stem), exp55.space55_arm2())
+
+
+def posteriors():
+    """ The three posteriors, in the order the tables and figures use them """
+    return sc.objdict({2: posterior2(), 1: posterior(), 0: posterior54()})
+
+
 def posterior54():
     """ Exp 54's arm 3, both seeds pooled: the reference """
     return _load(sorted(e54.glob('smc_arm3_seed*.obj')), calib.SpaceCalibrated(3, shape='exponential'))
@@ -119,20 +135,24 @@ def _slim(P):
 #%% Tables
 
 def tables():
-    P, R = posterior(), posterior54()
-    L = [f'Experiment 55: SMC on Coiled; 1,000 draws a seed, moved=0.9999, max_moves=100. Arm 1 has {len(P.names)} parameters against exp 54 '
-         f"arm 3's {len(R.names)}, and both have the same {len(targets)} targets, so their log evidence compares directly.",
+    A = posteriors()
+    cells = [(2, A[2]), (1, A[1]), (0, A[0])]
+    lab = lambda a: ARMS[a][0] if a == 0 else f'arm {a}'
+    L = [f'Experiment 55: SMC on Coiled; 1,000 draws a seed, moved=0.9999, max_moves=100. All three arms have the same {len(targets)} targets,',
+         'so their log evidence compares directly. Parameters: ' + ', '.join(f'{lab(a)} {len(Q.names)}' for a, Q in cells) + '.',
          f'Arm 1 replaces notified coverage, the unnotified share\'s three parameters and the pre-1995 private rate ({", ".join(exp55.dropped)})',
-         f'with one total-coverage curve and one unnotified share ({", ".join(exp55.added)}).']
+         f'with one total-coverage curve and one unnotified share ({", ".join(exp55.added)}).',
+         f'Arm 2 keeps the adopted model and only renames its two coverage knots ({", ".join(exp55.dropped2)} -> {", ".join(exp55.added2)}):',
+         'they name total true-TB coverage, and the notified rate is derived from it, so total coverage cannot fall from 2005.']
 
     # 1. Each run, and the log evidence
     rows = []
-    for lab, runs in [(ref_label, R.runs), ('arm 1', P.runs)]:
-        for s, r in runs.items():
+    for a, Q in cells:
+        for sd, r in Q.runs.items():
             st = pd.DataFrame(r.stages)
             best = float(np.nanmax(r.points.loglik))
             sts = _statuses(r)
-            rows.append(dict(run=lab, seed=s, parameters=len(r.names), stages=len(st), max_steps=int(st.moves.max()),
+            rows.append(dict(run=lab(a), seed=sd, parameters=len(r.names), stages=len(st), max_steps=int(st.moves.max()),
                              median_acceptance=round(float(st.acceptance.median()), 3), points=r.runs, model_runs=r.model_runs,
                              rejected=sts.get('rejected', 0), no_equilibrium=sts.get('no_equilibrium', 0), distinct=len(np.unique(r.z, axis=0)),
                              log_evidence=round(r.log_evidence, 2), best_loglik=round(best, 2),
@@ -140,26 +160,27 @@ def tables():
                              share_20_below_best=round(float(np.mean(r.loglik < best - 20)), 4), hours=round(r.secs/3600, 2)))
     conv = pd.DataFrame(rows).set_index(['run', 'seed'])
     conv.to_csv(here / 'summary_runs.csv')
-    ev1 = float(np.mean([r.log_evidence for r in P.runs.values()]))
-    ev0 = float(np.mean([r.log_evidence for r in R.runs.values()]))
-    L += ['', '1. Each run. The likelihood is the same in both arms, so the log evidence compares them directly; two seeds of one arm differ',
-          "   by about 0.20 (exp 53), which is the scale of the Monte Carlo error here", conv.to_string(),
-          '', f'   log evidence: arm 1 {ev1:.2f} - exp 54 arm 3 {ev0:.2f} = {ev1 - ev0:+.2f} '
-              f'({"arm 1" if ev1 > ev0 else "exp 54 arm 3"} favoured; 0.20 is noise)']
+    ev = {a: float(np.mean([r.log_evidence for r in Q.runs.values()])) for a, Q in cells}
+    L += ['', '1. Each run. The likelihood is the same in all three arms, so the log evidence compares them directly; two seeds of one arm',
+          '   differ by about 0.20 (exp 53), which is the scale of the Monte Carlo error here', conv.to_string(),
+          '', '   log evidence against exp 54 arm 3: ' +
+              '; '.join(f'{lab(a)} {ev[a]:.2f} ({ev[a] - ev[0]:+.2f})' for a in [2, 1]) + f'; the reference {ev[0]:.2f}. 0.20 is noise']
 
     # 1b. Agreement between seeds, where there are two
-    ss = sorted(set(P.seed.tolist()))
-    if len(ss) >= 2:
+    for a, Q in cells:
+        ss = sorted(set(Q.seed.tolist()))
+        if len(ss) < 2:
+            continue
         rows = []
-        for k in P.names:
-            x1, x2 = P.theta[k][P.seed == ss[0]], P.theta[k][P.seed == ss[1]]
+        for k in Q.names:
+            x1, x2 = Q.theta[k][Q.seed == ss[0]], Q.theta[k][Q.seed == ss[1]]
             qa, qb = np.percentile(x1, [25, 50, 75]), np.percentile(x2, [25, 50, 75])
-            rows.append(dict(parameter=k, agree=bool(qb[0] <= qa[1] <= qb[2] and qa[0] <= qb[1] <= qa[2]),
-                             gap_sd=round(abs(qa[1] - qb[1])/np.std(P.theta[k]), 3), median_1=round(qa[1], 4), median_2=round(qb[1], 4)))
+            rows.append(dict(arm=lab(a), parameter=k, agree=bool(qb[0] <= qa[1] <= qb[2] and qa[0] <= qb[1] <= qa[2]),
+                             gap_sd=round(abs(qa[1] - qb[1])/np.std(Q.theta[k]), 3), median_1=round(qa[1], 4), median_2=round(qb[1], 4)))
         ag = pd.DataFrame(rows)
-        ag.to_csv(here / 'summary_agreement.csv', index=False)
+        ag.to_csv(here / f'summary_agreement{"" if a == 1 else f"_{a}"}.csv', index=False)
         bad = ag[~ag.agree]
-        L += ['', "1b. Agreement between the two seeds (exp 49's test: each seed's median inside the other seed's central 50%)",
+        L += ['', f"1b. Agreement between {lab(a)}'s two seeds (exp 49's test: each seed's median inside the other seed's central 50%)",
               f'  {int(ag.agree.sum())} of {len(ag)} parameters agree' +
               ('; disagree: ' + ', '.join(f'{r.parameter} ({r.gap_sd:.2f} SD apart)' for r in bad.itertuples()) if len(bad) else '')]
 
@@ -170,10 +191,10 @@ def tables():
             tt = calib.dirichlet_marginals(tt0)[c] if tt0['kind'] == 'dirichlet' else tt0
             iv, ctr = calib.interval(tt), calib.centre(tt)
             row = dict(target=titles.get(c, c), data=f'{ctr:.3g}', data_95=f'{iv[0]:.3g}-{iv[1]:.3g}')
-            for lab, Q in [('arm 1', P), (ref_label, R)]:
+            for a, Q in cells:
                 q = q3(Q.out[c])
-                row[lab] = fmt3(q)
-                row[f'in: {lab}'] = 'yes' if iv[0] <= q[0] <= iv[1] else 'no'
+                row[lab(a)] = fmt3(q)
+                row[f'in: {lab(a)}'] = 'yes' if iv[0] <= q[0] <= iv[1] else 'no'
             rows.append(row)
     tg = pd.DataFrame(rows).set_index('target')
     tg.to_csv(here / 'summary_targets.csv')
@@ -183,57 +204,60 @@ def tables():
     # 2b. Where the fit moved: each target's log-likelihood term, median over the posterior
     rows = []
     for k in targets:
-        a, b = float(np.median(P.terms[k])), float(np.median(R.terms[k]))
-        rows.append(dict(target=titles.get(k, k), arm_1=round(a, 2), reference=round(b, 2), change=round(a - b, 2)))
-    tm = pd.DataFrame(rows).sort_values('change').set_index('target')
+        row = dict(target=titles.get(k, k), **{lab(a): round(float(np.median(Q.terms[k])), 2) for a, Q in cells})
+        row.update({f'{lab(a)} change': round(row[lab(a)] - row[lab(0)], 2) for a in [2, 1]})
+        rows.append(row)
+    tm = pd.DataFrame(rows).sort_values('arm 2 change').set_index('target')
     tm.to_csv(here / 'summary_terms.csv')
-    L += ['', "2b. Where the fit moved: each target's log-likelihood term at the posterior median. A negative change means arm 1 fits that",
-          '    target less well. These do not add up to the log evidence, which also carries the prior volume, but they show whether the',
-          f'    difference sits in one target or is spread. Totals: arm 1 {tm.arm_1.sum():.2f}, reference {tm.reference.sum():.2f}',
-          tm.to_string()]
+    L += ['', "2b. Where the fit moved: each target's log-likelihood term at the posterior median, and the change from the reference. A negative",
+          '    change means the arm fits that target less well. These do not add up to the log evidence, which also carries the prior volume,',
+          '    but they show whether a difference sits in one target or is spread. Totals: ' +
+          ', '.join(f'{lab(a)} {tm[lab(a)].sum():.2f}' for a, _ in cells), tm.to_string()]
 
-    # 3. Parameters, arm 1 against the reference
+    # 3. Parameters, each arm against the reference
+    names = list(dict.fromkeys([n for _, Q in cells for n in Q.names]))
     rows = []
-    for k in list(dict.fromkeys(P.names + R.names)):
+    for k in names:
         row = dict(parameter=k)
-        for lab, Q in [('arm 1', P), (ref_label, R)]:
-            row[lab] = fmt3(q3(Q.theta[k])) if k in Q.theta else '-'
+        for a, Q in cells:
+            row[lab(a)] = fmt3(q3(Q.theta[k])) if k in Q.theta else '-'
             if k in Q.theta:
                 lo, hi = _prior_range(Q.space, k)
                 row.setdefault('prior', f'{lo:.3g}-{hi:.3g}')
         rows.append(row)
     pa = pd.DataFrame(rows).set_index('parameter')
     pa.to_csv(here / 'summary_parameters.csv')
-    L += ['', '3. Parameters: posterior median (95%). The six of exp 54 arm 3 that arm 1 replaces, and the five that replace them, have a',
-          '   dash in the other column', pa.to_string()]
+    L += ['', '3. Parameters: posterior median (95%). A parameter an arm does not have has a dash in its column: arm 1 replaces six of the',
+          "   reference's with five of its own, and arm 2 replaces two with two", pa.to_string()]
 
-    # 4. How hard monotone total coverage binds: the two fractions against their U(0, 1) priors
+    # 4. How hard monotone total coverage binds: each arm's fractions against their U(0, 1) priors
+    eq = {a: equivalents(A[0], arm=a) for a in [1, 2]}
     rows = []
-    for k in ['tx_total_2010_frac', 'tx_total_1994_frac']:
-        v = P.theta[k]
-        rows.append(dict(parameter=k, median=round(float(np.median(v)), 3), q2p5=round(float(np.percentile(v, 2.5)), 3),
-                         q97p5=round(float(np.percentile(v, 97.5)), 3), above_0p9=round(float(np.mean(v > 0.9)), 3),
-                         above_0p95=round(float(np.mean(v > 0.95)), 3), above_0p99=round(float(np.mean(v > 0.99)), 3)))
-    eq = equivalents(R)
-    for k, col in [('tx_total_2010_frac', 'tx_total_2010_frac'), ('tx_total_1994_frac', 'tx_total_1994_frac')]:
-        rows[[r['parameter'] for r in rows].index(k)]['ref_above_1'] = round(float(np.mean(eq[col] > 1)), 3)
-        rows[[r['parameter'] for r in rows].index(k)]['ref_median'] = round(float(np.median(eq[col])), 3)
-    mb = pd.DataFrame(rows).set_index('parameter')
+    for a, keys in [(2, ['tx_true_2010_frac']), (1, ['tx_total_2010_frac', 'tx_total_1994_frac'])]:
+        for k in keys:
+            v = A[a].theta[k]
+            rows.append(dict(arm=lab(a), parameter=k, median=round(float(np.median(v)), 3), q2p5=round(float(np.percentile(v, 2.5)), 3),
+                             q97p5=round(float(np.percentile(v, 97.5)), 3), above_0p9=round(float(np.mean(v > 0.9)), 3),
+                             above_0p95=round(float(np.mean(v > 0.95)), 3), above_0p99=round(float(np.mean(v > 0.99)), 3),
+                             ref_median=round(float(np.median(eq[a][k])), 3), ref_above_1=round(float(np.mean(eq[a][k] > 1)), 3)))
+    mb = pd.DataFrame(rows).set_index(['arm', 'parameter'])
     mb.to_csv(here / 'summary_monotone.csv')
     L += ['', "4. How hard monotone total coverage binds. Each fraction has a U(0, 1) prior, so a posterior flat near 1 would put 10% of its",
           '   weight above 0.9; piling up there means the data want total coverage to fall between those knots. "ref" columns map every draw',
-          "   of exp 54's arm 3 to the fraction it implies (exp55.equivalent), so ref_above_1 is the share of the reference posterior whose",
-          '   total coverage falls between those knots', mb.to_string()]
+          "   of exp 54's arm 3 to the fraction it implies (exp55.equivalent, equivalent2), so ref_above_1 is the share of the reference",
+          '   posterior whose total coverage falls between those knots. The two arms measure different curves: arm 1 counts courses as the',
+          '   sources count them, arm 2 counts those reaching people who really have TB', mb.to_string()]
     sc.savetext(here / 'summary.out', '\n'.join(L))
     print('\n'.join(L))
-    sc.save(here / 'summary_figdata.obj', sc.objdict(P=_slim(P), R=_slim(R), equivalents=eq))
+    sc.save(here / 'summary_figdata.obj', sc.objdict(P=_slim(A[1]), P2=_slim(A[2]), R=_slim(A[0]), equivalents=eq))
 
 
-def equivalents(R):
-    """ Every draw of exp 54 arm 3's posterior mapped to the five parameters it implies here (exp55.equivalent), so the reference's own
-    total-coverage curve can be read on the same scale """
+def equivalents(R, arm=1):
+    """ Every draw of exp 54 arm 3's posterior mapped to the parameters it implies in one arm (exp55.equivalent, equivalent2), so the
+    reference's own coverage curve can be read on that arm's scale """
     sp = R.space
-    rows = [exp55.equivalent(sp.from_unit(z)) for z in R.z]
+    fn = exp55.equivalent if arm == 1 else exp55.equivalent2
+    rows = [fn(sp.from_unit(z)) for z in R.z]
     return pd.DataFrame(rows)
 
 
@@ -291,26 +315,34 @@ def yearly(sr, years=range(1975, 2041)):
     return rows
 
 
-def reruns(n=100, seed=55):
-    """ n draws from arm 1's posterior, rerun with their series. Exp 54's arm 3 is read from its own reruns, so it is not rerun here """
+def reruns(n=100, seed=55, arm=2):
+    """ n draws from one arm's posterior, rerun with their series, merged into the rerun frames. Exp 54's arm 3 is read from its own reruns,
+    so it is not rerun here """
     rng = np.random.default_rng(seed)
-    exp55.set_up() # Before the pool is forked
-    sp = exp55.space55()
-    Z = posterior().z
+    if arm == 1:
+        exp55.set_up() # Before the pool is forked
+        sp, Z = exp55.space55(), posterior().z
+    else:
+        exp55.set_up2()
+        sp, Z = exp55.space55_arm2(), posterior2().z
     jobs = [(int(i), sp.from_unit(Z[i]), dict(keep=True)) for i in rng.choice(len(Z), n, replace=False)]
     res = calib.run_jobs(jobs, n=ncpus, log_every=25)
     tr, oc, by = [], [], []
     for q in res:
         if q.status != 'ok':
             continue
-        tr += [dict(arm=1, draw=q.i, **row) for row in yearly(q.series)]
-        oc.append(dict(arm=1, draw=q.i, **outcome_row(q)))
+        tr += [dict(arm=arm, draw=q.i, **row) for row in yearly(q.series)]
+        oc.append(dict(arm=arm, draw=q.i, **outcome_row(q)))
         for y, v in shares_by_year(q).items():
-            by.append(dict(arm=1, draw=q.i, year=y, **{k: float(v[k]) for k in ['success', 'recorded_failure', 'died', 'lost', 'mu_f', 'h', 'bg',
-                                                                                'complete_cure', 'relapse', 'hidden', 'died_tb', 'died_bg', 'lost_cured']}))
+            by.append(dict(arm=arm, draw=q.i, year=y, **{k: float(v[k]) for k in ['success', 'recorded_failure', 'died', 'lost', 'mu_f', 'h', 'bg',
+                                                                                  'complete_cure', 'relapse', 'hidden', 'died_tb', 'died_bg', 'lost_cured']}))
     print(f'{sum(1 for r in res if r.status == "ok")} of {len(jobs)} draws ok', flush=True)
     for df, name in [(pd.DataFrame(tr), 'reruns_trajectories'), (pd.DataFrame(oc), 'reruns_outcomes'), (pd.DataFrame(by), 'reruns_by_year')]:
-        df.to_csv(here / f'{name}.csv', index=False)
+        f = here / f'{name}.csv'
+        if f.exists(): # Keep the other arms' draws, and replace this one's
+            old = pd.read_csv(f)
+            df = pd.concat([old[old.arm != arm], df], ignore_index=True)
+        df.to_csv(f, index=False)
     reruns_text()
 
 
@@ -323,7 +355,7 @@ def coverage(tr, part):
 
 
 def both_trajectories():
-    """ Arm 1's rerun trajectories and exp 54 arm 3's, in one frame, with coverage added """
+    """ Every arm's rerun trajectories and exp 54 arm 3's, in one frame, with coverage added """
     tr = pd.read_csv(here / 'reruns_trajectories.csv')
     ref = pd.read_csv(e54 / 'reruns_trajectories.csv')
     ref = ref[ref.arm == 3].copy()
@@ -334,11 +366,16 @@ def both_trajectories():
     return allt
 
 
+def arms_present(allt):
+    """ The arms the rerun frames hold, in the tables' order """
+    return {a: ARMS[a][0] for a in ARMS if a in set(allt.arm)}
+
+
 def reruns_text():
     """ The dips the change is meant to remove, the true outcomes, WHO's shares by cohort year and the burden """
     allt = both_trajectories()
     oc, by = pd.read_csv(here / 'reruns_outcomes.csv'), pd.read_csv(here / 'reruns_by_year.csv')
-    cells = {1: 'arm 1', 0: ref_label}
+    cells = {a: (lab if a == 0 else f'arm {a}') for a, lab in arms_present(allt).items()}
     L = []
 
     # 5. Coverage by year, and the two dips
@@ -381,7 +418,7 @@ def reruns_text():
     L += ['', "5c. The fall and rise in private coverage, and whether freeing the two fractions could remove it. u(t) is held flat over",
           '    2004-2015 in both arms, so private coverage = u x total rises there whenever total coverage does, whatever shape the total',
           '    curve has. Private coverage by year (medians) and its rise from 2005 to 2015', pv.to_string()]
-    eq = equivalents(posterior54())
+    eq = equivalents(posterior54(), arm=1)
     t2010 = eq.tx_total_2010_frac*eq.tx_total_2024
     t1994 = eq.tx_total_1994_frac*t2010
     tot = lambda y: np.array([tbode4.coverage_total_t(y, a, b, c) for a, b, c in zip(t1994, t2010, eq.tx_total_2024)])
@@ -397,12 +434,13 @@ def reruns_text():
 
     # 6. WHO's four shares by cohort year against the model's
     wy = calib.model.who_outcomes(years=who_years, yearly=True)
+    arms_by = [a for a in cells if a in set(by.arm)]
     rows = []
     for y in who_years:
-        g = by[by.year == y]
         row = dict(year=y, role='target' if y in [1999, 2003, 2014] + list(calib.model.window) else 'prediction')
         for mk, wk in [('success', 'success'), ('recorded_failure', 'failed'), ('died', 'died'), ('lost', 'lost')]:
-            row[f'{wk} arm 1'] = round(float(g[mk].median()), 4)
+            for a in arms_by:
+                row[f'{wk} {cells[a]}'] = round(float(by[(by.year == y) & (by.arm == a)][mk].median()), 4)
             row[f'{wk} WHO'] = round(float(wy.loc[y, wk]), 4)
         rows.append(row)
     sh = pd.DataFrame(rows).set_index('year')
@@ -413,14 +451,15 @@ def reruns_text():
 
     # 7. True outcomes
     cols = ['c', 'complete_cure', 'relapse', 'hidden', 'recorded_failure', 'lost_not_cured', 'died_tb', 'true_cures', 'r_n', 'unn_cured']
-    tt = pd.DataFrame([dict(arm='arm 1', **{k: f'{np.median(oc[k]):.3f}' for k in cols})]).set_index('arm')
+    tt = pd.DataFrame([dict(arm=cells[a], **{k: f'{np.median(oc[oc.arm == a][k]):.3f}' for k in cols})
+                       for a in cells if a in set(oc.arm)]).set_index('arm')
     L += ['', '7. True outcomes of a notified course (shares of starts, courses started 2019-2023), medians', tt.to_string()]
 
     # 8. Burden
     d = _data37()
     med = lambda col, yrs: allt[allt.year.isin(yrs)].pivot_table(index=['arm', 'draw'], columns='year', values=col).groupby('arm').median()
     who = lambda a, b: '; '.join(f'{y}: {d[a][y]:.0f} / {d[b][y]:.0f}' for y in [2000, 2005, 2010, 2015])
-    L += ['', '8. Burden, medians of the rerun draws. Arm 0 is exp 54 arm 3',
+    L += ['', '8. Burden, medians of the rerun draws. Arm 0 is exp 54 arm 3, the reference',
           'Prevalence 15+ per 100,000 on 1 January\n' + med('prev_15', [1995, 2005, 2015, 2020]).round(0).to_string(),
           '\nIncidence per 100,000\n' + med('incidence', [1990, 1995, 2000, 2005, 2010, 2015]).round(0).to_string(),
           '  WHO, every form / pulmonary-scaled HIV-negative: ' + who('incidence_all', 'pulmonary_scaled_incidence_hivneg'),
@@ -460,11 +499,18 @@ par_titles = dict(beta='Transmission rate (beta)', trans_asymp='Asymptomatic inf
                   h1999='Loss to follow-up, 1999', h2003='Loss to follow-up, 2003', h2014='Loss to follow-up, 2014', h2023='Loss to follow-up, 2023',
                   or_sector='Clinical diagnosis, private / public odds', x_u='Clinically diagnosed, private (x_u)',
                   tx_total_2024='Total coverage, 2024 *', tx_total_2010_frac='Total coverage 2010 / 2024 *', tx_total_1994_frac='Total coverage 1994 / 2010 *',
-                  u2004='Unnotified share 2004-2015 *', u2024_frac='Unnotified 2024 / 2004-2015 *')
+                  u2004='Unnotified share 2004-2015 *', u2024_frac='Unnotified 2024 / 2004-2015 *',
+                  tx_true_2024='Total true-TB coverage, 2024 *', tx_true_2010_frac='Total true-TB coverage 2010 / 2024 *')
+
+
+def _cells(D):
+    """ The three posteriors as (label, colour, line style, slim posterior), in the figures' order """
+    out = [(arm2_label, arm2_colour, '-', D.P2), (arm_label, arm_colour, '-.', D.P), (ref_label, ref_colour, '--', D.R)]
+    return [c for c in out if c[3] is not None]
 
 
 def fig_targets():
-    """ Each target's posterior predictive in both arms, against the data's 95% interval """
+    """ Each target's posterior predictive in all three arms, against the data's 95% interval """
     plt = plt_()
     D = sc.load(here / 'summary_figdata.obj')
     keys = [c for k, t in targets.items() for c in (list(t['keys']) if t['kind'] == 'dirichlet' else [k])]
@@ -474,13 +520,14 @@ def fig_targets():
         tt = t if t is not None else [v for v in targets.values() if v['kind'] == 'dirichlet' and k in v['keys']][0]
         tt = calib.dirichlet_marginals(tt)[k] if tt['kind'] == 'dirichlet' else tt
         lo, hi = calib.interval(tt)
-        allv = np.concatenate([D.P.out[k], D.R.out[k]])
+        cells = _cells(D)
+        allv = np.concatenate([Q.out[k] for _, _, _, Q in cells])
         a0, a1 = np.nanpercentile(allv, [0.5, 99.5])
         bins = np.linspace(min(a0, lo), max(a1, hi), 40)
         ax.axvspan(lo, hi, color='0.88', label='data 95% interval')
         ax.axvline(calib.centre(tt), color='0.5', lw=1, label='data centre')
-        ax.hist(D.R.out[k], bins=bins, histtype='step', lw=1.3, ls='--', density=True, color=ref_colour, label=ref_label)
-        ax.hist(D.P.out[k], bins=bins, histtype='step', lw=1.4, density=True, color=arm_colour, label=arm_label)
+        for labq, col, ls, Q in reversed(cells):
+            ax.hist(Q.out[k], bins=bins, histtype='step', lw=1.4, ls=ls, density=True, color=col, label=labq)
         ax.set_title(titles.get(k, k), fontsize=9)
         ax.set_yticks([])
         ax.tick_params(labelsize=9)
@@ -488,38 +535,38 @@ def fig_targets():
         ax.axis('off')
     h, l = axs.flat[0].get_legend_handles_labels()
     axs.flat[len(keys)].legend(h, l, fontsize=11, loc='center', frameon=False)
-    fig.suptitle("Exp 55: each target's posterior predictive, one total-coverage curve against exp 54 arm 3's two schedules, with the data's "
-                 '95% interval.\nBoth arms have the same 20 targets. Notif_Ratio and Prev_to_Notif are the two the change is aimed at', fontsize=12)
+    fig.suptitle("Exp 55: each target's posterior predictive in the two arms and exp 54 arm 3, with the data's 95% interval.\n"
+                 'All three have the same 20 targets. Notif_Ratio and Prev_to_Notif are the two the change is aimed at', fontsize=12)
     fig.tight_layout()
     fig.savefig(here / 'fig_targets.png', dpi=110)
     plt.close(fig)
 
 
 def fig_parameters():
-    """ Each parameter's posterior in both arms, against its prior; the six replaced and the five that replace them appear in one arm only """
+    """ Each parameter's posterior in all three arms, against its prior; a parameter an arm does not have has no line there """
     plt = plt_()
     D = sc.load(here / 'summary_figdata.obj')
-    names = list(dict.fromkeys(D.P.names + D.R.names))
+    cells = _cells(D)
+    names = list(dict.fromkeys([n for _, _, _, Q in cells for n in Q.names]))
     log_scale = ['beta', 'inf_cle', 'inf_asy'] + [k for k in names if k.startswith('h') and k[1:].isdigit()]
     rng = np.random.default_rng(1)
     prior = {}
-    for sp in [exp55.space55(), calib.SpaceCalibrated(3, shape='exponential')]:
+    for sp in [exp55.space55_arm2(), exp55.space55(), calib.SpaceCalibrated(3, shape='exponential')]:
         X = [sp.from_unit(z) for z in rng.random((4000, len(sp.names)))]
         for k in sp.names:
             prior.setdefault(k, np.array([x[k] for x in X]))
     nc = 6
     fig, axs = plt.subplots(int(np.ceil((len(names) + 1)/nc)), nc, figsize=(20, 20))
     for nm, ax in zip(names, axs.flat):
-        allv = np.concatenate([D.P.theta[nm] for _ in [0] if nm in D.P.theta] + [D.R.theta[nm] for _ in [0] if nm in D.R.theta] + [prior[nm]])
+        allv = np.concatenate([Q.theta[nm] for _, _, _, Q in cells if nm in Q.theta] + [prior[nm]])
         lo, hi = np.percentile(allv, [0.2, 99.8])
         log = nm in log_scale
         bins = np.geomspace(max(lo, 1e-9), hi, 30) if log else np.linspace(lo, hi, 30)
         dens = lambda v: np.histogram(np.log(v) if log else v, bins=np.log(bins) if log else bins, density=True)[0]
         ax.stairs(dens(prior[nm]), bins, fill=True, color='0.9', label='prior')
-        if nm in D.R.theta:
-            ax.stairs(dens(D.R.theta[nm]), bins, lw=1.3, ls='--', color=ref_colour, label=ref_label)
-        if nm in D.P.theta:
-            ax.stairs(dens(D.P.theta[nm]), bins, lw=1.4, color=arm_colour, label=arm_label)
+        for labq, col, ls, Q in reversed(cells):
+            if nm in Q.theta:
+                ax.stairs(dens(Q.theta[nm]), bins, lw=1.4, ls=ls, color=col, label=labq)
         if log:
             from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
             ax.set_xscale('log')
@@ -533,33 +580,34 @@ def fig_parameters():
         ax.axis('off')
     h, l = axs.flat[0].get_legend_handles_labels()
     axs.flat[len(names)].legend(h, l, fontsize=12, loc='center', frameon=False)
-    fig.suptitle("Exp 55: each parameter's posterior against its prior (grey). + marks the six of exp 54 arm 3 that arm 1 replaces, "
-                 '* the five that replace them; each has a line in one arm only.\nRates per year; on log axes, density per unit of the log', fontsize=13)
+    fig.suptitle("Exp 55: each parameter's posterior against its prior (grey). + marks a parameter of exp 54 arm 3 that an arm replaces, "
+                 '* one that replaces it; each has a line only in the arms that have it.\nRates per year; on log axes, density per unit of the log', fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(here / 'fig_parameters.png', dpi=110)
     plt.close(fig)
 
 
 def fig_coverage():
-    """ The experiment's own figure: treatment coverage by year in both arms, the unnotified share, and the two fractions against their priors """
+    """ The experiment's own figure: treatment coverage by year in all three arms, the unnotified share, and the fractions that make total
+    coverage monotone against their priors """
     plt = plt_()
     D = sc.load(here / 'summary_figdata.obj')
     allt = both_trajectories()
-    cells = [(1, arm_label, arm_colour, '-'), (0, ref_label, ref_colour, '--')]
+    cells = [(a, *ARMS[a]) for a in arms_present(allt)]
     fig, axs = plt.subplots(2, 2, figsize=(14, 10))
     ax = axs[0, 0]
-    for a, lab, col, ls in cells:
+    for a, labq, col, ls in cells:
         g = allt[(allt.arm == a) & (allt.year >= 1980)]
         m = g.groupby('year').cov_total
-        ax.fill_between(m.median().index, m.quantile(0.025), m.quantile(0.975), color=col, alpha=0.13, lw=0)
-        ax.plot(m.median().index, m.median(), color=col, lw=1.8, ls=ls, label=f'{lab}: median and 95%')
+        ax.fill_between(m.median().index, m.quantile(0.025), m.quantile(0.975), color=col, alpha=0.11, lw=0)
+        ax.plot(m.median().index, m.median(), color=col, lw=1.8, ls=ls, label=f'{labq}: median and 95%')
     ax.set_title('Total treatment coverage of symptomatic TB', fontsize=11)
     ax = axs[0, 1]
-    for a, lab, col, ls in cells:
+    for a, labq, col, ls in cells:
         g = allt[(allt.arm == a) & (allt.year >= 1980)]
         for part, pl, pls in cov_parts[1:]:
             m = g.groupby('year')[f'cov_{part}'].median()
-            ax.plot(m.index, m.values, color=col, lw=1.6, ls=pls, label=f'{lab}, {pl.lower()}')
+            ax.plot(m.index, m.values, color=col, lw=1.6, ls=pls, label=f'{labq}, {pl.lower()}')
     ax.set_title('Notified and unnotified coverage (medians)', fontsize=11)
     for ax in axs[0]:
         ax.axvline(1995, color='0.8', lw=0.8)
@@ -569,18 +617,19 @@ def fig_coverage():
         ax.set_xlabel('Year')
         ax.set_ylabel('Coverage within the year')
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=8, frameon=False, loc='upper left')
+        ax.legend(fontsize=7.5, frameon=False, loc='upper left')
     ax = axs[1, 0]
     yrs = np.arange(1980, 2041.01, 0.25)
-    for a, (lab, col, ls, th) in {1: (arm_label, arm_colour, '-', D.P.theta), 0: (ref_label, ref_colour, '--', D.R.theta)}.items():
+    for labq, col, ls, Q in _cells(D):
+        th = Q.theta
         n = len(next(iter(th.values())))
         idx = np.random.default_rng(3).choice(n, min(200, n), replace=False)
-        if a == 1:
+        if 'u2004' in th: # Arm 1's single shoulder; the other two keep v14's three-piece share
             u = np.array([tbode4.u_single_t(yrs, th['u2004'][i], th['u2024_frac'][i]*th['u2004'][i]) for i in idx])
         else:
             u = np.array([tbode4.u_t(yrs, th['u_pre'][i], th['r2019'][i], th['r2024'][i]) for i in idx])
-        ax.fill_between(yrs, np.percentile(u, 2.5, axis=0), np.percentile(u, 97.5, axis=0), color=col, alpha=0.13, lw=0)
-        ax.plot(yrs, np.median(u, axis=0), color=col, lw=1.8, ls=ls, label=f'{lab}: median and 95%')
+        ax.fill_between(yrs, np.percentile(u, 2.5, axis=0), np.percentile(u, 97.5, axis=0), color=col, alpha=0.11, lw=0)
+        ax.plot(yrs, np.median(u, axis=0), color=col, lw=1.8, ls=ls, label=f'{labq}: median and 95%')
     ax.axvline(1995, color='0.8', lw=0.8)
     ax.set_xlim(1980, 2041)
     ax.set_ylim(0, 1.02)
@@ -588,31 +637,37 @@ def fig_coverage():
     ax.set_xlabel('Year')
     ax.set_ylabel('Share of courses not notified')
     ax.grid(alpha=0.3)
-    ax.legend(fontsize=8, frameon=False, loc='lower left')
+    ax.legend(fontsize=7.5, frameon=False, loc='lower left')
     ax = axs[1, 1]
-    for k, col in [('tx_total_2010_frac', '#1f77b4'), ('tx_total_1994_frac', '#2ca02c')]:
-        bins = np.linspace(0, 1, 30)
-        ax.hist(D.P.theta[k], bins=bins, histtype='step', lw=1.6, density=True, color=col, label=f'{par_titles[k][:-2]}: posterior')
-        ax.hist(D.equivalents[k].clip(0, 1), bins=bins, histtype='step', lw=1.2, ls=':', density=True, color=col,
-                label=f'{par_titles[k][:-2]}: exp 54 arm 3 implies (clipped at 1)')
+    bins = np.linspace(0, 1, 30)
+    fracs = [(2, 'tx_true_2010_frac', arm2_colour, '-'), (1, 'tx_total_2010_frac', arm_colour, '-.'), (1, 'tx_total_1994_frac', '#2ca02c', '-.')]
+    for a, k, col, ls in fracs:
+        th = (D.P2 if a == 2 else D.P).theta
+        if k not in th:
+            continue
+        ax.hist(th[k], bins=bins, histtype='step', lw=1.6, ls=ls, density=True, color=col, label=f'arm {a}, {par_titles[k][:-2].lower()}: posterior')
+        ax.hist(D.equivalents[a][k].clip(0, 1), bins=bins, histtype='step', lw=1.1, ls=':', density=True, color=col,
+                label=f'arm {a}: exp 54 arm 3 implies (clipped at 1)')
     ax.axhline(1.0, color='0.6', lw=1, ls='--', label='U(0, 1) prior')
     ax.set_xlim(0, 1)
     ax.set_title('How hard monotone total coverage binds', fontsize=11)
     ax.set_xlabel('Fraction of the next knot')
     ax.set_yticks([])
-    ax.legend(fontsize=8, frameon=False, loc='upper left')
-    fig.suptitle("Exp 55: treatment coverage under one total-coverage curve against exp 54 arm 3's two schedules\n"
-                 'Dotted vertical line: 2015, where the unnotified share starts to fall. Bottom right: the two fractions\n'
-                 'that make total coverage monotone, against their U(0, 1) priors and the values exp 54 arm 3 implies', fontsize=11)
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    fig.suptitle('Exp 55: treatment coverage in the two arms and exp 54 arm 3\n'
+                 'Dotted vertical line: 2015, where the unnotified share starts to fall. Bottom right: the fractions that make total\n'
+                 'coverage monotone, against their U(0, 1) priors and the values exp 54 arm 3 implies on each scale', fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(here / 'fig_coverage.png', dpi=120)
     plt.close(fig)
 
 
-def fig_shares_by_year():
-    """ WHO's four recorded shares by cohort year against the model's, with the target years marked """
+def fig_shares_by_year(arm=2):
+    """ WHO's four recorded shares by cohort year against the model's, with the target years marked, for the leading arm """
     plt = plt_()
     by = pd.read_csv(here / 'reruns_by_year.csv')
+    by = by[by.arm == arm]
+    alab, acol = ARMS[arm][:2]
     wy = calib.model.who_outcomes(years=who_years, yearly=True)
     pairs = [('success', 'success', 'Recorded success'), ('recorded_failure', 'failed', 'Recorded failure'),
              ('died', 'died', 'Recorded died'), ('lost', 'lost', 'Recorded lost to follow-up')]
@@ -623,8 +678,8 @@ def fig_shares_by_year():
     for ax, (mk, wk, title) in zip(axs.flat, pairs):
         g = by.pivot_table(index='year', columns='draw', values=mk)
         md, q1, q2 = g.median(axis=1), g.quantile(0.025, axis=1), g.quantile(0.975, axis=1)
-        ax.fill_between(md.index, q1*100, q2*100, color=arm_colour, alpha=0.18, lw=0)
-        ax.plot(md.index, md*100, color=arm_colour, lw=1.6, label=f'{arm_label}, posterior median and 95%')
+        ax.fill_between(md.index, q1*100, q2*100, color=acol, alpha=0.18, lw=0)
+        ax.plot(md.index, md*100, color=acol, lw=1.6, label=f'{alab}, posterior median and 95%')
         ax.plot(wy.index, wy[wk]*100, 'k.', ms=7, label='WHO, recorded, by cohort year')
         lab = 'fitted: 1999, 2003, 2014 each on its own, and the 2019-23 mean' if wk == 'lost' else 'fitted: the 2019-23 mean of these five'
         ax.plot(tgt[wk], wy.loc[tgt[wk], wk]*100, 'o', mfc='none', mec='k', ms=12, mew=1.4, label=lab)
@@ -632,18 +687,20 @@ def fig_shares_by_year():
         ax.set_ylabel('Share of courses started (%)')
         ax.grid(alpha=0.3)
         ax.legend(fontsize=8, frameon=False)
-    fig.suptitle("Exp 55: WHO's recorded treatment outcomes of India's new and relapse cohorts, 1999-2023, against the model's.\n"
+    fig.suptitle(f"Exp 55, {alab}: WHO's recorded treatment outcomes of India's new and relapse cohorts, 1999-2023, against the model's.\n"
                  'Six cohort years are fitted (the lost share at 1999, 2003 and 2014; all four shares over 2019-2023); the other 19 are predictions', fontsize=12)
     fig.tight_layout()
     fig.savefig(here / 'fig_shares_by_year.png', dpi=120)
     plt.close(fig)
 
 
-def fig_recorded():
-    """ True outcomes of a notified course against WHO's recorded outcomes by cohort year (exp 51's fig_recorded, as exp 54 draws it).
-    CLAUDE.md: every calibration's SUMMARY has it """
+def fig_recorded(arm=2):
+    """ True outcomes of a notified course against WHO's recorded outcomes by cohort year (exp 51's fig_recorded, as exp 54 draws it), for
+    the leading arm. CLAUDE.md: every calibration's SUMMARY has it """
     plt = plt_()
-    df = pd.read_csv(here / 'reruns_outcomes.csv').reset_index(drop=True)
+    df = pd.read_csv(here / 'reruns_outcomes.csv')
+    df = df[df.arm == arm].reset_index(drop=True)
+    alab = ARMS[arm][0]
     parts = calib.model.outcome_parts
     who, wy = calib.model.who_outcomes(), calib.model.who_outcomes(yearly=True)
     mean = {k: float(df[k].mean()) for k, _, _ in parts}
@@ -708,7 +765,7 @@ def fig_recorded():
     for ax, ncol in [(axs[0], 1), (axs[1], 2), (axs[2], 1)]:
         ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.27), ncol=ncol, fontsize=9, frameon=False)
     true_cure = (df.complete_cure + df.lost_cured)*100
-    fig.suptitle(f'Exp 55, {arm_label}: what happens to people starting notified treatment (2019-2023 starts), against what WHO records\n'
+    fig.suptitle(f'Exp 55, {alab}: what happens to people starting notified treatment (2019-2023 starts), against what WHO records\n'
                  f'Model: posterior means of {len(df)} draws, error bars the 95% interval of each recorded category. Truly cured: {true_cure.mean():.1f}% '
                  f'({np.percentile(true_cure, 2.5):.1f}-{np.percentile(true_cure, 97.5):.1f}%); recorded success {rec["success"].mean()*100:.1f}%, '
                  f'WHO {who["success"]*100:.1f}% (2019-2023 mean)', fontsize=10)
@@ -724,11 +781,12 @@ def fig_recorded():
 
 
 def fig_trajectories():
-    """ The standing trajectories figure (CLAUDE.md, user 2026-12-19; exp 53's, as exps 49-54 draw it): six panels over 1980-2041, arm 1's
+    """ The standing trajectories figure (CLAUDE.md, user 2026-12-19; exp 53's, as exps 49-54 draw it): six panels over 1980-2041, each arm's
     posterior median and 95% band with exp 54 arm 3's median dashed, WHO's 95% bounds on every year, and each target's 95% interval in red """
     plt = plt_()
     from matplotlib.lines import Line2D
     tr = pd.read_csv(here / 'reruns_trajectories.csv')
+    arms = [a for a in ARMS if a and a in set(tr.arm)]
     tref = pd.read_csv(e54 / 'reruns_trajectories.csv')
     tref = tref[tref.arm == 3]
     e37 = here.parent / '37_notif2019_coverage_bound'
@@ -756,11 +814,13 @@ def fig_trajectories():
     fig, axes = plt.subplots(3, 2, figsize=(15, 19))
     for ax, (key, title) in zip(axes.flat, panels.items()):
         if key == 'coverage':
-            for s, col in [(tr[tr.year >= 1980], arm_colour), (tref[tref.year >= 1980], ref_colour)]:
+            series = [(tr[(tr.arm == a) & (tr.year >= 1980)], ARMS[a][1]) for a in arms] + [(tref[tref.year >= 1980], ref_colour)]
+            for sr, col in series:
                 for part, lab, ls in cov_parts:
-                    g = coverage(s, part).groupby(s.year).median()
+                    g = coverage(sr, part).groupby(sr.year).median()
                     ax.plot(g.index, g.values, color=col, lw=1.5, ls=ls)
-            handles = [Line2D([], [], color=arm_colour, lw=2, label=arm_label), Line2D([], [], color=ref_colour, lw=2, label=ref_label)]
+            handles = [Line2D([], [], color=ARMS[a][1], lw=2, label=ARMS[a][0]) for a in arms]
+            handles += [Line2D([], [], color=ref_colour, lw=2, label=ref_label)]
             handles += [Line2D([], [], color='0.35', lw=1.5, ls=ls, label=lab) for _, lab, ls in cov_parts]
             ax.axvline(1995, color='0.8', lw=0.8)
             ax.set_title(title, fontsize=11)
@@ -769,9 +829,11 @@ def fig_trajectories():
             ax.set_xlabel('Year')
             ax.legend(handles=handles, fontsize=7, frameon=False, loc='upper left', bbox_to_anchor=(0, -0.11), ncol=2)
             continue
-        g = tr[tr.year >= 1980].groupby('year')[key]
-        ax.fill_between(g.median().index, g.quantile(0.025), g.quantile(0.975), color=arm_colour, alpha=0.13, lw=0, label='arm 1: posterior 95%')
-        ax.plot(g.median().index, g.median(), color=arm_colour, lw=1.5, label=f'{arm_label}: median')
+        for a in arms:
+            labq, col, ls = ARMS[a]
+            g = tr[(tr.arm == a) & (tr.year >= 1980)].groupby('year')[key]
+            ax.fill_between(g.median().index, g.quantile(0.025), g.quantile(0.975), color=col, alpha=0.12, lw=0, label=f'arm {a}: posterior 95%')
+            ax.plot(g.median().index, g.median(), color=col, lw=1.5, ls=ls, label=f'{labq}: median')
         if key in tref:
             gr = tref[tref.year >= 1980].groupby('year')[key]
             ax.plot(gr.median().index, gr.median(), color=ref_colour, lw=1.5, ls='--', label=f'{ref_label}: median')
@@ -803,7 +865,7 @@ def fig_trajectories():
         ax.set_ylim(bottom=0)
         ax.set_xlabel('Year')
         ax.legend(fontsize=7, frameon=False, loc='upper left', bbox_to_anchor=(0, -0.11), ncol=2)
-    fig.suptitle("Exp 55: posterior trajectories under one total-coverage curve (100 draws) and exp 54 arm 3's, 1980-2041. "
+    fig.suptitle("Exp 55: posterior trajectories of the two arms (100 draws each) and exp 54 arm 3's, 1980-2041. "
                  'Grey line: 1995, when notified treatment starts\n'
                  "WHO's 95% bounds on every year. Red: the targets' 95% intervals; for a ratio, the interval it implies with its other term at "
                  "the data value. Dotted lines: 2005 and 2015, the ratio targets' years", fontsize=10)
@@ -820,4 +882,5 @@ def figures():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'tables'
-    {'tables': tables, 'reruns': lambda: reruns(int(sys.argv[2]) if len(sys.argv) > 2 else 100), 'text': reruns_text, 'figures': figures}[cmd]()
+    arg = lambda i, d: int(sys.argv[i]) if len(sys.argv) > i else d # reruns <arm> [n]
+    {'tables': tables, 'reruns': lambda: reruns(n=arg(3, 100), arm=arg(2, 2)), 'text': reruns_text, 'figures': figures}[cmd]()

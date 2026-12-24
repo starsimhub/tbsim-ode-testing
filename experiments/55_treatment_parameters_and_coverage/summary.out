@@ -1,123 +1,134 @@
-Experiment 55: SMC on Coiled; 1,000 draws a seed, moved=0.9999, max_moves=100. Arm 1 has 36 parameters against exp 54 arm 3's 37, and both have the same 20 targets, so their log evidence compares directly.
+Experiment 55: SMC on Coiled; 1,000 draws a seed, moved=0.9999, max_moves=100. All three arms have the same 20 targets,
+so their log evidence compares directly. Parameters: arm 2 37, arm 1 36, exp 54 arm 3 (two schedules) 37.
 Arm 1 replaces notified coverage, the unnotified share's three parameters and the pre-1995 private rate (tx_covg_2024, tx_covg_2010_frac, u_pre, r2019, r2024, rho94)
 with one total-coverage curve and one unnotified share (tx_total_2024, tx_total_2010_frac, tx_total_1994_frac, u2004, u2024_frac).
+Arm 2 keeps the adopted model and only renames its two coverage knots (tx_covg_2024, tx_covg_2010_frac -> tx_true_2024, tx_true_2010_frac):
+they name total true-TB coverage, and the notified rate is derived from it, so total coverage cannot fall from 2005.
 
-1. Each run. The likelihood is the same in both arms, so the log evidence compares them directly; two seeds of one arm differ
-   by about 0.20 (exp 53), which is the scale of the Monte Carlo error here
+1. Each run. The likelihood is the same in all three arms, so the log evidence compares them directly; two seeds of one arm
+   differ by about 0.20 (exp 53), which is the scale of the Monte Carlo error here
                                    parameters  stages  max_steps  median_acceptance  points  model_runs  rejected  no_equilibrium  distinct  log_evidence  best_loglik  posterior_loglik_median  share_20_below_best  hours
 run                          seed                                                                                                                                                                                          
-exp 54 arm 3 (two schedules) 1             37      12         39              0.234  425000      173042         0            1028      1000          3.88        36.30                    29.26                  0.0   3.41
-                             2             37      12         39              0.235  424000      170284         0             949      1000          3.90        36.39                    29.16                  0.0   3.38
-arm 1                        1             36      12         39              0.234  425000      169759         0            1158       998          2.23        35.62                    28.02                  0.0   3.40
+arm 2                        1             37      12         39              0.234  424000      168802         0            1071       999          3.91        36.21                    28.40                0.001   3.29
+arm 1                        1             36      12         39              0.234  425000      169759         0            1158       998          2.23        35.62                    28.02                0.000   3.40
+exp 54 arm 3 (two schedules) 1             37      12         39              0.234  425000      173042         0            1028      1000          3.88        36.30                    29.26                0.000   3.41
+                             2             37      12         39              0.235  424000      170284         0             949      1000          3.90        36.39                    29.16                0.000   3.38
 
-   log evidence: arm 1 2.23 - exp 54 arm 3 3.89 = -1.66 (exp 54 arm 3 favoured; 0.20 is noise)
+   log evidence against exp 54 arm 3: arm 2 3.91 (+0.02); arm 1 2.23 (-1.66); the reference 3.89. 0.20 is noise
+
+1b. Agreement between exp 54 arm 3 (two schedules)'s two seeds (exp 49's test: each seed's median inside the other seed's central 50%)
+  33 of 37 parameters agree; disagree: asy_sym (0.94 SD apart), sym_asy (0.90 SD apart), omega (1.10 SD apart), x_u (1.12 SD apart)
 
 2. Every target: the posterior predictive, median (95%), against the data interval. "in": is the posterior median inside it.
    Notif_Ratio and Prev_to_Notif are the two the shape change is aimed at
-                                                    data          data_95                      arm 1 in: arm 1 exp 54 arm 3 (two schedules) in: exp 54 arm 3 (two schedules)
-target                                                                                                                                                                      
-Prevalence, 15+, 2020                             0.0031  0.00249-0.00388  0.00302 (0.00241-0.00375)       yes    0.00306 (0.00245-0.00377)                              yes
-Asymptomatic share of prevalent TB, 15+, 2020      0.654      0.584-0.719         0.663 (0.602-0.72)       yes            0.656 (0.6-0.713)                              yes
-Prevalence 2020 / incidence 2020                     2.1        1.61-2.73            1.69 (1.4-2.04)       yes             1.72 (1.41-2.04)                              yes
-Prevalence 2020 / notifications 2019                2.25        1.77-2.88           2.81 (2.35-3.49)       yes             2.75 (2.26-3.36)                              yes
-Incidence 2024 / 2015                              0.811       0.652-1.01        0.871 (0.766-0.971)       yes           0.858 (0.77-0.963)                              yes
-TB mortality 2024 / 2015                           0.732      0.578-0.927        0.604 (0.535-0.684)       yes          0.619 (0.543-0.704)                              yes
-Prevalence 2040 / 2020                             0.806       0.556-1.17         0.73 (0.557-0.916)       yes          0.754 (0.584-0.975)                              yes
-Progression within 1 year                         0.0523    0.0435-0.0629     0.0543 (0.0456-0.0645)       yes       0.0521 (0.0442-0.0618)                              yes
-Progression 1 year / 10 years                      0.663      0.577-0.762        0.655 (0.577-0.731)       yes          0.655 (0.574-0.745)                              yes
-Notifications 2024 / 2015                           1.42        1.17-1.73           1.31 (1.12-1.55)       yes              1.3 (1.12-1.53)                              yes
-Relapse within 12 months of cure                   0.068      0.027-0.135      0.0816 (0.0444-0.139)       yes        0.0847 (0.0442-0.141)                              yes
-Hidden failure among apparent successes           0.0352      0.00682-0.1     0.0341 (0.0112-0.0865)       yes      0.0295 (0.00862-0.0795)                              yes
-Previously treated share of notifications, 2019    0.204      0.124-0.305        0.178 (0.125-0.251)       yes          0.167 (0.113-0.234)                              yes
-Incidence 2015 / 2005                               0.79       0.604-1.03        0.845 (0.724-0.969)       yes          0.817 (0.683-0.956)                              yes
-TB mortality 2015 / 2005                           0.546      0.418-0.715         0.554 (0.47-0.632)       yes          0.499 (0.418-0.589)                              yes
-TB mortality 2019-2021 / prevalence 15+ 2020      0.0537    0.0384-0.0751     0.0693 (0.0539-0.0909)       yes        0.0678 (0.0536-0.087)                              yes
-Recorded success, share of courses                 0.923      0.911-0.935        0.928 (0.916-0.938)       yes          0.926 (0.915-0.936)                              yes
-Recorded failure, share of courses               0.00525  0.00269-0.00907  0.00543 (0.00291-0.00885)       yes     0.00535 (0.0027-0.00924)                              yes
-Recorded died, share of courses                    0.044    0.0356-0.0535     0.0404 (0.0331-0.0488)       yes       0.0417 (0.0346-0.0496)                              yes
-Recorded lost, share of courses                    0.027    0.0205-0.0347     0.0262 (0.0204-0.0336)       yes       0.0268 (0.0207-0.0333)                              yes
-Lost to follow-up, courses started 1999            0.214      0.196-0.232        0.213 (0.193-0.232)       yes          0.212 (0.196-0.229)                              yes
-Lost to follow-up, courses started 2003           0.0715    0.0608-0.0834     0.0715 (0.0604-0.0833)       yes        0.0725 (0.0619-0.084)                              yes
-Lost to follow-up, courses started 2014           0.0567    0.0472-0.0674     0.0568 (0.0467-0.0668)       yes       0.0572 (0.0479-0.0672)                              yes
+                                                    data          data_95                      arm 2 in: arm 2                      arm 1 in: arm 1 exp 54 arm 3 (two schedules) in: exp 54 arm 3 (two schedules)
+target                                                                                                                                                                                                           
+Prevalence, 15+, 2020                             0.0031  0.00249-0.00388  0.00308 (0.00247-0.00378)       yes  0.00302 (0.00241-0.00375)       yes    0.00306 (0.00245-0.00377)                              yes
+Asymptomatic share of prevalent TB, 15+, 2020      0.654      0.584-0.719         0.653 (0.592-0.71)       yes         0.663 (0.602-0.72)       yes            0.656 (0.6-0.713)                              yes
+Prevalence 2020 / incidence 2020                     2.1        1.61-2.73            1.75 (1.46-2.1)       yes            1.69 (1.4-2.04)       yes             1.72 (1.41-2.04)                              yes
+Prevalence 2020 / notifications 2019                2.25        1.77-2.88           2.72 (2.19-3.28)       yes           2.81 (2.35-3.49)       yes             2.75 (2.26-3.36)                              yes
+Incidence 2024 / 2015                              0.811       0.652-1.01        0.823 (0.723-0.934)       yes        0.871 (0.766-0.971)       yes           0.858 (0.77-0.963)                              yes
+TB mortality 2024 / 2015                           0.732      0.578-0.927        0.599 (0.531-0.676)       yes        0.604 (0.535-0.684)       yes          0.619 (0.543-0.704)                              yes
+Prevalence 2040 / 2020                             0.806       0.556-1.17        0.717 (0.572-0.859)       yes         0.73 (0.557-0.916)       yes          0.754 (0.584-0.975)                              yes
+Progression within 1 year                         0.0523    0.0435-0.0629     0.0521 (0.0432-0.0615)       yes     0.0543 (0.0456-0.0645)       yes       0.0521 (0.0442-0.0618)                              yes
+Progression 1 year / 10 years                      0.663      0.577-0.762        0.656 (0.585-0.742)       yes        0.655 (0.577-0.731)       yes          0.655 (0.574-0.745)                              yes
+Notifications 2024 / 2015                           1.42        1.17-1.73           1.27 (1.08-1.53)       yes           1.31 (1.12-1.55)       yes              1.3 (1.12-1.53)                              yes
+Relapse within 12 months of cure                   0.068      0.027-0.135       0.0856 (0.047-0.139)       yes      0.0816 (0.0444-0.139)       yes        0.0847 (0.0442-0.141)                              yes
+Hidden failure among apparent successes           0.0352      0.00682-0.1    0.0308 (0.00919-0.0754)       yes     0.0341 (0.0112-0.0865)       yes      0.0295 (0.00862-0.0795)                              yes
+Previously treated share of notifications, 2019    0.204      0.124-0.305        0.159 (0.113-0.222)       yes        0.178 (0.125-0.251)       yes          0.167 (0.113-0.234)                              yes
+Incidence 2015 / 2005                               0.79       0.604-1.03          0.83 (0.69-0.978)       yes        0.845 (0.724-0.969)       yes          0.817 (0.683-0.956)                              yes
+TB mortality 2015 / 2005                           0.546      0.418-0.715        0.552 (0.484-0.628)       yes         0.554 (0.47-0.632)       yes          0.499 (0.418-0.589)                              yes
+TB mortality 2019-2021 / prevalence 15+ 2020      0.0537    0.0384-0.0751     0.0707 (0.0543-0.0932)       yes     0.0693 (0.0539-0.0909)       yes        0.0678 (0.0536-0.087)                              yes
+Recorded success, share of courses                 0.923      0.911-0.935        0.927 (0.917-0.937)       yes        0.928 (0.916-0.938)       yes          0.926 (0.915-0.936)                              yes
+Recorded failure, share of courses               0.00525  0.00269-0.00907  0.00537 (0.00276-0.00934)       yes  0.00543 (0.00291-0.00885)       yes     0.00535 (0.0027-0.00924)                              yes
+Recorded died, share of courses                    0.044    0.0356-0.0535     0.0409 (0.0332-0.0486)       yes     0.0404 (0.0331-0.0488)       yes       0.0417 (0.0346-0.0496)                              yes
+Recorded lost, share of courses                    0.027    0.0205-0.0347     0.0266 (0.0209-0.0334)       yes     0.0262 (0.0204-0.0336)       yes       0.0268 (0.0207-0.0333)                              yes
+Lost to follow-up, courses started 1999            0.214      0.196-0.232        0.212 (0.194-0.231)       yes        0.213 (0.193-0.232)       yes          0.212 (0.196-0.229)                              yes
+Lost to follow-up, courses started 2003           0.0715    0.0608-0.0834     0.0699 (0.0605-0.0806)       yes     0.0715 (0.0604-0.0833)       yes        0.0725 (0.0619-0.084)                              yes
+Lost to follow-up, courses started 2014           0.0567    0.0472-0.0674     0.0568 (0.0482-0.0671)       yes     0.0568 (0.0467-0.0668)       yes       0.0572 (0.0479-0.0672)                              yes
 
-2b. Where the fit moved: each target's log-likelihood term at the posterior median. A negative change means arm 1 fits that
-    target less well. These do not add up to the log evidence, which also carries the prior volume, but they show whether the
-    difference sits in one target or is spread. Totals: arm 1 32.39, reference 33.47
-                                                 arm_1  reference  change
-target                                                                   
-TB mortality 2024 / 2015                         -0.08       0.23   -0.31
-Prevalence 2020 / notifications 2019             -0.38      -0.11   -0.27
-Recorded outcomes of courses started 2019-2023   13.36      13.58   -0.21
-TB mortality 2019-2021 / prevalence 15+ 2020     -0.26      -0.08   -0.18
-Prevalence 2020 / incidence 2020                 -0.15       0.02   -0.17
-Progression within 1 year                         1.18       1.28   -0.10
-Incidence 2024 / 2015                             1.06       1.13   -0.07
-Lost to follow-up, courses started 1999           3.53       3.58   -0.05
-Lost to follow-up, courses started 2014           4.14       4.17   -0.03
-Asymptomatic share of prevalent TB, 15+, 2020    -2.99      -2.96   -0.03
-Prevalence 2040 / 2020                            0.57       0.60   -0.03
-Incidence 2015 / 2005                             0.93       0.95   -0.02
-Prevalence, 15+, 2020                            -3.33      -3.30   -0.02
-Hidden failure among apparent successes           2.79       2.80   -0.01
-Lost to follow-up, courses started 2003           4.04       4.02    0.02
-Progression 1 year / 10 years                     1.56       1.53    0.03
-Notifications 2024 / 2015                         1.03       0.98    0.05
-Relapse within 12 months of cure                  2.43       2.36    0.07
-Previously treated share of notifications, 2019   1.97       1.86    0.10
-TB mortality 2015 / 2005                          0.99       0.83    0.16
+2b. Where the fit moved: each target's log-likelihood term at the posterior median, and the change from the reference. A negative
+    change means the arm fits that target less well. These do not add up to the log evidence, which also carries the prior volume,
+    but they show whether a difference sits in one target or is spread. Totals: arm 2 32.40, arm 1 32.39, exp 54 arm 3 (two schedules) 33.47
+                                                 arm 2  arm 1  exp 54 arm 3 (two schedules)  arm 2 change  arm 1 change
+target                                                                                                                 
+TB mortality 2024 / 2015                         -0.20  -0.08                          0.23         -0.43         -0.31
+TB mortality 2019-2021 / prevalence 15+ 2020     -0.45  -0.26                         -0.08         -0.37         -0.18
+Notifications 2024 / 2015                         0.70   1.03                          0.98         -0.28          0.05
+Previously treated share of notifications, 2019   1.73   1.97                          1.86         -0.13          0.11
+Recorded outcomes of courses started 2019-2023   13.47  13.36                         13.58         -0.11         -0.22
+Lost to follow-up, courses started 1999           3.48   3.53                          3.58         -0.10         -0.05
+Lost to follow-up, courses started 2014           4.12   4.14                          4.17         -0.05         -0.03
+Prevalence 2040 / 2020                            0.55   0.57                          0.60         -0.05         -0.03
+Progression within 1 year                         1.24   1.18                          1.28         -0.04         -0.10
+Incidence 2015 / 2005                             0.91   0.93                          0.95         -0.04         -0.02
+Asymptomatic share of prevalent TB, 15+, 2020    -2.98  -2.99                         -2.96         -0.02         -0.03
+Prevalence, 15+, 2020                            -3.32  -3.33                         -3.30         -0.02         -0.03
+Relapse within 12 months of cure                  2.35   2.43                          2.36         -0.01          0.07
+Lost to follow-up, courses started 2003           4.03   4.04                          4.02          0.01          0.02
+Hidden failure among apparent successes           2.81   2.79                          2.80          0.01         -0.01
+Progression 1 year / 10 years                     1.55   1.56                          1.53          0.02          0.03
+Incidence 2024 / 2015                             1.18   1.06                          1.13          0.05         -0.07
+Prevalence 2020 / notifications 2019              0.01  -0.38                         -0.11          0.12         -0.27
+TB mortality 2015 / 2005                          1.01   0.99                          0.83          0.18          0.16
+Prevalence 2020 / incidence 2020                  0.21  -0.15                          0.02          0.19         -0.17
 
-3. Parameters: posterior median (95%). The six of exp 54 arm 3 that arm 1 replaces, and the five that replace them, have a
-   dash in the other column
-                                     arm 1          prior exp 54 arm 3 (two schedules)
-parameter                                                                             
-beta                      14.2 (8.82-25.1)      2.01-59.8               14.7 (8.75-28)
-trans_asymp            0.797 (0.535-0.988)          0.5-1          0.782 (0.522-0.987)
-pi                      0.27 (0.118-0.566)    0.101-0.999          0.302 (0.119-0.618)
-inf_cle                 0.922 (0.537-1.46)      0.501-1.5            0.988 (0.54-1.46)
-inf_non               0.291 (0.0945-0.438)    0.0404-0.45           0.29 (0.105-0.437)
-inf_asy                0.278 (0.143-0.484)     0.01-0.598          0.266 (0.134-0.478)
-k_latent                  5.66 (1.54-11.1)       0.112-12              5.37 (1.5-10.7)
-phi                 0.0549 (0.00798-0.098)  0.0001-0.0999      0.0399 (0.00406-0.0933)
-non_rec                0.166 (0.141-0.222)      0.14-0.23           0.16 (0.141-0.208)
-non_asy                0.256 (0.214-0.278)      0.21-0.28          0.253 (0.214-0.278)
-asy_non                  0.901 (0.71-1.36)     0.701-2.03           0.934 (0.714-1.51)
-asy_sym                0.753 (0.587-0.943)      0.56-0.99           0.753 (0.592-0.93)
-sym_asy                0.722 (0.492-0.843)      0.46-0.85          0.702 (0.484-0.841)
-sym_dead_1995          0.566 (0.246-0.871)    0.101-0.999           0.55 (0.241-0.845)
-sym_dead_frac          0.825 (0.561-0.915)    0.001-0.999          0.827 (0.604-0.913)
-alpha                   0.86 (0.761-0.933)       0.6-0.95          0.857 (0.759-0.934)
-sigma                  0.738 (0.539-0.879)        0.5-0.9          0.767 (0.541-0.891)
-kappa                  0.851 (0.642-0.948)    0.001-0.999          0.839 (0.567-0.947)
-psi                       2.41 (1.88-2.96)      1.57-3.43             2.45 (1.92-2.98)
-half_life                 7.59 (3.17-9.86)      2.51-9.99             7.53 (3.47-9.86)
-omega                 0.526 (0.0414-0.973)    0.001-0.999         0.428 (0.0244-0.956)
-u_mu                    0.39 (0.0278-0.83)    0.001-0.999          0.323 (0.017-0.778)
-f                      0.781 (0.325-0.895)   0.0009-0.899          0.797 (0.508-0.895)
-zeta                   0.541 (0.233-0.932)    0.201-0.999          0.451 (0.217-0.829)
-v_mu                   0.826 (0.481-0.989)    0.001-0.999          0.842 (0.554-0.992)
-h1999                  0.492 (0.442-0.544)     0.158-1.42          0.491 (0.447-0.537)
-h2003                  0.152 (0.128-0.178)   0.0491-0.439           0.155 (0.131-0.18)
-h2014                   0.12 (0.098-0.142)   0.0391-0.349          0.121 (0.101-0.143)
-h2023               0.0351 (0.0195-0.0569)     0.013-0.12       0.0372 (0.0208-0.0564)
-or_sector                  5.47 (3.7-6.75)        3.5-6.8             5.68 (3.81-6.73)
-x_u                    0.934 (0.848-0.996)         0.84-1          0.924 (0.847-0.996)
-tx_total_2024          0.736 (0.624-0.844)    0.301-0.949                            -
-tx_total_2010_frac     0.885 (0.704-0.993)    0.001-0.999                            -
-tx_total_1994_frac    0.669 (0.0964-0.981)    0.001-0.999                            -
-u2004                  0.331 (0.126-0.525)   0.0129-0.687                            -
-u2024_frac            0.202 (0.0131-0.598)   0.0007-0.699                            -
-tx_covg_2024                             -    0.301-0.949          0.548 (0.442-0.646)
-tx_covg_2010_frac                        -    0.001-0.999           0.692 (0.49-0.899)
-u_pre                                    -   0.0129-0.687            0.46 (0.22-0.634)
-r2019                                    -    0.101-0.699          0.328 (0.112-0.656)
-r2024                                    -    0.001-0.999         0.363 (0.0198-0.932)
-rho94                                    -   0.0005-0.499           0.358 (0.07-0.494)
+3. Parameters: posterior median (95%). A parameter an arm does not have has a dash in its column: arm 1 replaces six of the
+   reference's with five of its own, and arm 2 replaces two with two
+                                      arm 2          prior                   arm 1 exp 54 arm 3 (two schedules)
+parameter                                                                                                      
+beta                       16.4 (9.59-30.6)      2.01-59.8        14.2 (8.82-25.1)               14.7 (8.75-28)
+trans_asymp             0.738 (0.518-0.982)          0.5-1     0.797 (0.535-0.988)          0.782 (0.522-0.987)
+pi                      0.219 (0.106-0.552)    0.101-0.999      0.27 (0.118-0.566)          0.302 (0.119-0.618)
+inf_cle                  0.855 (0.518-1.36)      0.501-1.5      0.922 (0.537-1.46)            0.988 (0.54-1.46)
+inf_non                 0.296 (0.103-0.439)    0.0404-0.45    0.291 (0.0945-0.438)           0.29 (0.105-0.437)
+inf_asy                 0.333 (0.189-0.495)     0.01-0.598     0.278 (0.143-0.484)          0.266 (0.134-0.478)
+k_latent                    7.72 (3.2-11.7)       0.112-12        5.66 (1.54-11.1)              5.37 (1.5-10.7)
+phi                 0.0508 (0.00853-0.0949)  0.0001-0.0999  0.0549 (0.00798-0.098)      0.0399 (0.00406-0.0933)
+non_rec                 0.173 (0.142-0.225)      0.14-0.23     0.166 (0.141-0.222)           0.16 (0.141-0.208)
+non_asy                 0.254 (0.214-0.278)      0.21-0.28     0.256 (0.214-0.278)          0.253 (0.214-0.278)
+asy_non                  0.897 (0.711-1.34)     0.701-2.03       0.901 (0.71-1.36)           0.934 (0.714-1.51)
+asy_sym                 0.722 (0.572-0.936)      0.56-0.99     0.753 (0.587-0.943)           0.753 (0.592-0.93)
+sym_asy                 0.675 (0.488-0.833)      0.46-0.85     0.722 (0.492-0.843)          0.702 (0.484-0.841)
+sym_dead_1995           0.473 (0.148-0.833)    0.101-0.999     0.566 (0.246-0.871)           0.55 (0.241-0.845)
+sym_dead_frac           0.784 (0.205-0.904)    0.001-0.999     0.825 (0.561-0.915)          0.827 (0.604-0.913)
+alpha                   0.862 (0.758-0.931)       0.6-0.95      0.86 (0.761-0.933)          0.857 (0.759-0.934)
+sigma                   0.757 (0.549-0.891)        0.5-0.9     0.738 (0.539-0.879)          0.767 (0.541-0.891)
+kappa                    0.841 (0.58-0.945)    0.001-0.999     0.851 (0.642-0.948)          0.839 (0.567-0.947)
+psi                        2.64 (2.19-3.09)      1.57-3.43        2.41 (1.88-2.96)             2.45 (1.92-2.98)
+half_life                  6.87 (3.04-9.86)      2.51-9.99        7.59 (3.17-9.86)             7.53 (3.47-9.86)
+omega                  0.467 (0.0275-0.956)    0.001-0.999    0.526 (0.0414-0.973)         0.428 (0.0244-0.956)
+u_mu                   0.338 (0.0222-0.808)    0.001-0.999      0.39 (0.0278-0.83)          0.323 (0.017-0.778)
+f                        0.794 (0.56-0.895)   0.0009-0.899     0.781 (0.325-0.895)          0.797 (0.508-0.895)
+u_pre                   0.382 (0.166-0.601)   0.0129-0.687                       -            0.46 (0.22-0.634)
+r2019                   0.348 (0.114-0.675)    0.101-0.699                       -          0.328 (0.112-0.656)
+r2024                   0.657 (0.105-0.983)    0.001-0.999                       -         0.363 (0.0198-0.932)
+zeta                    0.509 (0.221-0.946)    0.201-0.999     0.541 (0.233-0.932)          0.451 (0.217-0.829)
+rho94                  0.306 (0.0355-0.482)   0.0005-0.499                       -           0.358 (0.07-0.494)
+v_mu                    0.797 (0.508-0.989)    0.001-0.999     0.826 (0.481-0.989)          0.842 (0.554-0.992)
+h1999                   0.489 (0.442-0.539)     0.158-1.42     0.492 (0.442-0.544)          0.491 (0.447-0.537)
+h2003                   0.149 (0.128-0.173)   0.0491-0.439     0.152 (0.128-0.178)           0.155 (0.131-0.18)
+h2014                    0.12 (0.101-0.142)   0.0391-0.349      0.12 (0.098-0.142)          0.121 (0.101-0.143)
+h2023                0.0368 (0.0201-0.0583)     0.013-0.12  0.0351 (0.0195-0.0569)       0.0372 (0.0208-0.0564)
+or_sector                  5.59 (3.83-6.72)        3.5-6.8         5.47 (3.7-6.75)             5.68 (3.81-6.73)
+x_u                      0.916 (0.844-0.99)         0.84-1     0.934 (0.848-0.996)          0.924 (0.847-0.996)
+tx_true_2024             0.53 (0.428-0.647)    0.301-0.949                       -                            -
+tx_true_2010_frac       0.928 (0.725-0.997)    0.001-0.999                       -                            -
+tx_total_2024                             -    0.301-0.949     0.736 (0.624-0.844)                            -
+tx_total_2010_frac                        -    0.001-0.999     0.885 (0.704-0.993)                            -
+tx_total_1994_frac                        -    0.001-0.999    0.669 (0.0964-0.981)                            -
+u2004                                     -   0.0129-0.687     0.331 (0.126-0.525)                            -
+u2024_frac                                -   0.0007-0.699    0.202 (0.0131-0.598)                            -
+tx_covg_2024                              -    0.301-0.949                       -          0.548 (0.442-0.646)
+tx_covg_2010_frac                         -    0.001-0.999                       -           0.692 (0.49-0.899)
 
 4. How hard monotone total coverage binds. Each fraction has a U(0, 1) prior, so a posterior flat near 1 would put 10% of its
    weight above 0.9; piling up there means the data want total coverage to fall between those knots. "ref" columns map every draw
-   of exp 54's arm 3 to the fraction it implies (exp55.equivalent), so ref_above_1 is the share of the reference posterior whose
-   total coverage falls between those knots
-                    median   q2p5  q97p5  above_0p9  above_0p95  above_0p99  ref_above_1  ref_median
-parameter                                                                                           
-tx_total_2010_frac   0.885  0.704  0.993      0.433       0.200       0.035        0.310       0.948
-tx_total_1994_frac   0.669  0.096  0.981      0.166       0.082       0.010        0.046       0.629
+   of exp 54's arm 3 to the fraction it implies (exp55.equivalent, equivalent2), so ref_above_1 is the share of the reference
+   posterior whose total coverage falls between those knots. The two arms measure different curves: arm 1 counts courses as the
+   sources count them, arm 2 counts those reaching people who really have TB
+                          median   q2p5  q97p5  above_0p9  above_0p95  above_0p99  ref_median  ref_above_1
+arm   parameter                                                                                           
+arm 2 tx_true_2010_frac    0.928  0.725  0.997      0.632       0.356       0.083       0.967        0.398
+arm 1 tx_total_2010_frac   0.885  0.704  0.993      0.433       0.200       0.035       0.948        0.310
+      tx_total_1994_frac   0.669  0.096  0.981      0.166       0.082       0.010       0.629        0.046

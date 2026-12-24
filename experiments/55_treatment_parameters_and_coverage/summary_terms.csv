@@ -1,21 +1,21 @@
-target,arm_1,reference,change
-TB mortality 2024 / 2015,-0.08,0.23,-0.31
-Prevalence 2020 / notifications 2019,-0.38,-0.11,-0.27
-Recorded outcomes of courses started 2019-2023,13.36,13.58,-0.21
-TB mortality 2019-2021 / prevalence 15+ 2020,-0.26,-0.08,-0.18
-Prevalence 2020 / incidence 2020,-0.15,0.02,-0.17
-Progression within 1 year,1.18,1.28,-0.1
-Incidence 2024 / 2015,1.06,1.13,-0.07
-"Lost to follow-up, courses started 1999",3.53,3.58,-0.05
-"Lost to follow-up, courses started 2014",4.14,4.17,-0.03
-"Asymptomatic share of prevalent TB, 15+, 2020",-2.99,-2.96,-0.03
-Prevalence 2040 / 2020,0.57,0.6,-0.03
-Incidence 2015 / 2005,0.93,0.95,-0.02
-"Prevalence, 15+, 2020",-3.33,-3.3,-0.02
-Hidden failure among apparent successes,2.79,2.8,-0.01
-"Lost to follow-up, courses started 2003",4.04,4.02,0.02
-Progression 1 year / 10 years,1.56,1.53,0.03
-Notifications 2024 / 2015,1.03,0.98,0.05
-Relapse within 12 months of cure,2.43,2.36,0.07
-"Previously treated share of notifications, 2019",1.97,1.86,0.1
-TB mortality 2015 / 2005,0.99,0.83,0.16
+target,arm 2,arm 1,exp 54 arm 3 (two schedules),arm 2 change,arm 1 change
+TB mortality 2024 / 2015,-0.2,-0.08,0.23,-0.43,-0.31
+TB mortality 2019-2021 / prevalence 15+ 2020,-0.45,-0.26,-0.08,-0.37,-0.18
+Notifications 2024 / 2015,0.7,1.03,0.98,-0.28,0.05
+"Previously treated share of notifications, 2019",1.73,1.97,1.86,-0.13,0.11
+Recorded outcomes of courses started 2019-2023,13.47,13.36,13.58,-0.11,-0.22
+"Lost to follow-up, courses started 1999",3.48,3.53,3.58,-0.1,-0.05
+"Lost to follow-up, courses started 2014",4.12,4.14,4.17,-0.05,-0.03
+Prevalence 2040 / 2020,0.55,0.57,0.6,-0.05,-0.03
+Progression within 1 year,1.24,1.18,1.28,-0.04,-0.1
+Incidence 2015 / 2005,0.91,0.93,0.95,-0.04,-0.02
+"Asymptomatic share of prevalent TB, 15+, 2020",-2.98,-2.99,-2.96,-0.02,-0.03
+"Prevalence, 15+, 2020",-3.32,-3.33,-3.3,-0.02,-0.03
+Relapse within 12 months of cure,2.35,2.43,2.36,-0.01,0.07
+"Lost to follow-up, courses started 2003",4.03,4.04,4.02,0.01,0.02
+Hidden failure among apparent successes,2.81,2.79,2.8,0.01,-0.01
+Progression 1 year / 10 years,1.55,1.56,1.53,0.02,0.03
+Incidence 2024 / 2015,1.18,1.06,1.13,0.05,-0.07
+Prevalence 2020 / notifications 2019,0.01,-0.38,-0.11,0.12,-0.27
+TB mortality 2015 / 2005,1.01,0.99,0.83,0.18,0.16
+Prevalence 2020 / incidence 2020,0.21,-0.15,0.02,0.19,-0.17
